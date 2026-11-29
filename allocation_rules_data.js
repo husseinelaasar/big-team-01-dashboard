@@ -1,5 +1,5 @@
 window.ALLOCATION_RULES_DATA = {
-  "generated_at": "2026-11-29 13:41:39",
+  "generated_at": "2026-11-29 14:29:59",
   "audit_date": "2026-11-29",
   "stats": {
     "total_active_sector_leads": 5751,
