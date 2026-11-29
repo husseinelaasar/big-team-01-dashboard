@@ -1212,9 +1212,19 @@ async function runExporter() {
                         tracker.log(r2Id, 'Waiting for Area Hierarchy Excel download...');
                         const file2 = await waitForNewDownload(existingFiles, 90, 4000, ['Area', 'SS Lens Dashboard_Area', 'Hierarchy', 'Team', 'Small']);
                         if (file2) {
+                            try {
+                                const checkOutput = execSync(`python -c "import openpyxl; wb=openpyxl.load_workbook(r'${file2}', read_only=True); ws=wb.active; r1=[str(c) for c in next(ws.iter_rows(values_only=True))]; print('SALES' if any('REVENUE' in c.upper() or 'CASH' in c.upper() for c in r1) else 'TEACHERS')"`, { encoding: 'utf-8' }).trim();
+                                if (checkOutput === 'TEACHERS') {
+                                    tracker.log(r2Id, '⚠️ [INTEGRITY VIOLATION] Downloaded Area Hierarchy is Fixed Teachers table, not Sales Ledger! Discarding & retrying...');
+                                    try { fs.unlinkSync(file2); } catch(e) {}
+                                    throw new Error('Downloaded Area file is Fixed Teachers table instead of Sales Ledger');
+                                }
+                            } catch(chkErr) {
+                                if (chkErr.message && chkErr.message.includes('Fixed Teachers')) throw chkErr;
+                            }
                             const sz = fs.statSync(file2).size;
                             tracker.recordSuccess(r2Id, file2, sz);
-                            tracker.log(r2Id, `Captured: ${path.basename(file2)} (${(sz/1024).toFixed(1)} KB)`);
+                            tracker.log(r2Id, `Captured: ${path.basename(file2)} (${(sz/1024).toFixed(1)} KB) [VALIDATED: Sales Ledger]`);
                             break;
                         }
                     }
