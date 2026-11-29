@@ -414,11 +414,22 @@ async function safeNavigate(page, browser, targetUrl, timeout = 45000) {
         }
 
         const cur = page.url();
-        if (cur === targetUrl || (cur.includes('#/data-center/business/') && cur.endsWith(targetUrl.split('#').pop()))) {
+        const curHash = (cur.split('#')[1] || '').replace(/^\/+/, '');
+        const targetHash = (targetUrl.split('#')[1] || '').replace(/^\/+/, '');
+
+        if (curHash && targetHash && curHash !== targetHash) {
+            await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout });
+            await new Promise(r => setTimeout(r, 2000));
+            await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
+            await new Promise(r => setTimeout(r, 5000));
             return page;
         }
 
-        await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout });
+        if (!cur.includes(targetHash)) {
+            await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout });
+            return page;
+        }
+
         return page;
     } catch(err) {
         const isFrameOrConn = err.message.includes('detached Frame') || 
@@ -626,54 +637,36 @@ async function clickModalConfirm(frame, page, maxAttempts = 20) {
                 // Phase 1: Find visible modal button and get its absolute page coordinates
                 const btnResult = await ctx.evaluate(() => {
                     const modalSels = '.ant-modal, [role="dialog"], .ant-modal-content, .next-dialog, .next-overlay-wrapper, .qbi-modal-content, .bi-modal-content';
-                    const modals = Array.from(document.querySelectorAll(modalSels));
+                    const modals = Array.from(document.querySelectorAll(modalSels)).reverse();
                     for (const m of modals) {
+                        const wrap = m.closest('.ant-modal-wrap, .next-overlay-wrapper, [class*="modal-wrap"]');
+                        if (wrap && (wrap.classList.contains('ant-modal-wrap-hidden') || wrap.style.display === 'none')) continue;
                         const style = window.getComputedStyle(m);
                         if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
                         if (m.offsetWidth === 0 || m.offsetHeight === 0) continue;
-                        const buttons = Array.from(m.querySelectorAll('button, .ant-btn, .next-btn'));
 
-                        // 1. Exact text matching for standard confirm buttons (stripping all whitespace)
-                        const exactConfirmWords = ['ok', '确定', '确认', 'confirm', 'yes', 'موافق', 'تأكيد', 'نعم', 'حفظ', 'save'];
+                        const buttons = Array.from(m.querySelectorAll('button, .ant-btn, .next-btn')).filter(b => b.offsetWidth > 0 && !b.hasAttribute('disabled'));
+
+                        // 1. Exact or keyword matching for confirm/export buttons
+                        const confirmWords = ['ok', '确定', '确认', 'confirm', 'export', '导出', 'download', '下载', 'yes'];
                         let btn = buttons.find(b => {
                             const cleanTxt = (b.innerText || '').replace(/\s+/g, '').toLowerCase();
-                            return exactConfirmWords.includes(cleanTxt);
+                            return confirmWords.some(w => cleanTxt === w || cleanTxt.includes(w));
                         });
 
-                        // 2. Structural & Class fallback (primary button inside modal footer or modal)
+                        // 2. Primary button fallback
                         if (!btn) {
                             btn = m.querySelector('.ant-modal-footer .ant-btn-primary:not([disabled]), .ant-modal-footer button.ant-btn-primary') ||
                                   m.querySelector('.next-dialog-footer .next-btn-primary:not([disabled])') ||
-                                  buttons.find(b => b.classList.contains('ant-btn-primary') && !b.hasAttribute('disabled')) ||
-                                  m.querySelector('button[type="submit"]:not([disabled])');
-                        }
-
-                        // 3. Fallback to substring matching if exact match not found
-                        if (!btn) {
-                            const broadConfirmWords = ['ok', '确定', '确认', 'confirm', '导出', '批量导出', '下载', 'export', 'download'];
-                            btn = buttons.find(b => {
-                                const cleanTxt = (b.innerText || '').replace(/\s+/g, '').toLowerCase();
-                                return broadConfirmWords.some(w => cleanTxt === w || cleanTxt.includes(w));
-                            });
-                        }
-
-                        // 3. Last-resort: any non-cancel visible button in a modal footer
-                        if (!btn) {
-                            const cancelWords = ['cancel', '取消', 'إلغاء', 'close', '关闭', 'إغلاق'];
-                            btn = buttons.find(b => {
-                                const txt = (b.innerText || '').replace(/\s+/g, '').toLowerCase();
-                                return !cancelWords.some(w => txt.includes(w)) && b.offsetWidth > 0;
-                            });
+                                  buttons.find(b => b.classList.contains('ant-btn-primary'));
                         }
 
                         if (btn) {
                             btn.scrollIntoView({ behavior: 'instant', block: 'center' });
-                            // Fire synthetic events (works if React listens on the button)
                             btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, view: window }));
                             btn.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window }));
                             try { btn.click(); } catch(e) {}
                             btn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-                            // Also try .focus() + Enter key (triggers form submit and button handlers)
                             try { btn.focus(); } catch(e) {}
                             const r = btn.getBoundingClientRect();
                             return { x: r.x, y: r.y, width: r.width, height: r.height, inFrame: (window !== window.top) };
@@ -819,23 +812,14 @@ async function clickExportMenuItem(frame, page) {
 // ============================================================================
 
 async function setupDownload(browser, page, dir) {
-
     try {
-
         const cdp = await page.target().createCDPSession();
-
         await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir });
-
     } catch(e) {}
-
     try {
-
         const cdpBrowser = await browser.target().createCDPSession();
-
-        await cdpBrowser.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dir, eventsEnabled: true }).catch(() => {});
-
+        await cdpBrowser.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dir });
     } catch(e) {}
-
 }
 
 
@@ -1098,18 +1082,27 @@ async function runExporter() {
                 page = nav2.page;
                 await setupDownload(browser, page, TARGET_INPUTS_DIR);
 
-                tracker.log(r2Id, 'Ensuring CASH & ACHIEVEMENT Tab is selected...');
-                await biFrame.evaluate(() => {
-                    const tabs = Array.from(document.querySelectorAll('.bi-tabs-tab, .ant-tabs-tab'));
-                    const target = tabs.find(t => (t.innerText || '').includes('CASH & ACHIEVEMENT') || (t.innerText || '').includes('业绩大盘'));
-                    if (target) {
-                        target.click();
-                        target.querySelector('.ant-tabs-tab-btn')?.click();
-                    } else if (tabs.length > 0) {
-                        tabs[0].click();
-                    }
+                tracker.log(r2Id, 'Ensuring CASH & ACHIEVEMENT Tab is selected via CDP click...');
+                await new Promise(r => setTimeout(r, 4000));
+                const freshAreaFrame = await findBiFrame(page, '9255940d', 15);
+                if (freshAreaFrame) biFrame = freshAreaFrame;
+                const tabCoord2 = await biFrame.evaluate(() => {
+                    const tabTexts = Array.from(document.querySelectorAll('.bi-tab-item-text, [class*="tab-item"]'));
+                    const target = tabTexts.find(t => (t.innerText || '').includes('CASH & ACHIEVEMENT') || (t.innerText || '').includes('业绩大盘'));
+                    if (!target) return null;
+                    const clickable = target.closest('.bi-tab-item, [class*="tab-item"]') || target;
+                    try { clickable.click(); } catch(e) {}
+                    const r = clickable.getBoundingClientRect();
+                    return { x: r.x, y: r.y, w: r.width, h: r.height };
                 });
-                await new Promise(r => setTimeout(r, 6000));
+                if (tabCoord2) {
+                    const fh = await biFrame.frameElement();
+                    const fb = await fh.boundingBox();
+                    const cx = Math.round(fb.x + tabCoord2.x + tabCoord2.w / 2);
+                    const cy = Math.round(fb.y + tabCoord2.y + tabCoord2.h / 2);
+                    await page.mouse.click(cx, cy);
+                    await new Promise(r => setTimeout(r, 4000));
+                }
 
                 tracker.log(r2Id, 'Scrolling down 1500px to Area Hierarchy table...');
                 await biFrame.evaluate(() => {
@@ -1290,29 +1283,40 @@ async function runExporter() {
                 page = nav1.page;
                 await setupDownload(browser, page, TARGET_INPUTS_DIR);
 
-                tracker.log(r1Id, 'Switching to Effective Coverage tab...');
-                await biFrame.evaluate(() => {
-                    const tabs = Array.from(document.querySelectorAll('.bi-tabs-tab, .ant-tabs-tab'));
-                    const target = tabs.find(t => (t.innerText || '').includes('Effective Coverage') || (t.innerText || '').includes('有效覆盖'));
-                    if (target) {
-                        target.click();
-                        target.querySelector('.ant-tabs-tab-btn')?.click();
-                    }
+                tracker.log(r1Id, 'Waiting 12s for QuickBI tabs and canvas layout to stabilize...');
+                await new Promise(r => setTimeout(r, 12000));
+
+                const freshBiFrame = await findBiFrame(page, '9255940d', 20);
+                if (freshBiFrame) biFrame = freshBiFrame;
+
+                tracker.log(r1Id, 'Switching to Effective Coverage tab via native CDP click...');
+                const tabCoord = await biFrame.evaluate(() => {
+                    const tabTexts = Array.from(document.querySelectorAll('.bi-tab-item-text, [class*="tab-item"]'));
+                    const target = tabTexts.find(el => (el.innerText || '').includes('Effective Coverage') || (el.innerText || '').includes('有效覆盖'));
+                    if (!target) return null;
+                    const clickable = target.closest('.bi-tab-item, [class*="tab-item"]') || target;
+                    const r = clickable.getBoundingClientRect();
+                    return { x: r.x, y: r.y, w: r.width, h: r.height };
                 });
-                await new Promise(r => setTimeout(r, 6000));
+                if (tabCoord) {
+                    const fh = await biFrame.frameElement();
+                    const fb = await fh.boundingBox();
+                    const cx = Math.round(fb.x + tabCoord.x + tabCoord.w / 2);
+                    const cy = Math.round(fb.y + tabCoord.y + tabCoord.h / 2);
+                    await page.mouse.click(cx, cy);
+                    await new Promise(r => setTimeout(r, 6000));
+                }
                 const fSD1 = await findBiFrame(page, '9255940d', 15);
                 if (fSD1) biFrame = fSD1;
 
-                tracker.log(r1Id, 'Scrolling down 3500px to Student-Detail table...');
+                tracker.log(r1Id, 'Scrolling down 3000px to Student-Detail table...');
                 await biFrame.evaluate(() => {
-                    window.scrollTo(0, 3500);
+                    window.scrollTo(0, 3000);
                     for (const el of Array.from(document.querySelectorAll('*'))) {
-                        if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 3500;
+                        if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 3000;
                     }
                 });
-
-                tracker.log(r1Id, 'Waiting 35s for complete Student-Detail table calculation...');
-                await new Promise(r => setTimeout(r, 35000));
+                await new Promise(r => setTimeout(r, 6000));
                 const fSD2 = await findBiFrame(page, '9255940d', 15);
                 if (fSD2) biFrame = fSD2;
 
@@ -1334,53 +1338,45 @@ async function runExporter() {
                     if (fSD3) biFrame = fSD3;
                 }
 
+                tracker.log(r1Id, 'Waiting up to 35s for Student-Detail card and 3-dots icon to mount...');
+                let dotsInfo = null;
+                for (let waitSec = 0; waitSec < 35; waitSec++) {
+                    dotsInfo = await biFrame.evaluate(() => {
+                        const all = Array.from(document.querySelectorAll('*'));
+                        const titleEl = all.find(e => {
+                            const txt = (e.innerText || '').trim();
+                            return (txt === 'Student-Detail' || txt.includes('Student-Detail')) && e.children.length === 0;
+                        }) || all.find(e => (e.innerText || '').trim() === 'Student-Detail');
+                        if (!titleEl) return null;
 
+                        const card = titleEl.closest('.component-card-wrapper') || titleEl.closest('[class*="component-card"]') || titleEl.closest('.bi-layout-tile');
+                        if (!card) return null;
 
-                const dotsInfo = await biFrame.evaluate(() => {
+                        card.scrollIntoView({ behavior: 'instant', block: 'center' });
 
-                    const titleEl = Array.from(document.querySelectorAll('*')).find(e =>
+                        // Unhide menu wrappers
+                        const menuWrappers = card.querySelectorAll('.card-menu-wrapper, [class*="card-menu"]');
+                        menuWrappers.forEach(m => {
+                            m.classList.remove('card-menu-hide');
+                            m.style.opacity = '1';
+                            m.style.visibility = 'visible';
+                            m.style.display = 'inline-block';
+                        });
 
-                        (e.innerText||'').trim() === 'Student-Detail' && e.children.length === 0);
+                        const more = card.querySelector('i.common-more-outlined, [class*="common-more"], [class*="more-outlined"], i.anticon-more');
+                        if (!more) return null;
 
-                    if (!titleEl) return null;
-
-                    let card = titleEl.closest('.component-card-wrapper') || titleEl.closest('.bi-layout-tile');
-
-                    if (!card) {
-
-                        let p = titleEl.parentElement;
-
-                        while (p && p.tagName !== 'BODY') {
-
-                            if (p.querySelector('.common-more-outlined, .more-icon, i.anticon-more')) { card = p; break; }
-
-                            p = p.parentElement;
-
-                        }
-
-                    }
-
-                    const searchRoot = card || document;
-
-                    const more = searchRoot.querySelector('.common-more-outlined, .more-icon, i.anticon-more');
-
-                    if (!more) return null;
-
-
-
-                    more.classList.remove('card-menu-hide');
-
-                    more.style.opacity = '1';
-
-                    more.style.visibility = 'visible';
-
-                    more.scrollIntoView({ behavior: 'instant', block: 'center' });
-
-                    const rect = more.getBoundingClientRect();
-
-                    return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, visible: rect.width > 0 && rect.height > 0 };
-
-                });
+                        more.classList.remove('card-menu-hide');
+                        more.style.opacity = '1';
+                        more.style.visibility = 'visible';
+                        more.style.display = 'inline-block';
+                        more.scrollIntoView({ behavior: 'instant', block: 'center' });
+                        const rect = more.getBoundingClientRect();
+                        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, visible: rect.width > 0 && rect.height > 0 };
+                    });
+                    if (dotsInfo && dotsInfo.visible) break;
+                    await new Promise(r => setTimeout(r, 1000));
+                }
 
 
 
@@ -1415,16 +1411,39 @@ async function runExporter() {
 
 
                     if (exportClicked) {
-
                         tracker.log(r1Id, 'Confirming export dialog...');
+                        await new Promise(r => setTimeout(r, 2000));
 
-                        await new Promise(r => setTimeout(r, 1500));
+                        let confResult = await biFrame.evaluate(() => {
+                            const modals = Array.from(document.querySelectorAll('.ant-modal, [role="dialog"], .ant-modal-content, .next-dialog')).reverse();
+                            for (const m of modals) {
+                                const wrap = m.closest('.ant-modal-wrap, .next-overlay-wrapper, [class*="modal-wrap"]');
+                                if (wrap && (wrap.classList.contains('ant-modal-wrap-hidden') || wrap.style.display === 'none')) continue;
+                                const style = window.getComputedStyle(m);
+                                if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+                                if (m.offsetWidth === 0 || m.offsetHeight === 0) continue;
 
-                        await clickModalConfirm(biFrame, page);
+                                const btns = Array.from(m.querySelectorAll('button, .ant-btn, .next-btn')).filter(b => b.offsetWidth > 0 && !b.hasAttribute('disabled'));
+                                const ok = btns.find(b => {
+                                    const t = (b.innerText || '').trim().toLowerCase();
+                                    return t === 'ok' || t === '确定' || t === '确认' || t.includes('export') || t.includes('导出');
+                                }) || m.querySelector('.ant-btn-primary');
+                                if (ok) {
+                                    ok.scrollIntoView({ behavior: 'instant', block: 'center' });
+                                    ok.click();
+                                    return true;
+                                }
+                            }
+                            return false;
+                        });
 
-                        tracker.log(r1Id, 'Waiting for Student-Detail Excel download...');
+                        if (!confResult) {
+                            confResult = await clickModalConfirm(biFrame, page);
+                        }
+                        tracker.log(r1Id, `Modal confirmed: ${confResult}`);
 
-                        const file1 = await waitForNewDownload(existingFiles, 90, 150000, ['Student-Detail']);
+                        tracker.log(r1Id, 'Waiting for Student-Detail Excel download (up to 120s)...');
+                        const file1 = await waitForNewDownload(existingFiles, 120, 150000, ['Student-Detail']);
 
                         if (file1) {
 
@@ -1591,8 +1610,34 @@ async function runExporter() {
 
                     if (exportClicked) {
                         tracker.log(r4Id, 'Confirming export dialog...');
-                        await new Promise(r => setTimeout(r, 1500));
-                        const confEC = await clickModalConfirm(biFrameEC, page);
+                        await new Promise(r => setTimeout(r, 2000));
+
+                        let confEC = await biFrameEC.evaluate(() => {
+                            const modals = Array.from(document.querySelectorAll('.ant-modal, [role="dialog"], .ant-modal-content, .next-dialog')).reverse();
+                            for (const m of modals) {
+                                const wrap = m.closest('.ant-modal-wrap, .next-overlay-wrapper, [class*="modal-wrap"]');
+                                if (wrap && (wrap.classList.contains('ant-modal-wrap-hidden') || wrap.style.display === 'none')) continue;
+                                const style = window.getComputedStyle(m);
+                                if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+                                if (m.offsetWidth === 0 || m.offsetHeight === 0) continue;
+
+                                const btns = Array.from(m.querySelectorAll('button, .ant-btn, .next-btn')).filter(b => b.offsetWidth > 0 && !b.hasAttribute('disabled'));
+                                const ok = btns.find(b => {
+                                    const t = (b.innerText || '').trim().toLowerCase();
+                                    return t === 'ok' || t === '确定' || t === '确认' || t.includes('export') || t.includes('导出');
+                                }) || m.querySelector('.ant-btn-primary');
+                                if (ok) {
+                                    ok.scrollIntoView({ behavior: 'instant', block: 'center' });
+                                    ok.click();
+                                    return true;
+                                }
+                            }
+                            return false;
+                        });
+
+                        if (!confEC) {
+                            confEC = await clickModalConfirm(biFrameEC, page);
+                        }
                         tracker.log(r4Id, `Modal confirmed: ${confEC}`);
                         tracker.log(r4Id, 'Waiting for English Club Excel download...');
                         const file4 = await waitForNewDownload(existingFiles, 90, 30000, ['EnglishClub', 'English Club', '中东', 'English']);
@@ -1702,10 +1747,19 @@ async function runExporter() {
 
 
                 // Hover mouse over upper right area to awaken toolbar
-
-                await page.mouse.move(1500, 300);
-
+                await page.mouse.move(1750, 150);
+                await new Promise(r => setTimeout(r, 500));
+                await page.mouse.move(1850, 100);
                 await new Promise(r => setTimeout(r, 1000));
+
+                await biFullFrame.evaluate(() => {
+                    const icons = document.querySelectorAll('.preview-mini-menu-list-item-icon, [class*="preview-mini-menu"]');
+                    icons.forEach(ic => {
+                        ic.style.display = 'inline-block';
+                        ic.style.visibility = 'visible';
+                        ic.style.opacity = '1';
+                    });
+                }).catch(() => {});
 
 
 
@@ -1754,11 +1808,36 @@ async function runExporter() {
                     await new Promise(r => setTimeout(r, 2500));
 
                     tracker.log(r5Id, 'Confirming Export modal (strict modal OK)...');
-                    const conf = await clickModalConfirm(biFullFrame, page);
+                    await new Promise(r => setTimeout(r, 2000));
+                    let conf = await biFullFrame.evaluate(() => {
+                        const modals = Array.from(document.querySelectorAll('.ant-modal, [role="dialog"], .ant-modal-content, .next-dialog')).reverse();
+                        for (const m of modals) {
+                            const wrap = m.closest('.ant-modal-wrap, .next-overlay-wrapper, [class*="modal-wrap"]');
+                            if (wrap && (wrap.classList.contains('ant-modal-wrap-hidden') || wrap.style.display === 'none')) continue;
+                            const style = window.getComputedStyle(m);
+                            if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+                            if (m.offsetWidth === 0 || m.offsetHeight === 0) continue;
+
+                            const btns = Array.from(m.querySelectorAll('button, .ant-btn, .next-btn')).filter(b => b.offsetWidth > 0 && !b.hasAttribute('disabled'));
+                            const ok = btns.find(b => {
+                                const t = (b.innerText || '').trim().toLowerCase();
+                                return t === 'ok' || t === '确定' || t === '确认' || t.includes('export') || t.includes('导出');
+                            }) || m.querySelector('.ant-btn-primary');
+                            if (ok) {
+                                ok.scrollIntoView({ behavior: 'instant', block: 'center' });
+                                ok.click();
+                                return true;
+                            }
+                        }
+                        return false;
+                    });
+                    if (!conf) {
+                        conf = await clickModalConfirm(biFullFrame, page);
+                    }
                     tracker.log(r5Id, `Modal confirmed: ${conf}`);
 
-                    tracker.log(r5Id, 'Waiting for Full Master Excel download (up to 270s)...');
-                    const file5 = await waitForNewDownload(existingFiles, 270, 200000, ['SS Lens Dashboard_2', 'SS Lens Dashboard']);
+                    tracker.log(r5Id, 'Waiting for Full Master Excel download (up to 360s)...');
+                    const file5 = await waitForNewDownload(existingFiles, 360, 200000, ['SS Lens Dashboard_2', 'SS Lens Dashboard']);
                     if (file5) {
                         const sz = fs.statSync(file5).size;
                         tracker.recordSuccess(r5Id, file5, sz);
