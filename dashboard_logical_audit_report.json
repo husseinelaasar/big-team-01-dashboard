@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-11-29 18:18:43",
+  "timestamp": "2026-11-29 19:27:30",
   "calendar_day": 29,
   "days_left": 1,
   "audit_passed": true,
   "total_anomalies_detected": 1,
   "anomalies": [
-    "Total Cash in index.html ($156,133) DOES NOT MATCH Excel truth ($154,536 Net / $158,536 Gross)!"
+    "Total Cash in index.html ($159,193) DOES NOT MATCH Excel truth ($157,596 Net / $161,596 Gross)!"
   ],
   "total_heals_applied": 1,
   "healed_fixes": [
-    "Auto-healed #totalCash to $154,536 and #cashPct to 89.0%"
+    "Auto-healed #totalCash to $157,596 and #cashPct to 90.8%"
   ]
 }
