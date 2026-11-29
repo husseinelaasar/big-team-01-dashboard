@@ -1,5 +1,5 @@
 window.ALLOCATION_RULES_DATA = {
-  "generated_at": "2026-11-29 14:57:46",
+  "generated_at": "2026-11-29 15:49:05",
   "audit_date": "2026-11-29",
   "stats": {
     "total_active_sector_leads": 5695,
@@ -10,9 +10,9 @@ window.ALLOCATION_RULES_DATA = {
     "moderate_defense_7_9d": 0,
     "safe_defense_7d": 12,
     "reclaim_total_opportunities": 145,
-    "reclaim_ready_immediate": 145,
+    "reclaim_ready_immediate": 144,
     "reclaim_protected_renewed": 0,
-    "reclaim_protected_contact": 0,
+    "reclaim_protected_contact": 1,
     "split_families_total": 153,
     "deposit_total_me_leads": 13,
     "deposit_bt01_leads": 12,
@@ -4693,17 +4693,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 9.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Deposit Paid: $40.0)",
-      "status_ar": "🚨 عميل سدد عربون لدى ME-EGSS29小组 (مدفوع: $40.0 / متبقي: $760.0)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل وعربون الـ $800.0 دولار للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Highest (Deposit Alert)",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Deposit Active - Protected under 14d SLA (Contacted 2026-11-26)",
+      "status_ar": "🛡️ سدد عربون لدى ME-EGSS29小组 (متبقي: $760.0) — محمي بتواصل فعال حتى 2026-12-10 (متبقي 11 يوم)",
+      "action_ar": "مراقبة مهلة الـ 14 يوم — غير مؤهل للاسترداد حالياً لوجود مكالمة فعالة مع EGSS-karimelsawy بتاريخ 2026-11-26 (المدة: 00:00 / 04:27)",
+      "badge": "contact_protected",
+      "is_reclaimable": false,
+      "recommended_action": "Protected by 14-day SLA (Contact on 2026-11-26)",
+      "reclaim_priority": "Protected (Active Contact)",
+      "sla_due_date": "2026-12-10",
+      "sla_due_ar": "استحقاق: 2026-12-10 (متبقي 11 يوم)",
+      "days_remaining_sla": 11,
+      "due_badge": "upcoming",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-amrsafwat",
@@ -56374,7 +56374,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-alihesham01)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 63155967,
@@ -56424,7 +56431,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-ehabzaky01)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 59532156,
@@ -56474,7 +56488,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-ehabzaky01)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 63596120,
@@ -56524,7 +56545,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-omarmoneb)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 64180385,
@@ -56574,7 +56602,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-ibrahimismaiel)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 58858209,
@@ -56624,7 +56659,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-abdelrahmannasef)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 62400935,
@@ -56674,7 +56716,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-omarmoneb)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 63663463,
@@ -56724,7 +56773,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-titooooo)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 64258469,
@@ -56774,7 +56830,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-ibrahimismaiel)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 59218990,
@@ -56820,7 +56883,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-juliamonir01)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 64431381,
@@ -56866,7 +56936,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-adhmgadallah)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 63603287,
@@ -56912,7 +56989,14 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Big Team 01 Active Lead - Unpaid Deposit",
       "sector_status_ar": "⭐ عميل حالي بقطاعنا (المحصل: EGSS-adhmgadallah)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {},
+      "last_call_time": null,
+      "caller": null,
+      "call_duration": null,
+      "days_remaining_sla": null,
+      "sla_due_date": null,
+      "is_sla_protected": false
     },
     {
       "student_id": 63531989,
@@ -56962,7 +57046,50 @@ window.ALLOCATION_RULES_DATA = {
       "is_fully_paid": false,
       "sector_status": "Transferred Former BT01 Lead - External Unpaid Deposit",
       "sector_status_ar": "🚨 عميل محول من قطاعنا (كان مع: EGSS-amrsafwat) — سدد عربون بالخارج لدى EGSS-karimelsawy (ME-EGSS29小组)",
-      "has_deposit": true
+      "has_deposit": true,
+      "crm_call_info": {
+        "student_id": "63531989",
+        "total_calls": 17,
+        "last_call_time": "2026/11/26 18:38:36",
+        "call_date": "2026-11-26",
+        "caller": "6515-EGSS-karimelsawy",
+        "duration": "00:00 / 04:27",
+        "all_calls": [
+          {
+            "time": "2026/11/26 18:38:36",
+            "caller": "6515-EGSS-karimelsawy",
+            "duration": "00:00 / 04:27"
+          },
+          {
+            "time": "2026/11/10 20:29:27",
+            "caller": "6515-EGSS-karimelsawy",
+            "duration": "00:00 / 05:22"
+          },
+          {
+            "time": "2026/11/10 14:00:10",
+            "caller": "6515-EGSS-karimelsawy",
+            "duration": "00:00 / 14:42"
+          },
+          {
+            "time": "2026/11/07 14:40:25",
+            "caller": "6515-EGSS-karimelsawy",
+            "duration": "00:00 / 00:35"
+          },
+          {
+            "time": "2026/11/02 16:30:18",
+            "caller": "6036-EGSS-amrsafwat",
+            "duration": "00:00 / 05:47"
+          }
+        ],
+        "source": "CRM Telephone Live Tab",
+        "updated_at": "2026-11-29T13:46:31.597Z"
+      },
+      "last_call_time": "2026/11/26 18:38:36",
+      "caller": "6515-EGSS-karimelsawy",
+      "call_duration": "00:00 / 04:27",
+      "days_remaining_sla": 11,
+      "sla_due_date": "2026-12-10",
+      "is_sla_protected": true
     }
   ],
   "employee_notes": {}
