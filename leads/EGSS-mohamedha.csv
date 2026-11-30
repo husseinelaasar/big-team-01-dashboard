@@ -1,12 +1,11 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-mohamedha | Generated: 2026-11-30 14:23
+# Representative: EGSS-mohamedha | Generated: 2026-11-30 18:46
 
-=== 1. SOP PENDING TASKS (74) ===
+=== 1. SOP PENDING TASKS (72) ===
 Student_ID,Task_Name,Expiration_Time
 58966365,"SS:Service warning - absence",20261130 18:55:00
 60234953,"SS:Service warning - absence",20261130 18:55:00
 63313849,"SS:Service warning - absence",20261130 18:55:00
-63464726,"English Club Booking",20261130 18:55:00
 64251470,"SS:Service warning - absence",20261130 18:55:00
 64266160,"SS:Service warning - absence",20261130 18:55:00
 58377905,"SS：Service warning - class interruption",20261130 23:59:59
@@ -50,7 +49,6 @@ Student_ID,Task_Name,Expiration_Time
 63349728,"SS：Service warning - class interruption",20261130 23:59:59
 63435590,"SS：Service warning - class interruption",20261130 23:59:59
 63446516,"SS：Service warning - class interruption",20261130 23:59:59
-63464726,"SS：Service warning - class interruption",20261130 23:59:59
 63648653,"SS：Service warning - class interruption",20261130 23:59:59
 63670024,"SS：Service warning - class interruption",20261130 23:59:59
 63713805,"SS：Service warning - class interruption",20261130 23:59:59
@@ -466,8 +464,8 @@ Student_ID,Level,Completed,Status
 63575382,"1",0,"Booking Required"
 63562543,"1",1,"Attended"
 63582241,"0",0,"Booked"
-63371415,"1",0,"Booking Required"
 63573261,"3",0,"Booking Required"
+63371415,"1",0,"Booking Required"
 63491247,"2",0,"Booking Required"
 63605673,"2",0,"Booking Required"
 63559957,"3",0,"Booking Required"

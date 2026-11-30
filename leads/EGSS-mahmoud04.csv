@@ -1,7 +1,7 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-mahmoud04 | Generated: 2026-11-30 14:23
+# Representative: EGSS-mahmoud04 | Generated: 2026-11-30 18:46
 
-=== 1. SOP PENDING TASKS (44) ===
+=== 1. SOP PENDING TASKS (33) ===
 Student_ID,Task_Name,Expiration_Time
 58343551,"SS：Service warning - class interruption",20261130 23:59:59
 58663550,"SS：Service warning - class interruption",20261130 23:59:59
@@ -23,18 +23,7 @@ Student_ID,Task_Name,Expiration_Time
 61836473,"SS：Service warning - class interruption",20261130 23:59:59
 61891954,"SS：Service warning - class interruption",20261130 23:59:59
 62010884,"SS：Service warning - class interruption",20261130 23:59:59
-62350122,"SS：Service warning - class interruption",20261130 23:59:59
-62409093,"SS：Service warning - class interruption",20261130 23:59:59
-62597030,"SS：Service warning - class interruption",20261130 23:59:59
-62609058,"SS：Service warning - class interruption",20261130 23:59:59
 62630222,"SS：Service warning - class interruption",20261130 23:59:59
-62713629,"SS：Service warning - class interruption",20261130 23:59:59
-63095316,"SS：Service warning - class interruption",20261130 23:59:59
-63102368,"SS：Service warning - class interruption",20261130 23:59:59
-63163593,"SS：Service warning - class interruption",20261130 23:59:59
-63446817,"SS：Service warning - class interruption",20261130 23:59:59
-63447965,"SS：Service warning - class interruption",20261130 23:59:59
-63522668,"SS：Service warning - class interruption",20261130 23:59:59
 63578890,"SS：Service warning - class interruption",20261130 23:59:59
 63811089,"SS：Service warning - class interruption",20261130 23:59:59
 63877879,"SS：Service warning - class interruption",20261130 23:59:59
@@ -547,17 +536,17 @@ Student_ID,Level,Completed,Status
 62630222,"3",0,"Booking Required"
 64158995,"2",0,"Booking Required"
 64181440,"1",0,"Booking Required"
-62076679,"3",0,"Booking Required"
 64067318,"3",0,"Booking Required"
+62076679,"3",0,"Booking Required"
 58677569,"1",0,"Booking Required"
 59011206,"3",0,"Booking Required"
 64197764,"3",0,"Booked"
 60480924,"1",0,"Booking Required"
 60192105,"3",0,"Booked"
 64234201,"1",1,"Attended"
+64260120,"2",0,"Booking Required"
 58219079,"0",0,"Booked"
 62367832,"0",0,"Booking Required"
-64260120,"2",0,"Booking Required"
 62355658,"1",0,"Booking Required"
 64259823,"0",0,"Booking Required"
 60129136,"1",0,"Booking Required"

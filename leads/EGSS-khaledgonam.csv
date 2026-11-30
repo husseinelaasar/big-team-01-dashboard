@@ -1,7 +1,7 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-khaledgonam | Generated: 2026-11-30 14:23
+# Representative: EGSS-khaledgonam | Generated: 2026-11-30 18:46
 
-=== 1. SOP PENDING TASKS (49) ===
+=== 1. SOP PENDING TASKS (44) ===
 Student_ID,Task_Name,Expiration_Time
 58367131,"SS：Service warning - class interruption",20261130 23:59:59
 58745679,"SS：Service warning - class interruption",20261130 23:59:59
@@ -27,11 +27,6 @@ Student_ID,Task_Name,Expiration_Time
 62146040,"SS：Service warning - class interruption",20261130 23:59:59
 62423258,"SS：Service warning - class interruption",20261130 23:59:59
 62472202,"SS：Service warning - class interruption",20261130 23:59:59
-62482269,"SS：Service warning - class interruption",20261130 23:59:59
-62487734,"SS：Service warning - class interruption",20261130 23:59:59
-62630490,"SS：Service warning - class interruption",20261130 23:59:59
-62630577,"SS：Service warning - class interruption",20261130 23:59:59
-62806268,"SS：Service warning - class interruption",20261130 23:59:59
 62840122,"SS：Service warning - class interruption",20261130 23:59:59
 63046356,"SS：Service warning - class interruption",20261130 23:59:59
 63195069,"SS：Service warning - class interruption",20261130 23:59:59
@@ -405,8 +400,8 @@ Student_ID,Level,Completed,Status
 63454440,"0",0,"Booking Required"
 63519744,"2",0,"Booking Required"
 63562384,"1",1,"Attended"
-59409320,"1",0,"Booking Required"
 63570142,"0",1,"Attended"
+59409320,"1",0,"Booking Required"
 58347739,"0",0,"Booking Required"
 63523325,"1",0,"Booking Required"
 62538766,"3",0,"Booking Required"
