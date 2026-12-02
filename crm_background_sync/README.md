@@ -2,6 +2,8 @@
 
 Unattended (no interactive Chrome) client for **proven** 51Talk mid-platform gateway APIs.
 
+**Hard scope:** refresh the **live dashboard website** only. Do **not** send/share files with anyone (no third-party uploads, no emailing exports, no distributing data). Heartbeat and caches stay machine-local.
+
 ## Proven vs not yet
 
 | Path | Status |

@@ -1,11 +1,12 @@
 'use strict';
 
 /**
- * Unattended CRM API healthcheck.
+ * Unattended CRM API healthcheck (dashboard-website path only).
  * - Logs in via mid-platform account API (or uses CRM_BEARER_TOKEN)
  * - Optionally probes getUserOrderList for CRM_HEALTHCHECK_STUDENT_ID
  * - Probes QuickBI ticket endpoint (auth-gated; proves BI ticket path exists)
- * - Writes heartbeat.json for scheduler monitoring
+ * - Writes local heartbeat.json for scheduler monitoring
+ * - Does NOT upload, email, DingTalk, or otherwise distribute any data/files
  *
  * Exit codes:
  *   0 = auth + optional probes OK
