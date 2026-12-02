@@ -1,7 +1,13 @@
 {
   "version": 1,
   "purpose": "Authoritative Expand-all inventory for unattended live dashboard updates. Cloud agents cannot see Hussein personal Chrome; Master Windows Puppeteer uses D:\\\\Lens\\\\automation_chrome_profile.",
-  "rule": "For every board/tab with a hierarchy table, open column menu → Expand all → read leaf (SS) metrics before writing website files.",
+  "rule": "Expand all is NOT cash-only. On EVERY CRM/Data Center board and tab, for EVERY hierarchical field/table (Area/Big Team/Small Team/SS or equivalent drill-down), open the column menu → Expand all → read leaf-level values for ALL visible metrics/columns before writing website files. Rolled-up header rows alone are never sufficient.",
+  "appliesTo": [
+    "REVENUE CASH and every sibling metric column on the same hierarchy",
+    "Conversion / M-2 / Coverage / SOP tabs on ME Lens",
+    "English Club, Call Report, WA Hosting, Referral, Deposit, Payment Failure, Installment, and any future Business Data board with the same expand pattern",
+    "Any new hierarchical QuickBI cross-table that appears under Data Center"
+  ],
   "boards": [
     {
       "id": "me_lens",
