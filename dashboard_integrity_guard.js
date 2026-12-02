@@ -39,7 +39,9 @@
       if (/Next Day BM|بنشمارك الغد|明日基准/i.test(t) || (th.getAttribute('title') || '').includes('benchmark')) {
         // keep emoji if present
         const hasRocket = /🚀/.test(th.textContent || '');
-        th.textContent = (hasRocket ? '🚀 ' : '') + label;
+        const next = (hasRocket ? '🚀 ' : '') + label;
+        // Only write when changed — rewriting textContent always fires MutationObserver.
+        if (th.textContent !== next) th.textContent = next;
         th.setAttribute('data-integrity-bm-header', '1');
       }
     });
@@ -65,12 +67,14 @@
       : [];
     walk.forEach(function (el) {
       if (el.children && el.children.length > 2) return;
+      if (el.getAttribute('data-integrity-bm-na')) return;
       const txt = (el.textContent || '').trim();
       if (!txt) return;
       // False Met when BM cash floor is $0 because targets are pending
       if (/^✓?\s*Met\b/i.test(txt) || /^Met\s*\(/i.test(txt) || /Met \(\+\$/.test(txt)) {
-        el.textContent = 'BM N/A (targets pending)';
-        el.setAttribute('title', 'December cash targets not loaded — Next Day BM Met is disabled');
+        const next = 'BM N/A (targets pending)';
+        if (el.textContent !== next) el.textContent = next;
+        el.setAttribute('title', 'December cash targets not loaded - Next Day BM Met is disabled');
         el.style.opacity = '0.85';
         el.setAttribute('data-integrity-bm-na', '1');
         n += 1;
@@ -241,13 +245,24 @@
       if (tries >= 20) clearInterval(iv);
     }, 500);
 
+    let applying = false;
     const mo = new MutationObserver(function (muts) {
+      if (applying) return;
+      let relevant = false;
       for (let i = 0; i < muts.length; i++) {
         const m = muts[i];
         if (m.addedNodes && m.addedNodes.length) {
-          neutralizeFalseMet(document.getElementById('individualFullTable') || document);
-          fixBmHeader();
+          relevant = true;
+          break;
         }
+      }
+      if (!relevant) return;
+      applying = true;
+      try {
+        neutralizeFalseMet(document.getElementById('individualFullTable') || document);
+        fixBmHeader();
+      } finally {
+        applying = false;
       }
     });
     mo.observe(document.body, { childList: true, subtree: true });

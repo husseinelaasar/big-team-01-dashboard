@@ -2252,7 +2252,7 @@
         last_data_update: "آخر تحديث للبيانات:",
         
         kpi_ready_title: "جاهز للاسترداد الفوري",
-        kpi_ready_desc: "لا يُعلَّم جاهز إلا بعد تحقق تبويب Phone: لا مكالمة ≥ 5 دقائق للمستشار الحالي خلال 14 يوم. المسح الفاضي ليس دليلاً",
+        kpi_ready_desc: "كانوا مع الفريق وخرجوا قبل 18 نوفمبر، والمستشار الحالي خارج الفريق، ومن غير عربون هذا الشهر",
         kpi_critical_title: "خطر حرج: كسر القاعدة 1",
         kpi_critical_desc: "تجاوزوا مهلة 14 يوماً بدون تواصل وملاحظة مسجلة في CRM",
         kpi_high_title: "إنذار الخطر الداهم (48h)",
@@ -2389,7 +2389,7 @@
         last_data_update: "Last Data Sync:",
         
         kpi_ready_title: "Ready for Reclaim",
-        kpi_ready_desc: "Ready only after a verified Phone tab: current SS has no call >= 5 min in 14 days. An empty scrape is not proof",
+        kpi_ready_desc: "Were on the team, left before 18 Nov, current SS is outside the team, and no deposit this month",
         kpi_critical_title: "Critical: Rule 1 Breach",
         kpi_critical_desc: "Exceeded 14-day SLA without recorded contact in CRM",
         kpi_high_title: "Imminent Risk Alert (48h)",
@@ -2525,7 +2525,7 @@
         last_data_update: "数据更新时间:",
         
         kpi_ready_title: "立即回收就绪",
-        kpi_ready_desc: "仅在电话页已核实后才可回收：当前顾问14天内无≥5分钟通话。空扫描不能当作无沟通",
+        kpi_ready_desc: "曾属于团队且在11月18日前离开，当前顾问不在团队内，且本月无定金",
         kpi_critical_title: "极高风险：突破规则1",
         kpi_critical_desc: "已超过14天SLA期限且CRM中无任何有效跟进记录",
         kpi_high_title: "紧急预警 (48小时内)",
@@ -3330,10 +3330,10 @@ function renderAgentBadge(agentName) {
       const renewedN = Number.isFinite(stats.reclaim_protected_renewed) ? stats.reclaim_protected_renewed : 0;
       const contactN = Number.isFinite(stats.reclaim_protected_contact) ? stats.reclaim_protected_contact : 0;
       document.getElementById('kpiProtectedCount').textContent = renewedN + contactN;
-      const holdN = Number(stats.reclaim_call_unverified || 0);
       const readyDesc = document.getElementById('kpiReadyDesc');
-      if (readyDesc && holdN > 0 && !String(readyDesc.textContent).includes(String(holdN))) {
-        readyDesc.textContent = `${readyDesc.textContent} | موقوف لحين تحقق Phone: ${holdN}`;
+      if (readyDesc) {
+        const readyN = stats.reclaim_ready_immediate ?? 0;
+        readyDesc.textContent = `${readyN.toLocaleString()} عميل طابقوا شروط الملف: كانوا مع الفريق وخرجوا قبل 18 نوفمبر، والمستشار الحالي خارج الفريق، ومن غير عربون هذا الشهر`;
       }
 
       const kpiDepEl = document.getElementById('kpiDepositCount');
