@@ -12,7 +12,10 @@ Unattended (no interactive Chrome) client for **proven** 51Talk mid-platform gat
 | Per-student orders / lifecycle / asset counts (sanitized, no mobile/name) | **CRM API** (watchlist) |
 | QuickBI embed ticket **readiness** for known `works_id`s | **API** (`hasTicket` only — raw ticket never written) |
 | Team KPIs, `REPS_DATA`, MTD, SOP matrix, Lens/EC Excel sheets, leads CSVs | **Still Excel / Master pipeline** (`51Talk_2Hourly_Master_Pipeline`) |
+| **Near-realtime headline cash** (`kpis.totalCash`) | **Lens header DOM sync** (no Excel) via `npm run cash-header:live` every ~5 min — SS rows may lag until Expand-all |
 | Full QuickBI workbook row export | **Still Puppeteer exporter or IT AccessKey** |
+
+**API truth check (2026-12-02):** proven igateway student endpoints do **not** return ME Lens `REVENUE CASH`. Near-realtime path reads the Lens header in Chrome (no download). `--probe-only` captures candidate API URLs under `state/lens_cash_api_probe.json` for a future pure-API upgrade.
 
 Leave **`51Talk_Dashboard_Hourly_Update` disabled** while Master is the active KPI producer.
 
@@ -31,8 +34,11 @@ npm run expand-sim       # simulate Expand-all catalog + Lens cash fixture vs li
 npm run expand-sim:strict
 npm run expand-plan      # DL-2 plan: all hierarchical tabs needing Expand-all
 npm run expand-master:gate
+npm run cash-headline:patch -- --cash=20280 --dry-run
 # On Master Windows only (logged-in automation profile):
 # npm run expand-master:live
+# npm run cash-header:live      # read Lens REVENUE CASH header + publish (no Excel)
+# npm run cash-header:probe     # capture candidate API URLs only
 ```
 
 Expand-all catalog + fixtures: `fixtures/`. Report: `state/expand_all_simulation_report.json`.
@@ -59,6 +65,8 @@ Windows:
 - `windows\Enable-AlwaysOnPublish.ps1`
 - `windows\Run-ExpandAllMasterPublish.ps1`
 - `windows\Register-ExpandAllMasterTask.ps1` (default every hour at :05)
+- `windows\Run-LensCashHeaderSync.ps1` / `.cmd` (near-realtime headline cash, no Excel)
+- `windows\Register-LensCashHeaderSyncTask.ps1` (default every **5** minutes)
 
 PowerShell env syntax (quotes required):
 

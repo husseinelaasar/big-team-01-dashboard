@@ -17,6 +17,9 @@
     "expand-plan": "node src/expand_all_master_publish.js --plan",
     "expand-driver:plan": "node src/expand_all_multi_tab_driver.js --plan",
     "expand-master:live": "node src/expand_all_master_publish.js --live --with-dashboard",
-    "expand-master:gate": "node src/expand_all_master_publish.js --gate-only"
+    "expand-master:gate": "node src/expand_all_master_publish.js --gate-only",
+    "cash-headline:patch": "node src/patch_live_cash_headline.js",
+    "cash-header:live": "node src/lens_cash_header_sync.js --live --publish",
+    "cash-header:probe": "node src/lens_cash_header_sync.js --probe-only"
   }
 }

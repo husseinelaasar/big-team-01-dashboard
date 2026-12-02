@@ -209,6 +209,10 @@
       );
     }
 
+    if (meta.cashHeadlineSource === 'lens_header_dom' && meta.cashHeadlineNote) {
+      notes.push(String(meta.cashHeadlineNote));
+    }
+
     const el = ensureBanner();
     if (!notes.length) {
       el.style.display = 'none';
