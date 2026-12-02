@@ -31,3 +31,30 @@ node src\refresh_site.js
 أو: `windows\Run-LocalSiteRefresh.cmd`
 
 لا تفعّل `51Talk_Dashboard_Hourly_Update` طالما Master شغال.
+
+## 3) Expand-all لكل الجداول الهرمية + نشر الموقع (DL-2)
+
+المسار ده بيوسّع **كل** تاب/بورد هرمي (مش الكاش بس)، بعدين يبني/ينشر الموقع.
+
+1. تأكد إن بروفايل الأتمتة فاتح جلسة LP مرة واحدة: `D:\Lens\automation_chrome_profile`
+2. خطة فقط (من غير Chrome):
+
+```powershell
+cd "...\crm_background_sync"
+npm run expand-plan
+```
+
+3. تشغيل حي على جهاز Master:
+
+```powershell
+.\windows\Run-ExpandAllMasterPublish.ps1
+```
+
+4. تسجيل Task Scheduler (Master شغال، Hourly مقفول):
+
+```powershell
+.\windows\Register-ExpandAllMasterTask.ps1 -WorkDir "D:\Lens\Dashboard\crm_background_sync"
+Start-ScheduledTask -TaskName "51Talk_ExpandAll_Master_Publish"
+```
+
+بعد النشر: افتح الموقع وعمل hard refresh، أو `npm run expand-sim:strict` للتأكد إن الكاش متوافق مع Lens.

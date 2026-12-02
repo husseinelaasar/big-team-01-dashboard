@@ -29,16 +29,30 @@ npm run refresh-site     # write local website overlay
 npm run refresh-site:dry # stub write without network
 npm run expand-sim       # simulate Expand-all catalog + Lens cash fixture vs live_crm_data.js
 npm run expand-sim:strict
+npm run expand-plan      # DL-2 plan: all hierarchical tabs needing Expand-all
+npm run expand-master:gate
+# On Master Windows only (logged-in automation profile):
+# npm run expand-master:live
 ```
 
 Expand-all catalog + fixtures: `fixtures/`. Report: `state/expand_all_simulation_report.json`.
 Unattended live Expand-all runs on the **Master Windows** Puppeteer profile — not via chat screenshots.
+
+### DL-2 Master Expand-all publish (Windows)
+
+1. Profile: `D:\Lens\automation_chrome_profile` logged into `lp.51talkjr.com`
+2. Plan: `npm run expand-plan`
+3. Live: `windows\Run-ExpandAllMasterPublish.ps1` (Expand-all all catalog tabs → `crm_auto_exporter.js` → `update_dashboard.ps1` → expand-sim gate)
+4. Register: `windows\Register-ExpandAllMasterTask.ps1` → task `51Talk_ExpandAll_Master_Publish`
+5. Keep Master running; keep Hourly **disabled**; no DingTalk/file sharing in this path
 
 Windows:
 
 - `windows\Run-LocalHealthcheck.cmd`
 - `windows\Run-LocalSiteRefresh.cmd`
 - `windows\Register-BackgroundTask.ps1` (default Mode=`refresh`)
+- `windows\Run-ExpandAllMasterPublish.ps1`
+- `windows\Register-ExpandAllMasterTask.ps1`
 
 PowerShell env syntax (quotes required):
 
