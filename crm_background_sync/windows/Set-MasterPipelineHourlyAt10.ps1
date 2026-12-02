@@ -29,9 +29,10 @@ if ($start -le $now) {
   $start = $start.AddHours(1)
 }
 
+# Finite duration required: TimeSpan.MaxValue becomes invalid Task XML (P99999999DT23H59M59S).
 $trigger = New-ScheduledTaskTrigger -Once -At $start `
   -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes) `
-  -RepetitionDuration ([TimeSpan]::MaxValue)
+  -RepetitionDuration (New-TimeSpan -Days 3650)
 
 Write-Host "Task:     $TaskName"
 Write-Host "Cadence:  every $IntervalMinutes min at :$([string]::Format('{0:D2}', $MinutePastHour))"

@@ -39,7 +39,8 @@ $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $arg -Work
 $now = Get-Date
 $start = Get-Date -Year $now.Year -Month $now.Month -Day $now.Day -Hour $now.Hour -Minute $MinutePastHour -Second 0
 if ($start -le $now) { $start = $start.AddHours(1) }
-$trigger = New-ScheduledTaskTrigger -Once -At $start -RepetitionInterval (New-TimeSpan -Minutes ([int]$IntervalMinutes)) -RepetitionDuration ([TimeSpan]::MaxValue)
+# Finite duration required: TimeSpan.MaxValue becomes invalid Task XML on some Windows builds.
+$trigger = New-ScheduledTaskTrigger -Once -At $start -RepetitionInterval (New-TimeSpan -Minutes ([int]$IntervalMinutes)) -RepetitionDuration (New-TimeSpan -Days 3650)
 
 $principal = if ($RunAsUser) {
   New-ScheduledTaskPrincipal -UserId $RunAsUser -LogonType Password -RunLevel Highest
