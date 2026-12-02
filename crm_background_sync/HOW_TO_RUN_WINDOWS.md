@@ -1,5 +1,16 @@
 # تشغيل على جهاز Windows (بسيط)
 
+## 0) لو ظهر `running scripts is disabled`
+
+ده PowerShell ExecutionPolicy. **متغيّرش السياسة للجهاز** — شغّل مرة واحدة بـ Bypass، واستخدم `npm.cmd` بدل `npm`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Run-LensCashHeaderSync.ps1
+npm.cmd run cash-consistency
+```
+
+أو دبل-كليك / CMD: `windows\Run-LensCashHeaderSync.cmd`
+
 ## 1) فحص الاتصال (healthcheck)
 
 1. انسخ `.env.example` إلى `.env` داخل `crm_background_sync`.
@@ -90,15 +101,26 @@ npm run expand-plan
 3. تشغيل حي على جهاز Master:
 
 ```powershell
-.\windows\Run-ExpandAllMasterPublish.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Run-ExpandAllMasterPublish.ps1
+# أو: windows\Run-ExpandAllMasterPublish.cmd
 ```
 
 4. تسجيل Task Scheduler (Master كل ساعة :10، Expand-all عند :05، Hourly مقفول):
 
 ```powershell
-.\windows\Set-MasterPipelineHourlyAt10.ps1
-.\windows\Register-ExpandAllMasterTask.ps1 -WorkDir "D:\Lens\Dashboard\crm_background_sync"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Set-MasterPipelineHourlyAt10.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Register-ExpandAllMasterTask.ps1 -WorkDir "D:\Lens\Dashboard\crm_background_sync"
 Start-ScheduledTask -TaskName "51Talk_ExpandAll_Master_Publish"
 ```
 
-بعد النشر: افتح الموقع وعمل hard refresh، أو `npm run expand-sim:strict` للتأكد إن الكاش متوافق مع Lens.
+بعد النشر: افتح الموقع وعمل hard refresh، أو `npm.cmd run expand-sim:strict` للتأكد إن الكاش متوافق مع Lens.
+
+## 3b) مطابقة الكاش الحية مع Lens (Expand-all بدون Excel)
+
+```powershell
+cd D:\Lens\Dashboard\crm_background_sync
+powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Run-LensCashHeaderSync.ps1
+npm.cmd run cash-consistency
+```
+
+لازم يطلع `OK`. أي فرق بين مجموع الـ SS ورقم الـ CRM = النشر مرفوض.
