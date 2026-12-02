@@ -14,7 +14,9 @@
   }
 
   function formatTime(iso) {
-    if (!iso) return 'Not refreshed yet (stub)';
+    if (!iso) {
+      return 'Overlay idle — team KPIs from Master publish (run refresh-site on Master to fill)';
+    }
     try {
       return 'Updated: ' + new Date(iso).toLocaleString();
     } catch {
