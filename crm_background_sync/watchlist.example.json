@@ -1,0 +1,6 @@
+{
+  "student_ids": [
+    "63735670"
+  ],
+  "_comment": "Copy to watchlist.json (gitignored) or set CRM_REFRESH_STUDENT_IDS. Keep the list small."
+}

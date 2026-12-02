@@ -1,0 +1,80 @@
+{
+  "boardId": "me_lens",
+  "tabId": "cash_achievement",
+  "capturedAt": "2026-12-02",
+  "timezoneNote": "Africa/Cairo (user local); source UI timestamps on LP",
+  "source": "Hussein Expand-all screenshot ME Lens ACHIEVEMENT",
+  "header": {
+    "revenueCash": 18240,
+    "refund": 0,
+    "cashRefund": 18240,
+    "contracts": 19,
+    "unitPrice": 960,
+    "basicCashTarget": null,
+    "cashAchievement": null
+  },
+  "expandAll": true,
+  "hierarchy": {
+    "area": "EG",
+    "bigTeam": "MEKSA-EGSS01大组",
+    "teams": [
+      {
+        "team": "ME-EGSS01小组",
+        "teamCode": "EGSS01",
+        "revenueCash": 8320,
+        "contracts": 8,
+        "ss": [
+          { "name": "EGSS-ashraqatal", "revenueCash": 1160, "contracts": 2 },
+          { "name": "EGSS-mahmoud04", "revenueCash": 5560, "contracts": 4 },
+          { "name": "EGSS-titooooo", "revenueCash": 1600, "contracts": 2 }
+        ]
+      },
+      {
+        "team": "ME-EGSS05小组",
+        "teamCode": "EGSS05",
+        "revenueCash": 5620,
+        "contracts": 6,
+        "ss": [
+          { "name": "EGSS-alihesham01", "revenueCash": 1020, "contracts": 1 },
+          { "name": "EGSS-ehabzaky01", "revenueCash": 880, "contracts": 1 },
+          { "name": "EGSS-ibrahimismaiel", "revenueCash": 1020, "contracts": 1 },
+          { "name": "EGSS-mahmoudkhamis", "revenueCash": 880, "contracts": 1 },
+          { "name": "EGSS-omarmoneb", "revenueCash": 1820, "contracts": 2 }
+        ]
+      },
+      {
+        "team": "ME-EGSS10小组",
+        "teamCode": "EGSS10",
+        "revenueCash": 660,
+        "contracts": 1,
+        "ss": [
+          { "name": "EGSS-amrsafwat", "revenueCash": 660, "contracts": 1 }
+        ]
+      },
+      {
+        "team": "ME-EGSS13小组",
+        "teamCode": "EGSS13",
+        "revenueCash": 2760,
+        "contracts": 3,
+        "ss": [
+          { "name": "EGSS-marwaahmed", "revenueCash": 1020, "contracts": 1 },
+          { "name": "EGSS-mohamedha", "revenueCash": 1740, "contracts": 2 }
+        ]
+      },
+      {
+        "team": "ME-EGSS30小组",
+        "teamCode": "EGSS30",
+        "revenueCash": 880,
+        "contracts": 1,
+        "ss": [
+          { "name": "EGSS-ahmedshoukry", "revenueCash": 880, "contracts": 1 }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Targets empty on Lens UI (Basic Cash Target / CASH ACHIEVEMENT show dash) — matches cashTargetsPending on site.",
+    "This fixture is the authoritative cash for website Individuals until next Expand-all capture.",
+    "Unprocessed CRM pendingDeals payUsd is a separate bucket — do not confuse with Lens REVENUE CASH."
+  ]
+}

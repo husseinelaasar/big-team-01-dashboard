@@ -371,6 +371,16 @@
           </label>
           <div class="sheet-time" id="timeSOPSheet">Syncing...</div>
         </div>
+
+        <!-- 4. CRM API / QuickBI ticket gate (background sync; KPIs still Master Excel) -->
+        <div class="sheet-sync-item" id="syncItemCrmApi">
+          <label class="sheet-checkbox-label">
+            <input type="checkbox" id="chkCrmApi" disabled>
+            <span class="checkbox-custom"></span>
+            <span class="sheet-name">4. CRM API + QuickBI ticket (local overlay)</span>
+          </label>
+          <div class="sheet-time" id="timeCrmApi">Updated: not refreshed yet (stub) · KPIs: Master Excel</div>
+        </div>
       </div>
     </div>
 
@@ -2785,8 +2795,11 @@
       }
     });
   </script>
+  <script src="crm_live_status.js?v=20261202_crm"></script>
+  <script src="crm_live_overlay.js?v=20261202_crm"></script>
+  <script src="crm_live_bridge.js?v=20261202_crm"></script>
   <script src="leads/uncovered_leads_data.js?v=20261201_live" defer></script>
-  <script src="live_crm_data.js?v=20261201_live" defer></script>
+  <script src="live_crm_data.js?v=20261202_18240" defer></script>
   <script src="dashboard.js?v=20261202_170339" defer></script>
   <script src="dashboard_ai_command_suite.js?v=20261201_live" defer></script>
   <script src="dashboard_i18n.js?v=20261122_235500" defer></script>

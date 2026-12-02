@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "purpose": "Authoritative Expand-all inventory for unattended live dashboard updates. Cloud agents cannot see Hussein personal Chrome; Master Windows Puppeteer uses D:\\\\Lens\\\\automation_chrome_profile.",
+  "rule": "Expand all is NOT cash-only. On EVERY CRM/Data Center board and tab, for EVERY hierarchical field/table (Area/Big Team/Small Team/SS or equivalent drill-down), open the column menu → Expand all → read leaf-level values for ALL visible metrics/columns before writing website files. Rolled-up header rows alone are never sufficient.",
+  "appliesTo": [
+    "REVENUE CASH and every sibling metric column on the same hierarchy",
+    "Conversion / M-2 / Coverage / SOP tabs on ME Lens",
+    "English Club, Call Report, WA Hosting, Referral, Deposit, Payment Failure, Installment, and any future Business Data board with the same expand pattern",
+    "Any new hierarchical QuickBI cross-table that appears under Data Center"
+  ],
+  "boards": [
+    {
+      "id": "me_lens",
+      "sidebar": "ME Lens Dashboard",
+      "url": "https://lp.51talkjr.com/#/data-center/business/SA-SSdata",
+      "worksIdHint": "9255940d-7194-4643-9bd1-f74672d48b84",
+      "priority": 1,
+      "tabs": [
+        {
+          "id": "cash_achievement",
+          "uiLabels": ["CASH & ACHIEVEMENT(hourly update)", "ACHIEVEMENT(hourly update)", "业绩大盘"],
+          "expandAllRequired": true,
+          "hierarchyTable": "Area/Big Team/Small Team/SS",
+          "primaryMetrics": ["REVENUE CASH", "Refund", "Cash-Refund", "CONTRACTS", "Unit Price", "Basic Cash Target", "CASH ACHIEVEMENT"],
+          "feedsSite": ["kpis.totalCash", "kpis.totalContracts", "reps[].cash", "reps[].contracts", "officialTeamsData", "teamLeaderboard"],
+          "fixture": "lens_cash_achievement_2026-12-02.json",
+          "exporterStatus": "fixture_captured"
+        },
+        {
+          "id": "conversion_t1",
+          "uiLabels": ["Conversion(T-1 update)"],
+          "expandAllRequired": true,
+          "hierarchyTable": "Area/Big Team/Small Team/SS (if present)",
+          "primaryMetrics": ["conversion rates", "buyers", "orders"],
+          "feedsSite": ["operations.poolConversionOverview", "crm360.globalRank"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        },
+        {
+          "id": "m2_cumulative",
+          "uiLabels": ["M-2 Cumulative Upgrade", "M-2 Cumulative Upgrad"],
+          "expandAllRequired": true,
+          "hierarchyTable": "Area/Big Team/Small Team/SS (if present)",
+          "primaryMetrics": ["upgrade M2", "base", "conv %"],
+          "feedsSite": ["kpis.upgradeM2Total", "kpis.upgradeBaseTotal", "reps[].upgradeM2", "reps[].upgradeBase", "upgradeBaseStudents"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        },
+        {
+          "id": "effective_coverage",
+          "uiLabels": ["Effective Coverage(T-1 update)"],
+          "expandAllRequired": true,
+          "hierarchyTable": "Area/Big Team/Small Team/SS (if present)",
+          "primaryMetrics": ["coverage %", "touch"],
+          "feedsSite": ["operations.pool22Coverage", "operations.uncoveredStats"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        },
+        {
+          "id": "sop_hourly",
+          "uiLabels": ["SOP(hourly update)", "SOP(hourly...)"],
+          "expandAllRequired": true,
+          "hierarchyTable": "SOP lifecycle / team matrix if hierarchical",
+          "primaryMetrics": ["SOP rounds", "compliance"],
+          "feedsSite": ["operations.sop", "operations.sopOverview", "operations.sopTeamMatrix"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        },
+        {
+          "id": "student_detail",
+          "uiLabels": ["Student_Detail export / Lens workbook"],
+          "expandAllRequired": false,
+          "exportPath": "crm_auto_exporter Student-Detail + Full Master workbook",
+          "primaryMetrics": ["per-student lens columns"],
+          "feedsSite": ["operations.uncoveredStats", "upgradeBaseStudents", "leads CSVs"],
+          "fixture": null,
+          "boardStatus": "covered_via_xlsx_exporter"
+        }
+      ]
+    },
+    {
+      "id": "english_club",
+      "sidebar": "English Club",
+      "url": "https://lp.51talkjr.com/#/data-center/business/EnglishClub",
+      "worksIdHint": "afb30f29",
+      "priority": 2,
+      "tabs": [
+        {
+          "id": "ec_details",
+          "uiLabels": ["English Club details / attendance"],
+          "expandAllRequired": true,
+          "hierarchyTable": "team/SS hierarchy if present",
+          "primaryMetrics": ["base", "attended", "adoption %"],
+          "feedsSite": ["operations.englishClub", "operations.englishClubOverview"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        }
+      ]
+    },
+    {
+      "id": "call_report",
+      "sidebar": "Call Report",
+      "url": null,
+      "priority": 2,
+      "tabs": [
+        {
+          "id": "calls",
+          "uiLabels": ["Call Report"],
+          "expandAllRequired": true,
+          "hierarchyTable": "team/SS if present",
+          "primaryMetrics": ["calls", "effective calls", "talk minutes"],
+          "feedsSite": ["crm360.calls", "reps[].callsToday"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        }
+      ]
+    },
+    {
+      "id": "wa_hosting",
+      "sidebar": "WA Hosting",
+      "url": null,
+      "priority": 2,
+      "tabs": [
+        {
+          "id": "hosting",
+          "uiLabels": ["WA Hosting"],
+          "expandAllRequired": true,
+          "hierarchyTable": "team/SS if present",
+          "primaryMetrics": ["hosted", "bound"],
+          "feedsSite": ["crm360.hosting"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        }
+      ]
+    },
+    {
+      "id": "ss_referral",
+      "sidebar": "SS Referral Workspace",
+      "url": null,
+      "priority": 3,
+      "tabs": [
+        {
+          "id": "referral",
+          "uiLabels": ["SS Referral / 转介绍"],
+          "expandAllRequired": true,
+          "primaryMetrics": ["referrals", "pending rewards"],
+          "feedsSite": ["crm360.zhuanjieshao"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        }
+      ]
+    },
+    {
+      "id": "me_deposit",
+      "sidebar": "ME Deposit Data Dash",
+      "url": null,
+      "priority": 2,
+      "tabs": [
+        {
+          "id": "deposits",
+          "uiLabels": ["Deposit"],
+          "expandAllRequired": true,
+          "primaryMetrics": ["packageUsd", "paidUsd", "balanceDue"],
+          "feedsSite": ["crm360.deposits"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        }
+      ]
+    },
+    {
+      "id": "payment_failure",
+      "sidebar": "MESS-Payment Failure",
+      "url": null,
+      "priority": 3,
+      "tabs": [
+        {
+          "id": "payment_failures",
+          "uiLabels": ["Payment Failure"],
+          "expandAllRequired": true,
+          "primaryMetrics": ["pendingUsers", "reasons"],
+          "feedsSite": ["crm360.paymentFailures"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        }
+      ]
+    },
+    {
+      "id": "installment",
+      "sidebar": "ME 51installment",
+      "url": null,
+      "priority": 3,
+      "tabs": [
+        {
+          "id": "installments",
+          "uiLabels": ["Installment repayment"],
+          "expandAllRequired": true,
+          "primaryMetrics": ["scheduledDue", "paid", "unpaid", "repayRate"],
+          "feedsSite": ["crm360.installments"],
+          "fixture": null,
+          "boardStatus": "stub_need_live_expand"
+        }
+      ]
+    },
+    {
+      "id": "overseas_sop",
+      "sidebar": "Overseas NEW SOP (via Master workbook extract)",
+      "url": "https://lp.51talkjr.com/#/data-center/business/SA-SSdata",
+      "priority": 2,
+      "tabs": [
+        {
+          "id": "sop_export",
+          "uiLabels": ["Overseas NEW SOP"],
+          "expandAllRequired": false,
+          "exportPath": "crm_auto_exporter category Overseas NEW SOP",
+          "primaryMetrics": ["pending SOP tasks"],
+          "feedsSite": ["operations.sopPendingDetails", "crm360.scrmSopTodoCount"],
+          "fixture": null,
+          "boardStatus": "covered_via_xlsx_exporter"
+        }
+      ]
+    }
+  ]
+}
