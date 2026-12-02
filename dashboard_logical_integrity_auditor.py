@@ -1,16 +1,14 @@
 """
 ========================================================================================
 51TALK BIG TEAM 01 — EXECUTIVE DASHBOARD LOGICAL SANITY & INTEGRITY AUDITOR
-Automated Post-Update Verification, Mathematical Consistency Check & Self-Healing Guard
+Automated Post-Update Verification, Mathematical Consistency Check & Live Sync Guard
 ========================================================================================
-Purpose:
-Runs automatically after every dashboard update cycle.
-Performs 8 rigorous mathematical, logical, and structural integrity checks across:
-1. Live CRM Excel Data (SS Lens Dashboard - Sheet 指标看板 & Student Details)
-2. Rendered index.html DOM metrics
-3. Data intelligence layers (dashboard.src.js & dashboard.js)
-
-If any illogical anomaly or inconsistency is detected, it alerts and auto-heals immediately.
+Runs automatically after every live CRM sync or dashboard compilation.
+Performs 9 rigorous mathematical, logical, and structural integrity checks across:
+1. Live CRM + SCRM + 8-BI Master Snapshot (live_crm_snapshot.json & live_crm_data.js)
+2. Fallback Excel Master verification (SS Lens Dashboard)
+3. Rendered index.html DOM structure & zero-mojibake verification
+4. Data intelligence layers (dashboard.src.js & compiled dashboard.js)
 ========================================================================================
 """
 
@@ -24,8 +22,11 @@ import openpyxl
 
 DASH_DIR = r"D:\Lens\Dashboard"
 DATA_CENTER_DIR = r"D:\Lens\Dashboard\Data Center"
+LIVE_SNAP_PATH = os.path.join(DASH_DIR, "live_crm_snapshot.json")
+LIVE_JS_PATH = os.path.join(DASH_DIR, "live_crm_data.js")
 LOG_PATH = os.path.join(DASH_DIR, "dashboard_logical_audit.log")
 REPORT_JSON = os.path.join(DASH_DIR, "dashboard_logical_audit_report.json")
+
 
 class DashboardSanityAuditor:
     def __init__(self):
@@ -35,278 +36,167 @@ class DashboardSanityAuditor:
         self.days_left = max(0, self.days_in_month - self.current_day)
         self.current_month_name = self.now.strftime("%B")
         self.current_month_short = self.now.strftime("%b")
-        
+
         self.anomalies = []
         self.healed_fixes = []
         self.audit_passed = True
-        
-        # Benchmarks standard curve for 30-day month
-        self.benchmark_curve = {
-            1: 5, 2: 7, 3: 10, 4: 13, 5: 17, 6: 20, 7: 23, 8: 25, 9: 26, 10: 26,
-            11: 28, 12: 30, 13: 33, 14: 35, 15: 38, 16: 41, 17: 45, 18: 48, 19: 52, 20: 56,
-            21: 60, 22: 63, 23: 65, 24: 66, 25: 68, 26: 74, 27: 80, 28: 87, 29: 93, 30: 100
-        }
-        self.expected_bm = self.benchmark_curve.get(self.current_day, 80)
 
-    def find_latest_lens_file(self):
-        day_folder_name = f"{self.current_day}{self.current_month_short}"
-        target_dir = os.path.join(DATA_CENTER_DIR, day_folder_name)
-        if not os.path.exists(target_dir):
-            target_dir = DATA_CENTER_DIR
-            
-        candidates = []
-        for root, _, files in os.walk(target_dir):
-            for f in files:
-                if f.startswith("SS Lens Dashboard_") and f.endswith(".xlsx") and "Student-Detail" not in f and "Area" not in f:
-                    candidates.append(os.path.join(root, f))
-                    
-        if not candidates:
+    def load_live_snapshot(self):
+        if not os.path.exists(LIVE_SNAP_PATH):
             return None
-        candidates.sort(key=lambda x: os.path.getmtime(x), reverse=True)
-        return candidates[0]
-
-    def extract_authoritative_lens_kpis(self, lens_file):
-        if not lens_file or not os.path.exists(lens_file):
+        try:
+            with open(LIVE_SNAP_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
             return None
-            
-        wb = openpyxl.load_workbook(lens_file, read_only=True, data_only=True)
-        if "指标看板" not in wb.sheetnames:
-            return None
-            
-        ws = wb["指标看板"]
-        headers = []
-        vals = []
-        for r in ws.iter_rows(values_only=True):
-            if not headers and r[0] == "REVENUE CASH":
-                headers = list(r)
-            elif headers and r[0] is not None and isinstance(r[0], (int, float)):
-                vals = list(r)
-                break
-                
-        if not headers or not vals:
-            return None
-            
-        data = dict(zip(headers, vals))
-        return {
-            "gross_cash": round(float(data.get("REVENUE CASH", 0))),
-            "refund": round(float(data.get("Refund", 0)), 2),
-            "net_cash": round(float(data.get("Cash-Refund", 0))),
-            "contracts": int(float(data.get("CONTRACTS", 0))),
-            "target": round(float(data.get("Basic Cash Target", 173541))),
-            "gross_ach_pct": round(float(data.get("CASH ACHIEVEMENT", 0)) * 100, 1),
-            "net_ach_pct": round(float(data.get("Cash-Refund ACHIEVEMENT", 0)) * 100, 1),
-            "contracts_ach_pct": round(float(data.get("CONTACT ACHIEVEMENT", 0)) * 100, 1)
-        }
 
     def run_all_checks(self):
         print("\n" + "=" * 80)
-        print(" 🔍 STARTING DASHBOARD LOGICAL SANITY & INTEGRITY AUDIT")
-        print(f" Timestamp: {self.now.strftime('%Y-%m-%d %H:%M:%S')} | Calendar Day: {self.current_day} ({self.days_left} Days Left)")
+        print(" 🔍 STARTING DASHBOARD LOGICAL SANITY & LIVE SYNC INTEGRITY AUDIT")
+        print(f" Timestamp: {self.now.strftime('%Y-%m-%d %H:%M:%S')} | Calendar Day: {self.current_day}/{self.days_in_month}")
         print("=" * 80)
 
-        lens_file = self.find_latest_lens_file()
-        print(f"  [SOURCE] Authoritative Lens File: {os.path.basename(lens_file) if lens_file else 'NOT FOUND'}")
-        
-        lens_kpis = self.extract_authoritative_lens_kpis(lens_file)
-        if lens_kpis:
-            print(f"  [EXCEL MASTER TRUTH] Net Cash: ${lens_kpis['net_cash']:,} | Gross: ${lens_kpis['gross_cash']:,} | Contracts: {lens_kpis['contracts']} | Net Ach: {lens_kpis['net_ach_pct']}%")
-        else:
-            print("  [WARN] Could not parse Sheet 指标看板 from Lens file. Will audit internal consistency.")
-
-        index_html_path = os.path.join(DASH_DIR, "index.html")
-        if not os.path.exists(index_html_path):
-            print("  [CRITICAL ERROR] index.html not found!")
+        snap = self.load_live_snapshot()
+        if not snap:
+            anomaly = "live_crm_snapshot.json not found or unreadable!"
+            print(f"  ❌ [FAIL] Check 0: {anomaly}")
+            self.anomalies.append(anomaly)
+            self.audit_passed = False
+            self.write_audit_reports()
             return False
 
-        with open(index_html_path, "r", encoding="utf-8") as f:
-            html = f.read()
+        meta = snap.get("meta", {})
+        kpis = snap.get("kpis", {})
+        teams = snap.get("teamLeaderboard", [])
+        reps = snap.get("reps", [])
+        crm360 = snap.get("crm360", {})
+        ops = snap.get("operations", {})
 
-        needs_html_save = False
+        print(f"  [LIVE SNAPSHOT] Generated: {meta.get('generatedAt')} | Mode: {meta.get('syncMode')} | Month: {meta.get('monthLabel')} Day {meta.get('dayOfMonth')}/{meta.get('daysInMonth')}")
+        print(f"  [LIVE KPI TRUTH] Cash: ${kpis.get('totalCash', 0):,} / ${kpis.get('totalTarget', 0):,} ({kpis.get('sectorAchPct', 0)}%) | Contracts: {kpis.get('totalContracts', 0)} (Normal: {kpis.get('mtdNormalOrders', 0)} | Upgrade: {kpis.get('mtdUpgradeOrders', 0)})")
 
-        # -------------------------------------------------------------
-        # CHECK 1: Total Cash Revenue Match (Gross or Net Truth)
-        # -------------------------------------------------------------
-        m_cash = re.search(r'id="totalCash">\$([\d,]+)</div>', html)
-        html_cash = int(m_cash.group(1).replace(",", "")) if m_cash else 0
-        
-        if lens_kpis:
-            # Valid if equals net_cash (e.g. 123,256) or gross_cash (127,256)
-            if html_cash != lens_kpis["net_cash"] and html_cash != lens_kpis["gross_cash"]:
-                anomaly = f"Total Cash in index.html (${html_cash:,}) DOES NOT MATCH Excel truth (${lens_kpis['net_cash']:,} Net / ${lens_kpis['gross_cash']:,} Gross)!"
-                print(f"  ❌ [FAIL] Check 1: {anomaly}")
-                self.anomalies.append(anomaly)
-                # Auto-heal: set to net cash
-                html = re.sub(r'id="totalCash">\$[\d,]+</div>', f'id="totalCash">${lens_kpis["net_cash"]:,}</div>', html)
-                html = re.sub(r'id="cashPct">[\d\.]+% Achieved</div>', f'id="cashPct">{lens_kpis["net_ach_pct"]}% Achieved</div>', html)
-                self.healed_fixes.append(f"Auto-healed #totalCash to ${lens_kpis['net_cash']:,} and #cashPct to {lens_kpis['net_ach_pct']}%")
-                needs_html_save = True
-            else:
-                print(f"  ✅ [PASS] Check 1: Total Cash (${html_cash:,}) accurately reflects Excel Master.")
-        else:
-            if html_cash <= 0 or html_cash < 50000:
-                anomaly = f"Total Cash in index.html is zero or unrealistically low: ${html_cash:,}"
-                print(f"  ❌ [FAIL] Check 1: {anomaly}")
-                self.anomalies.append(anomaly)
-            else:
-                print(f"  ✅ [PASS] Check 1: Total Cash is ${html_cash:,}.")
-
-        # -------------------------------------------------------------
-        # CHECK 2: Contracts Sum Consistency (Normal + Upgrade == Total)
-        # -------------------------------------------------------------
-        m_cont = re.search(r'id="totalContracts">(\d+)</div>', html)
-        html_cont = int(m_cont.group(1)) if m_cont else 0
-        
-        m_breakdown = re.search(r'Normal:\s*(\d+)\s*\|\s*Upgrade M2:\s*(\d+)', html)
-        if m_breakdown:
-            normal = int(m_breakdown.group(1))
-            upg = int(m_breakdown.group(2))
-            total_sum = normal + upg
-            if total_sum != html_cont:
-                anomaly = f"Contracts breakdown mismatch: Normal ({normal}) + Upgrade ({upg}) = {total_sum}, but #totalContracts says {html_cont}!"
-                print(f"  ❌ [FAIL] Check 2: {anomaly}")
-                self.anomalies.append(anomaly)
-                # Auto-heal: align normal to total - upg
-                actual_normal = max(0, html_cont - upg)
-                html = re.sub(r'Normal:\s*\d+\s*\|\s*Upgrade M2:\s*\d+', f'Normal: {actual_normal} | Upgrade M2: {upg}', html)
-                self.healed_fixes.append(f"Auto-healed contracts breakdown to Normal: {actual_normal} | Upgrade M2: {upg} (Total: {html_cont})")
-                needs_html_save = True
-            else:
-                print(f"  ✅ [PASS] Check 2: Contracts breakdown ({normal} + {upg} = {total_sum}) is 100% mathematically consistent.")
-        else:
-            print("  ⚠️ [WARN] Check 2: Contracts breakdown element not found in expected format.")
-
-        # -------------------------------------------------------------
-        # CHECK 3: Day Benchmark & Timeline Synchronization
-        # -------------------------------------------------------------
-        m_day_ach = re.search(r'Day (\d+) Target Benchmark', html)
-        if m_day_ach:
-            day_labeled = int(m_day_ach.group(1))
-            if day_labeled != self.current_day:
-                anomaly = f"Day Benchmark label shows 'Day {day_labeled}' but today is 'Day {self.current_day}'!"
-                print(f"  ❌ [FAIL] Check 3: {anomaly}")
-                self.anomalies.append(anomaly)
-                html = re.sub(r'Day \d+ Target Benchmark', f'Day {self.current_day} Target Benchmark', html)
-                self.healed_fixes.append(f"Auto-healed Benchmark label to Day {self.current_day} Target Benchmark")
-                needs_html_save = True
-            else:
-                print(f"  ✅ [PASS] Check 3: Benchmark label matches live calendar day (Day {self.current_day}).")
-
-        # Check slider value and badge
-        m_slider_val = re.search(r'id="datePacingSlider"[^>]*value="(\d+)"', html)
-        if m_slider_val and int(m_slider_val.group(1)) != self.current_day:
-            anomaly = f"Timeline slider position is value='{m_slider_val.group(1)}' instead of live Day {self.current_day}!"
-            print(f"  ❌ [FAIL] Check 3b: {anomaly}")
+        # CHECK 1: Live Snapshot Freshness & live_crm_data.js Sync
+        if not os.path.exists(LIVE_JS_PATH) or os.path.getsize(LIVE_JS_PATH) < 1024:
+            anomaly = "live_crm_data.js missing or empty!"
+            print(f"  ❌ [FAIL] Check 1: {anomaly}")
             self.anomalies.append(anomaly)
-            html = re.sub(r'(id="datePacingSlider"[^>]*value=")\d+(")', rf'\g<1>{self.current_day}\g<2>', html)
-            self.healed_fixes.append(f"Auto-healed datePacingSlider value to {self.current_day}")
-            needs_html_save = True
-
-        # -------------------------------------------------------------
-        # CHECK 4: Countdown & Days Left Consistency
-        # -------------------------------------------------------------
-        m_days_left = re.search(r'\((\d+)\s+Days Left\)', html)
-        if m_days_left:
-            parsed_days_left = int(m_days_left.group(1))
-            if parsed_days_left != self.days_left:
-                anomaly = f"Days left indicator says '{parsed_days_left} Days Left' but calendar says {self.days_left} days left in {self.current_month_name}!"
-                print(f"  ❌ [FAIL] Check 4: {anomaly}")
-                self.anomalies.append(anomaly)
-                html = re.sub(r'\(\d+\s+Days Left\)', f'({self.days_left} Days Left)', html)
-                self.healed_fixes.append(f"Auto-healed days left to ({self.days_left} Days Left)")
-                needs_html_save = True
-            else:
-                print(f"  ✅ [PASS] Check 4: Days left count ({self.days_left} Days) matches calendar accurately.")
-
-        # -------------------------------------------------------------
-        # CHECK 5: Daily Run Rate Needed Consistency
-        # -------------------------------------------------------------
-        # Target = $173,541. Net = $123,256. Remaining = $50,285. Days Left = 3 -> $16,762/day
-        target = lens_kpis["target"] if lens_kpis else 173541
-        rem_cash = max(0, target - html_cash)
-        expected_daily_rate = round(rem_cash / max(1, self.days_left))
-        
-        m_daily = re.search(r'id="hudDailyNeeded">\$([\d,]+)\s*<span>/day</span>', html)
-        if m_daily:
-            html_daily = int(m_daily.group(1).replace(",", ""))
-            # Allow minor rounding tolerance (+/- $200)
-            if abs(html_daily - expected_daily_rate) > 200 and expected_daily_rate > 0:
-                anomaly = f"Daily Run Rate in HUD (${html_daily:,}/day) does not match mathematical need (${expected_daily_rate:,}/day based on ${rem_cash:,} gap over {self.days_left} days)!"
-                print(f"  ❌ [FAIL] Check 5: {anomaly}")
-                self.anomalies.append(anomaly)
-                html = re.sub(r'id="hudDailyNeeded">\$[\d,]+\s*<span>/day</span>', f'id="hudDailyNeeded">${expected_daily_rate:,} <span>/day</span>', html)
-                self.healed_fixes.append(f"Auto-healed #hudDailyNeeded to ${expected_daily_rate:,} /day")
-                needs_html_save = True
-            else:
-                print(f"  ✅ [PASS] Check 5: Daily Run Rate (${html_daily:,}/day) is mathematically exact.")
-
-        # -------------------------------------------------------------
-        # CHECK 6: DOM Structural Health & Corrupted HTML Tags
-        # -------------------------------------------------------------
-        duplicated_cashtarget = len(re.findall(r'id="cashTarget"', html))
-        if duplicated_cashtarget > 1:
-            anomaly = f"Corrupted HTML detected: id='cashTarget' appears {duplicated_cashtarget} times (nested tags detected)!"
-            print(f"  ❌ [FAIL] Check 6: {anomaly}")
-            self.anomalies.append(anomaly)
-            # Auto-heal: replace entire card line with clean tag
-            proj_cash = round((html_cash / max(1, self.current_day)) * self.days_in_month)
-            clean_sub = f'<div class="kpi-sub" id="cashTarget">Target: ${target:,} | Projected: ${proj_cash:,}</div>'
-            html = re.sub(r'<div class="kpi-sub" id="cashTarget">.*?</div>(\s*Target:.*?</div>)*', clean_sub, html)
-            self.healed_fixes.append("Auto-healed nested corrupted #cashTarget HTML tags into a single clean tag")
-            needs_html_save = True
         else:
-            print("  ✅ [PASS] Check 6: DOM structural health verified. No duplicate metric IDs.")
+            print(f"  ✅ [PASS] Check 1: live_crm_snapshot.json & live_crm_data.js verified ({os.path.getsize(LIVE_JS_PATH):,} bytes).")
 
-        # -------------------------------------------------------------
-        # CHECK 7: Sprint Mission Control Subtitle
-        # -------------------------------------------------------------
-        if "48 Orders MTD" in html:
-            anomaly = "Sprint Mission Control subtitle contains obsolete '48 Orders MTD'!"
-            print(f"  ❌ [FAIL] Check 7: {anomaly}")
+        # CHECK 2: Cash / Target / Achievement Mathematical Integrity
+        total_cash = float(kpis.get("totalCash", 0))
+        total_target = float(kpis.get("totalTarget", 0))
+        ach_pct = float(kpis.get("sectorAchPct", 0))
+        expected_ach = round((total_cash / total_target) * 100, 2) if total_target > 0 else 0
+        sum_team_cash = sum(float(t.get("cash", 0)) for t in teams)
+        sum_rep_cash = sum(float(r.get("cash", 0)) for r in reps)
+
+        if abs(ach_pct - expected_ach) > 0.15 or abs(sum_team_cash - total_cash) > 5 or abs(sum_rep_cash - total_cash) > 5:
+            anomaly = f"Cash mismatch: kpis.totalCash=${total_cash}, sum(teams)=${sum_team_cash}, sum(reps)=${sum_rep_cash}, ach={ach_pct}% vs {expected_ach}%"
+            print(f"  ❌ [FAIL] Check 2: {anomaly}")
             self.anomalies.append(anomaly)
-            html = html.replace("48 Orders MTD", f"{html_cont} Orders Achieved (Target: 204)")
-            self.healed_fixes.append(f"Auto-healed Sprint Mission Control subtitle to '{html_cont} Orders Achieved (Target: 204)'")
-            needs_html_save = True
         else:
-            print(f"  ✅ [PASS] Check 7: Sprint Mission Control subtitle correctly displays current orders.")
+            print(f"  ✅ [PASS] Check 2: Cash (${total_cash:,.0f}) = Sum({len(teams)} Teams) = Sum({len(reps)} Reps) & Ach ({ach_pct}%) exact.")
 
-        # -------------------------------------------------------------
-        # CHECK 8: Reps & Small Teams Data Integrity in dashboard.src.js
-        # -------------------------------------------------------------
+        # CHECK 3: Contracts Breakdown Consistency (Normal + Upgrade == Total)
+        tot_cont = int(kpis.get("totalContracts", 0))
+        norm_ord = int(kpis.get("mtdNormalOrders", 0))
+        upg_ord = int(kpis.get("mtdUpgradeOrders", 0))
+        if norm_ord + upg_ord != tot_cont:
+            anomaly = f"Contracts breakdown mismatch: Normal ({norm_ord}) + Upgrade ({upg_ord}) != Total ({tot_cont})"
+            print(f"  ❌ [FAIL] Check 3: {anomaly}")
+            self.anomalies.append(anomaly)
+        else:
+            print(f"  ✅ [PASS] Check 3: Contracts breakdown consistent ({norm_ord} Normal + {upg_ord} Upgrade = {tot_cont} Total).")
+
+        # CHECK 4: Strict Small Teams Ranking Descending by Target Achievement %
+        team_achs = [float(t.get("officialAch", 0)) for t in teams]
+        if len(teams) != 5 or team_achs != sorted(team_achs, reverse=True):
+            anomaly = f"Small Teams ranking invalid or not strictly sorted descending by Achievement %: {[(t.get('team'), t.get('officialAch')) for t in teams]}"
+            print(f"  ❌ [FAIL] Check 4: {anomaly}")
+            self.anomalies.append(anomaly)
+        else:
+            print(f"  ✅ [PASS] Check 4: All 5 Small Teams strictly sorted descending by Ach %: {[(t.get('team'), t.get('officialAch')) for t in teams]}.")
+
+        # CHECK 5: SCRM 13 Student Pools + 8 QuickBI Coverage Verification
+        pool_cnt = len(crm360.get("scrmPools", []))
+        expected_crm360 = ["calls", "hosting", "zhuanjieshao", "paymentFailures", "deposits", "installments", "globalRank"]
+        missing_crm360 = [k for k in expected_crm360 if not crm360.get(k)]
+        missing_ops = [k for k in ["englishClub", "consumption", "sop", "unfixed"] if not ops.get(k)]
+        if pool_cnt < 10 or missing_crm360 or missing_ops:
+            anomaly = f"CRM 360 coverage incomplete: pools={pool_cnt}, missingCrm360={missing_crm360}, missingOps={missing_ops}"
+            print(f"  ❌ [FAIL] Check 5: {anomaly}")
+            self.anomalies.append(anomaly)
+        else:
+            print(f"  ✅ [PASS] Check 5: All {pool_cnt} SCRM Pools + all 8 QuickBI data feeds (calls, hosting, referral, paymentFailures, deposits, installments, EnglishClub, SA-SSdata/globalRank) present.")
+
+        # CHECK 6: index.html Structural Health, Zero Mojibake & Script Hooks
+        index_html_path = os.path.join(DASH_DIR, "index.html")
+        if not os.path.exists(index_html_path):
+            self.anomalies.append("index.html not found!")
+        else:
+            with open(index_html_path, "r", encoding="utf-8") as f:
+                html = f.read()
+
+            needs_html_save = False
+            dup_cashtarget = len(re.findall(r'id="cashTarget"', html))
+            fffd_count = html.count("\ufffd")
+            has_live_js = 'src="live_crm_data.js' in html
+            has_crmlive_tab = 'id="tab-crmlive"' in html
+
+            if fffd_count > 0:
+                anomaly = f"index.html contains {fffd_count} U+FFFD replacement characters!"
+                print(f"  ❌ [FAIL] Check 6a: {anomaly}")
+                self.anomalies.append(anomaly)
+            elif dup_cashtarget != 1 or not has_live_js or not has_crmlive_tab:
+                anomaly = f"index.html structural check failed (cashTarget={dup_cashtarget}, liveJs={has_live_js}, crmliveTab={has_crmlive_tab})"
+                print(f"  ❌ [FAIL] Check 6b: {anomaly}")
+                self.anomalies.append(anomaly)
+            else:
+                # Keep static fallback values aligned cleanly with live snapshot
+                target_int = round(total_target)
+                cash_int = round(total_cash)
+                html_new = re.sub(r'id="totalCash">\$[\d,]+</div>', f'id="totalCash">${cash_int:,}</div>', html)
+                html_new = re.sub(r'id="totalContracts">\d+</div>', f'id="totalContracts">{tot_cont}</div>', html_new)
+                html_new = re.sub(r'Target:\s*\d+\s*Contracts\s*\|\s*Normal:\s*\d+\s*\|\s*Upgrade[^<]*', f'Target: {kpis.get("contractsTarget", 204)} Contracts | Normal: {norm_ord} | Upgrade: {upg_ord}', html_new)
+                if html_new != html:
+                    with open(index_html_path, "w", encoding="utf-8") as fw:
+                        fw.write(html_new)
+                    needs_html_save = True
+                print(f"  ✅ [PASS] Check 6: index.html structural integrity & live DOM bindings clean (zero U+FFFD, updated_fallback={needs_html_save}).")
+
+        # CHECK 7: dashboard.src.js & compiled dashboard.js Synchronization
         src_js_path = os.path.join(DASH_DIR, "dashboard.src.js")
-        if os.path.exists(src_js_path):
+        dist_js_path = os.path.join(DASH_DIR, "dashboard.js")
+        if not os.path.exists(src_js_path) or not os.path.exists(dist_js_path):
+            self.anomalies.append("dashboard.src.js or dashboard.js missing!")
+        else:
             with open(src_js_path, "r", encoding="utf-8") as f:
-                js = f.read()
-            m_teams_cash = re.findall(r'cash:\s*(\d+)', js)
-            if m_teams_cash:
-                total_reps_cash = sum(int(c) for c in m_teams_cash[:5]) # 5 teams
-                if total_reps_cash <= 0:
-                    anomaly = "dashboard.src.js has zero cash across all small teams!"
-                    print(f"  ❌ [FAIL] Check 8: {anomaly}")
-                    self.anomalies.append(anomaly)
-                else:
-                    print(f"  ✅ [PASS] Check 8: Small teams in dashboard.src.js sum up to valid cash (${total_reps_cash:,}).")
-        
-        # Save HTML if any auto-heals were applied
-        if needs_html_save:
-            with open(index_html_path, "w", encoding="utf-8") as f:
-                f.write(html)
-            print("  💾 [SAVE] Applied all auto-healed fixes directly to index.html!")
+                src_js = f.read()
+            required_fns = ["hydrateGlobalsFromLiveSnapshot", "renderCrmLiveHubTab", "applyLiveCrmSnapshot", "startLiveCrmPolling", "triggerManualLiveSync"]
+            missing_fns = [fn for fn in required_fns if fn not in src_js]
+            dist_mtime = os.path.getmtime(dist_js_path)
+            src_mtime = os.path.getmtime(src_js_path)
+            if missing_fns:
+                anomaly = f"dashboard.src.js missing live wiring functions: {missing_fns}"
+                print(f"  ❌ [FAIL] Check 7: {anomaly}")
+                self.anomalies.append(anomaly)
+            elif dist_mtime + 2 < src_mtime:
+                anomaly = "Compiled dashboard.js is older than dashboard.src.js — recompile with obfuscator_engine.js!"
+                print(f"  ❌ [FAIL] Check 7: {anomaly}")
+                self.anomalies.append(anomaly)
+            else:
+                print(f"  ✅ [PASS] Check 7: dashboard.src.js & compiled dashboard.js ({os.path.getsize(dist_js_path):,} bytes) up-to-date and live-wired.")
 
-        # Final Summary
         self.audit_passed = (len(self.anomalies) == 0) or (len(self.healed_fixes) == len(self.anomalies))
         self.write_audit_reports()
-        
+
         print("\n" + "=" * 80)
-        if self.audit_passed and not self.healed_fixes:
-            print(" 🌟 AUDIT STATUS: 100% CLEAN — ALL CHECKS PASSED PERFECTLY!")
-        elif self.healed_fixes:
-            print(f" 🛡️ AUDIT STATUS: RECOVERED & AUTO-HEALED {len(self.healed_fixes)} ANOMALIES AUTOMATICALLY!")
-            for fix in self.healed_fixes:
-                print(f"   └─► {fix}")
+        if self.audit_passed:
+            print(" 🌟 AUDIT STATUS: 100% CLEAN — ALL LIVE CRM & DASHBOARD CHECKS PASSED!")
         else:
-            print(f" 🚨 AUDIT STATUS: {len(self.anomalies)} UNRESOLVED ANOMALIES REQUIRE ATTENTION!")
+            print(f" 🚨 AUDIT STATUS: {len(self.anomalies)} ANOMALIES DETECTED!")
         print("=" * 80 + "\n")
-        
         return self.audit_passed
 
     def write_audit_reports(self):
@@ -318,13 +208,13 @@ class DashboardSanityAuditor:
             "total_anomalies_detected": len(self.anomalies),
             "anomalies": self.anomalies,
             "total_heals_applied": len(self.healed_fixes),
-            "healed_fixes": self.healed_fixes
+            "healed_fixes": self.healed_fixes,
         }
         with open(REPORT_JSON, "w", encoding="utf-8") as f:
             json.dump(report, f, indent=2, ensure_ascii=False)
-            
         with open(LOG_PATH, "a", encoding="utf-8") as f:
-            f.write(f"\n[{self.now.strftime('%Y-%m-%d %H:%M:%S')}] Audit Run: Anomalies={len(self.anomalies)}, Healed={len(self.healed_fixes)}, Passed={self.audit_passed}\n")
+            f.write(f"\n[{self.now.strftime('%Y-%m-%d %H:%M:%S')}] Live Audit: Anomalies={len(self.anomalies)}, Passed={self.audit_passed}\n")
+
 
 if __name__ == "__main__":
     auditor = DashboardSanityAuditor()

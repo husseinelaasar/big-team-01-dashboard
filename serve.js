@@ -5,6 +5,54 @@ const path = require('path');
 const zlib = require('zlib');
 const { URL } = require('url');
 const { execFileSync } = require('child_process');
+const { runLiveSync } = require('./crm_live_sync');
+
+const LIVE_SNAP_PATH = path.join(__dirname, 'live_crm_snapshot.json');
+const FAST_SYNC_INTERVAL_MS = 5 * 60 * 1000;
+const FULL_SYNC_INTERVAL_MS = 30 * 60 * 1000;
+
+const liveSyncState = {
+  inProgress: false,
+  activeMode: null,
+  lastFastSyncAt: null,
+  lastFullSyncAt: null,
+  lastDurationMs: null,
+  lastError: null,
+  nextFastSyncAt: new Date(Date.now() + FAST_SYNC_INTERVAL_MS).toISOString(),
+  nextFullSyncAt: new Date(Date.now() + FULL_SYNC_INTERVAL_MS).toISOString()
+};
+let activeSyncPromise = null;
+
+async function triggerLiveSync(mode = 'fast', forceExcel = false) {
+  if (activeSyncPromise) return activeSyncPromise;
+  liveSyncState.inProgress = true;
+  liveSyncState.activeMode = mode;
+  liveSyncState.lastError = null;
+  activeSyncPromise = (async () => {
+    try {
+      const snap = await runLiveSync({ mode, forceExcel });
+      const nowIso = new Date().toISOString();
+      liveSyncState.lastFastSyncAt = nowIso;
+      if (mode === 'full') liveSyncState.lastFullSyncAt = nowIso;
+      liveSyncState.lastDurationMs = snap.meta?.syncDurationMs || null;
+      liveSyncState.nextFastSyncAt = new Date(Date.now() + FAST_SYNC_INTERVAL_MS).toISOString();
+      if (mode === 'full') {
+        liveSyncState.nextFullSyncAt = new Date(Date.now() + FULL_SYNC_INTERVAL_MS).toISOString();
+      }
+      console.log(`[Auto-Sync OK] mode=${mode} cash=$${snap.kpis.totalCash} orders=${snap.kpis.totalContracts} calls=${snap.crm360?.calls?.summary?.totalCalls || 0} (${snap.meta.syncDurationMs}ms)`);
+      return snap;
+    } catch (err) {
+      liveSyncState.lastError = err.message || String(err);
+      console.error(`[Auto-Sync ERROR] mode=${mode}:`, err.message || err);
+      throw err;
+    } finally {
+      liveSyncState.inProgress = false;
+      liveSyncState.activeMode = null;
+      activeSyncPromise = null;
+    }
+  })();
+  return activeSyncPromise;
+}
 
 const PORT = 8080;
 const MIME_TYPES = {
@@ -50,6 +98,60 @@ const server = http.createServer((req, res) => {
   }
 
   let reqPath = req.url.split('?')[0];
+
+  // API 0A: Get Live CRM Snapshot & Auto-Sync Status
+  if (req.method === 'GET' && reqPath === '/api/live-crm') {
+    let snap = null;
+    if (fs.existsSync(LIVE_SNAP_PATH)) {
+      try {
+        snap = JSON.parse(fs.readFileSync(LIVE_SNAP_PATH, 'utf8'));
+      } catch {}
+    }
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store, no-cache, must-revalidate'
+    });
+    res.end(JSON.stringify({
+      success: !!snap,
+      syncState: liveSyncState,
+      data: snap
+    }));
+    return;
+  }
+
+  // API 0B: Trigger On-Demand Live CRM Sync (Fast 5s APIs or Full 8-BI Chrome)
+  if (req.method === 'POST' && reqPath === '/api/sync-live-crm') {
+    let chunks = [];
+    req.on('data', chunk => chunks.push(chunk));
+    req.on('end', async () => {
+      try {
+        const raw = Buffer.concat(chunks).toString('utf8').trim();
+        let body = {};
+        if (raw) { try { body = JSON.parse(raw); } catch {} }
+        const uObj = new URL(req.url, `http://localhost:${PORT}`);
+        const mode = (uObj.searchParams.get('mode') || body.mode || 'fast') === 'full' ? 'full' : 'fast';
+        const forceExcel = uObj.searchParams.get('excel') === '1' || !!body.forceExcel;
+        const snap = await triggerLiveSync(mode, forceExcel);
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store'
+        });
+        res.end(JSON.stringify({
+          success: true,
+          syncState: liveSyncState,
+          data: snap
+        }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({
+          success: false,
+          error: err.message || String(err),
+          syncState: liveSyncState
+        }));
+      }
+    });
+    return;
+  }
 
   // API 1: Direct Table/Card Snapshot Broadcast to DingTalk Mega Group
   if (req.method === 'POST' && (reqPath === '/api/send-table-to-dingtalk' || reqPath === '/api/send-table-to-mega')) {
@@ -437,4 +539,22 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log('Server running at http://localhost:' + PORT + '/');
+  // Seed initial sync timestamps from existing snapshot
+  if (fs.existsSync(LIVE_SNAP_PATH)) {
+    try {
+      const st = fs.statSync(LIVE_SNAP_PATH);
+      liveSyncState.lastFastSyncAt = new Date(st.mtimeMs).toISOString();
+      if ((Date.now() - st.mtimeMs) > FAST_SYNC_INTERVAL_MS) {
+        triggerLiveSync('fast').catch(() => {});
+      }
+    } catch {}
+  } else {
+    triggerLiveSync('fast').catch(() => {});
+  }
+  setInterval(() => {
+    if (!liveSyncState.inProgress) triggerLiveSync('fast').catch(() => {});
+  }, FAST_SYNC_INTERVAL_MS);
+  setInterval(() => {
+    if (!liveSyncState.inProgress) triggerLiveSync('full').catch(() => {});
+  }, FULL_SYNC_INTERVAL_MS);
 });

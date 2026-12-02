@@ -21,22 +21,43 @@
   // =========================================================================
   const SAR_EXCHANGE_RATE = 3.75;
   let activeCurrency = localStorage.getItem('bt01_currency') || 'USD';
+  function getDaysInMonth() {
+    if (window.__model && window.__model.summary && window.__model.summary.daysInMonth) {
+      return window.__model.summary.daysInMonth;
+    }
+    if (window.__LIVE_CRM_DATA__ && window.__LIVE_CRM_DATA__.kpis && window.__LIVE_CRM_DATA__.kpis.daysInMonth) {
+      return window.__LIVE_CRM_DATA__.kpis.daysInMonth;
+    }
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  }
+  function getActiveMonthLabel() {
+    if (window.__model && window.__model.summary && window.__model.summary.monthLabel) {
+      return window.__model.summary.monthLabel;
+    }
+    if (window.__LIVE_CRM_DATA__ && window.__LIVE_CRM_DATA__.meta && window.__LIVE_CRM_DATA__.meta.monthLabel) {
+      return window.__LIVE_CRM_DATA__.meta.monthLabel;
+    }
+    return new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  }
+  function getBenchmarkPct(day) {
+    const liveCurve = window.__LIVE_CRM_DATA__ && window.__LIVE_CRM_DATA__.pacingCurve;
+    if (liveCurve && liveCurve[day] !== undefined) return liveCurve[day];
+    if (typeof OFFICIAL_PACING !== 'undefined' && OFFICIAL_PACING[day] !== undefined) return OFFICIAL_PACING[day];
+    return Math.round((day / getDaysInMonth()) * 1000) / 10;
+  }
   function getSuiteCurrentDay() {
     if (typeof window !== 'undefined' && window.__model && window.__model.summary && typeof window.__model.summary.daysPassed === 'number' && window.__model.summary.daysPassed > 0) {
       return window.__model.summary.daysPassed;
     }
-    if (typeof document !== 'undefined') {
-      const b = document.body ? document.body.innerText : '';
-      const m = b.match(/Day\s*(\d{1,2})/i);
-      if (m && parseInt(m[1], 10) > 0 && parseInt(m[1], 10) <= 31) {
-        return parseInt(m[1], 10);
-      }
+    if (typeof window !== 'undefined' && window.__LIVE_CRM_DATA__ && window.__LIVE_CRM_DATA__.kpis && window.__LIVE_CRM_DATA__.kpis.dayOfMonth) {
+      return window.__LIVE_CRM_DATA__.kpis.dayOfMonth;
     }
     const today = new Date().getDate();
-    return (today >= 1 && today <= 31) ? today : 22;
+    return (today >= 1 && today <= 31) ? today : 1;
   }
   let activeSimulationDay = getSuiteCurrentDay();
-  const LIVE_MTD_DAY = getSuiteCurrentDay();
+  let LIVE_MTD_DAY = getSuiteCurrentDay();
   let activeActionPill = 'all';
 
   const OFFICIAL_PACING = {
@@ -231,7 +252,8 @@
     const m = window.__model;
     if (!m) return;
     const s = m.summary;
-    const currBM = OFFICIAL_PACING[activeSimulationDay] || 41;
+    activeSimulationDay = getSuiteCurrentDay();
+    const currBM = getBenchmarkPct(activeSimulationDay);
     const aheadDelta = (s.achievement - currBM).toFixed(1);
     const isAhead = s.achievement >= currBM;
 
@@ -240,12 +262,13 @@
     const topRepName = topRep ? topRep.name.replace(/^(ME-|EGSS\d+-|EOSS\d+-|EGLP\d+-)/i, '') : '';
     const behindCount = m.individuals.filter(r => r.achievement < currBM).length;
 
-    const daysLeft = typeof s.daysLeft === 'number' ? s.daysLeft : Math.max(1, 30 - activeSimulationDay);
-    const target20 = Math.ceil((s.totalBase || 438) * 0.20);
-    const renewalsClosed = s.totalRenewals !== undefined ? s.totalRenewals : (s.m2Renewals || 0);
+    const totalMoDays = getDaysInMonth();
+    const daysLeft = typeof s.daysLeft === 'number' ? s.daysLeft : Math.max(0, totalMoDays - activeSimulationDay);
+    const target20 = s.totalUpgrade20Target || Math.ceil((s.totalUpgradeBase || 0) * 0.20);
+    const renewalsClosed = s.totalUpgradeM2 !== undefined ? s.totalUpgradeM2 : 0;
 
     const script = `Good day, Senior Management. Here is the operational command briefing for Big Team 01. ` +
-      `Today is MTD Day ${activeSimulationDay} of November. ` +
+      `Today is MTD Day ${activeSimulationDay} of ${getActiveMonthLabel()}. ` +
       `Total cash achieved stands at ${formatMoney(s.totalCash)}, representing ${s.achievement.toFixed(1)} percent of the monthly target ${formatMoney(s.totalTarget)}. ` +
       (isAhead ? `The sector is pacing +${aheadDelta} percentage points ahead of today's ${currBM} percent benchmark. ` : `The team is currently behind today's benchmark (${currBM} percent). `) +
       `The total revenue gap is ${formatMoney(s.totalGap)}, requiring an average closing run-rate of ${formatMoney(s.dailyNeeded)} per day across the remaining ${daysLeft} days. ` +
@@ -263,7 +286,7 @@
     const rep = m.individuals.find(r => r.name.toLowerCase() === repName.toLowerCase());
     if (!rep) return;
 
-    const currBM = OFFICIAL_PACING[activeSimulationDay] || 41;
+    const currBM = getBenchmarkPct(activeSimulationDay);
     const cleanName = rep.name.replace(/^(ME-|EGSS\d+-|EOSS\d+-|EGLP\d+-)/i, '');
     const isAhead = rep.achievement >= currBM;
     const delta = Math.abs(rep.achievement - currBM).toFixed(1);
@@ -311,7 +334,7 @@
       const m = window.__model;
       if (!m) return;
       const s = m.summary;
-      const currBM = OFFICIAL_PACING[activeSimulationDay] || 61;
+      const currBM = getBenchmarkPct(activeSimulationDay);
       const isAhead = s.achievement >= currBM;
       const delta = (s.achievement - currBM).toFixed(1);
       const paceTxt = isAhead ? `pacing +${delta}% ahead of Day ${activeSimulationDay} benchmark (${currBM}%)` : `pacing ${delta}% behind Day ${activeSimulationDay} benchmark (${currBM}%)`;
@@ -330,12 +353,13 @@
   window.toggleExecutiveVoiceSimulation = toggleExecutiveVoiceSimulation;
 
   // =========================================================================
-  // 5. DATE TIME-TRAVEL SIMULATOR (DAY 1 - 30)
+  // 5. DATE TIME-TRAVEL SIMULATOR (DAY 1 - END OF MONTH)
   // =========================================================================
   function onDateSliderChange(val) {
     const day = parseInt(val, 10);
     activeSimulationDay = day;
-    const bmPct = OFFICIAL_PACING[day] || Math.round((day / 30) * 100);
+    LIVE_MTD_DAY = getSuiteCurrentDay();
+    const bmPct = getBenchmarkPct(day);
 
     const label = document.getElementById('sliderDayLabel');
     if (label) {
@@ -352,6 +376,7 @@
   }
 
   function resetDateSlider() {
+    LIVE_MTD_DAY = getSuiteCurrentDay();
     const slider = document.getElementById('datePacingSlider');
     if (slider) slider.value = LIVE_MTD_DAY;
     onDateSliderChange(LIVE_MTD_DAY);
@@ -369,8 +394,9 @@
 
     const achDays = document.getElementById('achDays');
     if (achDays) {
-      const daysLeft = Math.max(0, 30 - day);
-      achDays.textContent = `Simulated Day ${day} of 30 | Expected Target Pace: ${bmPct}% (${daysLeft} Days Left)`;
+      const totalMoDays = getDaysInMonth();
+      const daysLeft = Math.max(0, totalMoDays - day);
+      achDays.textContent = `Simulated Day ${day} of ${totalMoDays} | Expected Target Pace: ${bmPct}% (${daysLeft} Days Left)`;
     }
 
     if (typeof window.renderIndividualsTab === 'function') {
@@ -398,7 +424,7 @@
     const m = window.__model;
     if (!m) return;
 
-    const currBM = OFFICIAL_PACING[activeSimulationDay] || 41;
+    const currBM = getBenchmarkPct(activeSimulationDay);
     const tableBody = document.getElementById('individualFullTableBody');
     const cardsContainer = document.getElementById('individualCards');
     if (!tableBody && !cardsContainer) return;
@@ -704,7 +730,9 @@
     if (!m) return;
 
     const s = m.summary;
-    const currBM = OFFICIAL_PACING[activeSimulationDay] || 41;
+    activeSimulationDay = getSuiteCurrentDay();
+    const currBM = getBenchmarkPct(activeSimulationDay);
+    const curMonthLabel = getActiveMonthLabel();
     const behindReps = m.individuals.filter(r => r.achievement < currBM);
     const topReps = [...m.individuals].sort((a, b) => b.achievement - a.achievement).slice(0, 3);
     const zeroReps = m.individuals.filter(r => r.cash === 0);
@@ -716,7 +744,7 @@
           <div class="daily-plan-title-box">
             <div class="plan-badge">⚡ AI OPERATIONAL INTELLIGENCE</div>
             <h2>Daily Operational Action Plan — Big Team 01</h2>
-            <p>Tactical Field Directives for November 16, 2026 | Required Daily Pace: <strong>${formatMoney(s.dailyNeeded)}/day</strong></p>
+            <p>Tactical Field Directives for ${curMonthLabel} Day ${activeSimulationDay} | Required Daily Pace: <strong>${formatMoney(s.dailyNeeded)}/day</strong></p>
           </div>
           <div class="daily-plan-controls">
             <button type="button" class="btn-copy-plan" onclick="window.copyDailyPlanDingTalk()">
@@ -791,7 +819,7 @@
                   Identified ${zeroReps.length} specialists with zero cash. Immediate pipeline review and lead redistribution.
                 </li>
                 <li>
-                  <strong>English Club Attendance (45% Milestone):</strong>
+                  <strong>English Club Attendance (40% Target):</strong>
                   Remind parents of upcoming weekend group speaking sessions to maintain target attendance rate.
                 </li>
               </ul>
@@ -827,19 +855,17 @@
     const m = window.__model;
     if (!m) return;
     const s = m.summary;
-    const currBM = OFFICIAL_PACING[activeSimulationDay] || 41;
+    const curDay = getSuiteCurrentDay();
+    const totalMoDays = getDaysInMonth();
+    const currBM = getBenchmarkPct(curDay);
     const topReps = [...m.individuals].sort((a, b) => b.achievement - a.achievement).slice(0, 3);
     const behindCount = m.individuals.filter(r => r.achievement < currBM).length;
 
-    const curDay = activeSimulationDay || getSuiteCurrentDay();
     const isAhead = s.achievement >= currBM;
     const paceStr = isAhead ? `+${(s.achievement - currBM).toFixed(1)}% ahead` : `${(s.achievement - currBM).toFixed(1)}% behind`;
-    const target20 = Math.ceil((s.totalBase || 438) * 0.20);
-    const renewalsClosed = s.totalRenewals !== undefined ? s.totalRenewals : (s.m2Renewals || 0);
-    const m2Needed = Math.max(0, target20 - renewalsClosed);
 
     const text = `⚡ [51Talk] Daily Operational Action Plan — Big Team 01
-📅 Date: November ${curDay}, 2026 (MTD Day ${curDay} of 30)
+📅 Date: ${getActiveMonthLabel()} Day ${curDay} (MTD Day ${curDay} of ${totalMoDays})
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 💰 Financial Velocity & Pacing:
 • Cash Achieved: ${formatMoney(s.totalCash)} (${s.achievement.toFixed(1)}%)
@@ -911,6 +937,13 @@ Let's maintain focus, accelerate momentum, and smash our targets!`;
       });
     }
   }
+
+  window.refreshAiCommandSuite = function() {
+    LIVE_MTD_DAY = getSuiteCurrentDay();
+    activeSimulationDay = LIVE_MTD_DAY;
+    renderAiVoiceSimulatorCard();
+    renderDailyActionPlan();
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initSuite);

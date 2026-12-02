@@ -34,11 +34,12 @@ ACTIVE_NODE_JSON = Path(r"D:\Lens\Dashboard\active_daily_task_node.json")
 
 # 21 Representatives Roster across 5 Teams
 REP_ROSTER = {
-    'ashraqatal': 'Team 01', 'juliamonir01': 'Team 01', 'mahmoud04': 'Team 01', 'negma': 'Team 01', 'nohayoussry': 'Team 01',
-    'abdelrahmannasef': 'Team 05', 'ehabzaky01': 'Team 05', 'ibrahimismaiel': 'Team 05', 'khaledgonam': 'Team 05', 'omarmoneb': 'Team 05', 'samira01': 'Team 05',
-    'abdelrhmanshehata': 'Team 10', 'ahmedshoukry': 'Team 10', 'mahmoudkhamis': 'Team 10',
-    'amrsafwat': 'Team 13', 'hayamhassan': 'Team 13', 'marwaahmed': 'Team 13', 'mohamedha': 'Team 13',
-    'adhmgadallah': 'Team 30', 'alihesham01': 'Team 30', 'titooooo': 'Team 30'
+    # December 2026 roster (18 reps)
+    'ashraqatal': 'Team 01', 'abdelrahmannasef': 'Team 01', 'titooooo': 'Team 01', 'juliamonir01': 'Team 05',
+    'samira01': 'Team 05', 'ibrahimismaiel': 'Team 05', 'omarmoneb': 'Team 05', 'mahmoudkhamis': 'Team 05',
+    'ehabzaky01': 'Team 10', 'abdelrhmanshehata': 'Team 10', 'amrsafwat': 'Team 10', 'nohayoussry': 'Team 13',
+    'alihesham01': 'Team 13', 'hayamhassan': 'Team 13', 'marwaahmed': 'Team 13', 'mohamedha': 'Team 13',
+    'mahmoud04': 'Team 30', 'ahmedshoukry': 'Team 30'
 }
 
 

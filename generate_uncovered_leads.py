@@ -18,34 +18,25 @@ os.makedirs(uncovered_sub_dir, exist_ok=True)
 
 # 19 Active Reps Mapping
 active_reps_map = {
-    # ME-EGSS01 (4 Reps) - Leader: Ashraqatal
+    # December 2026 roster (18 reps)
     "egss-ashraqatal": "ME-EGSS01",
-    "egss-juliamonir01": "ME-EGSS01",
-    "egss-nohayoussry": "ME-EGSS01",
-    "egss-mahmoud04": "ME-EGSS01",
-    
-    # ME-EGSS05 (7 Reps) - Leader: Ibrahim Abd El Shakour
+    "egss-abdelrahmannasef": "ME-EGSS01",
+    "egss-titooooo": "ME-EGSS01",
+    "egss-juliamonir01": "ME-EGSS05",
     "egss-samira01": "ME-EGSS05",
-    "egss-abdelrahmannasef": "ME-EGSS05",
-    "egss-ehabzaky01": "ME-EGSS05",
     "egss-ibrahimismaiel": "ME-EGSS05",
-    "egss-khaledgonam": "ME-EGSS05",
     "egss-omarmoneb": "ME-EGSS05",
-    "egss-alihesham01": "ME-EGSS05",
-    
-    # ME-EGSS10 (3 Reps) - Leader: Abdelrhman Shehata
+    "egss-mahmoudkhamis": "ME-EGSS05",
+    "egss-ehabzaky01": "ME-EGSS10",
     "egss-abdelrhmanshehata": "ME-EGSS10",
-    "egss-hayamhassan": "ME-EGSS10",
-    "egss-titooooo": "ME-EGSS10",
-    
-    # ME-EGSS13 (3 Reps) - Leader: Mohamedha
+    "egss-amrsafwat": "ME-EGSS10",
+    "egss-nohayoussry": "ME-EGSS13",
+    "egss-alihesham01": "ME-EGSS13",
+    "egss-hayamhassan": "ME-EGSS13",
     "egss-marwaahmed": "ME-EGSS13",
-    "egss-amrsafwat": "ME-EGSS13",
     "egss-mohamedha": "ME-EGSS13",
-    
-    # ME-EGSS30 (2 Reps) - Leader: Hussein El A'sar
-    "egss-ahmedshoukry": "ME-EGSS30",
-    "egss-mahmoudkhamis": "ME-EGSS30"
+    "egss-mahmoud04": "ME-EGSS30",
+    "egss-ahmedshoukry": "ME-EGSS30"
 }
 
 # -------------------------------------------------------------------------
@@ -391,11 +382,11 @@ dormant = len([l for l in uncovered_leads if l['AttendedClasses'] == 0])
 
 # Team Leaders Configuration
 team_leaders = {
-    "ME-EGSS01": {"leader": "Ashraqatal", "color": "#6366f1", "reps": ["egss-ashraqatal", "egss-juliamonir01", "egss-nohayoussry", "egss-mahmoud04"]},
-    "ME-EGSS05": {"leader": "Ibrahim Abd El Shakour", "color": "#06b6d4", "reps": ["egss-samira01", "egss-abdelrahmannasef", "egss-ehabzaky01", "egss-ibrahimismaiel", "egss-khaledgonam", "egss-omarmoneb", "egss-alihesham01"]},
-    "ME-EGSS10": {"leader": "Abdelrhman Shehata", "color": "#10b981", "reps": ["egss-abdelrhmanshehata", "egss-hayamhassan", "egss-titooooo"]},
-    "ME-EGSS13": {"leader": "Mohamedha", "color": "#f59e0b", "reps": ["egss-marwaahmed", "egss-amrsafwat", "egss-mohamedha"]},
-    "ME-EGSS30": {"leader": "Hussein El A'sar", "color": "#ff3b57", "reps": ["egss-ahmedshoukry", "egss-mahmoudkhamis"]}
+    "ME-EGSS01": {"leader": "Ashraqatal", "color": "#6366f1", "reps": ["egss-ashraqatal", "egss-abdelrahmannasef", "egss-titooooo"]},
+    "ME-EGSS05": {"leader": "Ibrahim Abd El Shakour", "color": "#06b6d4", "reps": ["egss-juliamonir01", "egss-samira01", "egss-ibrahimismaiel", "egss-omarmoneb", "egss-mahmoudkhamis"]},
+    "ME-EGSS10": {"leader": "Abdelrhman Shehata", "color": "#10b981", "reps": ["egss-ehabzaky01", "egss-abdelrhmanshehata", "egss-amrsafwat"]},
+    "ME-EGSS13": {"leader": "Mohamedha", "color": "#f59e0b", "reps": ["egss-nohayoussry", "egss-alihesham01", "egss-hayamhassan", "egss-marwaahmed", "egss-mohamedha"]},
+    "ME-EGSS30": {"leader": "Hussein El A'sar", "color": "#ff3b57", "reps": ["egss-mahmoud04", "egss-ahmedshoukry"]}
 }
 
 team_breakdown = {}
