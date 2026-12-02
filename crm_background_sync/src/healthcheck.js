@@ -122,25 +122,46 @@ async function main() {
       console.log('[crm-bg] Skipping order probe (CRM_HEALTHCHECK_STUDENT_ID unset)');
     }
 
-    const ticket = await getQuickBiTicket(cfgAuthed, auth.token, cfg.quickbiWorksId || undefined);
-    const ticketCode = ticket.data && ticket.data.code;
-    const ticketOk =
-      !isAuthFailure(ticket) &&
-      ticket.status === 200 &&
-      (ticketCode === undefined || Number(ticketCode) === 10000);
-    heartbeat.steps.push({
-      name: 'getQuickBiTicket',
-      ok: ticketOk,
-      status: ticket.status,
-      code: ticketCode,
-      message: ticket.data && (ticket.data.message_en || ticket.data.message),
-      worksIdSet: Boolean(cfg.quickbiWorksId),
-      note:
-        'Requires CRM_QUICKBI_WORKS_ID for success. Auth alone returns 10013 if works_id missing. Page id substrings are not works_id.',
-    });
-    console.log(
-      `[crm-bg] quickbi/ticket => status=${ticket.status} code=${ticketCode} worksIdSet=${Boolean(cfg.quickbiWorksId)}`
-    );
+    const worksIds = [
+      ['primary', cfg.quickbiWorksId || cfg.quickbiWorksIdLens],
+      ['secondary', cfg.quickbiWorksIdSecondary],
+    ].filter(([, id]) => Boolean(id));
+
+    if (!worksIds.length) {
+      const ticket = await getQuickBiTicket(cfgAuthed, auth.token, undefined);
+      heartbeat.steps.push({
+        name: 'getQuickBiTicket',
+        ok: false,
+        status: ticket.status,
+        code: ticket.data && ticket.data.code,
+        message: ticket.data && (ticket.data.message_en || ticket.data.message),
+        worksIdSet: false,
+        note: 'Set CRM_QUICKBI_WORKS_ID_LENS / CRM_QUICKBI_WORKS_ID_SECONDARY',
+      });
+    } else {
+      for (const [label, worksId] of worksIds) {
+        const ticket = await getQuickBiTicket(cfgAuthed, auth.token, worksId);
+        const ticketCode = ticket.data && ticket.data.code;
+        const ticketOk =
+          !isAuthFailure(ticket) &&
+          ticket.status === 200 &&
+          Number(ticketCode) === 10000;
+        const res = ticket.data && ticket.data.res;
+        heartbeat.steps.push({
+          name: `getQuickBiTicket:${label}`,
+          ok: ticketOk,
+          status: ticket.status,
+          code: ticketCode,
+          message: ticket.data && (ticket.data.message_en || ticket.data.message),
+          worksId,
+          resKeys: res && typeof res === 'object' ? Object.keys(res) : null,
+          hasTicket: !!(res && res.ticket),
+        });
+        console.log(
+          `[crm-bg] quickbi/ticket:${label} => status=${ticket.status} code=${ticketCode} hasTicket=${!!(res && res.ticket)}`
+        );
+      }
+    }
 
     // Read-only CRM probes for future per-student website enrichment (not full BI workbook).
     if (cfg.healthcheckStudentId) {

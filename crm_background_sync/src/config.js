@@ -43,7 +43,13 @@ function getConfig() {
     bearerToken: process.env.CRM_BEARER_TOKEN || '',
     crmUserId: process.env.CRM_USER_ID || '',
     healthcheckStudentId: process.env.CRM_HEALTHCHECK_STUDENT_ID || '',
-    quickbiWorksId: process.env.CRM_QUICKBI_WORKS_ID || '',
+    quickbiWorksId:
+      process.env.CRM_QUICKBI_WORKS_ID ||
+      process.env.CRM_QUICKBI_WORKS_ID_LENS ||
+      '',
+    quickbiWorksIdLens: process.env.CRM_QUICKBI_WORKS_ID_LENS || '9255940d-7194-4643-9bd1-f74672d48b84',
+    quickbiWorksIdSecondary:
+      process.env.CRM_QUICKBI_WORKS_ID_SECONDARY || 'a7e8bc05-cd34-47cf-92ba-cb2278eb8572',
     stateDir,
     heartbeatFile: process.env.CRM_HEARTBEAT_FILE || path.join(stateDir, 'heartbeat.json'),
     tokenCacheFile: path.join(stateDir, 'token_cache.json'),
