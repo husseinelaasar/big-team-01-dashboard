@@ -116,84 +116,6 @@
     return el;
   }
 
-  function money(n) {
-    return '$' + Number(n || 0).toLocaleString();
-  }
-
-  function setText(id, next) {
-    const el = document.getElementById(id);
-    if (!el || next == null) return;
-    if (el.textContent !== next) el.textContent = next;
-  }
-
-  function sumRepsCash(d) {
-    return (d.reps || []).reduce(function (a, r) {
-      return a + Number(r.cash || r.mtdCash || 0);
-    }, 0);
-  }
-
-  /**
-   * Prefer Lens header / kpis.totalCash for the hero cash tile.
-   * dashboard.js often paints #totalCash from the Expand-all SS/reps sum
-   * (e.g. $18,240) even after live_crm_data.js was patched to Lens header
-   * REVENUE CASH (e.g. $21,940). Re-assert the KPI so site matches CRM.
-   */
-  function paintLensHeadlineKpis() {
-    const d = live();
-    if (!d || !d.kpis) return;
-    const k = d.kpis;
-    const meta = d.meta || {};
-    const headline =
-      meta.cashHeadlineSource === 'lens_header_dom' ||
-      (k.totalCash != null && Number(k.totalCash) !== sumRepsCash(d));
-
-    if (k.totalCash == null) return;
-
-    // Always keep hero cash aligned to authoritative KPI cash.
-    setText('totalCash', money(k.totalCash));
-
-    if (k.totalContracts != null) {
-      setText('totalContracts', String(Number(k.totalContracts)));
-    }
-
-    if (headline || targetsPending()) {
-      const upgrades = Number(k.mtdUpgradeOrders || 0);
-      const normals =
-        k.mtdNormalOrders != null && Number(k.mtdNormalOrders) > 0
-          ? Number(k.mtdNormalOrders)
-          : Math.max(0, Number(k.totalContracts || 0) - upgrades);
-      const avg = Number(k.avgTicket || 0);
-      if (targetsPending()) {
-        setText(
-          'contractsSub',
-          'Target: pending | Normal: ' + normals + ' | Upgrade: ' + upgrades
-        );
-        setText(
-          'contractsPct',
-          'Targets pending | Avg: ' + money(avg) + ' / contract'
-        );
-        setText(
-          'cashPct',
-          'Lens header cash · targets pending (not % of Dec quota)'
-        );
-        const cashBar = document.getElementById('cashBar');
-        if (cashBar && cashBar.style.width !== '0%') cashBar.style.width = '0%';
-        const contractsBar = document.getElementById('contractsBar');
-        if (contractsBar && contractsBar.style.width !== '0%') {
-          contractsBar.style.width = '0%';
-        }
-      } else if (k.totalTarget) {
-        const ach = (Number(k.totalCash) / Number(k.totalTarget)) * 100;
-        setText('cashPct', ach.toFixed(1) + '% Achieved');
-        const cashBar = document.getElementById('cashBar');
-        if (cashBar) {
-          const w = Math.max(0, Math.min(100, ach)).toFixed(1) + '%';
-          if (cashBar.style.width !== w) cashBar.style.width = w;
-        }
-      }
-    }
-  }
-
   function paintKpiPlaceholders() {
     const d = live();
     if (!d || !d.kpis) return;
@@ -202,7 +124,6 @@
     const bm = Number(k.expectedPctByToday);
     const cashTarget = document.getElementById('cashTarget');
     const achSub = document.getElementById('achSub');
-    paintLensHeadlineKpis();
     if (targetsPending()) {
       if (cashTarget) {
         cashTarget.textContent =
@@ -288,19 +209,22 @@
       );
     }
 
-    if (meta.cashHeadlineSource === 'lens_header_dom') {
-      const expand = meta.lensExpandAllCash != null ? Number(meta.lensExpandAllCash) : sumRepsCash(d);
-      if (expand != null && Number(k.totalCash) !== expand) {
-        notes.push(
-          'Hero cash uses Lens REVENUE CASH $' +
-            Number(k.totalCash || 0).toLocaleString() +
-            ' (CRM header). Expand-all / SS rows still sum to $' +
-            Number(expand).toLocaleString() +
-            ' until Master Expand-all republish.'
-        );
-      } else if (meta.cashHeadlineNote) {
-        notes.push(String(meta.cashHeadlineNote));
-      }
+    if (meta.cashHeadlineSource === 'lens_header_dom' && meta.cashHeadlineNote) {
+      notes.push(String(meta.cashHeadlineNote));
+    }
+
+    // Factual split only — do not invent or force a display number.
+    const repsSum = (d.reps || []).reduce(function (a, r) {
+      return a + Number(r.cash || r.mtdCash || 0);
+    }, 0);
+    if (k.totalCash != null && Number(repsSum) !== Number(k.totalCash)) {
+      notes.push(
+        'DATA NOT MATCHED: sum(Individuals cash) $' +
+          Number(repsSum).toLocaleString() +
+          ' ≠ kpis.totalCash $' +
+          Number(k.totalCash).toLocaleString() +
+          '. Run Master Expand-all cash sync before trusting either figure.'
+      );
     }
 
     const el = ensureBanner();
@@ -328,7 +252,7 @@
 
   function start() {
     run();
-    // dashboard.js paints async from reps sum — keep re-asserting Lens headline cash
+    // dashboard.js paints async — re-apply
     let tries = 0;
     const iv = setInterval(function () {
       tries += 1;
@@ -336,13 +260,8 @@
       paintKpiPlaceholders();
       neutralizeFalseMet(document);
       paintBanner();
-      if (tries >= 40) clearInterval(iv);
+      if (tries >= 20) clearInterval(iv);
     }, 500);
-
-    // Slow keep-alive: dashboard animations can overwrite #totalCash after the burst above
-    setInterval(function () {
-      paintLensHeadlineKpis();
-    }, 2000);
 
     let applying = false;
     const mo = new MutationObserver(function (muts) {
@@ -354,43 +273,17 @@
           relevant = true;
           break;
         }
-        const t = m.target;
-        if (
-          t &&
-          t.id &&
-          (t.id === 'totalCash' ||
-            t.id === 'totalContracts' ||
-            t.id === 'cashTarget' ||
-            t.id === 'cashPct' ||
-            t.id === 'contractsSub' ||
-            t.id === 'contractsPct')
-        ) {
-          relevant = true;
-          break;
-        }
-        if (t && t.parentElement) {
-          const pid = t.parentElement.id;
-          if (pid === 'totalCash' || pid === 'totalContracts') {
-            relevant = true;
-            break;
-          }
-        }
       }
       if (!relevant) return;
       applying = true;
       try {
         neutralizeFalseMet(document.getElementById('individualFullTable') || document);
         fixBmHeader();
-        paintLensHeadlineKpis();
       } finally {
         applying = false;
       }
     });
-    mo.observe(document.body, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-    });
+    mo.observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
@@ -399,9 +292,5 @@
     start();
   }
 
-  window.DASHBOARD_INTEGRITY_GUARD = {
-    run: run,
-    fixBmHeader: fixBmHeader,
-    paintLensHeadlineKpis: paintLensHeadlineKpis,
-  };
+  window.DASHBOARD_INTEGRITY_GUARD = { run: run, fixBmHeader: fixBmHeader };
 })();

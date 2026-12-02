@@ -1,6 +1,6 @@
-# Near-realtime Lens REVENUE CASH header sync (no Excel download).
-# Reads on-screen cash from ME Lens, patches live_crm_data.js, publishes site.
-# Keep 51Talk_Dashboard_Hourly_Update DISABLED. Full Expand-all remains hourly for SS detail.
+# Near-realtime Lens cash MATCH sync (no Excel download).
+# Expand-all → scrape SS rows → apply so sum(reps)=Lens REVENUE CASH → gate → publish.
+# Refuses headline-only split publishes. Keep 51Talk_Dashboard_Hourly_Update DISABLED.
 param(
   [string]$NodeExe = "C:\Program Files\nodejs\node.exe",
   [string]$WorkDir = "",

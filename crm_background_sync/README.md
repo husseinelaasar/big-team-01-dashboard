@@ -12,7 +12,7 @@ Unattended (no interactive Chrome) client for **proven** 51Talk mid-platform gat
 | Per-student orders / lifecycle / asset counts (sanitized, no mobile/name) | **CRM API** (watchlist) |
 | QuickBI embed ticket **readiness** for known `works_id`s | **API** (`hasTicket` only — raw ticket never written) |
 | Team KPIs, `REPS_DATA`, MTD, SOP matrix, Lens/EC Excel sheets, leads CSVs | **Still Excel / Master pipeline** (`51Talk_2Hourly_Master_Pipeline`) |
-| **Near-realtime headline cash** (`kpis.totalCash`) | **Lens header DOM sync** (no Excel) via `npm run cash-header:live` every ~5 min — publishes with `Publish-LiveCrmHeadline.ps1` (does **not** run full Excel `update_dashboard.ps1` unless `--full-dashboard`) |
+| **Near-realtime cash match** (`kpis.totalCash` **and** per-SS `reps`) | **Lens Expand-all DOM sync** (no Excel) via `npm run cash-header:live` every ~5 min — Expand-all → scrape SS → apply → `cash-consistency` gate → `Publish-LiveCrmHeadline.ps1`. Headline-only split publishes are **rejected**. |
 | Full QuickBI workbook row export | **Still Puppeteer exporter or IT AccessKey** |
 
 **API truth check (2026-12-02):** proven igateway student endpoints do **not** return ME Lens `REVENUE CASH`. Near-realtime path reads the Lens header in Chrome (no download). `--probe-only` captures candidate API URLs under `state/lens_cash_api_probe.json` for a future pure-API upgrade.
@@ -34,10 +34,11 @@ npm run expand-sim       # simulate Expand-all catalog + Lens cash fixture vs li
 npm run expand-sim:strict
 npm run expand-plan      # DL-2 plan: all hierarchical tabs needing Expand-all
 npm run expand-master:gate
-npm run cash-headline:patch -- --cash=20280 --dry-run
+npm run cash-consistency       # hard gate: sum(reps) must equal kpis.totalCash / Lens
+npm run cash-headline:patch -- --cash=20280 --dry-run   # blocked unless --allow-split (diag only)
 # On Master Windows only (logged-in automation profile):
 # npm run expand-master:live
-# npm run cash-header:live      # read Lens REVENUE CASH header + publish (no Excel)
+# npm run cash-header:live      # Expand-all + SS scrape + match gate + publish (no Excel)
 # npm run cash-header:probe     # capture candidate API URLs only
 ```
 

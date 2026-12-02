@@ -1,0 +1,135 @@
+'use strict';
+
+/**
+ * Hard gate: website cash must be internally consistent and match Lens.
+ * No headline-only / display overrides. Refuse publish when:
+ *   sum(reps.cash) !== kpis.totalCash
+ *   or header/Expand-all meta disagree with those totals
+ *
+ *   node src/assert_live_cash_consistency.js [--live=../live_crm_data.js]
+ *   Exit 0 = consistent, 2 = mismatch
+ */
+
+const fs = require('fs');
+const path = require('path');
+const { rootDir } = require('./config');
+
+const repoRoot = path.join(rootDir, '..');
+
+function parseArgs(argv) {
+  const get = (k, d) => {
+    const hit = argv.find((a) => a.startsWith(`${k}=`));
+    return hit ? hit.slice(k.length + 1) : d;
+  };
+  return {
+    livePath: get('--live', path.join(repoRoot, 'live_crm_data.js')),
+  };
+}
+
+function loadLive(filePath) {
+  const text = fs.readFileSync(filePath, 'utf8');
+  const m = text.match(/window\.__LIVE_CRM_DATA__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+  if (!m) throw new Error('Could not parse __LIVE_CRM_DATA__ from ' + filePath);
+  return JSON.parse(m[1]);
+}
+
+function assertLiveCashConsistency(live) {
+  const issues = [];
+  const k = live.kpis || {};
+  const meta = live.meta || {};
+  const reps = live.reps || [];
+  const sumCash = reps.reduce((a, r) => a + Number(r.cash || r.mtdCash || 0), 0);
+  const sumContracts = reps.reduce((a, r) => a + Number(r.contracts || r.orders || 0), 0);
+  const totalCash = Number(k.totalCash);
+  const totalContracts = Number(k.totalContracts);
+
+  if (!Number.isFinite(totalCash)) {
+    issues.push({ field: 'kpis.totalCash', detail: 'missing/NaN' });
+  } else if (sumCash !== totalCash) {
+    issues.push({
+      field: 'sum(reps.cash) vs kpis.totalCash',
+      repsSum: sumCash,
+      totalCash,
+      delta: sumCash - totalCash,
+    });
+  }
+
+  if (Number.isFinite(totalContracts) && sumContracts !== totalContracts) {
+    issues.push({
+      field: 'sum(reps.contracts) vs kpis.totalContracts',
+      repsSum: sumContracts,
+      totalContracts,
+      delta: sumContracts - totalContracts,
+    });
+  }
+
+  if (meta.lensHeaderCash != null && Number(meta.lensHeaderCash) !== totalCash) {
+    issues.push({
+      field: 'meta.lensHeaderCash vs kpis.totalCash',
+      lensHeaderCash: Number(meta.lensHeaderCash),
+      totalCash,
+    });
+  }
+
+  if (meta.lensExpandAllCash != null && Number(meta.lensExpandAllCash) !== totalCash) {
+    issues.push({
+      field: 'meta.lensExpandAllCash vs kpis.totalCash',
+      lensExpandAllCash: Number(meta.lensExpandAllCash),
+      totalCash,
+    });
+  }
+
+  if (
+    meta.lensHeaderCash != null &&
+    meta.lensExpandAllCash != null &&
+    Number(meta.lensHeaderCash) !== Number(meta.lensExpandAllCash)
+  ) {
+    issues.push({
+      field: 'meta.lensHeaderCash vs meta.lensExpandAllCash',
+      lensHeaderCash: Number(meta.lensHeaderCash),
+      lensExpandAllCash: Number(meta.lensExpandAllCash),
+    });
+  }
+
+  // Split headline patch is explicitly not allowed for a consistent site.
+  if (meta.cashHeadlineSource === 'lens_header_dom' && sumCash !== totalCash) {
+    issues.push({
+      field: 'cashHeadlineSource=lens_header_dom with split totals',
+      detail: 'Headline-only patch without Expand-all SS match is rejected',
+    });
+  }
+
+  return {
+    ok: issues.length === 0,
+    issues,
+    sumCash,
+    sumContracts,
+    totalCash,
+    totalContracts,
+    lensHeaderCash: meta.lensHeaderCash != null ? Number(meta.lensHeaderCash) : null,
+    lensExpandAllCash: meta.lensExpandAllCash != null ? Number(meta.lensExpandAllCash) : null,
+  };
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const live = loadLive(args.livePath);
+  const result = assertLiveCashConsistency(live);
+  console.log('[cash-consistency]', JSON.stringify(result, null, 2));
+  if (!result.ok) {
+    console.error('[cash-consistency] FAIL — refuse publish until Expand-all SS cash matches Lens header');
+    process.exit(2);
+  }
+  console.log('[cash-consistency] OK');
+}
+
+module.exports = { assertLiveCashConsistency, loadLive, parseArgs };
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (e) {
+    console.error('[cash-consistency] ERROR: ' + e.message);
+    process.exit(1);
+  }
+}

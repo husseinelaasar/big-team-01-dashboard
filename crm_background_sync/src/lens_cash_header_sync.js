@@ -1,18 +1,15 @@
 'use strict';
 
 /**
- * Near-realtime Lens cash headline sync (no Excel download).
+ * Near-realtime Lens cash sync with real Expand-all matching (no Excel).
  *
- * Opens ME Lens CASH & ACHIEVEMENT via automation Chrome profile, reads the
- * on-screen REVENUE CASH (and CONTRACTS when visible), patches live_crm_data.js,
- * optionally publishes via update_dashboard.ps1, and writes a network probe log
- * of candidate API URLs for a future pure-API path.
+ * Opens ME Lens CASH & ACHIEVEMENT, Expand-alls the hierarchy, scrapes SS rows,
+ * applies them so sum(reps.cash) === header REVENUE CASH === CRM, gates, publishes.
  *
- * Proven igateway student APIs do NOT currently expose Lens team REVENUE CASH —
- * this DOM header path is the fast bridge until that API is identified.
+ * Headline-only patch (kpis without SS rows) is NOT used for publish — that created
+ * the $21,940 vs $18,240 split. Pass --headline-only-unsafe only for diagnostics.
  *
  * Windows Master only:
- *   node src/lens_cash_header_sync.js --live
  *   node src/lens_cash_header_sync.js --live --publish
  *   node src/lens_cash_header_sync.js --probe-only
  */
@@ -21,7 +18,9 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { rootDir } = require('./config');
-const { patchLive, loadLive } = require('./patch_live_cash_headline');
+const { loadLive } = require('./patch_live_cash_headline');
+const { applyFixtureToLive, writeLive } = require('./apply_lens_cash_fixture');
+const { assertLiveCashConsistency } = require('./assert_live_cash_consistency');
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const DEFAULT_PROFILE = 'D:\\Lens\\automation_chrome_profile';
@@ -41,9 +40,11 @@ function parseArgs(argv) {
     profileDir: process.env.LENS_AUTOMATION_PROFILE || get('--profile', DEFAULT_PROFILE),
     puppeteerPath: process.env.LENS_PUPPETEER_PATH || get('--puppeteer', DEFAULT_PUPPETEER),
     dashboardPs1: get('--dashboard', 'D:\\Lens\\Dashboard\\update_dashboard.ps1'),
-    // Default: lightweight headline git publish (no Excel rebuild).
+    // Default: lightweight git publish after Expand-all apply (no Excel rebuild).
     // Pass --full-dashboard to run update_dashboard.ps1 instead.
     fullDashboard: argv.includes('--full-dashboard'),
+    // Unsafe: patch kpis only without SS rows (creates split — blocked from publish).
+    headlineOnlyUnsafe: argv.includes('--headline-only-unsafe'),
     outDir: get('--out', path.join(rootDir, 'state')),
     waitSec: Number(get('--wait-sec', '90')) || 90,
   };
@@ -294,6 +295,199 @@ async function prepareLensView(page) {
   await sleep(5000);
 }
 
+async function clickExpandAllInFrame(frame) {
+  return frame.evaluate(async () => {
+    const op = document.querySelector(
+      '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"]'
+    );
+    if (!op) return { ok: false, reason: 'no-expand-op' };
+    op.scrollIntoView({ behavior: 'instant', block: 'center' });
+    op.click();
+    await new Promise((r) => setTimeout(r, 800));
+    const items = Array.from(
+      document.querySelectorAll(
+        '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, li, [role="menuitem"]'
+      )
+    );
+    const exp = items.find(
+      (i) =>
+        (i.innerText || '').trim().toLowerCase().includes('expand all') ||
+        (i.innerText || '').includes('全部展开')
+    );
+    if (exp) {
+      exp.click();
+      return { ok: true, reason: 'clicked-expand-all' };
+    }
+    if (items.length) {
+      items[items.length - 1].click();
+      return { ok: true, reason: 'clicked-last-menu-item' };
+    }
+    return { ok: false, reason: 'no-menu-items' };
+  });
+}
+
+async function expandAllAcrossFrames(page) {
+  const frames = [{ frame: page.mainFrame(), url: page.url() }].concat(
+    (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }))
+  );
+  let last = { ok: false, reason: 'no-frames' };
+  for (const t of frames) {
+    try {
+      await t.frame.evaluate(() => {
+        window.scrollTo(0, 1200);
+        for (const el of Array.from(document.querySelectorAll('*'))) {
+          if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 1200;
+        }
+      });
+      last = await clickExpandAllInFrame(t.frame);
+      console.log(
+        '[lens-header] expand-all',
+        JSON.stringify({ ...last, frame: (t.url || '').slice(0, 100) })
+      );
+      if (last.ok) {
+        await sleep(5000);
+        return last;
+      }
+    } catch (e) {
+      last = { ok: false, reason: e.message || String(e) };
+    }
+  }
+  return last;
+}
+
+/**
+ * Scrape EGSS-* rows after Expand-all. Cash = first large-ish number on the row;
+ * contracts = following small integer when present.
+ */
+async function scrapeExpandedSs(frame) {
+  return frame.evaluate(() => {
+    const normalize = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const rows = [];
+    const seen = new Set();
+    const trs = Array.from(document.querySelectorAll('tr, [role="row"], .bi-table-row, div'));
+    for (const el of trs) {
+      const t = normalize(el.innerText);
+      if (!t || t.length > 240) continue;
+      const m = t.match(/\bEGSS-([A-Za-z0-9_]+)\b/i);
+      if (!m) continue;
+      const name = 'EGSS-' + m[1];
+      const key = name.toLowerCase();
+      if (seen.has(key)) continue;
+      const after = t.slice(t.toLowerCase().indexOf(key) + key.length);
+      const nums = [...after.matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g)].map((x) =>
+        Number(String(x[1]).replace(/,/g, ''))
+      );
+      if (!nums.length) continue;
+      // Prefer a cash-like number (>= 100) when present; else first number.
+      let cashIdx = nums.findIndex((n) => n >= 100);
+      if (cashIdx < 0) cashIdx = 0;
+      const revenueCash = nums[cashIdx];
+      let contracts = 0;
+      for (let i = cashIdx + 1; i < nums.length; i++) {
+        if (nums[i] >= 0 && nums[i] <= 50) {
+          contracts = nums[i];
+          break;
+        }
+      }
+      seen.add(key);
+      rows.push({ name, revenueCash, contracts });
+    }
+    return rows;
+  });
+}
+
+async function scrapeSsAcrossFrames(page) {
+  const frames = [{ frame: page.mainFrame(), url: page.url() }].concat(
+    (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }))
+  );
+  let best = { rows: [], frameUrl: '' };
+  for (const t of frames) {
+    try {
+      const rows = await scrapeExpandedSs(t.frame);
+      if (rows.length > best.rows.length) {
+        best = { rows, frameUrl: t.url || '' };
+      }
+    } catch (_) {}
+  }
+  return best;
+}
+
+function teamCodeFromRep(live, ssName) {
+  const norm = (n) =>
+    String(n || '')
+      .toLowerCase()
+      .replace(/^egss-/, '')
+      .replace(/[^a-z0-9]/g, '');
+  const hit = (live.reps || []).find((r) => norm(r.name) === norm(ssName));
+  if (hit && hit.team) {
+    const m = String(hit.team).match(/EGSS\d+/i);
+    if (m) return m[0].toUpperCase();
+    return String(hit.team);
+  }
+  return 'UNKNOWN';
+}
+
+function buildFixtureFromScrape(header, ssRows, live) {
+  const byTeam = new Map();
+  for (const row of ssRows) {
+    const code = teamCodeFromRep(live, row.name);
+    if (!byTeam.has(code)) {
+      byTeam.set(code, {
+        team: 'ME-' + code + '小组',
+        teamCode: code,
+        revenueCash: 0,
+        contracts: 0,
+        ss: [],
+      });
+    }
+    const team = byTeam.get(code);
+    team.ss.push({
+      name: row.name,
+      revenueCash: row.revenueCash,
+      contracts: row.contracts,
+    });
+    team.revenueCash += row.revenueCash;
+    team.contracts += row.contracts;
+  }
+
+  const sumCash = ssRows.reduce((a, r) => a + r.revenueCash, 0);
+  const sumContracts = ssRows.reduce((a, r) => a + r.contracts, 0);
+  const contracts =
+    header.contracts != null && Number.isFinite(header.contracts)
+      ? header.contracts
+      : sumContracts;
+
+  return {
+    fixture: {
+      boardId: 'me_lens',
+      tabId: 'cash_achievement',
+      capturedAt: new Date().toISOString(),
+      timezoneNote: 'Master PC local (Africa/Cairo when TZ set)',
+      source: 'lens_expand_all_dom_live',
+      header: {
+        revenueCash: header.cash,
+        refund: 0,
+        cashRefund: header.cash,
+        contracts,
+        unitPrice: contracts ? Math.round(header.cash / contracts) : null,
+        basicCashTarget: null,
+        cashAchievement: null,
+      },
+      expandAll: true,
+      hierarchy: {
+        area: 'EG',
+        bigTeam: 'MEKSA-EGSS01大组',
+        teams: Array.from(byTeam.values()),
+      },
+      notes: [
+        'Live Expand-all DOM scrape — header must equal sum(SS) before publish.',
+      ],
+    },
+    sumCash,
+    sumContracts,
+  };
+}
+
 async function run() {
   const args = parseArgs(process.argv.slice(2));
   ensureDir(args.outDir);
@@ -369,16 +563,85 @@ async function run() {
       );
     }
 
-    const { live } = loadLive(args.livePath);
-    const summary = patchLive(live, {
-      cash: header.cash,
-      contracts: header.contracts,
-      source: 'lens_header_dom',
-    });
-    fs.writeFileSync(args.livePath, 'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(live) + ';\n', 'utf8');
+    if (args.headlineOnlyUnsafe) {
+      throw new Error(
+        'Refusing --headline-only-unsafe: site publish requires Expand-all SS match. Remove the flag and re-run.'
+      );
+    }
+
+    // Real match path: Expand-all → scrape SS → apply → consistency gate → publish
+    const expand = await expandAllAcrossFrames(page);
+    if (!expand.ok) {
+      throw new Error(
+        'Expand-all failed (' +
+          (expand.reason || 'unknown') +
+          '). Cannot publish without SS-level match to Lens header.'
+      );
+    }
+
+    const scraped = await scrapeSsAcrossFrames(page);
     console.log(
-      `[lens-header] patched live ${summary.prevCash} -> ${summary.nextCash}` +
-        (header.contracts != null ? ` contracts ${summary.prevContracts} -> ${summary.nextContracts}` : '')
+      '[lens-header] scraped SS rows=' +
+        scraped.rows.length +
+        ' frame=' +
+        JSON.stringify((scraped.frameUrl || '').slice(0, 120))
+    );
+    if (!scraped.rows.length) {
+      throw new Error(
+        'Expand-all OK but no EGSS-* SS rows scraped. Check Lens hierarchy table visibility and retry.'
+      );
+    }
+
+    const loaded = loadLive(args.livePath);
+    const liveObj = loaded.live;
+    const built = buildFixtureFromScrape(header, scraped.rows, liveObj);
+    const sumCash = built.sumCash;
+    if (sumCash !== header.cash) {
+      throw new Error(
+        `Expand-all SS sum $${sumCash} ≠ Lens header REVENUE CASH $${header.cash}. Refusing publish until scrape matches CRM header.`
+      );
+    }
+    if (
+      header.contracts != null &&
+      Number.isFinite(header.contracts) &&
+      built.sumContracts !== header.contracts
+    ) {
+      throw new Error(
+        `Expand-all SS contracts sum ${built.sumContracts} ≠ Lens header CONTRACTS ${header.contracts}. Refusing publish until scrape matches CRM.`
+      );
+    }
+
+    const fixturePath = path.join(args.outDir, 'lens_cash_expand_all_live.json');
+    fs.writeFileSync(fixturePath, JSON.stringify(built.fixture, null, 2), 'utf8');
+    console.log('[lens-header] wrote fixture ' + fixturePath);
+
+    const summary = applyFixtureToLive(liveObj, built.fixture, {
+      sourceLabel: 'lens_expand_all_dom_live',
+    });
+    // Stamp generation time in Cairo-ish local wall on Master
+    const now = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    liveObj.meta.generatedAt =
+      now.getFullYear() +
+      '-' +
+      p(now.getMonth() + 1) +
+      '-' +
+      p(now.getDate()) +
+      ' ' +
+      p(now.getHours()) +
+      ':' +
+      p(now.getMinutes()) +
+      ':' +
+      p(now.getSeconds());
+
+    const gate = assertLiveCashConsistency(liveObj);
+    if (!gate.ok) {
+      console.error('[lens-header] consistency gate', JSON.stringify(gate.issues));
+      throw new Error('Consistency gate failed after Expand-all apply');
+    }
+    writeLive(args.livePath, liveObj);
+    console.log(
+      `[lens-header] applied Expand-all live ${summary.revenueCash} / contracts ${summary.contracts} ss=${summary.ssPatched}`
     );
 
     const resultPath = path.join(args.outDir, 'lens_cash_header_last.json');
@@ -387,11 +650,14 @@ async function run() {
       JSON.stringify(
         {
           ok: true,
+          mode: 'expand_all_match',
           at: new Date().toISOString(),
           cash: header.cash,
           contracts: header.contracts,
-          prevCash: summary.prevCash,
+          ssRows: scraped.rows.length,
+          sumSsCash: sumCash,
           livePath: args.livePath,
+          fixturePath,
           frameUrl: header.frameUrl || null,
         },
         null,
@@ -412,19 +678,14 @@ async function run() {
           { stdio: 'inherit' }
         );
         if (pub.status !== 0) throw new Error('update_dashboard.ps1 exit ' + pub.status);
-        // Re-apply headline after Excel rebuild so stale workbook cannot wipe Lens header cash.
+        // Re-apply Expand-all fixture after Excel rebuild so stale workbook cannot wipe match.
         const again = loadLive(args.livePath);
-        patchLive(again.live, {
-          cash: header.cash,
-          contracts: header.contracts,
-          source: 'lens_header_dom',
-        });
-        fs.writeFileSync(
-          args.livePath,
-          'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(again.live) + ';\n',
-          'utf8'
-        );
-        console.log('[lens-header] re-applied headline after full dashboard rebuild');
+        const againLive = again.live || again;
+        applyFixtureToLive(againLive, built.fixture, { sourceLabel: 'lens_expand_all_dom_live' });
+        const gate2 = assertLiveCashConsistency(againLive);
+        if (!gate2.ok) throw new Error('Consistency gate failed after full dashboard rebuild');
+        writeLive(args.livePath, againLive);
+        console.log('[lens-header] re-applied Expand-all fixture after full dashboard rebuild');
       }
 
       const lightPs1 = path.join(rootDir, 'windows', 'Publish-LiveCrmHeadline.ps1');
@@ -432,7 +693,7 @@ async function run() {
         throw new Error('Missing lightweight publisher: ' + lightPs1);
       }
       const msg =
-        'Headline cash sync ' +
+        'Expand-all cash match ' +
         header.cash +
         (header.contracts != null ? ' / contracts ' + header.contracts : '');
       console.log('[lens-header] lightweight publish: ' + lightPs1);

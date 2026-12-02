@@ -125,6 +125,17 @@ function compareToLive(fixtureCheck, live) {
   const liveContracts = live.kpis && live.kpis.totalContracts;
   const expectedCash = fixtureCheck.sumSsCash;
   const expectedContracts = fixtureCheck.sumSsContracts;
+  const repsSum = (live.reps || []).reduce((a, r) => a + Number(r.cash || 0), 0);
+  if (Number(repsSum) !== Number(liveCash)) {
+    mismatches.push({
+      field: 'sum(reps.cash) vs kpis.totalCash',
+      lensExpandAll: liveCash,
+      liveSite: repsSum,
+      delta: Number(repsSum) - Number(liveCash),
+      severity: 'P0',
+      note: 'Internal split — headline-only patch is not a real match; re-run Expand-all apply',
+    });
+  }
 
   if (Number(liveCash) !== Number(expectedCash)) {
     mismatches.push({
