@@ -12,7 +12,7 @@ Unattended (no interactive Chrome) client for **proven** 51Talk mid-platform gat
 | Per-student orders / lifecycle / asset counts (sanitized, no mobile/name) | **CRM API** (watchlist) |
 | QuickBI embed ticket **readiness** for known `works_id`s | **API** (`hasTicket` only — raw ticket never written) |
 | Team KPIs, `REPS_DATA`, MTD, SOP matrix, Lens/EC Excel sheets, leads CSVs | **Still Excel / Master pipeline** (`51Talk_2Hourly_Master_Pipeline`) |
-| **Near-realtime headline cash** (`kpis.totalCash`) | **Lens header DOM sync** (no Excel) via `npm run cash-header:live` every ~5 min — SS rows may lag until Expand-all |
+| **Near-realtime headline cash** (`kpis.totalCash`) | **Lens header DOM sync** (no Excel) via `npm run cash-header:live` every ~5 min — publishes with `Publish-LiveCrmHeadline.ps1` (does **not** run full Excel `update_dashboard.ps1` unless `--full-dashboard`) |
 | Full QuickBI workbook row export | **Still Puppeteer exporter or IT AccessKey** |
 
 **API truth check (2026-12-02):** proven igateway student endpoints do **not** return ME Lens `REVENUE CASH`. Near-realtime path reads the Lens header in Chrome (no download). `--probe-only` captures candidate API URLs under `state/lens_cash_api_probe.json` for a future pure-API upgrade.
