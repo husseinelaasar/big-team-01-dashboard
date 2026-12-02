@@ -3,15 +3,47 @@
 const fs = require('fs');
 const path = require('path');
 
+const rootDir = path.join(__dirname, '..');
+
+function decodeEnvBuffer(buf) {
+  if (!buf || !buf.length) return '';
+  // UTF-16 LE BOM
+  if (buf.length >= 2 && buf[0] === 0xff && buf[1] === 0xfe) {
+    return buf.slice(2).toString('utf16le');
+  }
+  // UTF-16 BE BOM
+  if (buf.length >= 2 && buf[0] === 0xfe && buf[1] === 0xff) {
+    const swapped = Buffer.alloc(buf.length - 2);
+    for (let i = 2; i + 1 < buf.length; i += 2) {
+      swapped[i - 2] = buf[i + 1];
+      swapped[i - 1] = buf[i];
+    }
+    return swapped.toString('utf16le');
+  }
+  // UTF-8 BOM
+  if (buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) {
+    return buf.slice(3).toString('utf8');
+  }
+  // Heuristic: lots of nulls => likely UTF-16 LE without BOM (Notepad)
+  let nulls = 0;
+  const sample = Math.min(buf.length, 200);
+  for (let i = 0; i < sample; i++) if (buf[i] === 0) nulls++;
+  if (nulls > sample / 4) return buf.toString('utf16le');
+  return buf.toString('utf8');
+}
+
 function loadDotEnv(filePath) {
-  if (!fs.existsSync(filePath)) return;
-  const text = fs.readFileSync(filePath, 'utf8');
+  if (!fs.existsSync(filePath)) return { loaded: false, path: filePath, keys: [] };
+  const text = decodeEnvBuffer(fs.readFileSync(filePath));
+  const keys = [];
   for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.trim();
+    let line = rawLine.trim();
     if (!line || line.startsWith('#')) continue;
+    // allow "export KEY=VAL"
+    if (line.startsWith('export ')) line = line.slice(7).trim();
     const eq = line.indexOf('=');
     if (eq <= 0) continue;
-    const key = line.slice(0, eq).trim();
+    const key = line.slice(0, eq).trim().replace(/^\uFEFF/, '');
     let value = line.slice(eq + 1).trim();
     if (
       (value.startsWith('"') && value.endsWith('"')) ||
@@ -19,15 +51,42 @@ function loadDotEnv(filePath) {
     ) {
       value = value.slice(1, -1);
     }
-    if (process.env[key] === undefined) process.env[key] = value;
+    keys.push(key);
+    if (process.env[key] === undefined || process.env[key] === '') {
+      process.env[key] = value;
+    }
+  }
+  return { loaded: true, path: filePath, keys };
+}
+
+const envCandidates = [
+  path.join(rootDir, '.env'),
+  path.join(rootDir, '.env.txt'), // Notepad often adds .txt
+];
+
+let envLoadInfo = { loaded: false, path: envCandidates[0], keys: [], tried: envCandidates };
+for (const candidate of envCandidates) {
+  const info = loadDotEnv(candidate);
+  if (info.loaded) {
+    envLoadInfo = { ...info, tried: envCandidates };
+    break;
   }
 }
 
-const rootDir = path.join(__dirname, '..');
-loadDotEnv(path.join(rootDir, '.env'));
-
 function requiredEnvNamesForPasswordLogin() {
   return ['CRM_ACCOUNT', 'CRM_PASSWORD'];
+}
+
+function getEnvDiagnostics() {
+  return {
+    envFileLoaded: envLoadInfo.loaded,
+    envFilePath: envLoadInfo.path,
+    envKeysPresent: (envLoadInfo.keys || []).filter((k) => k.startsWith('CRM_')),
+    bearerTokenSet: Boolean(process.env.CRM_BEARER_TOKEN && String(process.env.CRM_BEARER_TOKEN).trim()),
+    crmUserIdSet: Boolean(process.env.CRM_USER_ID && String(process.env.CRM_USER_ID).trim()),
+    accountSet: Boolean(process.env.CRM_ACCOUNT && String(process.env.CRM_ACCOUNT).trim()),
+    passwordSet: Boolean(process.env.CRM_PASSWORD && String(process.env.CRM_PASSWORD).trim()),
+  };
 }
 
 function getConfig() {
@@ -58,6 +117,7 @@ function getConfig() {
 
 module.exports = {
   getConfig,
+  getEnvDiagnostics,
   requiredEnvNamesForPasswordLogin,
   rootDir,
 };

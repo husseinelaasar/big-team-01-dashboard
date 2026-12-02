@@ -17,7 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { getConfig, requiredEnvNamesForPasswordLogin } = require('./config');
+const { getConfig, getEnvDiagnostics, requiredEnvNamesForPasswordLogin } = require('./config');
 const { resolveAuth } = require('./auth');
 const {
   getUserOrderList,
@@ -34,6 +34,7 @@ function writeHeartbeat(filePath, payload) {
 
 async function main() {
   const cfg = getConfig();
+  const envDiag = getEnvDiagnostics();
   const startedAt = new Date().toISOString();
   const heartbeat = {
     startedAt,
@@ -44,10 +45,17 @@ async function main() {
     steps: [],
     missingEnv: [],
     error: null,
+    env: envDiag,
   };
 
   console.log('[crm-bg] Starting unattended CRM API healthcheck...');
   console.log(`[crm-bg] Gateway: ${cfg.igatewayBase}`);
+  console.log(
+    `[crm-bg] .env loaded=${envDiag.envFileLoaded} path=${envDiag.envFilePath} keys=${(envDiag.envKeysPresent || []).join(',') || '(none)'}`
+  );
+  console.log(
+    `[crm-bg] bearerSet=${envDiag.bearerTokenSet} userIdSet=${envDiag.crmUserIdSet} accountSet=${envDiag.accountSet}`
+  );
 
   try {
     let auth;
@@ -62,6 +70,9 @@ async function main() {
         heartbeat.error = e.message;
         writeHeartbeat(cfg.heartbeatFile, { ...heartbeat, finishedAt: new Date().toISOString() });
         console.error('[crm-bg] MISSING credentials:', heartbeat.missingEnv.join(', '));
+        console.error(
+          '[crm-bg] Hint: ensure file is named exactly .env (not .env.txt) in crm_background_sync, with line CRM_BEARER_TOKEN=... and CRM_USER_ID=4119820'
+        );
         process.exit(2);
       }
       // Never echo credential values. Codes/messages only.
