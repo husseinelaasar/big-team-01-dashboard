@@ -14,6 +14,15 @@ Unattended (no interactive Chrome) client for **proven** 51Talk mid-platform gat
 | `GET /talk_midplatform_auth_center/backend/quickbi/ticket` | **Auth-gated endpoint exists** in LP SPA; workbook export mapping still TBD |
 | Full SA-SSdata Excel export without UI | **Not proven** — still Puppeteer / needs IT Quick BI AccessKey or deeper ticket→export mapping |
 
+## Auth notes
+
+`CRM_ACCOUNT` / `CRM_PASSWORD` must be a **mid-platform AMS / LP account** for  
+`POST /talk_midplatform_auth_center/user/login/account/v1`.
+
+Business code **71011** = account not found. Many `EGSS-*` CRM sales usernames are **not** AMS accounts; for those, use a real LP/AMS login or set `CRM_BEARER_TOKEN` from an already-logged-in session (local only — never commit).
+
+Never print, commit, or write passwords. Prefer machine env vars / local `.env` (gitignored).
+
 ## Quick start
 
 ```bash

@@ -62,9 +62,24 @@ async function main() {
         console.error('[crm-bg] MISSING credentials:', heartbeat.missingEnv.join(', '));
         process.exit(2);
       }
-      heartbeat.error = e.message;
+      // Never echo credential values. Codes/messages only.
+      const loginData = e.loginResult && e.loginResult.data;
+      const bizCode = loginData && loginData.code;
+      const bizMsg = loginData && (loginData.message_en || loginData.message);
+      heartbeat.loginCode = bizCode != null ? bizCode : null;
+      heartbeat.loginMessage = bizMsg ? String(bizMsg).slice(0, 120) : null;
+      heartbeat.error =
+        e.code === 'LOGIN_NO_TOKEN'
+          ? `LOGIN_NO_TOKEN code=${bizCode} msg=${bizMsg || ''}`.trim()
+          : 'AUTH_FAILED';
+      if (Number(bizCode) === 71011) {
+        heartbeat.hint =
+          'Mid-platform account not found. CRM EGSS-* sales usernames often are not AMS login/account/v1 accounts; use the lp/ams mid-platform login account or CRM_BEARER_TOKEN.';
+      }
       writeHeartbeat(cfg.heartbeatFile, { ...heartbeat, finishedAt: new Date().toISOString() });
-      console.error('[crm-bg] AUTH FAILED:', e.message);
+      console.error(
+        `[crm-bg] AUTH FAILED code=${bizCode != null ? bizCode : 'n/a'} msg=${bizMsg || e.code || 'error'}`
+      );
       process.exit(3);
     }
 
