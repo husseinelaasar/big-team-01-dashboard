@@ -53,6 +53,13 @@ $settings = New-ScheduledTaskSettingsSet `
   -MultipleInstances IgnoreNew `
   -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 
+# Running tasks can keep a stale trigger in the UI / reject updates - stop briefly first.
+$info = Get-ScheduledTaskInfo -TaskName $TaskName -ErrorAction SilentlyContinue
+if ($info -and $info.LastTaskResult -ne $null) {
+  try { Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue } catch {}
+  Start-Sleep -Seconds 2
+}
+
 Set-ScheduledTask -TaskName $TaskName -Trigger $trigger -Settings $settings | Out-Null
 Write-Host "Updated '$TaskName' -> hourly at :$([string]::Format('{0:D2}', $MinutePastHour)) + WakeToRun."
 Write-Host "Verify: Get-ScheduledTask -TaskName '$TaskName' | Get-ScheduledTaskInfo"

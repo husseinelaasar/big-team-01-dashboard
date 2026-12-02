@@ -91,12 +91,10 @@ if ($cred -and $cred.UserName -and $cred.GetNetworkCredential().Password) {
 
   foreach ($x in $targets) {
     $name = $x.Name
-    $existing = Get-ScheduledTask -TaskName $name
-    $action = $existing.Actions
-    $trigger = $existing.Triggers
+    # Do NOT rewrite Action/Trigger from CIM objects - that can restore stale 4-hour schedules.
     try {
       $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Password -RunLevel Highest
-      Set-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Principal $principal -Settings $settings | Out-Null
+      Set-ScheduledTask -TaskName $name -Principal $principal -Settings $settings | Out-Null
       schtasks.exe /Change /TN $name /RU $user /RP $pass /RL HIGHEST | Out-Null
       Write-Host "Updated: $name -> Run whether user is logged on or not + WakeToRun"
       $passwordModeOk = $true
@@ -104,7 +102,7 @@ if ($cred -and $cred.UserName -and $cred.GetNetworkCredential().Password) {
       Write-Host "WARN: Password logon failed for $name : $($_.Exception.Message)"
       Write-Host "Falling back to Interactive (logged-on) + WakeToRun - Win+L still works."
       $principal = New-ScheduledTaskPrincipal -UserId $defaultUser -LogonType Interactive -RunLevel Highest
-      Set-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Principal $principal -Settings $settings | Out-Null
+      Set-ScheduledTask -TaskName $name -Principal $principal -Settings $settings | Out-Null
       Write-Host "Updated: $name -> Run only when user is logged on + WakeToRun"
     }
   }
@@ -112,11 +110,8 @@ if ($cred -and $cred.UserName -and $cred.GetNetworkCredential().Password) {
   Write-Host "No usable password entered; applying Interactive + WakeToRun (OK for Win+L)."
   foreach ($x in $targets) {
     $name = $x.Name
-    $existing = Get-ScheduledTask -TaskName $name
-    $action = $existing.Actions
-    $trigger = $existing.Triggers
     $principal = New-ScheduledTaskPrincipal -UserId $defaultUser -LogonType Interactive -RunLevel Highest
-    Set-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Principal $principal -Settings $settings | Out-Null
+    Set-ScheduledTask -TaskName $name -Principal $principal -Settings $settings | Out-Null
     Write-Host "Updated: $name -> Run only when user is logged on + WakeToRun"
   }
 }
