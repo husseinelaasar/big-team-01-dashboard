@@ -37,7 +37,8 @@ if (-not (Test-Path $entryPath)) {
 $runner = Join-Path $PSScriptRoot $scriptName
 $arg = "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File `"$runner`" -NodeExe `"$NodeExe`" -WorkDir `"$WorkDir`""
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $arg -WorkingDirectory $WorkDir
-$trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).Date.AddMinutes(5)) -RepetitionInterval (New-TimeSpan -Minutes ([int]$IntervalMinutes)) -RepetitionDuration ([TimeSpan]::MaxValue)
+# Finite duration required: TimeSpan.MaxValue becomes invalid Task XML on some Windows builds.
+$trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).Date.AddMinutes(5)) -RepetitionInterval (New-TimeSpan -Minutes ([int]$IntervalMinutes)) -RepetitionDuration (New-TimeSpan -Days 3650)
 
 # Run whether user is logged on or not requires a password when registering interactively.
 # Prefer registering under a dedicated service account; otherwise register as current user with Limited rights first.
