@@ -63,11 +63,15 @@ async function loginAccount(cfg, { account, password }) {
   });
 }
 
-async function getQuickBiTicket(cfg, token) {
+async function getQuickBiTicket(cfg, token, worksId) {
+  const query = {};
+  if (worksId) query.works_id = worksId;
+  else if (cfg.quickbiWorksId) query.works_id = cfg.quickbiWorksId;
   return gatewayRequest(cfg, {
     method: 'GET',
     path: '/talk_midplatform_auth_center/backend/quickbi/ticket',
     token,
+    query,
   });
 }
 

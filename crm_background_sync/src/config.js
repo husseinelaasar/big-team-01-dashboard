@@ -43,6 +43,7 @@ function getConfig() {
     bearerToken: process.env.CRM_BEARER_TOKEN || '',
     crmUserId: process.env.CRM_USER_ID || '',
     healthcheckStudentId: process.env.CRM_HEALTHCHECK_STUDENT_ID || '',
+    quickbiWorksId: process.env.CRM_QUICKBI_WORKS_ID || '',
     stateDir,
     heartbeatFile: process.env.CRM_HEARTBEAT_FILE || path.join(stateDir, 'heartbeat.json'),
     tokenCacheFile: path.join(stateDir, 'token_cache.json'),

@@ -21,7 +21,9 @@ const { getConfig, requiredEnvNamesForPasswordLogin } = require('./config');
 const { resolveAuth } = require('./auth');
 const {
   getUserOrderList,
+  getStudentBaseInfo,
   getQuickBiTicket,
+  gatewayRequest,
   isAuthFailure,
 } = require('./igateway');
 
@@ -120,18 +122,56 @@ async function main() {
       console.log('[crm-bg] Skipping order probe (CRM_HEALTHCHECK_STUDENT_ID unset)');
     }
 
-    const ticket = await getQuickBiTicket(cfgAuthed, auth.token);
-    const ticketOk = !isAuthFailure(ticket) && ticket.status === 200;
+    const ticket = await getQuickBiTicket(cfgAuthed, auth.token, cfg.quickbiWorksId || undefined);
+    const ticketCode = ticket.data && ticket.data.code;
+    const ticketOk =
+      !isAuthFailure(ticket) &&
+      ticket.status === 200 &&
+      (ticketCode === undefined || Number(ticketCode) === 10000);
     heartbeat.steps.push({
       name: 'getQuickBiTicket',
       ok: ticketOk,
       status: ticket.status,
-      code: ticket.data && ticket.data.code,
-      note: 'Ticket path is auth-gated; full workbook export mapping still TBD',
+      code: ticketCode,
+      message: ticket.data && (ticket.data.message_en || ticket.data.message),
+      worksIdSet: Boolean(cfg.quickbiWorksId),
+      note:
+        'Requires CRM_QUICKBI_WORKS_ID for success. Auth alone returns 10013 if works_id missing. Page id substrings are not works_id.',
     });
     console.log(
-      `[crm-bg] quickbi/ticket => status=${ticket.status} code=${ticket.data && ticket.data.code}`
+      `[crm-bg] quickbi/ticket => status=${ticket.status} code=${ticketCode} worksIdSet=${Boolean(cfg.quickbiWorksId)}`
     );
+
+    // Read-only CRM probes for future per-student website enrichment (not full BI workbook).
+    if (cfg.healthcheckStudentId) {
+      const base = await getStudentBaseInfo(cfgAuthed, auth.token, cfg.healthcheckStudentId);
+      heartbeat.steps.push({
+        name: 'base_info',
+        ok: !isAuthFailure(base) && Number(base.data && base.data.code) === 10000,
+        status: base.status,
+        code: base.data && base.data.code,
+        fields:
+          base.data && base.data.res && typeof base.data.res === 'object'
+            ? Object.keys(base.data.res)
+            : [],
+      });
+      const assets = await gatewayRequest(cfgAuthed, {
+        method: 'GET',
+        path: '/crm/UserPlatformApi/getUserAssetList',
+        token: auth.token,
+        query: { stu_id: cfg.healthcheckStudentId, user_id: cfg.healthcheckStudentId },
+      });
+      heartbeat.steps.push({
+        name: 'getUserAssetList',
+        ok: !isAuthFailure(assets) && Number(assets.data && assets.data.code) === 10000,
+        status: assets.status,
+        code: assets.data && assets.data.code,
+        resKeys:
+          assets.data && assets.data.res && typeof assets.data.res === 'object'
+            ? Object.keys(assets.data.res)
+            : [],
+      });
+    }
 
     heartbeat.ok = true;
     heartbeat.finishedAt = new Date().toISOString();

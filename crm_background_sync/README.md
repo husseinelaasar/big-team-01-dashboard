@@ -16,12 +16,13 @@ Unattended (no interactive Chrome) client for **proven** 51Talk mid-platform gat
 
 ## Auth notes
 
-`CRM_ACCOUNT` / `CRM_PASSWORD` must be a **mid-platform AMS / LP account** for  
-`POST /talk_midplatform_auth_center/user/login/account/v1`.
+Preferred unattended auth for this team: **`CRM_BEARER_TOKEN`** + **`CRM_USER_ID`** from LP Local Storage (`token`, `crm_user_id`) while logged into `lp.51talkjr.com`.
 
-Business code **71011** = account not found. Many `EGSS-*` CRM sales usernames are **not** AMS accounts; for those, use a real LP/AMS login or set `CRM_BEARER_TOKEN` from an already-logged-in session (local only — never commit).
+`CRM_ACCOUNT` / `CRM_PASSWORD` against `login/account/v1` returned **71011** for EGSS/email trials — not reliable here.
 
-Never print, commit, or write passwords. Prefer machine env vars / local `.env` (gitignored).
+QuickBI: `GET .../quickbi/ticket` needs **`CRM_QUICKBI_WORKS_ID`** (full works id). Missing → code **10013**. Wrong id → **71002**.
+
+Never print, commit, or paste tokens/passwords into chat/git. Machine env / local `.env` only (gitignored).
 
 ## Quick start
 
