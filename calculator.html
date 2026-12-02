@@ -3843,6 +3843,9 @@ strong[style*="239, 68, 68"] {
 
 </style>
   <script src="crm_students_directory.js"></script>
+  <script src="crm_live_status.js?v=20261202_crm"></script>
+  <script src="crm_live_overlay.js?v=20261202_crm"></script>
+  <script src="crm_live_bridge.js?v=20261202_crm"></script>
 </head>
 <body>
 
@@ -4122,6 +4125,7 @@ strong[style*="239, 68, 68"] {
           </div>
           <input type="text" id="modalCustomerId" placeholder="&#1571;&#1583;&#1582;&#1604; &#1605;&#1593;&#1585;&#1601; &#1575;&#1604;&#1593;&#1605;&#1610;&#1604; (6 &#1571;&#1585;&#1602;&#1575;&#1605; &#1601;&#1571;&#1603;&#1578;&#1585; e.g. 60184451)..." oninput="handleCustomerIdInput()" style="width: 100%; border: 1.5px solid rgba(244, 63, 94, 0.7); background: rgba(15, 23, 42, 0.95); font-weight: 800; font-size: 14px; letter-spacing: 0.8px; color: #fff; border-radius: 10px; padding: 10px 14px;" required>
           <div id="customerIdErrorHint" style="font-size: 11.5px; color: #fca5a5; margin-top: 5px; line-height: 1.4;">&#9888;&#65039; &#1581;&#1602;&#1604; &#1573;&#1580;&#1576;&#1575;&#1585;&#1610; (6 &#1571;&#1585;&#1602;&#1575;&#1605; &#1593;&#1604;&#1609; &#1575;&#1604;&#1571;&#1602;&#1604;). &#1604;&#1575; &#1578;&#1610;&#1602;&#1576;&#1604; &#1575;&#1604;&#1571;&#1585;&#1602;&#1575;&#1605; &#1575;&#1604;&#1608;&#1607;&#1605;&#1610;&#1577; &#1571;&#1608; &#1575;&#1604;&#1605;&#1578;&#1587;&#1604;&#1587;&#1604;&#1577; (&#1605;&#1579;&#1604; 000000 &#1571;&#1608; 123456 &#1571;&#1608; 654321).</div>
+          <div id="crmLiveStudentHint" style="display:none; font-size: 11px; color: #67e8f9; margin-top: 6px; line-height: 1.4; font-weight: 700;"></div>
         </div>
 
         <div class="input-row">
@@ -6457,6 +6461,11 @@ strong[style*="239, 68, 68"] {
           const isMatch = repClean && (repClean === ownerClean || repClean.includes(ownerClean) || ownerClean.includes(repClean));
 
           crmStatus = isMatch ? 'MATCH' : 'MISMATCH';
+        }
+
+        // Optional CRM API overlay (orders/assets/lifecycle) — local refresh only
+        if (window.CRM_LIVE_BRIDGE && typeof window.CRM_LIVE_BRIDGE.enrichCalculatorBadge === 'function') {
+          window.CRM_LIVE_BRIDGE.enrichCalculatorBadge(val);
         }
 
         // Cache for audit export

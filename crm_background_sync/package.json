@@ -8,6 +8,8 @@
   },
   "scripts": {
     "healthcheck": "node src/healthcheck.js",
-    "healthcheck:win": "node src/healthcheck.js"
+    "healthcheck:win": "node src/healthcheck.js",
+    "refresh-site": "node src/refresh_site.js",
+    "refresh-site:dry": "node src/refresh_site.js --dry-run"
   }
 }

@@ -22,8 +22,8 @@ const { resolveAuth } = require('./auth');
 const {
   getUserOrderList,
   getStudentBaseInfo,
+  getUserAssetList,
   getQuickBiTicket,
-  gatewayRequest,
   isAuthFailure,
 } = require('./igateway');
 
@@ -187,12 +187,7 @@ async function main() {
             ? Object.keys(base.data.res)
             : [],
       });
-      const assets = await gatewayRequest(cfgAuthed, {
-        method: 'GET',
-        path: '/crm/UserPlatformApi/getUserAssetList',
-        token: auth.token,
-        query: { stu_id: cfg.healthcheckStudentId, user_id: cfg.healthcheckStudentId },
-      });
+      const assets = await getUserAssetList(cfgAuthed, auth.token, cfg.healthcheckStudentId);
       heartbeat.steps.push({
         name: 'getUserAssetList',
         ok: !isAuthFailure(assets) && Number(assets.data && assets.data.code) === 10000,

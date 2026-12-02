@@ -112,6 +112,15 @@ function getConfig() {
     stateDir,
     heartbeatFile: process.env.CRM_HEARTBEAT_FILE || path.join(stateDir, 'heartbeat.json'),
     tokenCacheFile: path.join(stateDir, 'token_cache.json'),
+    // Website root (repo root by default) — overlay files land here for index/calculator.
+    siteRoot: process.env.CRM_SITE_ROOT
+      ? path.resolve(process.env.CRM_SITE_ROOT)
+      : path.join(rootDir, '..'),
+    watchlistFile:
+      process.env.CRM_WATCHLIST_FILE || path.join(rootDir, 'watchlist.json'),
+    refreshStudentLimit: Number(process.env.CRM_REFRESH_STUDENT_LIMIT || 25),
+    refreshSampleHotTop: Number(process.env.CRM_REFRESH_SAMPLE_HOT_TOP || 0),
+    refreshDelayMs: Number(process.env.CRM_REFRESH_DELAY_MS || 120),
   };
 }
 

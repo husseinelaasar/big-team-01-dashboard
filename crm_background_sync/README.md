@@ -1,48 +1,60 @@
-# CRM background sync scaffold
+# CRM background sync
 
 Unattended (no interactive Chrome) client for **proven** 51Talk mid-platform gateway APIs.
 
 **Hard scope:** refresh the **live dashboard website** only. Do **not** send/share files with anyone (no third-party uploads, no emailing exports, no distributing data). Heartbeat and caches stay machine-local.
 
-## Proven vs not yet
+## What refreshes the site now vs Excel-only
 
-| Path | Status |
+| Website input | Source today |
 | --- | --- |
-| `POST /talk_midplatform_auth_center/user/login/account/v1` | **Proven reachable** (body `{account,password}`; unauth empty → code `71011`) |
-| `GET /crm/UserOrderPlatformApi/getUserOrderList` | **Proven** in repo (`Hot_Top_Deposits/scan_deposits.js`); needs bearer token |
-| `GET /talk_midplatform_workbench/backend/user/base_info` | **Proven** in repo |
-| `GET /talk_midplatform_auth_center/backend/quickbi/ticket` | **Auth-gated endpoint exists** in LP SPA; workbook export mapping still TBD |
-| Full SA-SSdata Excel export without UI | **Not proven** — still Puppeteer / needs IT Quick BI AccessKey or deeper ticket→export mapping |
+| `crm_live_overlay.js` / `crm_live_status.js` (sync strip + calculator enrichment) | **CRM API + QuickBI ticket gate** via `npm run refresh-site` |
+| Per-student orders / lifecycle / asset counts (sanitized, no mobile/name) | **CRM API** (watchlist) |
+| QuickBI embed ticket **readiness** for known `works_id`s | **API** (`hasTicket` only — raw ticket never written) |
+| Team KPIs, `REPS_DATA`, MTD, SOP matrix, Lens/EC Excel sheets, leads CSVs | **Still Excel / Master pipeline** (`51Talk_2Hourly_Master_Pipeline`) |
+| Full QuickBI workbook row export | **Still Puppeteer exporter or IT AccessKey** |
 
-## Auth notes
+Leave **`51Talk_Dashboard_Hourly_Update` disabled** while Master is the active KPI producer.
 
-Preferred unattended auth for this team: **`CRM_BEARER_TOKEN`** + **`CRM_USER_ID`** from LP Local Storage (`token`, `crm_user_id`) while logged into `lp.51talkjr.com`.
-
-`CRM_ACCOUNT` / `CRM_PASSWORD` against `login/account/v1` returned **71011** for EGSS/email trials — not reliable here.
-
-QuickBI: `GET .../quickbi/ticket` needs **`CRM_QUICKBI_WORKS_ID`** (full works id). Missing → code **10013**. Wrong id → **71002**.
-
-Never print, commit, or paste tokens/passwords into chat/git. Machine env / local `.env` only (gitignored).
-
-## Quick start
+## Commands
 
 ```bash
 cd crm_background_sync
 cp .env.example .env
-# fill CRM_ACCOUNT + CRM_PASSWORD (or CRM_BEARER_TOKEN)
-# optional: CRM_HEALTHCHECK_STUDENT_ID
-npm run healthcheck
+# fill CRM_BEARER_TOKEN + CRM_USER_ID locally (never paste into chat)
+# optional: CRM_REFRESH_STUDENT_IDS=63735670  or watchlist.json
+
+npm run healthcheck      # auth + probes only
+npm run refresh-site     # write local website overlay
+npm run refresh-site:dry # stub write without network
 ```
 
-Windows unattended scheduler (background, not desktop-login-only):
+Windows:
+
+- `windows\Run-LocalHealthcheck.cmd`
+- `windows\Run-LocalSiteRefresh.cmd`
+- `windows\Register-BackgroundTask.ps1` (default Mode=`refresh`)
+
+PowerShell env syntax (quotes required):
 
 ```powershell
-cd crm_background_sync\windows
-.\Register-BackgroundTask.ps1 -WorkDir "D:\Lens\Dashboard\crm_background_sync"
+$env:CRM_USER_ID="4119820"
+$env:CRM_BEARER_TOKEN="paste_token_here"
+node src\refresh_site.js
 ```
 
-Leave **`51Talk_Dashboard_Hourly_Update` disabled** while **`51Talk_2Hourly_Master_Pipeline`** is the active producer.
+## Proven endpoints
 
-## Env var names
+| Path | Status |
+| --- | --- |
+| `POST …/login/account/v1` | Reachable; EGSS sales users → `71011` (prefer bearer) |
+| `GET …/getUserOrderList` | Proven |
+| `GET …/base_info` | Proven |
+| `GET …/getUserAssetList` | Proven |
+| `GET …/quickbi/ticket?works_id=` | Proven for lens + secondary UUIDs |
 
-See `.env.example`. Never commit real values.
+## Auth notes
+
+Preferred: **`CRM_BEARER_TOKEN`** + **`CRM_USER_ID`** from LP Local Storage while logged into `lp.51talkjr.com`.
+
+Never print, commit, or paste tokens/passwords into chat/git.

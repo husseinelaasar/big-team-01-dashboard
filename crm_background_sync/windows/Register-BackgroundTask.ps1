@@ -8,11 +8,13 @@
 # Do NOT enable 51Talk_Dashboard_Hourly_Update while 51Talk_2Hourly_Master_Pipeline is the active producer.
 
 param(
-  [string]$TaskName = "51Talk_CRM_API_Background_Healthcheck",
+  [string]$TaskName = "51Talk_CRM_API_Background_SiteRefresh",
   [string]$NodeExe = "C:\Program Files\nodejs\node.exe",
   [string]$WorkDir = "",
   [string]$IntervalMinutes = "120",
   [string]$RunAsUser = "",
+  [ValidateSet("refresh", "healthcheck")]
+  [string]$Mode = "refresh",
   [switch]$WhatIf
 )
 
@@ -22,15 +24,18 @@ if (-not $WorkDir) {
   $WorkDir = Split-Path -Parent $PSScriptRoot
 }
 
-$healthJs = Join-Path $WorkDir "src\healthcheck.js"
+$scriptName = if ($Mode -eq "healthcheck") { "Run-CrmApiHealthcheck.ps1" } else { "Run-CrmSiteRefresh.ps1" }
+$entryJs = if ($Mode -eq "healthcheck") { "src\healthcheck.js" } else { "src\refresh_site.js" }
+$entryPath = Join-Path $WorkDir $entryJs
 if (-not (Test-Path $NodeExe)) {
   throw "Node executable not found: $NodeExe"
 }
-if (-not (Test-Path $healthJs)) {
-  throw "healthcheck.js not found: $healthJs"
+if (-not (Test-Path $entryPath)) {
+  throw "$entryJs not found: $entryPath"
 }
 
-$arg = "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File `"$(Join-Path $PSScriptRoot 'Run-CrmApiHealthcheck.ps1')`" -NodeExe `"$NodeExe`" -WorkDir `"$WorkDir`""
+$runner = Join-Path $PSScriptRoot $scriptName
+$arg = "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File `"$runner`" -NodeExe `"$NodeExe`" -WorkDir `"$WorkDir`""
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $arg -WorkingDirectory $WorkDir
 $trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).Date.AddMinutes(5)) -RepetitionInterval (New-TimeSpan -Minutes ([int]$IntervalMinutes)) -RepetitionDuration ([TimeSpan]::MaxValue)
 
@@ -50,13 +55,15 @@ $settings = New-ScheduledTaskSettingsSet `
   -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
 
 Write-Host "TaskName: $TaskName"
+Write-Host "Mode:     $Mode"
 Write-Host "WorkDir:  $WorkDir"
 Write-Host "Interval: $IntervalMinutes minutes"
 Write-Host "Principal LogonType: $($principal.LogonType)"
 Write-Host ""
-Write-Host "IMPORTANT: Set CRM_ACCOUNT / CRM_PASSWORD (or CRM_BEARER_TOKEN) as machine env vars"
-Write-Host "or inside $WorkDir\.env before the first run."
+Write-Host "IMPORTANT: Set CRM_BEARER_TOKEN + CRM_USER_ID as machine env vars"
+Write-Host "or inside $WorkDir\.env before the first run (PowerShell: quotes around token)."
 Write-Host "Leave 51Talk_Dashboard_Hourly_Update DISABLED while Master pipeline is active."
+Write-Host "Master Excel remains the team KPI producer; this task only refreshes local CRM overlay."
 
 if ($WhatIf) {
   Write-Host "WhatIf: not registering."

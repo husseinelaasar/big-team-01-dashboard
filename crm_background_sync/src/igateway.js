@@ -100,6 +100,18 @@ async function getStudentBaseInfo(cfg, token, studentId) {
   });
 }
 
+async function getUserAssetList(cfg, token, studentId) {
+  return gatewayRequest(cfg, {
+    method: 'GET',
+    path: '/crm/UserPlatformApi/getUserAssetList',
+    token,
+    query: {
+      stu_id: studentId,
+      user_id: studentId,
+    },
+  });
+}
+
 function isAuthFailure(result) {
   if (!result) return true;
   const code = result.data && (result.data.code ?? result.data.Code);
@@ -117,5 +129,6 @@ module.exports = {
   getQuickBiTicket,
   getUserOrderList,
   getStudentBaseInfo,
+  getUserAssetList,
   isAuthFailure,
 };

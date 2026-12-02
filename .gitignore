@@ -32,6 +32,12 @@ exports/
 
 Data Center/
 
+# CRM background sync local secrets / machine-only refresh detail
+crm_background_sync/.env
+crm_background_sync/.env.txt
+crm_background_sync/watchlist.json
+crm_background_sync/state/
+
 # Security & Source Protection
 dashboard.src.js
 security_shield.js

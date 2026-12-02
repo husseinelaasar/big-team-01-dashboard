@@ -1,5 +1,8 @@
 .env
+.env.txt
+watchlist.json
 state/
 *.log
 token_cache.json
 heartbeat.json
+last_site_refresh.json
