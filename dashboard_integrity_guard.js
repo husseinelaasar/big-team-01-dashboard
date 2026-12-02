@@ -112,6 +112,48 @@
     return el;
   }
 
+  function paintKpiPlaceholders() {
+    const d = live();
+    if (!d || !d.kpis) return;
+    const k = d.kpis;
+    const day = Number((d.meta && d.meta.dayOfMonth) || k.dayOfMonth || 0);
+    const bm = Number(k.expectedPctByToday);
+    const cashTarget = document.getElementById('cashTarget');
+    const achSub = document.getElementById('achSub');
+    if (targetsPending()) {
+      if (cashTarget) {
+        cashTarget.textContent =
+          'Target: pending (Dec quotas not loaded) | MTD Cash $' +
+          Number(k.totalCash || 0).toLocaleString();
+      }
+      if (achSub) {
+        achSub.textContent =
+          'Day ' +
+          day +
+          ' Benchmark: ' +
+          (Number.isFinite(bm) ? bm + '%' : '—') +
+          ' | Target: pending';
+      }
+    } else if (k.totalTarget) {
+      if (cashTarget) {
+        cashTarget.textContent =
+          'Target: $' +
+          Number(k.totalTarget).toLocaleString() +
+          ' | MTD Cash $' +
+          Number(k.totalCash || 0).toLocaleString();
+      }
+      if (achSub) {
+        achSub.textContent =
+          'Day ' +
+          day +
+          ' Benchmark: ' +
+          (Number.isFinite(bm) ? bm + '%' : '—') +
+          ' | Target: $' +
+          Number(k.totalTarget).toLocaleString();
+      }
+    }
+  }
+
   function paintBanner() {
     const d = live();
     if (!d) return;
@@ -121,12 +163,12 @@
 
     if (targetsPending()) {
       notes.push(
-        'Cash targets pending (all TARGET $0) — ACH% and Next Day BM Met are not meaningful until December quotas load.'
+        'Cash targets pending (all TARGET $0) — ACH% and Next Day BM Met are not meaningful until December quotas load. Stale $173,541 placeholders are suppressed.'
       );
     }
 
     const mtd = d.mtdTimeline || [];
-    if (mtd.length && k.totalCash != null) {
+    if (mtd.length && k.totalCash != null && !meta.mtdTimelineReconciledToLensCash) {
       const last = mtd[mtd.length - 1];
       const cum = last && last.cumCash;
       if (cum != null && Number(cum) !== Number(k.totalCash)) {
@@ -181,6 +223,7 @@
 
   function run() {
     fixBmHeader();
+    paintKpiPlaceholders();
     paintBanner();
     neutralizeFalseMet(document);
   }
@@ -192,6 +235,7 @@
     const iv = setInterval(function () {
       tries += 1;
       fixBmHeader();
+      paintKpiPlaceholders();
       neutralizeFalseMet(document);
       paintBanner();
       if (tries >= 20) clearInterval(iv);

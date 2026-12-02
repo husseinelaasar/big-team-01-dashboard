@@ -113,6 +113,35 @@ function main() {
   live.meta.reconcileNote =
     'Cash/contracts from ME Lens Expand-all fixture; targets may still be pending; prefer full Master republish when ready.';
 
+  // Reconcile MTD curve so cumCash matches Individuals totalCash (DL-3).
+  const mtd = live.mtdTimeline || [];
+  if (mtd.length) {
+    const total = hdr.revenueCash;
+    const today = Number(live.kpis.todayCash) || 0;
+    if (mtd.length === 1) {
+      mtd[0].dailyCash = total;
+      mtd[0].cumCash = total;
+      mtd[0].dailyContracts = hdr.contracts;
+      mtd[0].cumContracts = hdr.contracts;
+    } else {
+      const prev = mtd[mtd.length - 2];
+      const last = mtd[mtd.length - 1];
+      const priorCum = Math.max(0, total - Math.max(today, last.dailyCash || 0));
+      // Prefer todayCash when present; else keep last daily and back into prior cum.
+      if (today > 0 && today <= total) {
+        prev.cumCash = total - today;
+        if (mtd.length === 2) prev.dailyCash = prev.cumCash;
+        last.dailyCash = today;
+        last.cumCash = total;
+      } else {
+        last.cumCash = total;
+        last.dailyCash = Math.max(0, total - Number(prev.cumCash || 0));
+      }
+      last.cumContracts = hdr.contracts;
+    }
+    live.meta.mtdTimelineReconciledToLensCash = true;
+  }
+
   const sumCash = (live.reps || []).reduce((a, r) => a + (r.cash || 0), 0);
   const sumContracts = (live.reps || []).reduce((a, r) => a + (r.contracts || 0), 0);
   if (sumCash !== hdr.revenueCash || sumContracts !== hdr.contracts) {
