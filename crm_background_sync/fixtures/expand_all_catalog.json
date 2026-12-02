@@ -11,6 +11,11 @@
     "gate": "npm run expand-sim:strict",
     "keepRunning": ["51Talk_2Hourly_Master_Pipeline"],
     "keepDisabled": ["51Talk_Dashboard_Hourly_Update"],
+    "siteCadence": {
+      "masterPublish": "hourly at :10 via windows/Set-MasterPipelineHourlyAt10.ps1",
+      "expandAllLead": "hourly at :05 via Register-ExpandAllMasterTask.ps1",
+      "doNotEnable": "51Talk_Dashboard_Hourly_Update"
+    },
     "noSharing": true
   },
   "rule": "Expand all is NOT cash-only. On EVERY CRM/Data Center board and tab, for EVERY hierarchical field/table (Area/Big Team/Small Team/SS or equivalent drill-down), open the column menu → Expand all → read leaf-level values for ALL visible metrics/columns before writing website files. Rolled-up header rows alone are never sufficient.",

@@ -45,14 +45,16 @@ Unattended live Expand-all runs on the **Master Windows** Puppeteer profile — 
 3. Live: `windows\Run-ExpandAllMasterPublish.ps1` (Expand-all all catalog tabs → `crm_auto_exporter.js` → `update_dashboard.ps1` → expand-sim gate)
 4. Register: `windows\Register-ExpandAllMasterTask.ps1` → task `51Talk_ExpandAll_Master_Publish`
 5. Keep Master running; keep Hourly **disabled**; no DingTalk/file sharing in this path
+6. **Hourly site cadence (:10):** run `windows\Set-MasterPipelineHourlyAt10.ps1` so Master publishes every 60 minutes at :10 — do **not** enable `51Talk_Dashboard_Hourly_Update`
 
 Windows:
 
 - `windows\Run-LocalHealthcheck.cmd`
 - `windows\Run-LocalSiteRefresh.cmd`
 - `windows\Register-BackgroundTask.ps1` (default Mode=`refresh`)
+- `windows\Set-MasterPipelineHourlyAt10.ps1` / `.cmd` (Master → every hour at :10)
 - `windows\Run-ExpandAllMasterPublish.ps1`
-- `windows\Register-ExpandAllMasterTask.ps1`
+- `windows\Register-ExpandAllMasterTask.ps1` (default every hour at :05)
 
 PowerShell env syntax (quotes required):
 

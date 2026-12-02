@@ -32,6 +32,20 @@ node src\refresh_site.js
 
 لا تفعّل `51Talk_Dashboard_Hourly_Update` طالما Master شغال.
 
+## 2b) تحديث الموقع كل ساعة عند :10 (مش كل ساعتين)
+
+المطلوب: كل رأس ساعة + 10 دقائق.  
+**غَيّر جدول Master** — متفعّلش مهمة Hourly القديمة جنب Master.
+
+```powershell
+cd "...\crm_background_sync"
+.\windows\Set-MasterPipelineHourlyAt10.ps1
+# أو: .\windows\Set-MasterPipelineHourlyAt10.cmd
+```
+
+ده بيخلّي `51Talk_2Hourly_Master_Pipeline` يشتغل كل **60 دقيقة** عند **:10**.  
+`51Talk_Dashboard_Hourly_Update` يفضل **Disabled**.
+
 ## 3) Expand-all لكل الجداول الهرمية + نشر الموقع (DL-2)
 
 المسار ده بيوسّع **كل** تاب/بورد هرمي (مش الكاش بس)، بعدين يبني/ينشر الموقع.
@@ -50,9 +64,10 @@ npm run expand-plan
 .\windows\Run-ExpandAllMasterPublish.ps1
 ```
 
-4. تسجيل Task Scheduler (Master شغال، Hourly مقفول):
+4. تسجيل Task Scheduler (Master كل ساعة :10، Expand-all عند :05، Hourly مقفول):
 
 ```powershell
+.\windows\Set-MasterPipelineHourlyAt10.ps1
 .\windows\Register-ExpandAllMasterTask.ps1 -WorkDir "D:\Lens\Dashboard\crm_background_sync"
 Start-ScheduledTask -TaskName "51Talk_ExpandAll_Master_Publish"
 ```

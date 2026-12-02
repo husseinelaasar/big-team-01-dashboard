@@ -4,15 +4,17 @@
 # Usage (elevated PowerShell recommended):
 #   .\Register-ExpandAllMasterTask.ps1 -WorkDir "D:\Lens\Dashboard\crm_background_sync"
 #
-# Keep 51Talk_2Hourly_Master_Pipeline RUNNING.
+# Keep Master pipeline RUNNING (prefer hourly :10 via Set-MasterPipelineHourlyAt10.ps1).
 # Keep 51Talk_Dashboard_Hourly_Update DISABLED.
+# Default: Expand-all at :05 every hour so it leads Master publish at :10.
 
 param(
   [string]$TaskName = "51Talk_ExpandAll_Master_Publish",
   [string]$NodeExe = "C:\Program Files\nodejs\node.exe",
   [string]$WorkDir = "",
   [string]$DashboardPs1 = "D:\Lens\Dashboard\update_dashboard.ps1",
-  [string]$IntervalMinutes = "120",
+  [string]$IntervalMinutes = "60",
+  [int]$MinutePastHour = 5,
   [string]$RunAsUser = "",
   [switch]$WhatIf
 )
@@ -33,8 +35,10 @@ if (-not (Test-Path $NodeExe)) {
 
 $arg = "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File `"$runner`" -NodeExe `"$NodeExe`" -WorkDir `"$WorkDir`" -DashboardPs1 `"$DashboardPs1`""
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $arg -WorkingDirectory $WorkDir
-# Offset +25 min from hour so it trails Master rather than colliding with Hourly :10 (Hourly stays disabled).
-$start = (Get-Date).Date.AddMinutes(25)
+# Lead Master :10 publish — Expand-all at :05 by default (Hourly task stays disabled).
+$now = Get-Date
+$start = Get-Date -Year $now.Year -Month $now.Month -Day $now.Day -Hour $now.Hour -Minute $MinutePastHour -Second 0
+if ($start -le $now) { $start = $start.AddHours(1) }
 $trigger = New-ScheduledTaskTrigger -Once -At $start -RepetitionInterval (New-TimeSpan -Minutes ([int]$IntervalMinutes)) -RepetitionDuration ([TimeSpan]::MaxValue)
 
 $principal = if ($RunAsUser) {
@@ -53,10 +57,10 @@ $settings = New-ScheduledTaskSettingsSet `
 Write-Host "TaskName: $TaskName"
 Write-Host "WorkDir:  $WorkDir"
 Write-Host "Dashboard:$DashboardPs1"
-Write-Host "Interval: $IntervalMinutes minutes (first fire ~ :25)"
+Write-Host "Interval: every $IntervalMinutes min at :$([string]::Format('{0:D2}', $MinutePastHour)) (next $start)"
 Write-Host ""
 Write-Host "PRE-REQ: D:\Lens\automation_chrome_profile logged into lp.51talkjr.com"
-Write-Host "KEEP:    51Talk_2Hourly_Master_Pipeline running"
+Write-Host "PREFER:  Master publish hourly at :10 via Set-MasterPipelineHourlyAt10.ps1"
 Write-Host "KEEP:    51Talk_Dashboard_Hourly_Update DISABLED"
 Write-Host "SCOPE:   website Expand-all + publish only (no file sharing)"
 
