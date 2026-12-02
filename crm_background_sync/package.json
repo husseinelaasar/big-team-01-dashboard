@@ -1,0 +1,12 @@
+{
+  "name": "crm-background-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unattended 51Talk CRM gateway healthcheck / sync scaffold (no Chrome UI)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "healthcheck": "node src/healthcheck.js"
+  }
+}

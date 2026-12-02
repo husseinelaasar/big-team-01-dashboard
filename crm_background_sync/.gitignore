@@ -1,0 +1,5 @@
+.env
+state/
+*.log
+token_cache.json
+heartbeat.json
