@@ -35,3 +35,15 @@ Use **Sleep** / lock overnight. Wake timers fire around :10.
 Cloud agents / GitHub Actions **cannot** drive Hussein’s Chrome Expand-all profile.  
 They can only monitor freshness (see `.github/workflows/dashboard-freshness.yml`).  
 Do **not** expect Lens Expand-all cash to update from the cloud alone.
+
+## FAQ — Does linking my phone fix full power-off?
+
+**No.** USB/Wi‑Fi tether or Phone Link only helps when the **PC is already on** (or can wake from sleep):
+
+| Setup | What it does | Fixes shut-down PC? |
+| --- | --- | --- |
+| Phone hotspot / USB tether | Gives the PC mobile internet | No — PC must be on/sleeping |
+| Phone Link / remote desktop from phone | Control/wake if WoL/sleep allows | No if fully powered off |
+| Run Master on the phone itself | Not supported (needs Windows + `D:\Lens` + Chrome profile) | No |
+
+Use **Sleep + wake timers**, or an **always-on secondary PC**, for publishes while you are away.
