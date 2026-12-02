@@ -1,10 +1,12 @@
 {
-  "timestamp": "2026-12-01 19:57:37",
-  "calendar_day": 1,
-  "days_left": 30,
-  "audit_passed": true,
-  "total_anomalies_detected": 0,
-  "anomalies": [],
+  "timestamp": "2026-12-02 19:57:37",
+  "calendar_day": 2,
+  "days_left": 29,
+  "audit_passed": false,
+  "total_anomalies_detected": 1,
+  "anomalies": [
+    "Contracts breakdown mismatch: Normal (0) + Upgrade (4) != Total (19)"
+  ],
   "total_heals_applied": 0,
   "healed_fixes": []
 }
