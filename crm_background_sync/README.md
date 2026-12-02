@@ -46,6 +46,8 @@ Unattended live Expand-all runs on the **Master Windows** Puppeteer profile — 
 4. Register: `windows\Register-ExpandAllMasterTask.ps1` → task `51Talk_ExpandAll_Master_Publish`
 5. Keep Master running; keep Hourly **disabled**; no DingTalk/file sharing in this path
 6. **Hourly site cadence (:10):** run `windows\Set-MasterPipelineHourlyAt10.ps1` so Master publishes every 60 minutes at :10 — do **not** enable `51Talk_Dashboard_Hourly_Update`
+7. **Locked / sleep:** `Enable-RunWhenLocked.ps1`, `Enable-AlwaysOnPublish.ps1` (prefer Sleep over Shut down)
+8. **Fully powered off:** local publish stops; site keeps last snapshot — use always-on secondary (`windows/ALWAYS_ON_SECONDARY.md`) or accept stale until boot
 
 Windows:
 
@@ -53,6 +55,8 @@ Windows:
 - `windows\Run-LocalSiteRefresh.cmd`
 - `windows\Register-BackgroundTask.ps1` (default Mode=`refresh`)
 - `windows\Set-MasterPipelineHourlyAt10.ps1` / `.cmd` (Master → every hour at :10)
+- `windows\Enable-RunWhenLocked.ps1` / `.cmd`
+- `windows\Enable-AlwaysOnPublish.ps1`
 - `windows\Run-ExpandAllMasterPublish.ps1`
 - `windows\Register-ExpandAllMasterTask.ps1` (default every hour at :05)
 

@@ -57,6 +57,24 @@ cd "...\crm_background_sync"
 هيسألك عن باسورد ويندوز مرة واحدة (يتخزن في Task Scheduler على الجهاز — متبعتوش في الشات).  
 الأفضل: **Win+L** (قفل) مش Sign out، عشان Chrome/Expand-all يحتاج جلسة.
 
+## 2d) الجهاز اتقفل تمام (Shut down) — إزاي نحافظ على التحديث؟
+
+Task Scheduler **مش بيشتغل والجهاز طافي**. الموقع يفضل عارض **آخر نشر ناجح** لحد ما جهاز ينشر تاني.
+
+اختار واحدة:
+
+**أ) الأفضل يوميًا:** نام / اقفل الشاشة بدل Shut down
+
+```powershell
+.\windows\Enable-AlwaysOnPublish.ps1
+.\windows\Set-MasterPipelineHourlyAt10.ps1
+.\windows\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep
+```
+
+**ب) لو بتطفي الجهاز كتير:** جهاز تاني دائم التشغيل (mini PC) بنفس Master — راجع `windows\ALWAYS_ON_SECONDARY.md` (جهاز واحد بس ينشر على `master`).
+
+**ج) السحابة وحدها:** مش بتقدر تعمل Expand-all من بروفايل Chrome بتاعك؛ في workflow يراقب إن البيانات بقت قديمة فقط.
+
 ## 3) Expand-all لكل الجداول الهرمية + نشر الموقع (DL-2)
 
 المسار ده بيوسّع **كل** تاب/بورد هرمي (مش الكاش بس)، بعدين يبني/ينشر الموقع.
