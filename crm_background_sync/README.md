@@ -27,7 +27,12 @@ cp .env.example .env
 npm run healthcheck      # auth + probes only
 npm run refresh-site     # write local website overlay
 npm run refresh-site:dry # stub write without network
+npm run expand-sim       # simulate Expand-all catalog + Lens cash fixture vs live_crm_data.js
+npm run expand-sim:strict
 ```
+
+Expand-all catalog + fixtures: `fixtures/`. Report: `state/expand_all_simulation_report.json`.
+Unattended live Expand-all runs on the **Master Windows** Puppeteer profile — not via chat screenshots.
 
 Windows:
 
