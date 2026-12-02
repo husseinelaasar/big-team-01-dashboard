@@ -41,6 +41,9 @@ function parseArgs(argv) {
     profileDir: process.env.LENS_AUTOMATION_PROFILE || get('--profile', DEFAULT_PROFILE),
     puppeteerPath: process.env.LENS_PUPPETEER_PATH || get('--puppeteer', DEFAULT_PUPPETEER),
     dashboardPs1: get('--dashboard', 'D:\\Lens\\Dashboard\\update_dashboard.ps1'),
+    // Default: lightweight headline git publish (no Excel rebuild).
+    // Pass --full-dashboard to run update_dashboard.ps1 instead.
+    fullDashboard: argv.includes('--full-dashboard'),
     outDir: get('--out', path.join(rootDir, 'state')),
     waitSec: Number(get('--wait-sec', '90')) || 90,
   };
@@ -398,16 +401,57 @@ async function run() {
     );
 
     if (args.publish) {
-      if (!fs.existsSync(args.dashboardPs1)) {
-        throw new Error('Publish script missing: ' + args.dashboardPs1);
+      if (args.fullDashboard) {
+        if (!fs.existsSync(args.dashboardPs1)) {
+          throw new Error('Publish script missing: ' + args.dashboardPs1);
+        }
+        console.log('[lens-header] full publish via ' + args.dashboardPs1);
+        const pub = spawnSync(
+          'powershell.exe',
+          ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', args.dashboardPs1],
+          { stdio: 'inherit' }
+        );
+        if (pub.status !== 0) throw new Error('update_dashboard.ps1 exit ' + pub.status);
+        // Re-apply headline after Excel rebuild so stale workbook cannot wipe Lens header cash.
+        const again = loadLive(args.livePath);
+        patchLive(again.live, {
+          cash: header.cash,
+          contracts: header.contracts,
+          source: 'lens_header_dom',
+        });
+        fs.writeFileSync(
+          args.livePath,
+          'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(again.live) + ';\n',
+          'utf8'
+        );
+        console.log('[lens-header] re-applied headline after full dashboard rebuild');
       }
-      console.log('[lens-header] publishing via ' + args.dashboardPs1);
-      const pub = spawnSync(
+
+      const lightPs1 = path.join(rootDir, 'windows', 'Publish-LiveCrmHeadline.ps1');
+      if (!fs.existsSync(lightPs1)) {
+        throw new Error('Missing lightweight publisher: ' + lightPs1);
+      }
+      const msg =
+        'Headline cash sync ' +
+        header.cash +
+        (header.contracts != null ? ' / contracts ' + header.contracts : '');
+      console.log('[lens-header] lightweight publish: ' + lightPs1);
+      const light = spawnSync(
         'powershell.exe',
-        ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', args.dashboardPs1],
+        [
+          '-NoProfile',
+          '-ExecutionPolicy',
+          'Bypass',
+          '-File',
+          lightPs1,
+          '-RepoRoot',
+          path.join(rootDir, '..'),
+          '-Message',
+          msg,
+        ],
         { stdio: 'inherit' }
       );
-      if (pub.status !== 0) throw new Error('update_dashboard.ps1 exit ' + pub.status);
+      if (light.status !== 0) throw new Error('Publish-LiveCrmHeadline.ps1 exit ' + light.status);
     } else {
       console.log('[lens-header] skipped publish (pass --publish to push site)');
     }
