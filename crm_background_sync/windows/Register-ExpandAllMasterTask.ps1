@@ -51,6 +51,7 @@ $settings = New-ScheduledTaskSettingsSet `
   -AllowStartIfOnBatteries `
   -DontStopIfGoingOnBatteries `
   -StartWhenAvailable `
+  -WakeToRun `
   -MultipleInstances IgnoreNew `
   -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 
@@ -71,6 +72,7 @@ if ($WhatIf) {
 
 Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
 Write-Host "Registered task '$TaskName'."
+Write-Host "Locked PC:  .\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep"
 Write-Host "Test once:  Start-ScheduledTask -TaskName '$TaskName'"
 Write-Host "Or manual:  .\Run-ExpandAllMasterPublish.ps1 -PlanOnly"
 Write-Host "            .\Run-ExpandAllMasterPublish.ps1"

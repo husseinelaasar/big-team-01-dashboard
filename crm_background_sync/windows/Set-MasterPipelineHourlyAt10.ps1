@@ -5,6 +5,8 @@
 #   .\Set-MasterPipelineHourlyAt10.ps1
 #   .\Set-MasterPipelineHourlyAt10.ps1 -TaskName "51Talk_2Hourly_Master_Pipeline"
 #   .\Set-MasterPipelineHourlyAt10.ps1 -WhatIf
+# After cadence is set, for locked-session runs:
+#   .\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep
 
 param(
   [string]$TaskName = "51Talk_2Hourly_Master_Pipeline",
@@ -42,7 +44,16 @@ if ($WhatIf) {
   return
 }
 
-Set-ScheduledTask -TaskName $TaskName -Trigger $trigger | Out-Null
-Write-Host "Updated '$TaskName' → hourly at :$([string]::Format('{0:D2}', $MinutePastHour))."
+$settings = New-ScheduledTaskSettingsSet `
+  -AllowStartIfOnBatteries `
+  -DontStopIfGoingOnBatteries `
+  -StartWhenAvailable `
+  -WakeToRun `
+  -MultipleInstances IgnoreNew `
+  -ExecutionTimeLimit (New-TimeSpan -Hours 2)
+
+Set-ScheduledTask -TaskName $TaskName -Trigger $trigger -Settings $settings | Out-Null
+Write-Host "Updated '$TaskName' → hourly at :$([string]::Format('{0:D2}', $MinutePastHour)) + WakeToRun."
 Write-Host "Verify: Get-ScheduledTask -TaskName '$TaskName' | Get-ScheduledTaskInfo"
+Write-Host "Locked session: .\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep"
 Write-Host "Do NOT enable 51Talk_Dashboard_Hourly_Update while this Master task is the producer."

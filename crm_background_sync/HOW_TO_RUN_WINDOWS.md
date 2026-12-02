@@ -46,6 +46,17 @@ cd "...\crm_background_sync"
 ده بيخلّي `51Talk_2Hourly_Master_Pipeline` يشتغل كل **60 دقيقة** عند **:10**.  
 `51Talk_Dashboard_Hourly_Update` يفضل **Disabled**.
 
+## 2c) يشتغل والجهاز مقفول (شاشة القفل)
+
+الجهاز لازم يفضل **شغال بالكهرباء** (مش طافي). الطفي الكامل = مفيش تحديث.
+
+```powershell
+.\windows\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep
+```
+
+هيسألك عن باسورد ويندوز مرة واحدة (يتخزن في Task Scheduler على الجهاز — متبعتوش في الشات).  
+الأفضل: **Win+L** (قفل) مش Sign out، عشان Chrome/Expand-all يحتاج جلسة.
+
 ## 3) Expand-all لكل الجداول الهرمية + نشر الموقع (DL-2)
 
 المسار ده بيوسّع **كل** تاب/بورد هرمي (مش الكاش بس)، بعدين يبني/ينشر الموقع.
