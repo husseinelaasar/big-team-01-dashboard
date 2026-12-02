@@ -30,7 +30,7 @@ $settings = New-ScheduledTaskSettingsSet `
   -StartWhenAvailable `
   -WakeToRun `
   -MultipleInstances IgnoreNew `
-  -ExecutionTimeLimit (New-TimeSpan -Minutes 20)
+  -ExecutionTimeLimit (New-TimeSpan -Minutes 25)
 
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Highest
 

@@ -42,6 +42,7 @@ function parseArgs(argv) {
     puppeteerPath: process.env.LENS_PUPPETEER_PATH || get('--puppeteer', DEFAULT_PUPPETEER),
     dashboardPs1: get('--dashboard', 'D:\\Lens\\Dashboard\\update_dashboard.ps1'),
     outDir: get('--out', path.join(rootDir, 'state')),
+    waitSec: Number(get('--wait-sec', '90')) || 90,
   };
 }
 
@@ -53,62 +54,158 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-async function findBiFrame(page, hint, tries = 20) {
-  for (let i = 0; i < tries; i++) {
-    const frames = page.frames();
-    const hit = frames.find((f) => {
-      try {
-        const u = f.url() || '';
-        return u.includes(hint) || u.includes('quickbi') || u.includes('bi.');
-      } catch {
-        return false;
-      }
-    });
-    if (hit) return hit;
-    await sleep(1000);
+async function findBiFrames(page) {
+  const frames = page.frames();
+  const scored = [];
+  for (const f of frames) {
+    let url = '';
+    try {
+      url = f.url() || '';
+    } catch (_) {
+      continue;
+    }
+    let score = 0;
+    if (url.includes(WORKS_HINT)) score += 5;
+    if (/quickbi|bi\.|dashboard|report/i.test(url)) score += 3;
+    if (url && url !== 'about:blank') score += 1;
+    if (score > 0) scored.push({ frame: f, url, score });
   }
-  return null;
+  scored.sort((a, b) => b.score - a.score);
+  return scored;
 }
 
-async function selectAchievementTab(frame) {
-  return frame.evaluate(() => {
-    const tabTexts = Array.from(
-      document.querySelectorAll('.bi-tab-item-text, [class*="tab-item"], [role="tab"]')
+async function clickAchievementTabInFrame(page, frame) {
+  // Prefer coordinate click (same pattern as crm_auto_exporter) because BI tabs
+  // often ignore element.click() from evaluate.
+  const tabCoord = await frame.evaluate(() => {
+    const nodes = Array.from(
+      document.querySelectorAll(
+        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], div, span, a, li'
+      )
     );
-    const target = tabTexts.find((t) => {
-      const s = (t.innerText || '').toUpperCase();
-      return s.includes('CASH & ACHIEVEMENT') || s.includes('业绩大盘') || s.includes('ACHIEVEMENT');
+    const target = nodes.find((t) => {
+      const s = String(t.innerText || '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toUpperCase();
+      if (!s || s.length > 80) return false;
+      return (
+        s.includes('CASH & ACHIEVEMENT') ||
+        s.includes('业绩大盘') ||
+        (s.includes('ACHIEVEMENT') && s.includes('CASH'))
+      );
     });
-    if (!target) return { ok: false, reason: 'tab-not-found' };
-    const clickable = target.closest('.bi-tab-item, [class*="tab-item"], [role="tab"]') || target;
+    if (!target) return null;
+    const clickable =
+      target.closest('.bi-tab-item, [class*="tab-item"], [role="tab"], li, a, button') || target;
     try {
       clickable.click();
     } catch (_) {}
-    return { ok: true, label: (target.innerText || '').trim().slice(0, 80) };
+    const r = clickable.getBoundingClientRect();
+    if (!r || r.width < 2 || r.height < 2) return { clicked: true, label: (target.innerText || '').trim() };
+    return {
+      clicked: true,
+      label: (target.innerText || '').trim().slice(0, 80),
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+    };
   });
+  if (!tabCoord) return { ok: false, reason: 'tab-not-found' };
+  if (tabCoord.x != null) {
+    try {
+      const fh = await frame.frameElement();
+      const fb = fh ? await fh.boundingBox() : null;
+      if (fb) {
+        const cx = Math.round(fb.x + tabCoord.x + tabCoord.w / 2);
+        const cy = Math.round(fb.y + tabCoord.y + tabCoord.h / 2);
+        await page.mouse.click(cx, cy);
+      }
+    } catch (_) {}
+  }
+  return { ok: true, label: tabCoord.label || '' };
+}
+
+async function clickQueryIfPresent(frame) {
+  return frame.evaluate(() => {
+    const nodes = Array.from(document.querySelectorAll('button, span, div, a'));
+    const btn = nodes.find((n) => {
+      const t = String(n.innerText || '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+      return t === 'query' || t === '查询' || t === 'search';
+    });
+    if (!btn) return { clicked: false };
+    try {
+      (btn.closest('button') || btn).click();
+      return { clicked: true };
+    } catch (_) {
+      return { clicked: false };
+    }
+  });
+}
+
+function parseCashFromText(text) {
+  const normalize = String(text || '').replace(/\s+/g, ' ').trim();
+  let cash = null;
+  let contracts = null;
+
+  const patterns = [
+    /REVENUE\s*CASH\s*[:：]?\s*([\d,]+(?:\.\d+)?)/i,
+    /REVENUE\s*CASH[\s\S]{0,40}?([\d,]{3,}(?:\.\d+)?)/i,
+    /现金收入\s*[:：]?\s*([\d,]+(?:\.\d+)?)/,
+  ];
+  for (const re of patterns) {
+    const m = normalize.match(re);
+    if (m) {
+      cash = Number(m[1].replace(/,/g, ''));
+      if (Number.isFinite(cash) && cash > 0) break;
+      cash = null;
+    }
+  }
+
+  const c1 = normalize.match(/CONTRACTS?\s*[:：]?\s*([\d,]+)/i);
+  if (c1) contracts = Number(c1[1].replace(/,/g, ''));
+
+  return {
+    ok: cash != null && Number.isFinite(cash) && cash > 0,
+    cash,
+    contracts: contracts != null && Number.isFinite(contracts) ? contracts : null,
+    sample: normalize.slice(0, 320),
+  };
 }
 
 async function readCashHeader(frame) {
   return frame.evaluate(() => {
     const normalize = (s) => String(s || '').replace(/\s+/g, ' ').trim();
     const text = normalize(document.body && document.body.innerText);
-    // Prefer labeled REVENUE CASH near the KPI strip.
     let cash = null;
     let contracts = null;
-    const cashMatch = text.match(/REVENUE\s*CASH\s*[:\s]*([\d,]+(?:\.\d+)?)/i);
+    const cashMatch =
+      text.match(/REVENUE\s*CASH\s*[:：]?\s*([\d,]+(?:\.\d+)?)/i) ||
+      text.match(/REVENUE\s*CASH[\s\S]{0,40}?([\d,]{3,}(?:\.\d+)?)/i) ||
+      text.match(/现金收入\s*[:：]?\s*([\d,]+(?:\.\d+)?)/);
     if (cashMatch) cash = Number(cashMatch[1].replace(/,/g, ''));
-    const contractMatch = text.match(/CONTRACTS?\s*[:\s]*([\d,]+)/i);
+    const contractMatch = text.match(/CONTRACTS?\s*[:：]?\s*([\d,]+)/i);
     if (contractMatch) contracts = Number(contractMatch[1].replace(/,/g, ''));
 
-    // Fallback: scan elements that look like big KPI numbers next to revenue labels.
     if (cash == null) {
-      const nodes = Array.from(document.querySelectorAll('div, span, td, p, label'));
+      const nodes = Array.from(document.querySelectorAll('div, span, td, p, label, strong, b'));
       for (let i = 0; i < nodes.length; i++) {
         const t = normalize(nodes[i].innerText);
-        if (/^REVENUE\s*CASH$/i.test(t) || /^REVENUE CASH/i.test(t)) {
-          for (let j = i; j < Math.min(i + 8, nodes.length); j++) {
+        if (!t) continue;
+        if (/REVENUE\s*CASH/i.test(t) || t.includes('现金收入')) {
+          // same node: "REVENUE CASH 20,280"
+          const inline = t.match(/([\d,]{3,}(?:\.\d+)?)/);
+          if (inline) {
+            cash = Number(inline[1].replace(/,/g, ''));
+            if (cash > 0) break;
+          }
+          for (let j = i; j < Math.min(i + 12, nodes.length); j++) {
             const n = normalize(nodes[j].innerText).replace(/,/g, '');
-            if (/^\d+(\.\d+)?$/.test(n) && Number(n) > 0) {
+            if (/^\d+(\.\d+)?$/.test(n) && Number(n) >= 100) {
               cash = Number(n);
               break;
             }
@@ -122,9 +219,76 @@ async function readCashHeader(frame) {
       ok: cash != null && Number.isFinite(cash) && cash > 0,
       cash,
       contracts: contracts != null && Number.isFinite(contracts) ? contracts : null,
-      sample: text.slice(0, 240),
+      sample: text.slice(0, 320),
+      url: location.href,
     };
   });
+}
+
+async function pollCashAcrossFrames(page, waitSec) {
+  const deadline = Date.now() + waitSec * 1000;
+  let last = { ok: false, cash: null, contracts: null, sample: '', frameUrl: '' };
+  let attempt = 0;
+  while (Date.now() < deadline) {
+    attempt += 1;
+    const candidates = [{ frame: page.mainFrame(), url: page.url(), score: 0 }].concat(
+      await findBiFrames(page)
+    );
+    for (const c of candidates) {
+      try {
+        const header = await readCashHeader(c.frame);
+        last = { ...header, frameUrl: c.url || header.url || '' };
+        if (header.ok) {
+          return { ...last, attempts: attempt };
+        }
+      } catch (_) {}
+    }
+    // Also parse full page content as fallback
+    try {
+      const content = await page.content();
+      const parsed = parseCashFromText(content.replace(/<[^>]+>/g, ' '));
+      if (parsed.ok) return { ...parsed, frameUrl: 'page.content', attempts: attempt };
+      if (parsed.sample) last.sample = parsed.sample;
+    } catch (_) {}
+
+    if (attempt === 1 || attempt % 5 === 0) {
+      console.log(
+        `[lens-header] waiting for REVENUE CASH… attempt=${attempt} sample=${JSON.stringify(
+          (last.sample || '').slice(0, 120)
+        )}`
+      );
+    }
+    await sleep(2000);
+  }
+  return { ...last, attempts: attempt };
+}
+
+async function prepareLensView(page) {
+  // Give LP shell + QuickBI embed time to mount.
+  await sleep(10000);
+  let frames = await findBiFrames(page);
+  if (!frames.length) {
+    await sleep(10000);
+    frames = await findBiFrames(page);
+  }
+  console.log(
+    '[lens-header] frames',
+    JSON.stringify(frames.slice(0, 6).map((f) => ({ score: f.score, url: (f.url || '').slice(0, 120) })))
+  );
+
+  // Try tab + query on every promising frame (and main frame).
+  const targets = [{ frame: page.mainFrame(), url: page.url() }].concat(
+    frames.map((f) => ({ frame: f.frame, url: f.url }))
+  );
+  for (const t of targets) {
+    try {
+      const tab = await clickAchievementTabInFrame(page, t.frame);
+      if (tab.ok) console.log('[lens-header] tab', JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100) }));
+      const q = await clickQueryIfPresent(t.frame);
+      if (q && q.clicked) console.log('[lens-header] clicked Query on', (t.url || '').slice(0, 100));
+    } catch (_) {}
+  }
+  await sleep(5000);
 }
 
 async function run() {
@@ -161,7 +325,7 @@ async function run() {
       try {
         const url = res.url();
         if (!/igateway|quickbi|51talk|ams\.|crm\./i.test(url)) return;
-        if (!/cash|revenue|achieve|order|sales|ssdata|dataset|query|measure/i.test(url)) return;
+        if (!/cash|revenue|achieve|order|sales|ssdata|dataset|query|measure|data/i.test(url)) return;
         apiHits.push({
           status: res.status(),
           url: url.slice(0, 500),
@@ -171,18 +335,10 @@ async function run() {
     });
 
     console.log('[lens-header] opening ' + LENS_URL);
-    await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 120000 });
-    await sleep(8000);
+    await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
+    await prepareLensView(page);
 
-    let biFrame = await findBiFrame(page, WORKS_HINT, 30);
-    if (!biFrame) throw new Error('QuickBI frame not found — is automation profile logged in?');
-
-    const tab = await selectAchievementTab(biFrame);
-    console.log('[lens-header] tab', JSON.stringify(tab));
-    await sleep(5000);
-    biFrame = (await findBiFrame(page, WORKS_HINT, 10)) || biFrame;
-
-    const header = await readCashHeader(biFrame);
+    const header = await pollCashAcrossFrames(page, args.waitSec);
     console.log('[lens-header] header', JSON.stringify(header));
 
     const probePath = path.join(args.outDir, 'lens_cash_api_probe.json');
@@ -192,7 +348,7 @@ async function run() {
         {
           capturedAt: new Date().toISOString(),
           header,
-          candidateApiUrls: apiHits.slice(0, 80),
+          candidateApiUrls: apiHits.slice(0, 120),
           note: 'Candidates for a future pure-API cash sync. Validate against Lens REVENUE CASH before wiring.',
         },
         null,
@@ -205,7 +361,9 @@ async function run() {
     if (args.probeOnly) return;
 
     if (!header.ok) {
-      throw new Error('Could not read REVENUE CASH from Lens header DOM');
+      throw new Error(
+        'Could not read REVENUE CASH from Lens header DOM after waiting. Open Lens manually in automation profile and confirm CASH & ACHIEVEMENT KPIs are visible, then retry.'
+      );
     }
 
     const { live } = loadLive(args.livePath);
@@ -231,6 +389,7 @@ async function run() {
           contracts: header.contracts,
           prevCash: summary.prevCash,
           livePath: args.livePath,
+          frameUrl: header.frameUrl || null,
         },
         null,
         2
@@ -264,4 +423,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { readCashHeader, selectAchievementTab };
+module.exports = { readCashHeader, parseCashFromText };
