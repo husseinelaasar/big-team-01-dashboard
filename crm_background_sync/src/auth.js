@@ -131,8 +131,10 @@ async function resolveAuth(cfg, { forceLogin = false } = {}) {
   const crmUserId = extractCrmUserId(loginResult.data, cfg.crmUserId);
 
   if (!token) {
+    const code = loginResult.data && loginResult.data.code;
+    const msg = loginResult.data && (loginResult.data.message_en || loginResult.data.message);
     const err = new Error(
-      `Login API did not return a recognizable token. status=${loginResult.status} body=${JSON.stringify(loginResult.data).slice(0, 400)}`
+      `Login API did not return a token. status=${loginResult.status} code=${code} msg=${msg || ''}`
     );
     err.code = 'LOGIN_NO_TOKEN';
     err.loginResult = loginResult;
