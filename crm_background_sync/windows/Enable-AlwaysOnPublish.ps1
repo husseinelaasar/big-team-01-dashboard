@@ -1,4 +1,4 @@
-# Keep hourly :10 publishes alive when you "close" the PC — use SLEEP, not Shut down.
+# Keep hourly :10 publishes alive when you "close" the PC - use SLEEP, not Shut down.
 # Full power-off cannot run local Task Scheduler. This script:
 #   - disables sleep/hibernate timeouts (or sets long sleep + wake timers)
 #   - enables wake timers (RTCWAKE) so :10 can wake the machine
@@ -40,13 +40,13 @@ powercfg /SETDCVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1 | Out-Null
 powercfg /S SCHEME_CURRENT | Out-Null
 Write-Host "Power: standby/hibernate timeout AC/DC = $AllowSleepMinutes min; wake timers ON."
 
-# Disable hybrid shutdown (fast startup) — registry
+# Disable hybrid shutdown (fast startup) - registry
 $regPath = "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power"
 Set-ItemProperty -Path $regPath -Name "HiberbootEnabled" -Value 0 -Type DWord -Force
 Write-Host "Hybrid Shutdown / Fast Startup: OFF"
 
 if ($LidDoNothingOnAc) {
-  # GUID SUB_BUTTONS = 4f971e89-eebd-445a-9f5b-6f3c3f3c3f3c — use powercfg aliases
+  # GUID SUB_BUTTONS = 4f971e89-eebd-445a-9f5b-6f3c3f3c3f3c - use powercfg aliases
   # Lid close action: 0 = Do nothing
   powercfg -setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0 | Out-Null
   powercfg -setdcvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 0 | Out-Null

@@ -1,5 +1,5 @@
 # Retarget the active Master producer to hourly at :10 (Africa/Cairo local clock on the PC).
-# Does NOT enable 51Talk_Dashboard_Hourly_Update (must stay DISABLED — avoids two KPI writers).
+# Does NOT enable 51Talk_Dashboard_Hourly_Update (must stay DISABLED - avoids two KPI writers).
 #
 # Usage (elevated PowerShell):
 #   .\Set-MasterPipelineHourlyAt10.ps1
@@ -29,9 +29,10 @@ if ($start -le $now) {
   $start = $start.AddHours(1)
 }
 
+# Finite duration required: TimeSpan.MaxValue becomes invalid Task XML (P99999999DT23H59M59S).
 $trigger = New-ScheduledTaskTrigger -Once -At $start `
   -RepetitionInterval (New-TimeSpan -Minutes $IntervalMinutes) `
-  -RepetitionDuration ([TimeSpan]::MaxValue)
+  -RepetitionDuration (New-TimeSpan -Days 3650)
 
 Write-Host "Task:     $TaskName"
 Write-Host "Cadence:  every $IntervalMinutes min at :$([string]::Format('{0:D2}', $MinutePastHour))"
@@ -52,8 +53,15 @@ $settings = New-ScheduledTaskSettingsSet `
   -MultipleInstances IgnoreNew `
   -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 
+# Running tasks can keep a stale trigger in the UI / reject updates - stop briefly first.
+$info = Get-ScheduledTaskInfo -TaskName $TaskName -ErrorAction SilentlyContinue
+if ($info -and $info.LastTaskResult -ne $null) {
+  try { Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue } catch {}
+  Start-Sleep -Seconds 2
+}
+
 Set-ScheduledTask -TaskName $TaskName -Trigger $trigger -Settings $settings | Out-Null
-Write-Host "Updated '$TaskName' → hourly at :$([string]::Format('{0:D2}', $MinutePastHour)) + WakeToRun."
+Write-Host "Updated '$TaskName' -> hourly at :$([string]::Format('{0:D2}', $MinutePastHour)) + WakeToRun."
 Write-Host "Verify: Get-ScheduledTask -TaskName '$TaskName' | Get-ScheduledTaskInfo"
 Write-Host "Locked session: .\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep"
 Write-Host "Do NOT enable 51Talk_Dashboard_Hourly_Update while this Master task is the producer."

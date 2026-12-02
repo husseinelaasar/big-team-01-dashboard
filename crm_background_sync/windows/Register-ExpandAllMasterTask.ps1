@@ -1,5 +1,5 @@
 # Registers unattended Expand-all Master publish Task Scheduler job (DL-2).
-# Website publish path only — no DingTalk / file sharing wiring.
+# Website publish path only - no DingTalk / file sharing wiring.
 #
 # Usage (elevated PowerShell recommended):
 #   .\Register-ExpandAllMasterTask.ps1 -WorkDir "D:\Lens\Dashboard\crm_background_sync"
@@ -35,11 +35,12 @@ if (-not (Test-Path $NodeExe)) {
 
 $arg = "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File `"$runner`" -NodeExe `"$NodeExe`" -WorkDir `"$WorkDir`" -DashboardPs1 `"$DashboardPs1`""
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $arg -WorkingDirectory $WorkDir
-# Lead Master :10 publish — Expand-all at :05 by default (Hourly task stays disabled).
+# Lead Master :10 publish - Expand-all at :05 by default (Hourly task stays disabled).
 $now = Get-Date
 $start = Get-Date -Year $now.Year -Month $now.Month -Day $now.Day -Hour $now.Hour -Minute $MinutePastHour -Second 0
 if ($start -le $now) { $start = $start.AddHours(1) }
-$trigger = New-ScheduledTaskTrigger -Once -At $start -RepetitionInterval (New-TimeSpan -Minutes ([int]$IntervalMinutes)) -RepetitionDuration ([TimeSpan]::MaxValue)
+# Finite duration required: TimeSpan.MaxValue becomes invalid Task XML on some Windows builds.
+$trigger = New-ScheduledTaskTrigger -Once -At $start -RepetitionInterval (New-TimeSpan -Minutes ([int]$IntervalMinutes)) -RepetitionDuration (New-TimeSpan -Days 3650)
 
 $principal = if ($RunAsUser) {
   New-ScheduledTaskPrincipal -UserId $RunAsUser -LogonType Password -RunLevel Highest

@@ -1,12 +1,12 @@
-# Enable Master (+ optional Expand-all) to run while the Windows session is LOCKED / logged off.
-# PC must stay POWERED ON (sleep/hibernate off or wake timers on). Powered-OFF = impossible locally.
+# Enable Master (+ optional Expand-all) to keep running while the screen is LOCKED (Win+L).
+# PC must stay POWERED ON. Powered-OFF = impossible locally.
 #
-# Chrome Expand-all (Puppeteer + automation_chrome_profile) is most reliable when you are
-# still logged in and only lock the screen (Win+L). True "log off" / Session 0 can break GUI Chrome.
+# Preferred ops: stay logged in + Win+L. Password logon ("Run whether user is logged on or not")
+# is best-effort; if account mapping fails we keep Interactive logon + WakeToRun (still OK for Win+L).
 #
-# Usage (elevated PowerShell — will prompt once for Windows password; never paste it in chat):
+# Usage (elevated PowerShell):
 #   .\Enable-RunWhenLocked.ps1
-#   .\Enable-RunWhenLocked.ps1 -AlsoExpandAll
+#   .\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep
 #   .\Enable-RunWhenLocked.ps1 -WhatIf
 #
 # Keep 51Talk_Dashboard_Hourly_Update DISABLED.
@@ -27,8 +27,13 @@ function Get-TaskOrThrow([string]$name) {
   return $t
 }
 
+function Resolve-TaskUserId {
+  $who = (whoami.exe).Trim()
+  if (-not $who) { throw "whoami returned empty user id." }
+  return $who
+}
+
 function New-LockedSettings {
-  # WakeToRun: wake from sleep if firmware allows wake timers
   return (New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries `
@@ -44,40 +49,71 @@ Write-Host "Master task: $MasterTaskName"
 if ($AlsoExpandAll) { Write-Host "Expand-all:  $ExpandAllTaskName" }
 Write-Host "KEEP: 51Talk_Dashboard_Hourly_Update DISABLED"
 Write-Host ""
-Write-Host "You will be prompted for the Windows account password."
-Write-Host "Password stays on this PC in Task Scheduler — do NOT paste it in chat."
-Write-Host ""
 
 $master = Get-TaskOrThrow $MasterTaskName
 $targets = @(@{ Name = $MasterTaskName; Task = $master })
 if ($AlsoExpandAll) {
-  $targets += @{ Name = $ExpandAllTaskName; Task = (Get-TaskOrThrow $ExpandAllTaskName) }
+  $expand = Get-ScheduledTask -TaskName $ExpandAllTaskName -ErrorAction SilentlyContinue
+  if ($expand) {
+    $targets += @{ Name = $ExpandAllTaskName; Task = $expand }
+  } else {
+    Write-Host "SKIP: $ExpandAllTaskName not found yet (register it first)."
+  }
 }
 
 if ($WhatIf) {
-  Write-Host "WhatIf: would set LogonType=Password + WakeToRun + StartWhenAvailable on:"
+  Write-Host "WhatIf: would apply WakeToRun (+ optional Password logon) on:"
   foreach ($x in $targets) { Write-Host "  - $($x.Name)" }
   return
 }
 
-$cred = Get-Credential -Message "Windows account that owns Master tasks (Run whether user is logged on or not)"
-if (-not $cred) { throw "Credential prompt cancelled." }
-
-$user = $cred.UserName
-$pass = $cred.GetNetworkCredential().Password
 $settings = New-LockedSettings
+$defaultUser = Resolve-TaskUserId
+Write-Host "Using Windows account: $defaultUser"
+Write-Host "Enter the password for THAT account only (leave username as-is in the dialog)."
+Write-Host "Password stays on this PC in Task Scheduler - do NOT paste it in chat."
+Write-Host ""
 
-foreach ($x in $targets) {
-  $name = $x.Name
-  $existing = $x.Task
-  $action = $existing.Actions
-  $trigger = $existing.Triggers
-  $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Password -RunLevel Highest
+$cred = $null
+try {
+  $cred = Get-Credential -UserName $defaultUser -Message "Password for $defaultUser (for Task Scheduler)"
+} catch {
+  Write-Host "Credential dialog unavailable; continuing with logged-on (Interactive) mode only."
+}
 
-  Set-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Principal $principal -Settings $settings | Out-Null
-  # Store password for "Run whether user is logged on or not"
-  schtasks.exe /Change /TN $name /RU $user /RP $pass /RL HIGHEST | Out-Null
-  Write-Host "Updated: $name → Run whether user is logged on or not + WakeToRun"
+$passwordModeOk = $false
+if ($cred -and $cred.UserName -and $cred.GetNetworkCredential().Password) {
+  $user = $cred.UserName.Trim()
+  if ($user -notmatch '[\\@]') {
+    $user = "$env:USERDOMAIN\$user"
+  }
+  $pass = $cred.GetNetworkCredential().Password
+
+  foreach ($x in $targets) {
+    $name = $x.Name
+    # Do NOT rewrite Action/Trigger from CIM objects - that can restore stale 4-hour schedules.
+    try {
+      $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Password -RunLevel Highest
+      Set-ScheduledTask -TaskName $name -Principal $principal -Settings $settings | Out-Null
+      schtasks.exe /Change /TN $name /RU $user /RP $pass /RL HIGHEST | Out-Null
+      Write-Host "Updated: $name -> Run whether user is logged on or not + WakeToRun"
+      $passwordModeOk = $true
+    } catch {
+      Write-Host "WARN: Password logon failed for $name : $($_.Exception.Message)"
+      Write-Host "Falling back to Interactive (logged-on) + WakeToRun - Win+L still works."
+      $principal = New-ScheduledTaskPrincipal -UserId $defaultUser -LogonType Interactive -RunLevel Highest
+      Set-ScheduledTask -TaskName $name -Principal $principal -Settings $settings | Out-Null
+      Write-Host "Updated: $name -> Run only when user is logged on + WakeToRun"
+    }
+  }
+} else {
+  Write-Host "No usable password entered; applying Interactive + WakeToRun (OK for Win+L)."
+  foreach ($x in $targets) {
+    $name = $x.Name
+    $principal = New-ScheduledTaskPrincipal -UserId $defaultUser -LogonType Interactive -RunLevel Highest
+    Set-ScheduledTask -TaskName $name -Principal $principal -Settings $settings | Out-Null
+    Write-Host "Updated: $name -> Run only when user is logged on + WakeToRun"
+  }
 }
 
 if ($DisableSleep) {
@@ -86,7 +122,6 @@ if ($DisableSleep) {
   powercfg /change hibernate-timeout-ac 0 | Out-Null
   powercfg /change standby-timeout-dc 0 | Out-Null
   powercfg /change hibernate-timeout-dc 0 | Out-Null
-  # Allow wake timers
   powercfg /SETACVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1 | Out-Null
   powercfg /SETDCVALUEINDEX SCHEME_CURRENT SUB_SLEEP RTCWAKE 1 | Out-Null
   powercfg /S SCHEME_CURRENT | Out-Null
@@ -95,8 +130,12 @@ if ($DisableSleep) {
 
 Write-Host ""
 Write-Host "DONE."
+if (-not $passwordModeOk) {
+  Write-Host "Mode: logged-on + lock screen (Win+L). Do NOT Sign out / Shut down."
+} else {
+  Write-Host "Mode: Password logon enabled (can run even if signed out; Expand-all still prefers Win+L)."
+}
 Write-Host "Recommended ops:"
-Write-Host "  1) Leave the PC powered ON (lid open / plugged in)."
-Write-Host "  2) Prefer Win+L (lock) instead of Sign out — Chrome Expand-all needs a session."
-Write-Host "  3) Verify: Task Scheduler → task → Properties → 'Run whether user is logged on or not'."
-Write-Host "  4) Do NOT enable 51Talk_Dashboard_Hourly_Update."
+Write-Host "  1) Leave the PC powered ON (plugged in)."
+Write-Host "  2) Prefer Win+L (lock) instead of Sign out."
+Write-Host "  3) Do NOT enable 51Talk_Dashboard_Hourly_Update."

@@ -1,5 +1,5 @@
 window.ALLOCATION_RULES_DATA = {
-  "generated_at": "2026-12-02 16:15:59",
+  "generated_at": "2026-12-02 19:20:04",
   "audit_date": "2026-12-02",
   "stats": {
     "total_active_sector_leads": 5738,
@@ -9,10 +9,10 @@ window.ALLOCATION_RULES_DATA = {
     "warning_defense_10_11d": 0,
     "moderate_defense_7_9d": 0,
     "safe_defense_7d": 12,
-    "reclaim_total_opportunities": 145,
-    "reclaim_ready_immediate": 0,
+    "reclaim_total_opportunities": 92,
+    "reclaim_ready_immediate": 92,
     "reclaim_protected_renewed": 0,
-    "reclaim_protected_contact": 2,
+    "reclaim_protected_contact": 0,
     "split_families_total": 153,
     "deposit_total_me_leads": 13,
     "deposit_bt01_leads": 12,
@@ -20,222 +20,42 @@ window.ALLOCATION_RULES_DATA = {
     "deposit_bt01_paid_usd": 4230.94,
     "deposit_bt01_due_usd": 12412.96,
     "deposit_bt01_pkg_usd": 16643.9,
-    "reclaim_call_unverified": 143,
+    "reclaim_call_unverified": 0,
     "call_gate": {
-      "rule": "No reclaim unless a verified Phone tab shows the current SS has no call >= 5 minutes in the last 14 days. An empty scrape is not proof of no call.",
+      "rule": "Kept only when the student was on Big Team 01, left before 18 Nov 2026, the current SS is outside the team, there is no current-month deposit, and no stored call of 5 minutes by the current SS.",
       "qualifying_seconds": 300,
       "window_days": 14,
       "audit_date": "2026-12-02",
-      "applied_at": "2026-12-02 16:15:59"
+      "applied_at": "2026-12-02 19:20:04"
     }
   },
   "reclaim_opportunities": [
     {
-      "student_id": 60511202,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoudkhamis",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-dinahos",
-      "current_team": "ME-Expired-EGSSTeam1",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoudkhamis"
-      ],
-      "eligible_summary": "EGSS-mahmoudkhamis",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62863351,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoudkhamis",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-eslamahmed",
-      "current_team": "ME-Expired-EGSSTeam1",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 6.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoudkhamis"
-      ],
-      "eligible_summary": "EGSS-mahmoudkhamis",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62831540,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-abdallahm",
-      "current_team": "ME-Expired-EGSSTeam2",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 7.0,
-      "this_month_consumption": 3.0,
-      "consumption": 7.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59264819,
+      "student_id": 61228510,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
       "old_ss": "EGSS-khaledgonam",
       "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-mohamedhassan01",
-      "current_team": "ME-Expired-EGSSTeam2",
+      "current_agent": "EGSS-ahmedamr",
+      "current_team": "ME-EGSS15小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 4.0,
-      "this_month_consumption": 0.0,
-      "consumption": 4.0,
+      "current_points": 161.0,
+      "last_month_consumption": 21.0,
+      "this_month_consumption": 6.0,
+      "consumption": 21.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -254,2159 +74,15 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60270432,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-ismailsamir",
-      "current_team": "ME-Expired-EGSSTeam3",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 0.0,
-      "last_month_consumption": 6.0,
-      "this_month_consumption": 1.0,
-      "consumption": 6.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62339566,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-khaledgonam",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-mohamedabdelazim",
-      "current_team": "ME-Expired-EGSSTeam3",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 1.0,
-      "this_month_consumption": 0.0,
-      "consumption": 1.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-khaledgonam",
-          "name": "Khaled Gonam (خالد غنيم)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-khaledgonam"
-      ],
-      "eligible_summary": "EGSS-khaledgonam",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62961118,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-juliamonir01",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-mohamedabdelazim",
-      "current_team": "ME-Expired-EGSSTeam3",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 14.0,
-      "this_month_consumption": 5.0,
-      "consumption": 14.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-juliamonir01",
-          "name": "Julia Monir (جوليا منير)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-juliamonir01"
-      ],
-      "eligible_summary": "EGSS-juliamonir01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63570486,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoud04",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-mohamedabdelrahman",
-      "current_team": "ME-Expired-EGSSTeam3",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoud04",
-          "name": "Mahmoud 04 (محمود 04)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoud04"
-      ],
-      "eligible_summary": "EGSS-mahmoud04",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60676559,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ehabzaky01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-ahmedmohamed02",
-      "current_team": "ME-EGSS02小组",
-      "current_big_team": "",
-      "pool": "Exp 0-cr",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ehabzaky01",
-          "name": "Ehab Zaky (إيهاب زكي)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ehabzaky01"
-      ],
-      "eligible_summary": "EGSS-ehabzaky01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61051552,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-juliamonir01",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGCC-alyswera",
-      "current_team": "ME-EGSS08小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 21.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-juliamonir01",
-          "name": "Julia Monir (جوليا منير)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-juliamonir01"
-      ],
-      "eligible_summary": "EGSS-juliamonir01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63670094,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ahmedshoukry",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGCC-alyswera",
-      "current_team": "ME-EGSS08小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 11.0,
-      "last_month_consumption": 20.0,
-      "this_month_consumption": 9.0,
-      "consumption": 20.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60110633,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-hayamhassan",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-aliabdalqawi",
-      "current_team": "ME-EGSS08小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 15.0,
-      "last_month_consumption": 14.0,
-      "this_month_consumption": 7.0,
-      "consumption": 14.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-hayamhassan",
-          "name": "Hayam Hassan (هيام حسن)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-hayamhassan"
-      ],
-      "eligible_summary": "EGSS-hayamhassan",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60405740,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-titooooo",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-nourhanmohamed",
-      "current_team": "ME-EGSS08小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 23.0,
-      "last_month_consumption": 11.0,
-      "this_month_consumption": 6.0,
-      "consumption": 11.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-titooooo",
-          "name": "Tito / Ahmed (تيتو)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-titooooo"
-      ],
-      "eligible_summary": "EGSS-titooooo",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62812042,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-abdelrhmanshehata",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-omarsh",
-      "current_team": "ME-EGSS08小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 22.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 0.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-abdelrhmanshehata"
-      ],
-      "eligible_summary": "EGSS-abdelrhmanshehata",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62500581,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-nohayoussry",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-ahmedhassan",
-      "current_team": "ME-EGSS09小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 18.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 8.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-nohayoussry",
-          "name": "Noha Youssry (نهى يسري)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-nohayoussry"
-      ],
-      "eligible_summary": "EGSS-nohayoussry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62660287,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-juliamonir01",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-ahmedhassan",
-      "current_team": "ME-EGSS09小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 21.0,
-      "last_month_consumption": 13.0,
-      "this_month_consumption": 6.0,
-      "consumption": 13.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-juliamonir01",
-          "name": "Julia Monir (جوليا منير)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-juliamonir01"
-      ],
-      "eligible_summary": "EGSS-juliamonir01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60954175,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ashraqatal",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-hadeerahmed",
-      "current_team": "ME-EGSS09小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 10.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 5.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": true,
-      "status": "Protected under 14d SLA (Current SS call 2026-11-28 21:57:44)",
-      "status_ar": "محمي بمكالمة المستشار الحالي بتاريخ 2026-11-28 21:57:44 لمدة 0:00 / 50:23 — غير مؤهل للاسترداد حتى 2026-12-12",
-      "action_ar": "لا استرداد. مكالمة ≥ 5 دقائق مع 5950-EGSS-hadeerahmed بتاريخ 2026-11-28 21:57:44 (0:00 / 50:23). المهلة حتى 2026-12-12 (متبقي 10 يوم).",
-      "badge": "contact_protected",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim. Current SS call >= 5 min on 2026-11-28 21:57:44 (0:00 / 50:23). Protected until 2026-12-12.",
-      "reclaim_priority": "Protected (Active Contact)",
-      "sla_due_date": "2026-12-12",
-      "sla_due_ar": "استحقاق: 2026-12-12 (متبقي 10 يوم)",
-      "days_remaining_sla": 10,
-      "due_badge": "upcoming",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ashraqatal"
-      ],
-      "eligible_summary": "EGSS-ashraqatal",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "protected",
-        "reason": "current_ss_qualifying_call",
-        "qualifying_call": {
-          "time": "2026-11-28 21:57:44",
-          "caller": "5950-EGSS-hadeerahmed",
-          "duration": "0:00 / 50:23"
-        },
-        "sla_due_date": "2026-12-12",
-        "days_remaining": 10,
-        "sources": [
-          "CRM Phone tab verified 2026-12-02"
-        ]
-      }
-    },
-    {
-      "student_id": 61160055,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-hadeerahmed",
-      "current_team": "ME-EGSS09小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 10.0,
-      "last_month_consumption": 14.0,
-      "this_month_consumption": 9.0,
-      "consumption": 14.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61063091,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ehabzaky01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-abdelrahmanmohamed01",
-      "current_team": "ME-EGSS12小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 9.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 7.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ehabzaky01",
-          "name": "Ehab Zaky (إيهاب زكي)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ehabzaky01"
-      ],
-      "eligible_summary": "EGSS-ehabzaky01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63849428,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ehabzaky01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-abdelrahmanmohamed01",
-      "current_team": "ME-EGSS12小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 12.0,
-      "last_month_consumption": 17.0,
-      "this_month_consumption": 8.0,
-      "consumption": 17.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ehabzaky01",
-          "name": "Ehab Zaky (إيهاب زكي)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ehabzaky01"
-      ],
-      "eligible_summary": "EGSS-ehabzaky01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60093722,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-titooooo",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-nadakhaled",
-      "current_team": "ME-EGSS12小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 96.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 7.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-titooooo",
-          "name": "Tito / Ahmed (تيتو)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-titooooo"
-      ],
-      "eligible_summary": "EGSS-titooooo",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60749983,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-abdelrhmanshehata",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-nadakhaled",
-      "current_team": "ME-EGSS12小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 3.0,
-      "last_month_consumption": 16.0,
-      "this_month_consumption": 8.0,
-      "consumption": 16.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-abdelrhmanshehata"
-      ],
-      "eligible_summary": "EGSS-abdelrhmanshehata",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60313860,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ibrahimismaiel",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGLP-kerolestalaat",
-      "current_team": "ME-EGSS03小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 26.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 4.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ibrahimismaiel"
-      ],
-      "eligible_summary": "EGSS-ibrahimismaiel",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61991828,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ahmedshoukry",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-Shimaa",
-      "current_team": "ME-EGSS03小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 17.0,
-      "last_month_consumption": 2.0,
-      "this_month_consumption": 0.0,
-      "consumption": 2.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60666469,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-khaledgonam",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-tokahassan",
-      "current_team": "ME-EGSS03小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 10.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 6.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-khaledgonam",
-          "name": "Khaled Gonam (خالد غنيم)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-khaledgonam"
-      ],
-      "eligible_summary": "EGSS-khaledgonam",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62758090,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-samira01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-aliahmed",
-      "current_team": "ME-EGSS04小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 3.0,
-      "last_month_consumption": 16.0,
-      "this_month_consumption": 9.0,
-      "consumption": 16.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-samira01",
-          "name": "Samira Hussien (سميرة حسين)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-samira01"
-      ],
-      "eligible_summary": "EGSS-samira01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63157748,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-samira01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-aliahmed",
-      "current_team": "ME-EGSS04小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 2.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 7.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-samira01",
-          "name": "Samira Hussien (سميرة حسين)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-samira01"
-      ],
-      "eligible_summary": "EGSS-samira01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63119806,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ashraqatal",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGLP-shady",
-      "current_team": "ME-EGSS16小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 16.0,
-      "last_month_consumption": 8.0,
-      "this_month_consumption": 6.0,
-      "consumption": 8.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ashraqatal"
-      ],
-      "eligible_summary": "EGSS-ashraqatal",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63670999,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ahmedshoukry",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGLP-shady",
-      "current_team": "ME-EGSS16小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 17.0,
-      "last_month_consumption": 10.0,
-      "this_month_consumption": 5.0,
-      "consumption": 10.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60432314,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-marwaahmed",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-hesham03",
-      "current_team": "ME-EGSS16小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 9.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-marwaahmed",
-          "name": "Marwa Ahmed (مروة أحمد)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-marwaahmed"
-      ],
-      "eligible_summary": "EGSS-marwaahmed",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61967081,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoud04",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGLP-abdelrahmanmansour",
-      "current_team": "ME-EGSS20小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 7.0,
-      "last_month_consumption": 8.0,
-      "this_month_consumption": 0.0,
-      "consumption": 8.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoud04",
-          "name": "Mahmoud 04 (محمود 04)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoud04"
-      ],
-      "eligible_summary": "EGSS-mahmoud04",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62378298,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-titooooo",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGLP-abdelrahmanmansour",
-      "current_team": "ME-EGSS20小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 10.0,
-      "last_month_consumption": 1.0,
-      "this_month_consumption": 0.0,
-      "consumption": 1.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-titooooo",
-          "name": "Tito / Ahmed (تيتو)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-titooooo"
-      ],
-      "eligible_summary": "EGSS-titooooo",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62527195,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoud04",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-ahmedbahaa",
-      "current_team": "ME-EGSS20小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 16.0,
-      "this_month_consumption": 9.0,
-      "consumption": 16.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoud04",
-          "name": "Mahmoud 04 (محمود 04)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoud04"
-      ],
-      "eligible_summary": "EGSS-mahmoud04",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62832229,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-alihesham01",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "51elsayed",
-      "current_team": "ME-EGSS24小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 22.0,
-      "last_month_consumption": 5.0,
-      "this_month_consumption": 4.0,
-      "consumption": 5.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-alihesham01",
-          "name": "Ali Hesham (علي هشام)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-alihesham01"
-      ],
-      "eligible_summary": "EGSS-alihesham01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62916222,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-nohayoussry",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "51elsayed",
-      "current_team": "ME-EGSS24小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 17.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-nohayoussry",
-          "name": "Noha Youssry (نهى يسري)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-nohayoussry"
-      ],
-      "eligible_summary": "EGSS-nohayoussry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63144369,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-alihesham01",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-alihesham01",
-      "current_team": "ME-EGSS13小组",
-      "current_big_team": "MEKSA-EGSS01大组",
-      "pool": "FOE Non-0",
-      "current_points": 12.0,
-      "last_month_consumption": 16.0,
-      "this_month_consumption": 1.0,
-      "consumption": 16.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-alihesham01",
-          "name": "Ali Hesham (علي هشام)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-alihesham01"
-      ],
-      "eligible_summary": "EGSS-alihesham01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63602520,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-marwaahmed",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "51elsayed",
-      "current_team": "ME-EGSS24小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 18.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 7.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-marwaahmed",
-          "name": "Marwa Ahmed (مروة أحمد)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-marwaahmed"
-      ],
-      "eligible_summary": "EGSS-marwaahmed",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63224674,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-amrsafwat",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGLP-yossefs",
-      "current_team": "ME-EGSS24小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 18.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 8.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-amrsafwat",
-          "name": "Amr Safwat (عمرو صفوت)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-amrsafwat"
-      ],
-      "eligible_summary": "EGSS-amrsafwat",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62962424,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoud04",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-islamhassan",
-      "current_team": "ME-EGSS24小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 14.0,
-      "this_month_consumption": 8.0,
-      "consumption": 14.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoud04",
-          "name": "Mahmoud 04 (محمود 04)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoud04"
-      ],
-      "eligible_summary": "EGSS-mahmoud04",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61793992,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-amrsafwat",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "51abdelfattah01",
-      "current_team": "ME-EGSS07小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 17.0,
-      "last_month_consumption": 10.0,
-      "this_month_consumption": 6.0,
-      "consumption": 10.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-amrsafwat",
-          "name": "Amr Safwat (عمرو صفوت)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-amrsafwat"
-      ],
-      "eligible_summary": "EGSS-amrsafwat",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62863398,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoudkhamis",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "51abdelfattah01",
-      "current_team": "ME-EGSS07小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 172.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 2.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoudkhamis"
-      ],
-      "eligible_summary": "EGSS-mahmoudkhamis",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59765233,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-omarmoneb",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-seifkhaled",
-      "current_team": "ME-EGSS07小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 17.0,
-      "last_month_consumption": 6.0,
-      "this_month_consumption": 5.0,
-      "consumption": 6.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-omarmoneb",
-          "name": "Omar Monieb (عمر منيب)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-omarmoneb"
-      ],
-      "eligible_summary": "EGSS-omarmoneb",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59822821,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ahmedshoukry",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-seifkhaled",
-      "current_team": "ME-EGSS07小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 22.0,
-      "last_month_consumption": 14.0,
-      "this_month_consumption": 6.0,
-      "consumption": 14.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
@@ -2425,17 +101,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 20.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -2454,1194 +130,44 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 63173416,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-marwaahmed",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-abdelrahmanma",
-      "current_team": "ME-EGSS15小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 15.0,
-      "last_month_consumption": 11.0,
-      "this_month_consumption": 9.0,
-      "consumption": 11.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-marwaahmed",
-          "name": "Marwa Ahmed (مروة أحمد)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-marwaahmed"
-      ],
-      "eligible_summary": "EGSS-marwaahmed",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61228510,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-khaledgonam",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-ahmedamr",
-      "current_team": "ME-EGSS15小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 161.0,
-      "last_month_consumption": 21.0,
-      "this_month_consumption": 6.0,
-      "consumption": 21.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-khaledgonam",
-          "name": "Khaled Gonam (خالد غنيم)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-khaledgonam"
-      ],
-      "eligible_summary": "EGSS-khaledgonam",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59755379,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-khaledgonam",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-mohyeldinm",
-      "current_team": "ME-EGSS15小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 163.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 4.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-khaledgonam",
-          "name": "Khaled Gonam (خالد غنيم)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-khaledgonam"
-      ],
-      "eligible_summary": "EGSS-khaledgonam",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63015342,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-marwaahmed",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-rowaidaghoneim",
-      "current_team": "ME-EGSS15小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 1.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 8.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-marwaahmed",
-          "name": "Marwa Ahmed (مروة أحمد)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-marwaahmed"
-      ],
-      "eligible_summary": "EGSS-marwaahmed",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62815432,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-abdelrhmanshehata",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGLP-hossam01",
-      "current_team": "ME-EGSS19小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 29.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-abdelrhmanshehata"
-      ],
-      "eligible_summary": "EGSS-abdelrhmanshehata",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63223573,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGLP-hossam01",
-      "current_team": "ME-EGSS19小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 6.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59354824,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ashraqatal",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-abaza",
-      "current_team": "ME-EGSS19小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 14.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ashraqatal"
-      ],
-      "eligible_summary": "EGSS-ashraqatal",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61783155,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ashraqatal",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-abaza",
-      "current_team": "ME-EGSS19小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 8.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ashraqatal"
-      ],
-      "eligible_summary": "EGSS-ashraqatal",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63867986,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-amrsafwat",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-abaza",
-      "current_team": "ME-EGSS19小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 25.0,
-      "last_month_consumption": 5.0,
-      "this_month_consumption": 0.0,
-      "consumption": 5.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-amrsafwat",
-          "name": "Amr Safwat (عمرو صفوت)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-amrsafwat"
-      ],
-      "eligible_summary": "EGSS-amrsafwat",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60320488,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-samira01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-youssefgomaa",
-      "current_team": "ME-EGSS19小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 23.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-samira01",
-          "name": "Samira Hussien (سميرة حسين)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-samira01"
-      ],
-      "eligible_summary": "EGSS-samira01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63332476,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ehabzaky01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "51ahmed",
-      "current_team": "ME-EGSS22小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 8.0,
-      "last_month_consumption": 14.0,
-      "this_month_consumption": 7.0,
-      "consumption": 14.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ehabzaky01",
-          "name": "Ehab Zaky (إيهاب زكي)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ehabzaky01"
-      ],
-      "eligible_summary": "EGSS-ehabzaky01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 58633249,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-juliamonir01",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-mostafamohamed01",
-      "current_team": "ME-EGSS22小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 27.0,
-      "last_month_consumption": 7.0,
-      "this_month_consumption": 5.0,
-      "consumption": 7.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-juliamonir01",
-          "name": "Julia Monir (جوليا منير)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-juliamonir01"
-      ],
-      "eligible_summary": "EGSS-juliamonir01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61986978,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-marwaahmed",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "51ahmed03",
-      "current_team": "ME-EGSS27小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 10.0,
-      "last_month_consumption": 4.0,
-      "this_month_consumption": 2.0,
-      "consumption": 4.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-marwaahmed",
-          "name": "Marwa Ahmed (مروة أحمد)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-marwaahmed"
-      ],
-      "eligible_summary": "EGSS-marwaahmed",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62595312,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoudkhamis",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "51ahmed03",
-      "current_team": "ME-EGSS27小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 35.0,
-      "last_month_consumption": 9.0,
-      "this_month_consumption": 1.0,
-      "consumption": 9.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoudkhamis"
-      ],
-      "eligible_summary": "EGSS-mahmoudkhamis",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62823126,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-abdelrhmanshehata",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "51ahmed03",
-      "current_team": "ME-EGSS27小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 16.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 6.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-abdelrhmanshehata"
-      ],
-      "eligible_summary": "EGSS-abdelrhmanshehata",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63106766,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ehabzaky01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-ehabzaky01",
-      "current_team": "ME-EGSS10小组",
-      "current_big_team": "MEKSA-EGSS01大组",
-      "pool": "Exp Non-0",
-      "current_points": 17.0,
-      "last_month_consumption": 10.0,
-      "this_month_consumption": 1.0,
-      "consumption": 10.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ehabzaky01",
-          "name": "Ehab Zaky (إيهاب زكي)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ehabzaky01"
-      ],
-      "eligible_summary": "EGSS-ehabzaky01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59016592,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-abdelrhmanshehata",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-hagerhassan",
-      "current_team": "ME-EGSS36小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 20.0,
-      "last_month_consumption": 17.0,
-      "this_month_consumption": 11.0,
-      "consumption": 17.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-abdelrhmanshehata"
-      ],
-      "eligible_summary": "EGSS-abdelrhmanshehata",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 58328823,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-nohayoussry",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-esraaahmed01",
-      "current_team": "ME-EGSS23小组",
-      "current_big_team": "",
-      "pool": "Exp 0-cr",
-      "current_points": 0.0,
-      "last_month_consumption": 5.0,
-      "this_month_consumption": 0.0,
-      "consumption": 5.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-nohayoussry",
-          "name": "Noha Youssry (نهى يسري)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-nohayoussry"
-      ],
-      "eligible_summary": "EGSS-nohayoussry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60012540,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-nohayoussry",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-esraaahmed01",
-      "current_team": "ME-EGSS23小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 3.0,
-      "last_month_consumption": 11.0,
-      "this_month_consumption": 1.0,
-      "consumption": 11.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-nohayoussry",
-          "name": "Noha Youssry (نهى يسري)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-nohayoussry"
-      ],
-      "eligible_summary": "EGSS-nohayoussry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 58575519,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-juliamonir01",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-ibrahimfathy",
-      "current_team": "ME-EGSS23小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 14.0,
-      "last_month_consumption": 14.0,
-      "this_month_consumption": 5.0,
-      "consumption": 14.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-juliamonir01",
-          "name": "Julia Monir (جوليا منير)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-juliamonir01"
-      ],
-      "eligible_summary": "EGSS-juliamonir01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60725922,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-amrsafwat",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-mennaayman",
-      "current_team": "ME-EGSS32小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 28.0,
-      "last_month_consumption": 11.0,
-      "this_month_consumption": 1.0,
-      "consumption": 11.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-amrsafwat",
-          "name": "Amr Safwat (عمرو صفوت)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-amrsafwat"
-      ],
-      "eligible_summary": "EGSS-amrsafwat",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63971790,
+      "student_id": 63670094,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
       "old_ss": "EGSS-ahmedshoukry",
       "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-mennaayman",
-      "current_team": "ME-EGSS32小组",
+      "current_agent": "EGCC-alyswera",
+      "current_team": "ME-EGSS08小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 10.0,
-      "last_month_consumption": 11.0,
+      "current_points": 11.0,
+      "last_month_consumption": 20.0,
       "this_month_consumption": 9.0,
-      "consumption": 11.0,
+      "consumption": 20.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3660,2279 +186,44 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 58660535,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-hayamhassan",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-hayamhassan",
-      "current_team": "ME-EGSS13小组",
-      "current_big_team": "MEKSA-EGSS01大组",
-      "pool": "Exp Non-0",
-      "current_points": 12.0,
-      "last_month_consumption": 21.0,
-      "this_month_consumption": 1.0,
-      "consumption": 21.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-hayamhassan",
-          "name": "Hayam Hassan (هيام حسن)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-hayamhassan"
-      ],
-      "eligible_summary": "EGSS-hayamhassan",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 58972324,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-marwaahmed",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-sayed",
-      "current_team": "ME-EGSS32小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 1.0,
-      "last_month_consumption": 8.0,
-      "this_month_consumption": 6.0,
-      "consumption": 8.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-marwaahmed",
-          "name": "Marwa Ahmed (مروة أحمد)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-marwaahmed"
-      ],
-      "eligible_summary": "EGSS-marwaahmed",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60480969,
+      "student_id": 63849428,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
       "old_ss": "EGSS-ehabzaky01",
       "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-sayed",
-      "current_team": "ME-EGSS32小组",
+      "current_agent": "EGSS-abdelrahmanmohamed01",
+      "current_team": "ME-EGSS12小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 8.0,
-      "last_month_consumption": 5.0,
-      "this_month_consumption": 4.0,
-      "consumption": 5.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ehabzaky01",
-          "name": "Ehab Zaky (إيهاب زكي)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ehabzaky01"
-      ],
-      "eligible_summary": "EGSS-ehabzaky01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60634354,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoud04",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-sayed",
-      "current_team": "ME-EGSS32小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 14.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoud04",
-          "name": "Mahmoud 04 (محمود 04)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoud04"
-      ],
-      "eligible_summary": "EGSS-mahmoud04",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63095268,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-amrsafwat",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-khalidsayed",
-      "current_team": "ME-EGSS35小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 25.0,
-      "last_month_consumption": 6.0,
-      "this_month_consumption": 4.0,
-      "consumption": 6.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-amrsafwat",
-          "name": "Amr Safwat (عمرو صفوت)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-amrsafwat"
-      ],
-      "eligible_summary": "EGSS-amrsafwat",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 58644626,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-samira01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-samira01",
-      "current_team": "ME-EGSS05小组",
-      "current_big_team": "MEKSA-EGSS01大组",
-      "pool": "Exp Non-0",
-      "current_points": 16.0,
-      "last_month_consumption": 16.0,
-      "this_month_consumption": 10.0,
-      "consumption": 16.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-samira01",
-          "name": "Samira Hussien (سميرة حسين)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-samira01"
-      ],
-      "eligible_summary": "EGSS-samira01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61070820,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-samira01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-mahaayman",
-      "current_team": "ME-EGSS35小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 14.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 6.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-samira01",
-          "name": "Samira Hussien (سميرة حسين)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-samira01"
-      ],
-      "eligible_summary": "EGSS-samira01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 57824085,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-titooooo",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-omarriad",
-      "current_team": "ME-EGSS35小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 8.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 0.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-titooooo",
-          "name": "Tito / Ahmed (تيتو)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-titooooo"
-      ],
-      "eligible_summary": "EGSS-titooooo",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62843597,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoudkhamis",
-      "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-eslamsalman",
-      "current_team": "ME-EGSS14小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 4.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 7.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-mahmoudkhamis"
-      ],
-      "eligible_summary": "EGSS-mahmoudkhamis",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63227952,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-juliamonir01",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-ashraqatal",
-      "current_team": "ME-EGSS01小组",
-      "current_big_team": "MEKSA-EGSS01大组",
-      "pool": "Exp Non-0",
-      "current_points": 2.0,
-      "last_month_consumption": 7.0,
-      "this_month_consumption": 7.0,
-      "consumption": 7.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-juliamonir01",
-          "name": "Julia Monir (جوليا منير)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-juliamonir01"
-      ],
-      "eligible_summary": "EGSS-juliamonir01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 58424122,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 149.0,
-      "last_month_consumption": 23.0,
-      "this_month_consumption": 4.0,
-      "consumption": 23.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59115931,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59276644,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 25.0,
-      "last_month_consumption": 13.0,
-      "this_month_consumption": 5.0,
-      "consumption": 13.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59407943,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 17.0,
-      "last_month_consumption": 11.0,
-      "this_month_consumption": 2.0,
-      "consumption": 11.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59499083,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 31.0,
-      "last_month_consumption": 3.0,
-      "this_month_consumption": 0.0,
-      "consumption": 3.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 59513114,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 342.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 9.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60272656,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60735518,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 149.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 1.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61039085,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 144.0,
-      "last_month_consumption": 13.0,
-      "this_month_consumption": 9.0,
-      "consumption": 13.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61572137,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 144.0,
-      "last_month_consumption": 19.0,
-      "this_month_consumption": 8.0,
-      "consumption": 19.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62209896,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 76.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 0.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62705729,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 178.0,
-      "last_month_consumption": 13.0,
-      "this_month_consumption": 7.0,
-      "consumption": 13.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62712377,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 35.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 5.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62899980,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Upgrade M2",
-      "current_points": 122.0,
-      "last_month_consumption": 28.0,
-      "this_month_consumption": 9.0,
-      "consumption": 28.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62970322,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Upgrade M2",
-      "current_points": 41.0,
-      "last_month_consumption": 18.0,
-      "this_month_consumption": 8.0,
-      "consumption": 18.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63574926,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "period",
-      "current_points": 58.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 6.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63724496,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 67.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 64205800,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Upgrade M2",
-      "current_points": 103.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 7.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 64395467,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Upgrade M2",
-      "current_points": 266.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 6.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 64700812,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-adhmgadallah",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "outside pool",
-      "current_points": 126.0,
-      "last_month_consumption": 4.0,
-      "this_month_consumption": 10.0,
-      "consumption": 4.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63531989,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-amrsafwat",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-karimelsawy",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 17.0,
-      "last_month_consumption": 9.0,
-      "this_month_consumption": 9.0,
-      "consumption": 9.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Deposit Active - Protected under 14d SLA (Contacted 2026-11-26)",
-      "status_ar": "🛡️ سدد عربون لدى ME-EGSS29小组 (متبقي: $760.0) — محمي بتواصل فعال حتى 2026-12-10 (متبقي 8 يوم)",
-      "action_ar": "مراقبة مهلة الـ 14 يوم — غير مؤهل للاسترداد حالياً لوجود مكالمة فعالة مع EGSS-karimelsawy بتاريخ 2026-11-26 (المدة: 00:00 / 04:27)",
-      "badge": "contact_protected",
-      "is_reclaimable": false,
-      "recommended_action": "Protected by 14-day SLA (Contact on 2026-11-26)",
-      "reclaim_priority": "Protected (Active Contact)",
-      "sla_due_date": "2026-12-10",
-      "sla_due_ar": "استحقاق: 2026-12-10 (متبقي 8 يوم)",
-      "days_remaining_sla": 8,
-      "due_badge": "upcoming",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-amrsafwat",
-          "name": "Amr Safwat (عمرو صفوت)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-amrsafwat"
-      ],
-      "eligible_summary": "EGSS-amrsafwat",
-      "has_deposit": true,
-      "deposit_info": {
-        "is_deposit": true,
-        "deposit_group": "ME-EGSS29小组",
-        "deposit_user": "EGSS-karimelsawy",
-        "order_id": 33312178,
-        "first_deposit_date": "20261111",
-        "first_deposit_amt": 40.0,
-        "last_deposit_time": "-",
-        "last_deposit_amt": 0.0,
-        "package_total_usd": 800.0,
-        "total_deposit_paid": 40.0,
-        "balance_due_usd": 760.0,
-        "is_fully_paid": false,
-        "student_cohort": "1-60Lessons",
-        "remaining_lessons": 10,
-        "sale_dept_name": "-",
-        "is_bt01_group": false,
-        "previous_bt01_reps": [
-          "EGSS-amrsafwat"
-        ],
-        "has_bt01_history": true,
-        "ownership_status_ar": "🚨 عميل محول من قطاعنا (كان مع: EGSS-amrsafwat) — سدد عربون بالخارج لدى EGSS-karimelsawy (ME-EGSS29小组)"
-      },
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab",
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63763940,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-titooooo",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-karimelsawy",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 28.0,
+      "current_points": 12.0,
       "last_month_consumption": 17.0,
       "this_month_consumption": 8.0,
       "consumption": 17.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-titooooo",
-          "name": "Tito / Ahmed (تيتو)",
-          "team": "ME-EGSS10",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-titooooo"
-      ],
-      "eligible_summary": "EGSS-titooooo",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 61773594,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-manarayesh",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 9.0,
-      "last_month_consumption": 14.0,
-      "this_month_consumption": 7.0,
-      "consumption": 14.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 63534996,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-samira01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-mariamalkassis",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 19.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-samira01",
-          "name": "Samira Hussien (سميرة حسين)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-samira01"
-      ],
-      "eligible_summary": "EGSS-samira01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62149546,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ehabzaky01",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-mohamedshaban",
-      "current_team": "ME-EGSS29小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 162.0,
-      "last_month_consumption": 10.0,
-      "this_month_consumption": 6.0,
-      "consumption": 10.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ehabzaky01",
@@ -5951,42 +242,44 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 62810802,
+      "student_id": 59016592,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
       "old_ss": "EGSS-abdelrhmanshehata",
       "old_team": "ME-EGSS10小组",
-      "current_agent": "EGSS-abdelrhmanshehata",
-      "current_team": "ME-EGSS10小组",
-      "current_big_team": "MEKSA-EGSS01大组",
+      "current_agent": "EGSS-hagerhassan",
+      "current_team": "ME-EGSS36小组",
+      "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 1.0,
-      "last_month_consumption": 11.0,
-      "this_month_consumption": 1.0,
-      "consumption": 11.0,
+      "current_points": 20.0,
+      "last_month_consumption": 17.0,
+      "this_month_consumption": 11.0,
+      "consumption": 17.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-abdelrhmanshehata",
@@ -6005,154 +298,48 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 63352417,
+      "student_id": 63763940,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-nohayoussry",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-mohamedshaban",
+      "old_ss": "EGSS-titooooo",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-karimelsawy",
       "current_team": "ME-EGSS29小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 21.0,
-      "last_month_consumption": 15.0,
-      "this_month_consumption": 4.0,
-      "consumption": 15.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-nohayoussry",
-          "name": "Noha Youssry (نهى يسري)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-nohayoussry"
-      ],
-      "eligible_summary": "EGSS-nohayoussry",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60985778,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-juliamonir01",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-loujin",
-      "current_team": "ME-EGSS31小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 1.0,
-      "last_month_consumption": 2.0,
-      "this_month_consumption": 1.0,
-      "consumption": 2.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-juliamonir01",
-          "name": "Julia Monir (جوليا منير)",
-          "team": "ME-EGSS01",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-juliamonir01"
-      ],
-      "eligible_summary": "EGSS-juliamonir01",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62861314,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-hayamhassan",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-hayamhassan",
-      "current_team": "ME-EGSS13小组",
-      "current_big_team": "MEKSA-EGSS01大组",
-      "pool": "Exp Non-0",
-      "current_points": 4.0,
+      "current_points": 28.0,
       "last_month_consumption": 17.0,
-      "this_month_consumption": 1.0,
+      "this_month_consumption": 8.0,
       "consumption": 17.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-hayamhassan",
-          "name": "Hayam Hassan (هيام حسن)",
+          "agent": "EGSS-titooooo",
+          "name": "Tito / Ahmed (تيتو)",
           "team": "ME-EGSS10",
           "role": "Old SS (Original Advisor)",
           "role_ar": "المستشار الأصلي (Old SS)",
@@ -6161,19 +348,21 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-hayamhassan"
+        "EGSS-titooooo"
       ],
-      "eligible_summary": "EGSS-hayamhassan",
+      "eligible_summary": "EGSS-titooooo",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
@@ -6192,17 +381,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -6221,114 +410,100 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 58660723,
+      "student_id": 62527195,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-adhmgadallah",
-      "old_team": "ME-EGSS30小组",
-      "current_agent": "EGSS-noragabry",
-      "current_team": "ME-EGSS37小组",
+      "old_ss": "EGSS-mahmoud04",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-ahmedbahaa",
+      "current_team": "ME-EGSS20小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 4.0,
-      "last_month_consumption": 4.0,
-      "this_month_consumption": 6.0,
-      "consumption": 4.0,
+      "current_points": 0.0,
+      "last_month_consumption": 16.0,
+      "this_month_consumption": 9.0,
+      "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ahmedshoukry",
-          "name": "Ahmed Shoukry (أحمد شكري)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-mahmoudkhamis",
-          "name": "Mahmoud Khamis (محمود خميس)",
-          "team": "ME-EGSS30",
-          "role": "ME-EGSS30 Claimant",
-          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Supervisor (Old SS)",
-          "role_ar": "مشرف الفريق (المستشار السابق)",
-          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+          "agent": "EGSS-mahmoud04",
+          "name": "Mahmoud 04 (محمود 04)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ahmedshoukry",
-        "EGSS-mahmoudkhamis",
-        "EGSS-adhmgadallah"
+        "EGSS-mahmoud04"
       ],
-      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 59372122,
+      "student_id": 62758090,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
       "old_ss": "EGSS-samira01",
       "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-noragabry",
-      "current_team": "ME-EGSS37小组",
+      "current_agent": "EGSS-aliahmed",
+      "current_team": "ME-EGSS04小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 2.0,
-      "last_month_consumption": 1.0,
-      "this_month_consumption": 1.0,
-      "consumption": 1.0,
+      "current_points": 3.0,
+      "last_month_consumption": 16.0,
+      "this_month_consumption": 9.0,
+      "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-samira01",
@@ -6347,101 +522,49 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 57950524,
+      "student_id": 60749983,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ibrahimismaiel",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-walled",
-      "current_team": "ME-EGSS37小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 10.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ibrahimismaiel"
-      ],
-      "eligible_summary": "EGSS-ibrahimismaiel",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62149347,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-juliamonir01",
-      "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-islamabdallah",
-      "current_team": "ME-EGSS17小组",
+      "old_ss": "EGSS-abdelrhmanshehata",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGSS-nadakhaled",
+      "current_team": "ME-EGSS12小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 26.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 3.0,
-      "consumption": 12.0,
+      "current_points": 3.0,
+      "last_month_consumption": 16.0,
+      "this_month_consumption": 8.0,
+      "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-juliamonir01",
-          "name": "Julia Monir (جوليا منير)",
-          "team": "ME-EGSS01",
+          "agent": "EGSS-abdelrhmanshehata",
+          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
+          "team": "ME-EGSS10",
           "role": "Old SS (Original Advisor)",
           "role_ar": "المستشار الأصلي (Old SS)",
           "basis": "Original Advisor before Transfer (Rule 1)"
@@ -6449,19 +572,21 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-juliamonir01"
+        "EGSS-abdelrhmanshehata"
       ],
-      "eligible_summary": "EGSS-juliamonir01",
+      "eligible_summary": "EGSS-abdelrhmanshehata",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
@@ -6480,17 +605,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6509,42 +634,44 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 62834551,
+      "student_id": 62500581,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
       "old_ss": "EGSS-nohayoussry",
       "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-moonmoon",
-      "current_team": "ME-EGSS17小组",
+      "current_agent": "EGSS-ahmedhassan",
+      "current_team": "ME-EGSS09小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 13.0,
-      "last_month_consumption": 13.0,
-      "this_month_consumption": 4.0,
-      "consumption": 13.0,
+      "current_points": 18.0,
+      "last_month_consumption": 15.0,
+      "this_month_consumption": 8.0,
+      "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-nohayoussry",
@@ -6563,208 +690,48 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 63773624,
+      "student_id": 63352417,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-ibrahimismaiel",
-      "old_team": "ME-EGSS05小组",
-      "current_agent": "EGSS-moonmoon",
-      "current_team": "ME-EGSS17小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 33.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 3.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-ibrahimismaiel"
-      ],
-      "eligible_summary": "EGSS-ibrahimismaiel",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 60918425,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-marwaahmed",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-fareshegazy",
-      "current_team": "ME-EGSS33小组",
-      "current_big_team": "",
-      "pool": "Exp Non-0",
-      "current_points": 105.0,
-      "last_month_consumption": 11.0,
-      "this_month_consumption": 7.0,
-      "consumption": 11.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-marwaahmed",
-          "name": "Marwa Ahmed (مروة أحمد)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-marwaahmed"
-      ],
-      "eligible_summary": "EGSS-marwaahmed",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 62710713,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-marwaahmed",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-fareshegazy",
-      "current_team": "ME-EGSS33小组",
-      "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 12.0,
-      "this_month_consumption": 7.0,
-      "consumption": 12.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-marwaahmed",
-          "name": "Marwa Ahmed (مروة أحمد)",
-          "team": "ME-EGSS13",
-          "role": "Old SS (Original Advisor)",
-          "role_ar": "المستشار الأصلي (Old SS)",
-          "basis": "Original Advisor before Transfer (Rule 1)"
-        }
-      ],
-      "has_multiple_claimants": false,
-      "eligible_agents": [
-        "EGSS-marwaahmed"
-      ],
-      "eligible_summary": "EGSS-marwaahmed",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": [
-          "CRM Telephone Live Tab"
-        ]
-      }
-    },
-    {
-      "student_id": 58889225,
-      "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-mahmoud04",
+      "old_ss": "EGSS-nohayoussry",
       "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-mohamedhisham",
-      "current_team": "ME-EGSS34小组",
+      "current_agent": "EGSS-mohamedshaban",
+      "current_team": "ME-EGSS29小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 0.0,
-      "last_month_consumption": 1.0,
-      "this_month_consumption": 0.0,
-      "consumption": 1.0,
+      "current_points": 21.0,
+      "last_month_consumption": 15.0,
+      "this_month_consumption": 4.0,
+      "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-mahmoud04",
-          "name": "Mahmoud 04 (محمود 04)",
+          "agent": "EGSS-nohayoussry",
+          "name": "Noha Youssry (نهى يسري)",
           "team": "ME-EGSS01",
           "role": "Old SS (Original Advisor)",
           "role_ar": "المستشار الأصلي (Old SS)",
@@ -6773,19 +740,21 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-mahmoud04"
+        "EGSS-nohayoussry"
       ],
-      "eligible_summary": "EGSS-mahmoud04",
+      "eligible_summary": "EGSS-nohayoussry",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
@@ -6804,17 +773,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -6833,42 +802,342 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 63315633,
+      "student_id": 60666469,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-khaledgonam",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-tokahassan",
+      "current_team": "ME-EGSS03小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 10.0,
+      "last_month_consumption": 15.0,
+      "this_month_consumption": 6.0,
+      "consumption": 15.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-khaledgonam",
+          "name": "Khaled Gonam (خالد غنيم)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-khaledgonam"
+      ],
+      "eligible_summary": "EGSS-khaledgonam",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63157748,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-samira01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-aliahmed",
+      "current_team": "ME-EGSS04小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 2.0,
+      "last_month_consumption": 15.0,
+      "this_month_consumption": 7.0,
+      "consumption": 15.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-samira01",
+          "name": "Samira Hussien (سميرة حسين)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-samira01"
+      ],
+      "eligible_summary": "EGSS-samira01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62823126,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-abdelrhmanshehata",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "51ahmed03",
+      "current_team": "ME-EGSS27小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 16.0,
+      "last_month_consumption": 15.0,
+      "this_month_consumption": 6.0,
+      "consumption": 15.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-abdelrhmanshehata",
+          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
+          "team": "ME-EGSS10",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-abdelrhmanshehata"
+      ],
+      "eligible_summary": "EGSS-abdelrhmanshehata",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63015342,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-marwaahmed",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-rowaidaghoneim",
+      "current_team": "ME-EGSS15小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 1.0,
+      "last_month_consumption": 15.0,
+      "this_month_consumption": 8.0,
+      "consumption": 15.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-marwaahmed",
+          "name": "Marwa Ahmed (مروة أحمد)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-marwaahmed"
+      ],
+      "eligible_summary": "EGSS-marwaahmed",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63223573,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-adhmgadallah",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGLP-hossam01",
+      "current_team": "ME-EGSS19小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 15.0,
+      "this_month_consumption": 6.0,
+      "consumption": 15.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-adhmgadallah",
+          "name": "Adhm GadAllah (أدهم جاد الله)",
+          "team": "ME-EGSS30",
+          "role": "Supervisor (Old SS)",
+          "role_ar": "مشرف الفريق (المستشار السابق)",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": true,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry",
+        "EGSS-mahmoudkhamis",
+        "EGSS-adhmgadallah"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 58575519,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
       "old_ss": "EGSS-juliamonir01",
       "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-mohamedhisham",
-      "current_team": "ME-EGSS34小组",
+      "current_agent": "EGSS-ibrahimfathy",
+      "current_team": "ME-EGSS23小组",
       "current_big_team": "",
       "pool": "Exp Non-0",
-      "current_points": 27.0,
-      "last_month_consumption": 5.0,
-      "this_month_consumption": 3.0,
-      "consumption": 5.0,
+      "current_points": 14.0,
+      "last_month_consumption": 14.0,
+      "this_month_consumption": 5.0,
+      "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -6887,47 +1156,49 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 62456486,
+      "student_id": 62961118,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
-      "old_ss": "EGSS-hayamhassan",
-      "old_team": "ME-EGSS13小组",
-      "current_agent": "EGSS-hayamhassan",
-      "current_team": "ME-EGSS13小组",
-      "current_big_team": "MEKSA-EGSS01大组",
-      "pool": "FOE Non-0",
-      "current_points": 8.0,
-      "last_month_consumption": 7.0,
+      "old_ss": "EGSS-juliamonir01",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-mohamedabdelazim",
+      "current_team": "ME-Expired-EGSSTeam3",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 14.0,
       "this_month_consumption": 5.0,
-      "consumption": 7.0,
+      "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-07. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-hayamhassan",
-          "name": "Hayam Hassan (هيام حسن)",
-          "team": "ME-EGSS10",
+          "agent": "EGSS-juliamonir01",
+          "name": "Julia Monir (جوليا منير)",
+          "team": "ME-EGSS01",
           "role": "Old SS (Original Advisor)",
           "role_ar": "المستشار الأصلي (Old SS)",
           "basis": "Original Advisor before Transfer (Rule 1)"
@@ -6935,48 +1206,50 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-hayamhassan"
+        "EGSS-juliamonir01"
       ],
-      "eligible_summary": "EGSS-hayamhassan",
+      "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 62686694,
+      "student_id": 62962424,
       "rule_type": "Rule 1 (Old EA >14d Inactive)",
       "old_ss": "EGSS-mahmoud04",
       "old_team": "ME-EGSS01小组",
-      "current_agent": "EGSS-nourwael",
-      "current_team": "ME-EGSS34小组",
+      "current_agent": "EGSS-islamhassan",
+      "current_team": "ME-EGSS24小组",
       "current_big_team": "",
-      "pool": "FOE Non-0",
-      "current_points": 16.0,
-      "last_month_consumption": 3.0,
-      "this_month_consumption": 2.0,
-      "consumption": 3.0,
+      "pool": "Exp Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 14.0,
+      "this_month_consumption": 8.0,
+      "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoud04",
@@ -6995,13 +1268,1843 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63332476,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ehabzaky01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "51ahmed",
+      "current_team": "ME-EGSS22小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 8.0,
+      "last_month_consumption": 14.0,
+      "this_month_consumption": 7.0,
+      "consumption": 14.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ehabzaky01",
+          "name": "Ehab Zaky (إيهاب زكي)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ehabzaky01"
+      ],
+      "eligible_summary": "EGSS-ehabzaky01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 59822821,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ahmedshoukry",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGSS-seifkhaled",
+      "current_team": "ME-EGSS07小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 22.0,
+      "last_month_consumption": 14.0,
+      "this_month_consumption": 6.0,
+      "consumption": 14.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60110633,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-hayamhassan",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-aliabdalqawi",
+      "current_team": "ME-EGSS08小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 15.0,
+      "last_month_consumption": 14.0,
+      "this_month_consumption": 7.0,
+      "consumption": 14.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-hayamhassan",
+          "name": "Hayam Hassan (هيام حسن)",
+          "team": "ME-EGSS10",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-hayamhassan"
+      ],
+      "eligible_summary": "EGSS-hayamhassan",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 61160055,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-adhmgadallah",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-hadeerahmed",
+      "current_team": "ME-EGSS09小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 10.0,
+      "last_month_consumption": 14.0,
+      "this_month_consumption": 9.0,
+      "consumption": 14.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-adhmgadallah",
+          "name": "Adhm GadAllah (أدهم جاد الله)",
+          "team": "ME-EGSS30",
+          "role": "Supervisor (Old SS)",
+          "role_ar": "مشرف الفريق (المستشار السابق)",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": true,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry",
+        "EGSS-mahmoudkhamis",
+        "EGSS-adhmgadallah"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 61773594,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-adhmgadallah",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-manarayesh",
+      "current_team": "ME-EGSS29小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 9.0,
+      "last_month_consumption": 14.0,
+      "this_month_consumption": 7.0,
+      "consumption": 14.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-adhmgadallah",
+          "name": "Adhm GadAllah (أدهم جاد الله)",
+          "team": "ME-EGSS30",
+          "role": "Supervisor (Old SS)",
+          "role_ar": "مشرف الفريق (المستشار السابق)",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": true,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry",
+        "EGSS-mahmoudkhamis",
+        "EGSS-adhmgadallah"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62660287,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-juliamonir01",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-ahmedhassan",
+      "current_team": "ME-EGSS09小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 21.0,
+      "last_month_consumption": 13.0,
+      "this_month_consumption": 6.0,
+      "consumption": 13.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-juliamonir01",
+          "name": "Julia Monir (جوليا منير)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-juliamonir01"
+      ],
+      "eligible_summary": "EGSS-juliamonir01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62834551,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-nohayoussry",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-moonmoon",
+      "current_team": "ME-EGSS17小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 13.0,
+      "last_month_consumption": 13.0,
+      "this_month_consumption": 4.0,
+      "consumption": 13.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-nohayoussry",
+          "name": "Noha Youssry (نهى يسري)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-nohayoussry"
+      ],
+      "eligible_summary": "EGSS-nohayoussry",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62149347,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-juliamonir01",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-islamabdallah",
+      "current_team": "ME-EGSS17小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 26.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 3.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-juliamonir01",
+          "name": "Julia Monir (جوليا منير)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-juliamonir01"
+      ],
+      "eligible_summary": "EGSS-juliamonir01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 61063091,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ehabzaky01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-abdelrahmanmohamed01",
+      "current_team": "ME-EGSS12小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 9.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 7.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ehabzaky01",
+          "name": "Ehab Zaky (إيهاب زكي)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ehabzaky01"
+      ],
+      "eligible_summary": "EGSS-ehabzaky01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60313860,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ibrahimismaiel",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGLP-kerolestalaat",
+      "current_team": "ME-EGSS03小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 26.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 4.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ibrahimismaiel",
+          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ibrahimismaiel"
+      ],
+      "eligible_summary": "EGSS-ibrahimismaiel",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63773624,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ibrahimismaiel",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-moonmoon",
+      "current_team": "ME-EGSS17小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 33.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 3.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ibrahimismaiel",
+          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ibrahimismaiel"
+      ],
+      "eligible_summary": "EGSS-ibrahimismaiel",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 59755379,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-khaledgonam",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-mohyeldinm",
+      "current_team": "ME-EGSS15小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 163.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 4.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-khaledgonam",
+          "name": "Khaled Gonam (خالد غنيم)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-khaledgonam"
+      ],
+      "eligible_summary": "EGSS-khaledgonam",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 61070820,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-samira01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-mahaayman",
+      "current_team": "ME-EGSS35小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 14.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 6.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-samira01",
+          "name": "Samira Hussien (سميرة حسين)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-samira01"
+      ],
+      "eligible_summary": "EGSS-samira01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62812042,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-abdelrhmanshehata",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGSS-omarsh",
+      "current_team": "ME-EGSS08小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 22.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 0.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-abdelrhmanshehata",
+          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
+          "team": "ME-EGSS10",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-abdelrhmanshehata"
+      ],
+      "eligible_summary": "EGSS-abdelrhmanshehata",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62843597,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoudkhamis",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGSS-eslamsalman",
+      "current_team": "ME-EGSS14小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 4.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 7.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-mahmoudkhamis"
+      ],
+      "eligible_summary": "EGSS-mahmoudkhamis",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62863351,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoudkhamis",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGSS-eslamahmed",
+      "current_team": "ME-Expired-EGSSTeam1",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 6.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-07. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-mahmoudkhamis"
+      ],
+      "eligible_summary": "EGSS-mahmoudkhamis",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62863398,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoudkhamis",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "51abdelfattah01",
+      "current_team": "ME-EGSS07小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 172.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 2.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-mahmoudkhamis"
+      ],
+      "eligible_summary": "EGSS-mahmoudkhamis",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63224674,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-amrsafwat",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGLP-yossefs",
+      "current_team": "ME-EGSS24小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 18.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 8.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-amrsafwat",
+          "name": "Amr Safwat (عمرو صفوت)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-amrsafwat"
+      ],
+      "eligible_summary": "EGSS-amrsafwat",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60432314,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-marwaahmed",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-hesham03",
+      "current_team": "ME-EGSS16小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 9.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-marwaahmed",
+          "name": "Marwa Ahmed (مروة أحمد)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-marwaahmed"
+      ],
+      "eligible_summary": "EGSS-marwaahmed",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62710713,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-marwaahmed",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-fareshegazy",
+      "current_team": "ME-EGSS33小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 7.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-marwaahmed",
+          "name": "Marwa Ahmed (مروة أحمد)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-marwaahmed"
+      ],
+      "eligible_summary": "EGSS-marwaahmed",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63602520,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-marwaahmed",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "51elsayed",
+      "current_team": "ME-EGSS24小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 18.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 7.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-marwaahmed",
+          "name": "Marwa Ahmed (مروة أحمد)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-marwaahmed"
+      ],
+      "eligible_summary": "EGSS-marwaahmed",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 57824085,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-titooooo",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-omarriad",
+      "current_team": "ME-EGSS35小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 8.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 0.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-titooooo",
+          "name": "Tito / Ahmed (تيتو)",
+          "team": "ME-EGSS10",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-titooooo"
+      ],
+      "eligible_summary": "EGSS-titooooo",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60093722,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-titooooo",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-nadakhaled",
+      "current_team": "ME-EGSS12小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 96.0,
+      "last_month_consumption": 12.0,
+      "this_month_consumption": 7.0,
+      "consumption": 12.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-titooooo",
+          "name": "Tito / Ahmed (تيتو)",
+          "team": "ME-EGSS10",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-titooooo"
+      ],
+      "eligible_summary": "EGSS-titooooo",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60012540,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-nohayoussry",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-esraaahmed01",
+      "current_team": "ME-EGSS23小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 3.0,
+      "last_month_consumption": 11.0,
+      "this_month_consumption": 1.0,
+      "consumption": 11.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-nohayoussry",
+          "name": "Noha Youssry (نهى يسري)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-nohayoussry"
+      ],
+      "eligible_summary": "EGSS-nohayoussry",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63971790,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ahmedshoukry",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGSS-mennaayman",
+      "current_team": "ME-EGSS32小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 10.0,
+      "last_month_consumption": 11.0,
+      "this_month_consumption": 9.0,
+      "consumption": 11.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60725922,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-amrsafwat",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-mennaayman",
+      "current_team": "ME-EGSS32小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 28.0,
+      "last_month_consumption": 11.0,
+      "this_month_consumption": 1.0,
+      "consumption": 11.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-amrsafwat",
+          "name": "Amr Safwat (عمرو صفوت)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-amrsafwat"
+      ],
+      "eligible_summary": "EGSS-amrsafwat",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60918425,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-marwaahmed",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-fareshegazy",
+      "current_team": "ME-EGSS33小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 105.0,
+      "last_month_consumption": 11.0,
+      "this_month_consumption": 7.0,
+      "consumption": 11.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-marwaahmed",
+          "name": "Marwa Ahmed (مروة أحمد)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-marwaahmed"
+      ],
+      "eligible_summary": "EGSS-marwaahmed",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63173416,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-marwaahmed",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-abdelrahmanma",
+      "current_team": "ME-EGSS15小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 15.0,
+      "last_month_consumption": 11.0,
+      "this_month_consumption": 9.0,
+      "consumption": 11.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-marwaahmed",
+          "name": "Marwa Ahmed (مروة أحمد)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-marwaahmed"
+      ],
+      "eligible_summary": "EGSS-marwaahmed",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60405740,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-titooooo",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-nourhanmohamed",
+      "current_team": "ME-EGSS08小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 23.0,
+      "last_month_consumption": 11.0,
+      "this_month_consumption": 6.0,
+      "consumption": 11.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-titooooo",
+          "name": "Tito / Ahmed (تيتو)",
+          "team": "ME-EGSS10",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-titooooo"
+      ],
+      "eligible_summary": "EGSS-titooooo",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62149546,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ehabzaky01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-mohamedshaban",
+      "current_team": "ME-EGSS29小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 162.0,
+      "last_month_consumption": 10.0,
+      "this_month_consumption": 6.0,
+      "consumption": 10.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ehabzaky01",
+          "name": "Ehab Zaky (إيهاب زكي)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ehabzaky01"
+      ],
+      "eligible_summary": "EGSS-ehabzaky01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63670999,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ahmedshoukry",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGLP-shady",
+      "current_team": "ME-EGSS16小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 17.0,
+      "last_month_consumption": 10.0,
+      "this_month_consumption": 5.0,
+      "consumption": 10.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 61793992,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-amrsafwat",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "51abdelfattah01",
+      "current_team": "ME-EGSS07小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 17.0,
+      "last_month_consumption": 10.0,
+      "this_month_consumption": 6.0,
+      "consumption": 10.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-amrsafwat",
+          "name": "Amr Safwat (عمرو صفوت)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-amrsafwat"
+      ],
+      "eligible_summary": "EGSS-amrsafwat",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
@@ -7020,17 +3123,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 10.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -7067,13 +3170,1357 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62595312,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoudkhamis",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "51ahmed03",
+      "current_team": "ME-EGSS27小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 35.0,
+      "last_month_consumption": 9.0,
+      "this_month_consumption": 1.0,
+      "consumption": 9.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-mahmoudkhamis"
+      ],
+      "eligible_summary": "EGSS-mahmoudkhamis",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63119806,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ashraqatal",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGLP-shady",
+      "current_team": "ME-EGSS16小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 16.0,
+      "last_month_consumption": 8.0,
+      "this_month_consumption": 6.0,
+      "consumption": 8.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ashraqatal",
+          "name": "Ashraqatal (إشراقت علي)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ashraqatal"
+      ],
+      "eligible_summary": "EGSS-ashraqatal",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 61967081,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoud04",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGLP-abdelrahmanmansour",
+      "current_team": "ME-EGSS20小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 7.0,
+      "last_month_consumption": 8.0,
+      "this_month_consumption": 0.0,
+      "consumption": 8.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-mahmoud04",
+          "name": "Mahmoud 04 (محمود 04)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-mahmoud04"
+      ],
+      "eligible_summary": "EGSS-mahmoud04",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 58972324,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-marwaahmed",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-sayed",
+      "current_team": "ME-EGSS32小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 1.0,
+      "last_month_consumption": 8.0,
+      "this_month_consumption": 6.0,
+      "consumption": 8.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-marwaahmed",
+          "name": "Marwa Ahmed (مروة أحمد)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-marwaahmed"
+      ],
+      "eligible_summary": "EGSS-marwaahmed",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 58633249,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-juliamonir01",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-mostafamohamed01",
+      "current_team": "ME-EGSS22小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 27.0,
+      "last_month_consumption": 7.0,
+      "this_month_consumption": 5.0,
+      "consumption": 7.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-juliamonir01",
+          "name": "Julia Monir (جوليا منير)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-juliamonir01"
+      ],
+      "eligible_summary": "EGSS-juliamonir01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62831540,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-adhmgadallah",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-abdallahm",
+      "current_team": "ME-Expired-EGSSTeam2",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 7.0,
+      "this_month_consumption": 3.0,
+      "consumption": 7.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-adhmgadallah",
+          "name": "Adhm GadAllah (أدهم جاد الله)",
+          "team": "ME-EGSS30",
+          "role": "Supervisor (Old SS)",
+          "role_ar": "مشرف الفريق (المستشار السابق)",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": true,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry",
+        "EGSS-mahmoudkhamis",
+        "EGSS-adhmgadallah"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 59765233,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-omarmoneb",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-seifkhaled",
+      "current_team": "ME-EGSS07小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 17.0,
+      "last_month_consumption": 6.0,
+      "this_month_consumption": 5.0,
+      "consumption": 6.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-omarmoneb",
+          "name": "Omar Monieb (عمر منيب)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-omarmoneb"
+      ],
+      "eligible_summary": "EGSS-omarmoneb",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63095268,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-amrsafwat",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-khalidsayed",
+      "current_team": "ME-EGSS35小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 25.0,
+      "last_month_consumption": 6.0,
+      "this_month_consumption": 4.0,
+      "consumption": 6.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-amrsafwat",
+          "name": "Amr Safwat (عمرو صفوت)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-amrsafwat"
+      ],
+      "eligible_summary": "EGSS-amrsafwat",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60270432,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-adhmgadallah",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-ismailsamir",
+      "current_team": "ME-Expired-EGSSTeam3",
+      "current_big_team": "",
+      "pool": "outside pool",
+      "current_points": 0.0,
+      "last_month_consumption": 6.0,
+      "this_month_consumption": 1.0,
+      "consumption": 6.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-adhmgadallah",
+          "name": "Adhm GadAllah (أدهم جاد الله)",
+          "team": "ME-EGSS30",
+          "role": "Supervisor (Old SS)",
+          "role_ar": "مشرف الفريق (المستشار السابق)",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": true,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry",
+        "EGSS-mahmoudkhamis",
+        "EGSS-adhmgadallah"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63315633,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-juliamonir01",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-mohamedhisham",
+      "current_team": "ME-EGSS34小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 27.0,
+      "last_month_consumption": 5.0,
+      "this_month_consumption": 3.0,
+      "consumption": 5.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-juliamonir01",
+          "name": "Julia Monir (جوليا منير)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-juliamonir01"
+      ],
+      "eligible_summary": "EGSS-juliamonir01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60480969,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ehabzaky01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-sayed",
+      "current_team": "ME-EGSS32小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 8.0,
+      "last_month_consumption": 5.0,
+      "this_month_consumption": 4.0,
+      "consumption": 5.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ehabzaky01",
+          "name": "Ehab Zaky (إيهاب زكي)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ehabzaky01"
+      ],
+      "eligible_summary": "EGSS-ehabzaky01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 63867986,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-amrsafwat",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "EGSS-abaza",
+      "current_team": "ME-EGSS19小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 25.0,
+      "last_month_consumption": 5.0,
+      "this_month_consumption": 0.0,
+      "consumption": 5.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-amrsafwat",
+          "name": "Amr Safwat (عمرو صفوت)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-amrsafwat"
+      ],
+      "eligible_summary": "EGSS-amrsafwat",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62832229,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-alihesham01",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "51elsayed",
+      "current_team": "ME-EGSS24小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 22.0,
+      "last_month_consumption": 5.0,
+      "this_month_consumption": 4.0,
+      "consumption": 5.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-05. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-alihesham01",
+          "name": "Ali Hesham (علي هشام)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-alihesham01"
+      ],
+      "eligible_summary": "EGSS-alihesham01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 58328823,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-nohayoussry",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-esraaahmed01",
+      "current_team": "ME-EGSS23小组",
+      "current_big_team": "",
+      "pool": "Exp 0-cr",
+      "current_points": 0.0,
+      "last_month_consumption": 5.0,
+      "this_month_consumption": 0.0,
+      "consumption": 5.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-nohayoussry",
+          "name": "Noha Youssry (نهى يسري)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-nohayoussry"
+      ],
+      "eligible_summary": "EGSS-nohayoussry",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 59264819,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-khaledgonam",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-mohamedhassan01",
+      "current_team": "ME-Expired-EGSSTeam2",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 4.0,
+      "this_month_consumption": 0.0,
+      "consumption": 4.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-khaledgonam",
+          "name": "Khaled Gonam (خالد غنيم)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-khaledgonam"
+      ],
+      "eligible_summary": "EGSS-khaledgonam",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 61986978,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-marwaahmed",
+      "old_team": "ME-EGSS13小组",
+      "current_agent": "51ahmed03",
+      "current_team": "ME-EGSS27小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 10.0,
+      "last_month_consumption": 4.0,
+      "this_month_consumption": 2.0,
+      "consumption": 4.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-marwaahmed",
+          "name": "Marwa Ahmed (مروة أحمد)",
+          "team": "ME-EGSS13",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-marwaahmed"
+      ],
+      "eligible_summary": "EGSS-marwaahmed",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 58660723,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-adhmgadallah",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGSS-noragabry",
+      "current_team": "ME-EGSS37小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 4.0,
+      "last_month_consumption": 4.0,
+      "this_month_consumption": 6.0,
+      "consumption": 4.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
+          "team": "ME-EGSS30",
+          "role": "ME-EGSS30 Claimant",
+          "role_ar": "مستشار مستحق بفريق ME-EGSS30",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        },
+        {
+          "agent": "EGSS-adhmgadallah",
+          "name": "Adhm GadAllah (أدهم جاد الله)",
+          "team": "ME-EGSS30",
+          "role": "Supervisor (Old SS)",
+          "role_ar": "مشرف الفريق (المستشار السابق)",
+          "basis": "ME-EGSS30 Team Reclaim Right (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": true,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry",
+        "EGSS-mahmoudkhamis",
+        "EGSS-adhmgadallah"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62686694,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoud04",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-nourwael",
+      "current_team": "ME-EGSS34小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 16.0,
+      "last_month_consumption": 3.0,
+      "this_month_consumption": 2.0,
+      "consumption": 3.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-mahmoud04",
+          "name": "Mahmoud 04 (محمود 04)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-mahmoud04"
+      ],
+      "eligible_summary": "EGSS-mahmoud04",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 60985778,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-juliamonir01",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-loujin",
+      "current_team": "ME-EGSS31小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 1.0,
+      "last_month_consumption": 2.0,
+      "this_month_consumption": 1.0,
+      "consumption": 2.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-juliamonir01",
+          "name": "Julia Monir (جوليا منير)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-juliamonir01"
+      ],
+      "eligible_summary": "EGSS-juliamonir01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 61991828,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ahmedshoukry",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGSS-Shimaa",
+      "current_team": "ME-EGSS03小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 17.0,
+      "last_month_consumption": 2.0,
+      "this_month_consumption": 0.0,
+      "consumption": 2.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-ahmedshoukry",
+          "name": "Ahmed Shoukry (أحمد شكري)",
+          "team": "ME-EGSS30",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-ahmedshoukry"
+      ],
+      "eligible_summary": "EGSS-ahmedshoukry",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 58889225,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoud04",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-mohamedhisham",
+      "current_team": "ME-EGSS34小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 1.0,
+      "this_month_consumption": 0.0,
+      "consumption": 1.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-mahmoud04",
+          "name": "Mahmoud 04 (محمود 04)",
+          "team": "ME-EGSS01",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-mahmoud04"
+      ],
+      "eligible_summary": "EGSS-mahmoud04",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 62339566,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-khaledgonam",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-mohamedabdelazim",
+      "current_team": "ME-Expired-EGSSTeam3",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 0.0,
+      "last_month_consumption": 1.0,
+      "this_month_consumption": 0.0,
+      "consumption": 1.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-09. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-khaledgonam",
+          "name": "Khaled Gonam (خالد غنيم)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-khaledgonam"
+      ],
+      "eligible_summary": "EGSS-khaledgonam",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
+    },
+    {
+      "student_id": 59372122,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-samira01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-noragabry",
+      "current_team": "ME-EGSS37小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 2.0,
+      "last_month_consumption": 1.0,
+      "this_month_consumption": 1.0,
+      "consumption": 1.0,
+      "renewed_with_new_ea": false,
+      "effective_covered": false,
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
+      "eligible_reclaimers": [
+        {
+          "agent": "EGSS-samira01",
+          "name": "Samira Hussien (سميرة حسين)",
+          "team": "ME-EGSS05",
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
+        }
+      ],
+      "has_multiple_claimants": false,
+      "eligible_agents": [
+        "EGSS-samira01"
+      ],
+      "eligible_summary": "EGSS-samira01",
+      "has_deposit": false,
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
+        "qualifying_call": null,
+        "short_calls": [],
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
@@ -7092,17 +4539,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 1.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-01. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
       "days_remaining_sla": null,
-      "due_badge": "hold",
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -7139,2039 +4586,745 @@ window.ALLOCATION_RULES_DATA = {
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
         "sources": [
-          "CRM Telephone Live Tab"
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
         ]
       }
     },
     {
-      "student_id": 60824987,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
+      "student_id": 62378298,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-titooooo",
+      "old_team": "ME-EGSS30小组",
+      "current_agent": "EGLP-abdelrahmanmansour",
+      "current_team": "ME-EGSS20小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 10.0,
+      "last_month_consumption": 1.0,
       "this_month_consumption": 0.0,
-      "consumption": 0.0,
+      "consumption": 1.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
+          "agent": "EGSS-titooooo",
+          "name": "Tito / Ahmed (تيتو)",
           "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-titooooo"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-titooooo",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 60467727,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 59354824,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ashraqatal",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-abaza",
+      "current_team": "ME-EGSS19小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 14.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
           "name": "Ashraqatal (إشراقت علي)",
           "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-ashraqatal"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-ashraqatal",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 60613264,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 61783155,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ashraqatal",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-abaza",
+      "current_team": "ME-EGSS19小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 8.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
           "name": "Ashraqatal (إشراقت علي)",
           "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-ashraqatal"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-ashraqatal",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 60686307,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 61051552,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-juliamonir01",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGCC-alyswera",
+      "current_team": "ME-EGSS08小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 21.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
+          "agent": "EGSS-juliamonir01",
+          "name": "Julia Monir (جوليا منير)",
           "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-juliamonir01"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 60927944,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 60634354,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoud04",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-sayed",
+      "current_team": "ME-EGSS32小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 14.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
+          "agent": "EGSS-mahmoud04",
+          "name": "Mahmoud 04 (محمود 04)",
           "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-mahmoud04"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 60955936,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
+      "student_id": 63570486,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoud04",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "EGSS-mohamedabdelrahman",
+      "current_team": "ME-Expired-EGSSTeam3",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
       "current_points": 0.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-07. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
+          "agent": "EGSS-mahmoud04",
+          "name": "Mahmoud 04 (محمود 04)",
           "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-mahmoud04"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 61008064,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 62916222,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-nohayoussry",
+      "old_team": "ME-EGSS01小组",
+      "current_agent": "51elsayed",
+      "current_team": "ME-EGSS24小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 17.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
+          "agent": "EGSS-nohayoussry",
+          "name": "Noha Youssry (نهى يسري)",
           "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-nohayoussry"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-nohayoussry",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 61009100,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
+      "student_id": 60676559,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ehabzaky01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-ahmedmohamed02",
+      "current_team": "ME-EGSS02小组",
+      "current_big_team": "",
+      "pool": "Exp 0-cr",
       "current_points": 0.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
+          "agent": "EGSS-ehabzaky01",
+          "name": "Ehab Zaky (إيهاب زكي)",
           "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-ehabzaky01"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-ehabzaky01",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 61021481,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 57950524,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-ibrahimismaiel",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-walled",
+      "current_team": "ME-EGSS37小组",
+      "current_big_team": "",
+      "pool": "FOE Non-0",
+      "current_points": 10.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
         {
           "agent": "EGSS-ibrahimismaiel",
           "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
           "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-ibrahimismaiel"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-ibrahimismaiel",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 61048455,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 60320488,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-samira01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-youssefgomaa",
+      "current_team": "ME-EGSS19小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 23.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
+          "agent": "EGSS-samira01",
+          "name": "Samira Hussien (سميرة حسين)",
           "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-samira01"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 61058097,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 63534996,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-samira01",
+      "old_team": "ME-EGSS05小组",
+      "current_agent": "EGSS-mariamalkassis",
+      "current_team": "ME-EGSS29小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 19.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
+          "agent": "EGSS-samira01",
+          "name": "Samira Hussien (سميرة حسين)",
           "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-samira01"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 61060932,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
+      "student_id": 62815432,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-abdelrhmanshehata",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGLP-hossam01",
+      "current_team": "ME-EGSS19小组",
+      "current_big_team": "",
+      "pool": "Exp Non-0",
+      "current_points": 29.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-04. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
         {
           "agent": "EGSS-abdelrhmanshehata",
           "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
           "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-abdelrhmanshehata"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-abdelrhmanshehata",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     },
     {
-      "student_id": 61073860,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
+      "student_id": 60511202,
+      "rule_type": "Rule 1 (Old EA >14d Inactive)",
+      "old_ss": "EGSS-mahmoudkhamis",
+      "old_team": "ME-EGSS10小组",
+      "current_agent": "EGSS-dinahos",
+      "current_team": "ME-Expired-EGSSTeam1",
+      "current_big_team": "",
+      "pool": "outside pool",
       "current_points": 0.0,
       "last_month_consumption": 0.0,
       "this_month_consumption": 0.0,
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
+      "status": "Allocation back candidate: left the team before 18 Nov 2026",
+      "status_ar": "مطابق لشروط الملف: كان مع الفريق وخرج قبل 18 نوفمبر، والمستشار الحالي خارج الفريق",
+      "action_ar": "قديمنا آخر ظهور له يوم 2026-11-09. قدّم طلب الاسترداد. الشرط المتبقي عند الإرسال: تسجيل العميل وهو يطلب المستشار السابق.",
+      "badge": "reclaim_ready",
+      "is_reclaimable": true,
+      "recommended_action": "File the allocation-back request. The remaining filing proof is the customer asking for the previous SS.",
+      "reclaim_priority": "Ready (database rules)",
+      "sla_due_date": "",
+      "sla_due_ar": "",
+      "days_remaining_sla": null,
+      "due_badge": "",
       "eligible_reclaimers": [
         {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
+          "agent": "EGSS-mahmoudkhamis",
+          "name": "Mahmoud Khamis (محمود خميس)",
           "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
+          "role": "Old SS (Original Advisor)",
+          "role_ar": "المستشار الأصلي (Old SS)",
+          "basis": "Original Advisor before Transfer (Rule 1)"
         }
       ],
-      "has_multiple_claimants": true,
+      "has_multiple_claimants": false,
       "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
+        "EGSS-mahmoudkhamis"
       ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
+      "eligible_summary": "EGSS-mahmoudkhamis",
       "has_deposit": false,
       "deposit_info": null,
       "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "verdict": "eligible",
+        "reason": "left_team_before_14_day_line_and_current_ss_outside",
         "qualifying_call": null,
+        "short_calls": [],
         "sla_due_date": null,
         "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61081702,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61084227,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61087115,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61093155,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61100344,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61127043,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61132717,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61148810,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61159981,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
-    },
-    {
-      "student_id": 61184719,
-      "rule_type": "Rule 6 (Expired Pool Reclaim)",
-      "old_ss": "Previous Big Team 01 Rep",
-      "old_team": "Big Team 01",
-      "current_agent": "EXPIRED POOL",
-      "current_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "current_big_team": "ME-EXPIREDEGSS01BIGTEAM",
-      "pool": "Expired Pool",
-      "current_points": 0.0,
-      "last_month_consumption": 0.0,
-      "this_month_consumption": 0.0,
-      "consumption": 0.0,
-      "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Reclaim blocked — phone tab not verified",
-      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
-      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
-      "badge": "call_unverified",
-      "is_reclaimable": false,
-      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
-      "reclaim_priority": "Hold (Unverified Calls)",
-      "eligible_reclaimers": [
-        {
-          "agent": "EGSS-ashraqatal",
-          "name": "Ashraqatal (إشراقت علي)",
-          "team": "ME-EGSS01",
-          "role": "Team Leader (ME-EGSS01)",
-          "role_ar": "قائد فريق (ME-EGSS01) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-ibrahimismaiel",
-          "name": "Ibrahim Abd El Shakour (إبراهيم إسماعيل)",
-          "team": "ME-EGSS05",
-          "role": "Team Leader (ME-EGSS05)",
-          "role_ar": "قائد فريق (ME-EGSS05) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-abdelrhmanshehata",
-          "name": "Abdelrhman Shehata (عبدالرحمن شحاتة)",
-          "team": "ME-EGSS10",
-          "role": "Team Leader (ME-EGSS10)",
-          "role_ar": "قائد فريق (ME-EGSS10) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-mohamedha",
-          "name": "Mohamed Hassan (محمد حسن)",
-          "team": "ME-EGSS13",
-          "role": "Team Leader (ME-EGSS13)",
-          "role_ar": "قائد فريق (ME-EGSS13) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        },
-        {
-          "agent": "EGSS-adhmgadallah",
-          "name": "Adhm GadAllah (أدهم جاد الله)",
-          "team": "ME-EGSS30",
-          "role": "Team Leader (ME-EGSS30)",
-          "role_ar": "قائد فريق (ME-EGSS30) - حق استرداد من حوض المنتهين",
-          "basis": "Sector Expired Pool Recovery (Rule 6)"
-        }
-      ],
-      "has_multiple_claimants": true,
-      "eligible_agents": [
-        "EGSS-ashraqatal",
-        "EGSS-ibrahimismaiel",
-        "EGSS-abdelrhmanshehata",
-        "EGSS-mohamedha",
-        "EGSS-adhmgadallah"
-      ],
-      "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
-      "has_deposit": false,
-      "deposit_info": null,
-      "call_gate": {
-        "verdict": "unverified",
-        "reason": "empty_or_missing_phone_tab_is_not_proof",
-        "qualifying_call": null,
-        "sla_due_date": null,
-        "days_remaining": null,
-        "sources": []
-      },
-      "sla_due_date": "بانتظار تحقق المكالمات",
-      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
-      "days_remaining_sla": null,
-      "due_badge": "hold"
+        "sources": [
+          "Team daily sheets 17 Oct-30 Nov",
+          "Middle East sheet 2026-12-02"
+        ]
+      }
     }
   ],
   "defense_uncovered": [
