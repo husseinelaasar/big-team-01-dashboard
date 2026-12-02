@@ -474,14 +474,28 @@
   },
   "60954175": {
     "student_id": "60954175",
-    "total_calls": 0,
-    "last_call_time": null,
-    "call_date": null,
-    "caller": null,
-    "duration": null,
-    "all_calls": [],
-    "source": "CRM Telephone Live Tab",
-    "updated_at": "2026-11-29T12:36:39.531Z"
+    "total_calls": 3,
+    "scan_verified": true,
+    "scan_status": "confirmed_from_phone_tab",
+    "source": "CRM Phone tab verified 2026-12-02",
+    "updated_at": "2026-12-02T16:10:00+02:00",
+    "all_calls": [
+      {
+        "time": "2026-11-29 00:00:32",
+        "caller": "5950-EGSS-hadeerahmed",
+        "duration": "0:00 / 0:53"
+      },
+      {
+        "time": "2026-11-28 21:57:44",
+        "caller": "5950-EGSS-hadeerahmed",
+        "duration": "0:00 / 50:23"
+      },
+      {
+        "time": "2026-11-11 17:13:11",
+        "caller": "5950-EGSS-hadeerahmed",
+        "duration": "0:00 / 1:17"
+      }
+    ]
   },
   "60985778": {
     "student_id": "60985778",

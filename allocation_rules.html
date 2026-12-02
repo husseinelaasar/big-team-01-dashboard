@@ -603,6 +603,11 @@
       border: 1px solid rgba(245, 158, 11, 0.4);
       color: #fcd34d;
     }
+    .badge-call-unverified {
+      background: rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: #e2e8f0;
+    }
     .badge-critical {
       background: rgba(239, 68, 68, 0.18);
       border: 1px solid rgba(239, 68, 68, 0.5);
@@ -1262,6 +1267,11 @@
       background: #fffbeb !important;
       border-color: #f59e0b !important;
       color: #92400e !important;
+    }
+    body.theme-pearl .badge-call-unverified {
+      background: #f8fafc !important;
+      border-color: #64748b !important;
+      color: #334155 !important;
     }
 
     /* Pagination in Pearl Mode */
@@ -2242,7 +2252,7 @@
         last_data_update: "آخر تحديث للبيانات:",
         
         kpi_ready_title: "جاهز للاسترداد الفوري",
-        kpi_ready_desc: "طلاب خرجوا لفرق أخرى ولم يجددوا وبدون تواصل فعال (>14 يوم)",
+        kpi_ready_desc: "لا يُعلَّم جاهز إلا بعد تحقق تبويب Phone: لا مكالمة ≥ 5 دقائق للمستشار الحالي خلال 14 يوم. المسح الفاضي ليس دليلاً",
         kpi_critical_title: "خطر حرج: كسر القاعدة 1",
         kpi_critical_desc: "تجاوزوا مهلة 14 يوماً بدون تواصل وملاحظة مسجلة في CRM",
         kpi_high_title: "إنذار الخطر الداهم (48h)",
@@ -2351,6 +2361,7 @@
         badge_reclaim_ready: "🎯 مؤهل للاسترداد",
         badge_renewed_protected: "🔒 تم التجديد (محمي)",
         badge_contact_protected: "⚠️ تواصل فعال (محمي)",
+        badge_call_unverified: "⏸ مكالمات غير مؤكدة",
         badge_outside_team: "خارج فريقنا (Middle East)",
         badge_split_family: "عائلة منقسمة (فريقنا)",
 
@@ -2378,7 +2389,7 @@
         last_data_update: "Last Data Sync:",
         
         kpi_ready_title: "Ready for Reclaim",
-        kpi_ready_desc: "Transferred to other teams, no renewal, no valid contact (>14d)",
+        kpi_ready_desc: "Ready only after a verified Phone tab: current SS has no call >= 5 min in 14 days. An empty scrape is not proof",
         kpi_critical_title: "Critical: Rule 1 Breach",
         kpi_critical_desc: "Exceeded 14-day SLA without recorded contact in CRM",
         kpi_high_title: "Imminent Risk Alert (48h)",
@@ -2486,6 +2497,7 @@
         badge_reclaim_ready: "🎯 Reclaim Ready",
         badge_renewed_protected: "🔒 Renewed (Protected)",
         badge_contact_protected: "⚠️ Contacted (Protected)",
+        badge_call_unverified: "⏸ Calls unverified",
         badge_outside_team: "Outside Team (Middle East)",
         badge_split_family: "Split Family (Our Team)",
 
@@ -2513,7 +2525,7 @@
         last_data_update: "数据更新时间:",
         
         kpi_ready_title: "立即回收就绪",
-        kpi_ready_desc: "已转出至其他组且未续费、超14天无有效跟进的学员",
+        kpi_ready_desc: "仅在电话页已核实后才可回收：当前顾问14天内无≥5分钟通话。空扫描不能当作无沟通",
         kpi_critical_title: "极高风险：突破规则1",
         kpi_critical_desc: "已超过14天SLA期限且CRM中无任何有效跟进记录",
         kpi_high_title: "紧急预警 (48小时内)",
@@ -2621,6 +2633,7 @@
         badge_reclaim_ready: "🎯 符合回收条件",
         badge_renewed_protected: "🔒 已续费 (受保护)",
         badge_contact_protected: "⚠️ 有效跟进 (受保护)",
+        badge_call_unverified: "⏸ 通话未核实",
         badge_outside_team: "组外成员 (中东大区)",
         badge_split_family: "组内分立家庭",
 
@@ -3306,11 +3319,18 @@ function renderAgentBadge(agentName) {
       if (updateEl && genAt) {
         updateEl.textContent = genAt;
       }
-      document.getElementById('kpiReadyCount').textContent = stats.reclaim_ready_immediate || 23;
+      document.getElementById('kpiReadyCount').textContent = (stats.reclaim_ready_immediate ?? 0).toLocaleString();
       document.getElementById('kpiCriticalCount').textContent = (stats.critical_defense_risk_14d || 2824).toLocaleString();
       document.getElementById('kpiHighRiskCount').textContent = stats.high_defense_risk_12_13d || 43;
       document.getElementById('kpiFamilyCount').textContent = stats.split_families_total || 42;
-      document.getElementById('kpiProtectedCount').textContent = (stats.reclaim_protected_renewed || 37) + (stats.reclaim_protected_contact || 85);
+      const renewedN = Number.isFinite(stats.reclaim_protected_renewed) ? stats.reclaim_protected_renewed : 0;
+      const contactN = Number.isFinite(stats.reclaim_protected_contact) ? stats.reclaim_protected_contact : 0;
+      document.getElementById('kpiProtectedCount').textContent = renewedN + contactN;
+      const holdN = stats.reclaim_call_unverified;
+      const readyDesc = document.getElementById('kpiReadyDesc');
+      if (readyDesc && holdN != null && !String(readyDesc.textContent).includes(String(holdN))) {
+        readyDesc.textContent = `${readyDesc.textContent} | موقوف لحين تحقق Phone: ${holdN}`;
+      }
 
       const kpiDepEl = document.getElementById('kpiDepositCount');
       if (kpiDepEl) kpiDepEl.textContent = `${stats.deposit_bt01_leads || 18} عميل`;
@@ -3998,6 +4018,8 @@ function renderAgentBadge(agentName) {
             badgeHtml = `<span class="badge-pill badge-reclaim-ready">${t.badge_reclaim_ready}</span>`;
           } else if (item.badge === 'renewed_protected') {
             badgeHtml = `<span class="badge-pill badge-protected-renew" title="Renewed">${t.badge_renewed_protected}</span>`;
+          } else if (item.badge === 'call_unverified') {
+            badgeHtml = `<span class="badge-pill badge-call-unverified" title="Phone tab not verified">${t.badge_call_unverified}</span>`;
           } else {
             badgeHtml = `<span class="badge-pill badge-protected-contact" title="Contacted">${t.badge_contact_protected}</span>`;
           }
@@ -4017,11 +4039,15 @@ function renderAgentBadge(agentName) {
           const dueHtml = dueText ? `<div class="due-date-pill ${item.due_badge || 'upcoming'}">📅 ${dueText}</div>` : '';
 
           let actionText = '';
-          if (currentLang === 'en') {
+          if (item.badge === 'call_unverified') {
+            actionText = currentLang === 'en'
+              ? (item.recommended_action || item.action_ar)
+              : (item.action_ar || item.recommended_action);
+          } else if (currentLang === 'en') {
             actionText = item.recommended_action || item.action_ar;
           } else if (currentLang === 'zh') {
-            actionText = (item.days_remaining_sla <= 0) 
-              ? "提交立即回收申请，按规则1将学员取回至我组顾问名下" 
+            actionText = (item.days_remaining_sla <= 0)
+              ? "提交立即回收申请，按规则1将学员取回至我组顾问名下"
               : `监控14天SLA期限 - 预计回收日期 ${item.sla_due_date || ''}`;
           } else {
             actionText = item.action_ar || item.recommended_action;

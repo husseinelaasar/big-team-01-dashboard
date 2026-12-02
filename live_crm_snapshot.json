@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generatedAt": "2026-12-02 13:29:44",
+    "generatedAt": "2026-12-02 16:59:44",
     "syncMode": "fast",
-    "syncDurationMs": 8171,
+    "syncDurationMs": 20700,
     "monthLabel": "December 2026",
     "monthShort": "Dec",
     "year": 2026,
@@ -13,12 +13,12 @@
     "yesterdayYmd": "2026-12-01",
     "monthStart": "2026-12-01",
     "sourceTimestamps": {
-      "crmSales": "2026-12-02 13:29:44",
-      "scrmPools": "2026-12-02 13:29:44",
-      "quickBi8Boards": "2026-12-02 13:11:29",
+      "crmSales": "2026-12-02 16:59:44",
+      "scrmPools": "2026-12-02 16:59:44",
+      "quickBi8Boards": "2026-12-02 16:41:34",
       "lensExcel": "2026-12-02 13:19:31",
       "englishClubExcel": "2026-12-01 17:16:03",
-      "sopExcel": "2026-12-01 17:21:08"
+      "sopExcel": "2026-12-02 13:33:48"
     },
     "sourceFiles": {
       "lens": {
@@ -32,20 +32,20 @@
         "mtime": "2026-12-01 17:16:03"
       },
       "sop": {
-        "path": "D:\\Lens\\Dashboard\\Data Center\\staging_download_1796137786\\海外NEW_SOP_20261201_1716.xlsx",
-        "name": "海外NEW_SOP_20261201_1716.xlsx",
-        "mtime": "2026-12-01 17:21:08"
+        "path": "D:\\Lens\\Dashboard\\Data Center\\2Dec\\海外NEW_SOP_20261202_1314.xlsx",
+        "name": "海外NEW_SOP_20261202_1314.xlsx",
+        "mtime": "2026-12-02 13:33:48"
       }
     }
   },
   "kpis": {
-    "totalCash": 439,
+    "totalCash": 1319,
     "totalTarget": 0,
     "sectorAchPct": 0,
-    "totalContracts": 1,
+    "totalContracts": 2,
     "contractsTarget": 0,
     "contractsAchPct": 0,
-    "avgTicket": 439,
+    "avgTicket": 660,
     "cashRemaining": 0,
     "dailyPaceNeeded": 0,
     "expectedPctByToday": 6.5,
@@ -53,18 +53,18 @@
     "dayOfMonth": 2,
     "daysInMonth": 31,
     "daysRemaining": 30,
-    "todayCash": 439,
-    "todayContracts": 1,
+    "todayCash": 1319,
+    "todayContracts": 2,
     "yesterdayCash": 17360,
     "yesterdayContracts": 18,
-    "unprocessedCount": 14,
-    "unprocessedUsd": 15620,
+    "unprocessedCount": 19,
+    "unprocessedUsd": 21704,
     "onDutyTodayCount": 18,
     "scheduledOnDutyCount": 0,
-    "totalPoolStudents": 7078,
+    "totalPoolStudents": 7076,
     "upgradeM2Total": 4,
     "upgradeBaseTotal": 343,
-    "mtdUpgradeOrders": 3,
+    "mtdUpgradeOrders": 4,
     "mtdNormalOrders": 0,
     "cashTargetsPending": true,
     "serviceTargets": {
@@ -123,14 +123,14 @@
       "yesterdayContracts": 4
     },
     "EGSS05": {
-      "gross": 439,
+      "gross": 1319,
       "refund": 0,
-      "cash": 439,
+      "cash": 1319,
       "target": 0,
-      "contracts": 1,
+      "contracts": 2,
       "officialAch": 0,
-      "todayCash": 439,
-      "todayContracts": 1,
+      "todayCash": 1319,
+      "todayContracts": 2,
       "yesterdayCash": 2840,
       "yesterdayContracts": 3
     },
@@ -177,12 +177,12 @@
       "teamFull": "ME-EGSS05",
       "leader": "Ibrahim Abd El Shakour",
       "repCount": 5,
-      "cash": 439,
+      "cash": 1319,
       "target": 0,
-      "contracts": 1,
+      "contracts": 2,
       "officialAch": 0,
-      "todayCash": 439,
-      "todayContracts": 1
+      "todayCash": 1319,
+      "todayContracts": 2
     },
     {
       "team": "EGSS01",
@@ -270,10 +270,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 4,
-      "effectiveCallsToday": 2,
-      "effectiveCallRatePct": 50,
-      "talkMinutesToday": 3,
+      "callsToday": 24,
+      "effectiveCallsToday": 8,
+      "effectiveCallRatePct": 33.3,
+      "talkMinutesToday": 70,
       "waHosted": 0,
       "waBound": 1
     },
@@ -313,10 +313,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 21,
-      "effectiveCallsToday": 7,
-      "effectiveCallRatePct": 33.3,
-      "talkMinutesToday": 52,
+      "callsToday": 55,
+      "effectiveCallsToday": 16,
+      "effectiveCallRatePct": 29.1,
+      "talkMinutesToday": 98,
       "waHosted": 0,
       "waBound": 1
     },
@@ -356,10 +356,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 10,
-      "effectiveCallsToday": 9,
-      "effectiveCallRatePct": 90,
-      "talkMinutesToday": 33,
+      "callsToday": 20,
+      "effectiveCallsToday": 15,
+      "effectiveCallRatePct": 75,
+      "talkMinutesToday": 102,
       "waHosted": 0,
       "waBound": 1
     },
@@ -399,10 +399,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 11,
-      "effectiveCallsToday": 6,
-      "effectiveCallRatePct": 54.5,
-      "talkMinutesToday": 51,
+      "callsToday": 28,
+      "effectiveCallsToday": 17,
+      "effectiveCallRatePct": 60.7,
+      "talkMinutesToday": 104,
       "waHosted": 0,
       "waBound": 1
     },
@@ -528,10 +528,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 18,
-      "effectiveCallsToday": 5,
-      "effectiveCallRatePct": 27.8,
-      "talkMinutesToday": 23,
+      "callsToday": 40,
+      "effectiveCallsToday": 10,
+      "effectiveCallRatePct": 25,
+      "talkMinutesToday": 58,
       "waHosted": 1,
       "waBound": 1
     },
@@ -541,20 +541,20 @@
       "team": "EGSS05",
       "teamFull": "ME-EGSS05",
       "empId": "4122478",
-      "cash": 0,
+      "cash": 880,
       "refund": 0,
       "target": 0,
       "exactTarget": 0,
-      "contracts": 0,
-      "orders": 0,
+      "contracts": 1,
+      "orders": 1,
       "contractsTarget": 0,
       "officialAch": 0,
-      "todayCash": 0,
-      "todayContracts": 0,
+      "todayCash": 880,
+      "todayContracts": 1,
       "yesterdayCash": 0,
       "yesterdayContracts": 0,
       "upgradeM2": 0,
-      "crmUpgradeOrders": 0,
+      "crmUpgradeOrders": 1,
       "normalRenewals": 0,
       "upgradeBase": 21,
       "upgradeGoal20": 5,
@@ -563,18 +563,18 @@
       "refSignups": 0,
       "refPaid": 0,
       "refCash": 0,
-      "perCapita": 0,
-      "lastDealDays": 99,
-      "lastDealDate": "No Deal Yet MTD",
-      "lastDealStudent": "",
+      "perCapita": 880,
+      "lastDealDays": 88,
+      "lastDealDate": "Dec 5, 2026",
+      "lastDealStudent": "58653432",
       "onDutyToday": true,
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 17,
-      "effectiveCallsToday": 2,
-      "effectiveCallRatePct": 11.8,
-      "talkMinutesToday": 30,
+      "callsToday": 47,
+      "effectiveCallsToday": 12,
+      "effectiveCallRatePct": 25.5,
+      "talkMinutesToday": 70,
       "waHosted": 1,
       "waBound": 1
     },
@@ -614,10 +614,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 20,
-      "effectiveCallsToday": 3,
-      "effectiveCallRatePct": 15,
-      "talkMinutesToday": 4,
+      "callsToday": 40,
+      "effectiveCallsToday": 12,
+      "effectiveCallRatePct": 30,
+      "talkMinutesToday": 52,
       "waHosted": 1,
       "waBound": 1
     },
@@ -657,10 +657,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 15,
-      "effectiveCallsToday": 3,
-      "effectiveCallRatePct": 20,
-      "talkMinutesToday": 4,
+      "callsToday": 34,
+      "effectiveCallsToday": 8,
+      "effectiveCallRatePct": 23.5,
+      "talkMinutesToday": 63,
       "waHosted": 0,
       "waBound": 1
     },
@@ -700,10 +700,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 26,
-      "effectiveCallsToday": 9,
-      "effectiveCallRatePct": 34.6,
-      "talkMinutesToday": 53,
+      "callsToday": 56,
+      "effectiveCallsToday": 16,
+      "effectiveCallRatePct": 28.6,
+      "talkMinutesToday": 97,
       "waHosted": 0,
       "waBound": 1
     },
@@ -786,10 +786,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 9,
-      "effectiveCallsToday": 2,
-      "effectiveCallRatePct": 22.2,
-      "talkMinutesToday": 13,
+      "callsToday": 29,
+      "effectiveCallsToday": 10,
+      "effectiveCallRatePct": 34.5,
+      "talkMinutesToday": 91,
       "waHosted": 0,
       "waBound": 0
     },
@@ -829,10 +829,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 0,
-      "effectiveCallsToday": 0,
-      "effectiveCallRatePct": 0,
-      "talkMinutesToday": 0,
+      "callsToday": 14,
+      "effectiveCallsToday": 5,
+      "effectiveCallRatePct": 35.7,
+      "talkMinutesToday": 76,
       "waHosted": 1,
       "waBound": 1
     },
@@ -872,10 +872,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 4,
-      "effectiveCallsToday": 2,
-      "effectiveCallRatePct": 50,
-      "talkMinutesToday": 83,
+      "callsToday": 17,
+      "effectiveCallsToday": 6,
+      "effectiveCallRatePct": 35.3,
+      "talkMinutesToday": 189,
       "waHosted": 0,
       "waBound": 1
     },
@@ -915,10 +915,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 3,
-      "effectiveCallsToday": 0,
-      "effectiveCallRatePct": 0,
-      "talkMinutesToday": 0,
+      "callsToday": 31,
+      "effectiveCallsToday": 7,
+      "effectiveCallRatePct": 22.6,
+      "talkMinutesToday": 19,
       "waHosted": 0,
       "waBound": 0
     },
@@ -958,10 +958,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 11,
-      "effectiveCallsToday": 2,
-      "effectiveCallRatePct": 18.2,
-      "talkMinutesToday": 31,
+      "callsToday": 37,
+      "effectiveCallsToday": 19,
+      "effectiveCallRatePct": 51.4,
+      "talkMinutesToday": 95,
       "waHosted": 1,
       "waBound": 1
     },
@@ -1001,10 +1001,10 @@
       "scheduledToday": false,
       "amToday": false,
       "pmToday": false,
-      "callsToday": 28,
-      "effectiveCallsToday": 11,
-      "effectiveCallRatePct": 39.3,
-      "talkMinutesToday": 24,
+      "callsToday": 50,
+      "effectiveCallsToday": 18,
+      "effectiveCallRatePct": 36,
+      "talkMinutesToday": 68,
       "waHosted": 1,
       "waBound": 1
     }
@@ -7907,8 +7907,8 @@
           "upgRate": 0,
           "upgM2": 0,
           "upgBase": 21,
-          "cash": 0,
-          "contracts": 0
+          "cash": 880,
+          "contracts": 1
         },
         {
           "name": "EGSS-ehabzaky01",
@@ -8205,8 +8205,8 @@
           "upgRate": 0,
           "upgM2": 0,
           "upgBase": 21,
-          "cash": 0,
-          "contracts": 0
+          "cash": 880,
+          "contracts": 1
         },
         {
           "name": "EGSS-ehabzaky01",
@@ -8376,36 +8376,36 @@
       "type": "danger",
       "icon": "🔴",
       "title": "Pacing Gap (-6.5pp vs Day 2)",
-      "detail": "MTD Cash $439 (0.0%) vs Day 2 expected 6.5%. Need $0/day across 30 days left.",
-      "time": "20261202132944"
+      "detail": "MTD Cash $1,319 (0.0%) vs Day 2 expected 6.5%. Need $0/day across 30 days left.",
+      "time": "20261202165944"
     },
     {
       "type": "action",
       "icon": "📋",
       "title": "Priority Coaching Focus (Lowest Ach%)",
       "detail": "EGSS-ashraqatal (0.0%), EGSS-abdelrahmannasef (0.0%), EGSS-titooooo (0.0%), EGSS-juliamonir01 (0.0%), EGSS-samira01 (0.0%). Review pending deals, uncovered leads, and daily call efficiency.",
-      "time": "20261202132944"
+      "time": "20261202165944"
     },
     {
       "type": "success",
       "icon": "⭐",
-      "title": "Top 1 Revenue Leaders MTD",
-      "detail": "EGSS-samira01 ($439 | 0.0%).",
-      "time": "20261202132944"
+      "title": "Top 2 Revenue Leaders MTD",
+      "detail": "EGSS-mahmoudkhamis ($880 | 0.0%), EGSS-samira01 ($439 | 0.0%).",
+      "time": "20261202165944"
     },
     {
       "type": "action",
       "icon": "🎯",
       "title": "Upgrade M2: Need 65 more renewals (20% Goal)",
       "detail": "Current M-2 Cumulative: 4/343 (1.2%). 20% target = 69 (18% floor = 62).",
-      "time": "20261202132944"
+      "time": "20261202165944"
     },
     {
       "type": "action",
       "icon": "⏳",
-      "title": "14 Unprocessed Orders ($15,620)",
+      "title": "19 Unprocessed Orders ($21,704)",
       "detail": "Active orders in CRM deal_order_new awaiting processing/confirmation. Clear immediately to lock revenue!",
-      "time": "20261202132944"
+      "time": "20261202165944"
     }
   ],
   "crm360": {
@@ -8415,67 +8415,67 @@
           "team": "ME-EGSS01",
           "name": "EGSS-abdelrahmannasef",
           "firstCall": "2026-12-02 12:17",
-          "lastCall": "2026-12-02 13:53",
-          "totalCalls": 21,
-          "effectiveCalls": 7,
-          "effectiveRatePct": 33.3,
-          "totalMinutes": 52,
-          "avgMinutes": 7.43
+          "lastCall": "2026-12-02 16:57",
+          "totalCalls": 55,
+          "effectiveCalls": 16,
+          "effectiveRatePct": 29.1,
+          "totalMinutes": 98,
+          "avgMinutes": 6.13
         },
         {
           "team": "ME-EGSS01",
           "name": "EGSS-ashraqatal",
           "firstCall": "2026-12-02 12:36",
-          "lastCall": "2026-12-02 13:35",
-          "totalCalls": 4,
-          "effectiveCalls": 2,
-          "effectiveRatePct": 50,
-          "totalMinutes": 3,
-          "avgMinutes": 1.5
+          "lastCall": "2026-12-02 16:52",
+          "totalCalls": 24,
+          "effectiveCalls": 8,
+          "effectiveRatePct": 33.3,
+          "totalMinutes": 70,
+          "avgMinutes": 8.75
         },
         {
           "team": "ME-EGSS01",
           "name": "EGSS-titooooo",
           "firstCall": "2026-12-02 12:16",
-          "lastCall": "2026-12-02 13:40",
-          "totalCalls": 10,
-          "effectiveCalls": 9,
-          "effectiveRatePct": 90,
-          "totalMinutes": 33,
-          "avgMinutes": 3.67
+          "lastCall": "2026-12-02 16:13",
+          "totalCalls": 20,
+          "effectiveCalls": 15,
+          "effectiveRatePct": 75,
+          "totalMinutes": 102,
+          "avgMinutes": 6.8
         },
         {
           "team": "ME-EGSS05",
           "name": "EGSS-juliamonir01",
           "firstCall": "2026-12-02 12:27",
-          "lastCall": "2026-12-02 14:08",
-          "totalCalls": 11,
-          "effectiveCalls": 6,
-          "effectiveRatePct": 54.5,
-          "totalMinutes": 51,
-          "avgMinutes": 8.5
+          "lastCall": "2026-12-02 16:26",
+          "totalCalls": 28,
+          "effectiveCalls": 17,
+          "effectiveRatePct": 60.7,
+          "totalMinutes": 104,
+          "avgMinutes": 6.12
         },
         {
           "team": "ME-EGSS05",
           "name": "EGSS-mahmoudkhamis",
           "firstCall": "2026-12-02 12:32",
-          "lastCall": "2026-12-02 13:56",
-          "totalCalls": 17,
-          "effectiveCalls": 2,
-          "effectiveRatePct": 11.8,
-          "totalMinutes": 30,
-          "avgMinutes": 15
+          "lastCall": "2026-12-02 17:02",
+          "totalCalls": 47,
+          "effectiveCalls": 12,
+          "effectiveRatePct": 25.5,
+          "totalMinutes": 70,
+          "avgMinutes": 5.83
         },
         {
           "team": "ME-EGSS05",
           "name": "EGSS-omarmoneb",
           "firstCall": "2026-12-02 12:26",
-          "lastCall": "2026-12-02 14:03",
-          "totalCalls": 18,
-          "effectiveCalls": 5,
-          "effectiveRatePct": 27.8,
-          "totalMinutes": 23,
-          "avgMinutes": 4.6
+          "lastCall": "2026-12-02 16:57",
+          "totalCalls": 40,
+          "effectiveCalls": 10,
+          "effectiveRatePct": 25,
+          "totalMinutes": 58,
+          "avgMinutes": 5.8
         },
         {
           "team": "ME-EGSS05",
@@ -8492,104 +8492,115 @@
           "team": "ME-EGSS10",
           "name": "EGSS-abdelrhmanshehata",
           "firstCall": "2026-12-02 12:30",
-          "lastCall": "2026-12-02 13:56",
-          "totalCalls": 15,
-          "effectiveCalls": 3,
-          "effectiveRatePct": 20,
-          "totalMinutes": 4,
-          "avgMinutes": 1.33
+          "lastCall": "2026-12-02 16:56",
+          "totalCalls": 34,
+          "effectiveCalls": 8,
+          "effectiveRatePct": 23.5,
+          "totalMinutes": 63,
+          "avgMinutes": 7.88
         },
         {
           "team": "ME-EGSS10",
           "name": "EGSS-amrsafwat",
           "firstCall": "2026-12-02 12:10",
-          "lastCall": "2026-12-02 13:37",
-          "totalCalls": 26,
-          "effectiveCalls": 9,
-          "effectiveRatePct": 34.6,
-          "totalMinutes": 53,
-          "avgMinutes": 5.89
+          "lastCall": "2026-12-02 17:30",
+          "totalCalls": 56,
+          "effectiveCalls": 16,
+          "effectiveRatePct": 28.6,
+          "totalMinutes": 97,
+          "avgMinutes": 6.06
         },
         {
           "team": "ME-EGSS10",
           "name": "EGSS-ehabzaky01",
           "firstCall": "2026-12-02 12:25",
-          "lastCall": "2026-12-02 14:00",
-          "totalCalls": 20,
-          "effectiveCalls": 3,
-          "effectiveRatePct": 15,
-          "totalMinutes": 4,
-          "avgMinutes": 1.33
+          "lastCall": "2026-12-02 16:54",
+          "totalCalls": 40,
+          "effectiveCalls": 12,
+          "effectiveRatePct": 30,
+          "totalMinutes": 52,
+          "avgMinutes": 4.33
         },
         {
           "team": "ME-EGSS13",
           "name": "EGSS-alihesham01",
           "firstCall": "2026-12-02 12:22",
-          "lastCall": "2026-12-02 14:08",
-          "totalCalls": 9,
-          "effectiveCalls": 2,
-          "effectiveRatePct": 22.2,
-          "totalMinutes": 13,
-          "avgMinutes": 6.5
+          "lastCall": "2026-12-02 17:12",
+          "totalCalls": 29,
+          "effectiveCalls": 10,
+          "effectiveRatePct": 34.5,
+          "totalMinutes": 91,
+          "avgMinutes": 9.1
+        },
+        {
+          "team": "ME-EGSS13",
+          "name": "EGSS-hayamhassan",
+          "firstCall": "2026-12-02 14:23",
+          "lastCall": "2026-12-02 16:45",
+          "totalCalls": 14,
+          "effectiveCalls": 5,
+          "effectiveRatePct": 35.7,
+          "totalMinutes": 76,
+          "avgMinutes": 15.2
         },
         {
           "team": "ME-EGSS13",
           "name": "EGSS-marwaahmed",
           "firstCall": "2026-12-02 12:10",
-          "lastCall": "2026-12-02 13:48",
-          "totalCalls": 4,
-          "effectiveCalls": 2,
-          "effectiveRatePct": 50,
-          "totalMinutes": 83,
-          "avgMinutes": 41.5
+          "lastCall": "2026-12-02 17:11",
+          "totalCalls": 17,
+          "effectiveCalls": 6,
+          "effectiveRatePct": 35.3,
+          "totalMinutes": 189,
+          "avgMinutes": 31.5
         },
         {
           "team": "ME-EGSS13",
           "name": "EGSS-mohamedha",
           "firstCall": "2026-12-02 13:16",
-          "lastCall": "2026-12-02 13:57",
-          "totalCalls": 3,
-          "effectiveCalls": 0,
-          "effectiveRatePct": 0,
-          "totalMinutes": 0,
-          "avgMinutes": 0
+          "lastCall": "2026-12-02 16:47",
+          "totalCalls": 31,
+          "effectiveCalls": 7,
+          "effectiveRatePct": 22.6,
+          "totalMinutes": 19,
+          "avgMinutes": 2.71
         },
         {
           "team": "ME-EGSS30",
           "name": "EGSS-ahmedshoukry",
           "firstCall": "2026-12-02 12:48",
-          "lastCall": "2026-12-02 14:08",
-          "totalCalls": 28,
-          "effectiveCalls": 11,
-          "effectiveRatePct": 39.3,
-          "totalMinutes": 24,
-          "avgMinutes": 2.18
+          "lastCall": "2026-12-02 16:52",
+          "totalCalls": 50,
+          "effectiveCalls": 18,
+          "effectiveRatePct": 36,
+          "totalMinutes": 68,
+          "avgMinutes": 3.78
         },
         {
           "team": "ME-EGSS30",
           "name": "EGSS-mahmoud04",
           "firstCall": "2026-12-02 12:28",
-          "lastCall": "2026-12-02 14:08",
-          "totalCalls": 11,
-          "effectiveCalls": 2,
-          "effectiveRatePct": 18.2,
-          "totalMinutes": 31,
-          "avgMinutes": 15.5
+          "lastCall": "2026-12-02 16:29",
+          "totalCalls": 37,
+          "effectiveCalls": 19,
+          "effectiveRatePct": 51.4,
+          "totalMinutes": 95,
+          "avgMinutes": 5
         }
       ],
       "details": [],
       "summary": {
-        "totalCalls": 199,
-        "effectiveCalls": 63,
-        "effectiveRatePct": 31.7,
-        "totalMinutes": 404,
-        "activeRepsToday": 15
+        "totalCalls": 524,
+        "effectiveCalls": 179,
+        "effectiveRatePct": 34.2,
+        "totalMinutes": 1252,
+        "activeRepsToday": 16
       }
     },
     "hosting": {
       "globalKpis": {
-        "egssCardPct": 2.2,
-        "jossCardPct": 0
+        "egssCardPct": 36.9,
+        "jossCardPct": 35
       },
       "egssTeams": [
         {
@@ -9057,16 +9068,231 @@
     },
     "installments": {
       "summary": {},
-      "currentMonth": {
-        "scheduledDueUsd": 1375,
-        "paidUsd": 255,
-        "unpaidUsd": 1120,
-        "repayRatePct": 18.5,
-        "overdueUnpaidUsd": 1680
-      },
+      "currentMonth": {},
       "cohorts": []
     },
     "pendingDeals": [
+      {
+        "orderId": "33401333",
+        "studentName": "Yaser",
+        "cc": "51jaber",
+        "ss": "EGSS-amrsafwat",
+        "totalUsd": 1860,
+        "payUsd": 1020,
+        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 17:14:51",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33401403",
+        "studentName": "Yaser",
+        "cc": "51jaber",
+        "ss": "EGSS-amrsafwat",
+        "totalUsd": 1860,
+        "payUsd": 1020,
+        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 17:09:54",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400794",
+        "studentName": "LINDE",
+        "cc": "JOCC-Aljribie",
+        "ss": "EGSS-alihesham01",
+        "totalUsd": 1860,
+        "payUsd": 1020,
+        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 16:56:33",
+        "payMethod": "Pay the split orders",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33401317",
+        "studentName": "Odai",
+        "cc": "JOCC-kholodaltal",
+        "ss": "EGSS-ahmedshoukry",
+        "totalUsd": 3320,
+        "payUsd": 1820,
+        "packageContent": "Renew-300- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 16:49:41",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33401313",
+        "studentName": "Sara",
+        "cc": "JOCC-AMousa",
+        "ss": "EGSS-mahmoud04",
+        "totalUsd": 3320,
+        "payUsd": 1820,
+        "packageContent": "Renew-300- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 16:47:41",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400791",
+        "studentName": "Yaser",
+        "cc": "51jaber",
+        "ss": "EGSS-amrsafwat",
+        "totalUsd": 1860,
+        "payUsd": 1020,
+        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 16:45:13",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33401311",
+        "studentName": "Yaser",
+        "cc": "51jaber",
+        "ss": "EGSS-amrsafwat",
+        "totalUsd": 1860,
+        "payUsd": 1020,
+        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 16:42:28",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400789",
+        "studentName": "LINDE",
+        "cc": "JOCC-Aljribie",
+        "ss": "EGSS-alihesham01",
+        "totalUsd": 1860,
+        "payUsd": 1020,
+        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 16:38:13",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400780",
+        "studentName": "Badr",
+        "cc": "JOCC-rnadbasiljaber",
+        "ss": "EGSS-titooooo",
+        "totalUsd": 1860,
+        "payUsd": 1020,
+        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 16:31:36",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33401302",
+        "studentName": "Badr",
+        "cc": "JOCC-rnadbasiljaber",
+        "ss": "EGSS-titooooo",
+        "totalUsd": 2660,
+        "payUsd": 1460,
+        "packageContent": "Renew-225- تجديد باقة الاباع عن بعد",
+        "orderTime": "2026-12-02 16:29:33",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33401041",
+        "studentName": "Badr",
+        "cc": "JOCC-rnadbasiljaber",
+        "ss": "EGSS-titooooo",
+        "totalUsd": 3940,
+        "payUsd": 2160,
+        "packageContent": "Renew-375- تجديد باقة ابداع بلا حدود",
+        "orderTime": "2026-12-02 16:25:02",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400566",
+        "studentName": "student",
+        "cc": "JOCC-Ruba",
+        "ss": "EGSS-abdelrahmannasef",
+        "totalUsd": 1600,
+        "payUsd": 880,
+        "packageContent": "Adult Elite Upgrade 150",
+        "orderTime": "2026-12-02 16:16:51",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400735",
+        "studentName": "Talia",
+        "cc": "JOCC-ismailalsheikh",
+        "ss": "EGSS-ehabzaky01",
+        "totalUsd": 1312,
+        "payUsd": 720,
+        "packageContent": "Renew-90- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 15:18:37",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400728",
+        "studentName": "naser",
+        "cc": "JOCC-Alhaijaa",
+        "ss": "EGSS-hayamhassan",
+        "totalUsd": 1456,
+        "payUsd": 800,
+        "packageContent": "Renew-105- تجديد باقة ابتكر",
+        "orderTime": "2026-12-02 14:57:04",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400657",
+        "studentName": "naser",
+        "cc": "JOCC-Alhaijaa",
+        "ss": "EGSS-hayamhassan",
+        "totalUsd": 1456,
+        "payUsd": 800,
+        "packageContent": "Renew-105- تجديد باقة ابتكر",
+        "orderTime": "2026-12-02 14:52:40",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400655",
+        "studentName": "Talia",
+        "cc": "JOCC-ismailalsheikh",
+        "ss": "EGSS-ehabzaky01",
+        "totalUsd": 1860,
+        "payUsd": 1020,
+        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
+        "orderTime": "2026-12-02 14:50:40",
+        "payMethod": "",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
+      {
+        "orderId": "33400646",
+        "studentName": "Mashael Family member:65021690,65021692,65022035",
+        "cc": "51saad",
+        "ss": "EGSS-ehabzaky01",
+        "totalUsd": 3930,
+        "payUsd": 1704,
+        "packageContent": "Family package-75 - باقه فايف ون توك الخاصة",
+        "orderTime": "2026-12-02 14:40:46",
+        "payMethod": "Pay the split orders",
+        "payCurrencyAmount": "",
+        "status": "Unprocessed"
+      },
       {
         "orderId": "33400707",
         "studentName": "Hakeem",
@@ -9089,162 +9315,6 @@
         "payUsd": 660,
         "packageContent": "Renew-75- تجديد باقة شعاع الامل",
         "orderTime": "2026-12-02 14:05:33",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398469",
-        "studentName": "Rafeef",
-        "cc": "JOCC-laith02",
-        "ss": "EGSS-mahmoudkhamis",
-        "totalUsd": 1860,
-        "payUsd": 1020,
-        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
-        "orderTime": "2026-12-01 22:24:52",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398709",
-        "studentName": "albara",
-        "cc": "51almuhaissen-testref",
-        "ss": "EGSS-ashraqatal",
-        "totalUsd": 1200,
-        "payUsd": 660,
-        "packageContent": "Renew-75- تجديد باقة شعاع الامل",
-        "orderTime": "2026-12-01 21:50:35",
-        "payMethod": "Pay the split orders",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398462",
-        "studentName": "randa Family member:64169405,64169094",
-        "cc": "51almuhaissen-testref",
-        "ss": "EGSS-ashraqatal",
-        "totalUsd": 2400,
-        "payUsd": 1160,
-        "packageContent": "Family package-Renew-75- تجديد باقة شعاع الامل",
-        "orderTime": "2026-12-01 21:40:53",
-        "payMethod": "Pay the split orders",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398453",
-        "studentName": "GWANA",
-        "cc": "JOCC-masaadehaysar",
-        "ss": "EGSS-mahmoudkhamis",
-        "totalUsd": 1860,
-        "payUsd": 1020,
-        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
-        "orderTime": "2026-12-01 21:23:44",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398452",
-        "studentName": "GWANA",
-        "cc": "JOCC-masaadehaysar",
-        "ss": "EGSS-mahmoudkhamis",
-        "totalUsd": 1860,
-        "payUsd": 1020,
-        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
-        "orderTime": "2026-12-01 21:19:46",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398703",
-        "studentName": "Muhammad Family member:61796086,61799812",
-        "cc": "JOCC-haithamayasrah",
-        "ss": "EGSS-mahmoudkhamis",
-        "totalUsd": 2912,
-        "payUsd": 1340,
-        "packageContent": "Family package-Renew-105- تجديد باقة ابتكر",
-        "orderTime": "2026-12-01 21:14:12",
-        "payMethod": "Pay the split orders",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398537",
-        "studentName": "Muhammad Family member:61796086,61799812",
-        "cc": "JOCC-haithamayasrah",
-        "ss": "EGSS-mahmoudkhamis",
-        "totalUsd": 2912,
-        "payUsd": 1340,
-        "packageContent": "Family package-Renew-105- تجديد باقة ابتكر",
-        "orderTime": "2026-12-01 21:13:55",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398536",
-        "studentName": "Sadeem",
-        "cc": "JOCC-ismailahmad",
-        "ss": "EGSS-mohamedha",
-        "totalUsd": 1860,
-        "payUsd": 1020,
-        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
-        "orderTime": "2026-12-01 21:10:49",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398535",
-        "studentName": "Yousef",
-        "cc": "JOCC-ghizzawiibrahim",
-        "ss": "EGSS-amrsafwat",
-        "totalUsd": 1200,
-        "payUsd": 660,
-        "packageContent": "Renew-75- تجديد باقة شعاع الامل",
-        "orderTime": "2026-12-01 21:10:12",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398534",
-        "studentName": "Sadeem",
-        "cc": "JOCC-ismailahmad",
-        "ss": "EGSS-mohamedha",
-        "totalUsd": 3940,
-        "payUsd": 2160,
-        "packageContent": "Renew-375- تجديد باقة ابداع بلا حدود",
-        "orderTime": "2026-12-01 21:09:13",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398622",
-        "studentName": "tamara",
-        "cc": "JOCC-Haniazaizeh",
-        "ss": "EGSS-ibrahimismaiel",
-        "totalUsd": 1860,
-        "payUsd": 1020,
-        "packageContent": "Renew-150- المنهاج المدرسي السعودي",
-        "orderTime": "2026-12-01 21:05:16",
-        "payMethod": "",
-        "payCurrencyAmount": "",
-        "status": "Unprocessed"
-      },
-      {
-        "orderId": "33398532",
-        "studentName": "Taraf",
-        "cc": "51jaber",
-        "ss": "EGSS-alihesham01",
-        "totalUsd": 3320,
-        "payUsd": 1820,
-        "packageContent": "Renew-300- المنهاج المدرسي السعودي",
-        "orderTime": "2026-12-01 21:03:07",
         "payMethod": "",
         "payCurrencyAmount": "",
         "status": "Unprocessed"
@@ -9584,6 +9654,22 @@
         "isUpgrade": false,
         "orderTime": "2026-11-29 18:54:47",
         "orderDay": "2026-11-29",
+        "payMethod": "",
+        "currency": "SAR"
+      },
+      {
+        "orderId": "33056345",
+        "user": "Malk",
+        "studentId": "58653432",
+        "ss": "EGSS-mahmoudkhamis",
+        "team": "EGSS05",
+        "salesGroup": "ME-EGSS05小组",
+        "totalUsd": 1600,
+        "payUsd": 880,
+        "packageContent": "Elite Upgrade-150- ترقية برنامج النخبة",
+        "isUpgrade": true,
+        "orderTime": "2026-09-05 15:39:57",
+        "orderDay": "2026-09-05",
         "payMethod": "",
         "currency": "SAR"
       }
@@ -10089,12 +10175,12 @@
       {
         "groupId": "1000001",
         "name": "TOTAL",
-        "count": 7078
+        "count": 7076
       },
       {
         "groupId": "2094367407882427",
         "name": "Effective students",
-        "count": 5636
+        "count": 5634
       },
       {
         "groupId": "2011608182182011",
@@ -10104,12 +10190,12 @@
       {
         "groupId": "2011608182177914",
         "name": "Period-insidepool",
-        "count": 333
+        "count": 0
       },
       {
         "groupId": "2011608182182010",
         "name": "Expiring-insidepool",
-        "count": 1597
+        "count": 1595
       },
       {
         "groupId": "2011608182182000",
@@ -10149,7 +10235,7 @@
       {
         "groupId": "2052286660485315",
         "name": "Class consumption",
-        "count": 4409
+        "count": 4407
       }
     ],
     "scrmSopTodoCount": 0,
@@ -10284,7 +10370,7 @@
         },
         {
           "userId": "64477518",
-          "realName": "Rateel",
+          "realName": "heba",
           "ss": "4126023",
           "unusedHours": 32,
           "bindNum": 6,
@@ -12281,6 +12367,14 @@
       },
       {
         "rank": 6,
+        "ss": "EGSS-omarhussen",
+        "team": "ME-EGSS19小组",
+        "buyers": 0,
+        "orders": 2026,
+        "cashUsd": 0
+      },
+      {
+        "rank": 7,
         "ss": "EGLP-ayaam",
         "team": "ME-EGSS21小组",
         "buyers": 0,
@@ -12288,7 +12382,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 7,
+        "rank": 8,
         "ss": "EGLP-shady",
         "team": "ME-EGSS16小组",
         "buyers": 0,
@@ -12296,7 +12390,15 @@
         "cashUsd": 0
       },
       {
-        "rank": 8,
+        "rank": 9,
+        "ss": "EGSS-momohamed",
+        "team": "ME-EGSS25小组",
+        "buyers": 0,
+        "orders": 2025,
+        "cashUsd": 0
+      },
+      {
+        "rank": 10,
         "ss": "EGLP-ahmedyo",
         "team": "ME-EGSS27小组",
         "buyers": 0,
@@ -12304,7 +12406,15 @@
         "cashUsd": 0
       },
       {
-        "rank": 9,
+        "rank": 11,
+        "ss": "EGSS-mohamedismail",
+        "team": "ME-EGSS03小组",
+        "buyers": 0,
+        "orders": 2026,
+        "cashUsd": 0
+      },
+      {
+        "rank": 12,
         "ss": "EGLP-ahmedessam",
         "team": "ME-EGSS28小组",
         "buyers": 0,
@@ -12312,7 +12422,15 @@
         "cashUsd": 0
       },
       {
-        "rank": 10,
+        "rank": 13,
+        "ss": "JOSS-tala03",
+        "team": "ME-JOSS16小组",
+        "buyers": 0,
+        "orders": 2026,
+        "cashUsd": 0
+      },
+      {
+        "rank": 14,
         "ss": "EGSS-mohamedabdallah",
         "team": "ME-EGSS-GCC02小组",
         "buyers": 0,
@@ -12320,7 +12438,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 11,
+        "rank": 15,
         "ss": "EGSS-alizain",
         "team": "ME-EGSS-GCC01小组",
         "buyers": 0,
@@ -12328,7 +12446,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 12,
+        "rank": 16,
         "ss": "EGSS-habibaza",
         "team": "ME-EGSS-GCC05小组",
         "buyers": 0,
@@ -12336,7 +12454,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 13,
+        "rank": 17,
         "ss": "JOSS-roaahatamleh",
         "team": "ME-JOSS11小组",
         "buyers": 0,
@@ -12344,7 +12462,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 14,
+        "rank": 18,
         "ss": "EGLP-samasameh",
         "team": "ME-EGSS16小组",
         "buyers": 0,
@@ -12352,7 +12470,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 15,
+        "rank": 19,
         "ss": "51elsayed",
         "team": "ME-EGSS24小组",
         "buyers": 0,
@@ -12360,7 +12478,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 16,
+        "rank": 20,
         "ss": "EGSS-aya01",
         "team": "ME-EGSS20小组",
         "buyers": 0,
@@ -12368,7 +12486,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 17,
+        "rank": 21,
         "ss": "JOSS-masheh",
         "team": "ME-JOSS11小组",
         "buyers": 0,
@@ -12376,7 +12494,7 @@
         "cashUsd": 0
       },
       {
-        "rank": 18,
+        "rank": 22,
         "ss": "JOSS-saif03",
         "team": "ME-JOSS12小组",
         "buyers": 0,
@@ -12384,43 +12502,11 @@
         "cashUsd": 0
       },
       {
-        "rank": 19,
-        "ss": "EGSS-saharmo",
-        "team": "ME-EGSS-GCC04小组",
-        "buyers": 0,
-        "orders": 2025,
-        "cashUsd": 0
-      },
-      {
-        "rank": 20,
-        "ss": "JOSS-ghadeer01",
-        "team": "ME-JOSS12小组",
-        "buyers": 0,
-        "orders": 2026,
-        "cashUsd": 0
-      },
-      {
-        "rank": 21,
-        "ss": "JOSS-danayousef",
-        "team": "ME-JOSS10小组",
+        "rank": 23,
+        "ss": "EGLP-farghaly",
+        "team": "ME-EGSS21小组",
         "buyers": 0,
         "orders": 2024,
-        "cashUsd": 0
-      },
-      {
-        "rank": 22,
-        "ss": "EGSS-ashraqatal",
-        "team": "ME-EGSS01小组",
-        "buyers": 0,
-        "orders": 2025,
-        "cashUsd": 0
-      },
-      {
-        "rank": 23,
-        "ss": "EGSS-emanabdelbaset",
-        "team": "MEAdult-EGSS01小组",
-        "buyers": 0,
-        "orders": 2025,
         "cashUsd": 0
       }
     ]

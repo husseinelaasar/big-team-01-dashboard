@@ -5,6 +5,7 @@ import os
 import re
 import glob
 from datetime import datetime
+from allocation_call_gate import evaluate_call_gate
 
 print("=========================================================================")
 print(" 51Talk Big Team 01 — Uncovered Leads Data Engine v3.0")
@@ -94,6 +95,7 @@ for crf in cr_files:
 # 1B. CRM Latest Calls JSON
 crm_json_path = os.path.join(leads_dir, "crm_latest_calls.json")
 crm_calls_map = {}
+crm_calls = {}
 if os.path.exists(crm_json_path):
     try:
         with open(crm_json_path, 'r', encoding='utf-8') as f:
@@ -276,13 +278,20 @@ for i, row in enumerate(target_ws.iter_rows(values_only=True)):
     days_inactive = alloc_item.get('days_inactive', 999)
     risk_tier = alloc_item.get('risk_tier', 'Uncontacted')
     
+    call_snapshot = crm_calls.get(sid) if isinstance(crm_calls, dict) else None
+    call_verdict = evaluate_call_gate(agent_raw, [call_snapshot] if call_snapshot else [], datetime.now().date())
+    if call_verdict["verdict"] == "protected":
+        purged_count += 1
+        continue
+
     if last_call_time and last_call_time != "1970-01-01 00:00:00":
         conn_display = last_call_time[:16]
         conn_source = "CRM History"
     else:
-        conn_display = "No Connection This Month"
-        conn_source = "Zero Nov Call Connections"
+        conn_display = "Call log not verified"
+        conn_source = "Unverified phone log — empty scrape is not proof of no call"
         last_call_time = "1970-01-01 00:00:00"
+        risk_tier = "Call log unverified"
 
     tier = "0 Classes (Dormant)"
     if attended_classes >= 15: tier = ">=15 Classes (VIP)"

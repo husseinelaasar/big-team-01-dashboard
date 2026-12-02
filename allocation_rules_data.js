@@ -1,5 +1,5 @@
 window.ALLOCATION_RULES_DATA = {
-  "generated_at": "2026-12-02 13:30:09",
+  "generated_at": "2026-12-02 16:15:59",
   "audit_date": "2026-12-02",
   "stats": {
     "total_active_sector_leads": 5738,
@@ -10,16 +10,24 @@ window.ALLOCATION_RULES_DATA = {
     "moderate_defense_7_9d": 0,
     "safe_defense_7d": 12,
     "reclaim_total_opportunities": 145,
-    "reclaim_ready_immediate": 144,
+    "reclaim_ready_immediate": 0,
     "reclaim_protected_renewed": 0,
-    "reclaim_protected_contact": 1,
+    "reclaim_protected_contact": 2,
     "split_families_total": 153,
     "deposit_total_me_leads": 13,
     "deposit_bt01_leads": 12,
     "deposit_transferred_leads": 1,
     "deposit_bt01_paid_usd": 4230.94,
     "deposit_bt01_due_usd": 12412.96,
-    "deposit_bt01_pkg_usd": 16643.9
+    "deposit_bt01_pkg_usd": 16643.9,
+    "reclaim_call_unverified": 143,
+    "call_gate": {
+      "rule": "No reclaim unless a verified Phone tab shows the current SS has no call >= 5 minutes in the last 14 days. An empty scrape is not proof of no call.",
+      "qualifying_seconds": 300,
+      "window_days": 14,
+      "audit_date": "2026-12-02",
+      "applied_at": "2026-12-02 16:15:59"
+    }
   },
   "reclaim_opportunities": [
     {
@@ -37,17 +45,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoudkhamis",
@@ -64,7 +72,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoudkhamis",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62863351,
@@ -81,17 +99,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoudkhamis",
@@ -108,7 +126,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoudkhamis",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62831540,
@@ -125,17 +153,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 7.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -170,7 +198,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59264819,
@@ -187,17 +225,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 4.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -214,7 +252,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-khaledgonam",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60270432,
@@ -231,17 +279,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 6.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -276,7 +324,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62339566,
@@ -293,17 +351,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 1.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -320,7 +378,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-khaledgonam",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62961118,
@@ -337,17 +405,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -364,7 +432,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63570486,
@@ -381,17 +459,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoud04",
@@ -408,7 +486,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60676559,
@@ -425,17 +513,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ehabzaky01",
@@ -452,7 +540,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ehabzaky01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61051552,
@@ -469,17 +567,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -496,7 +594,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63670094,
@@ -513,17 +621,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 20.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -540,7 +648,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60110633,
@@ -557,17 +675,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-hayamhassan",
@@ -584,7 +702,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-hayamhassan",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60405740,
@@ -601,17 +729,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 11.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-titooooo",
@@ -628,7 +756,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-titooooo",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62812042,
@@ -645,17 +783,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-abdelrhmanshehata",
@@ -672,7 +810,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-abdelrhmanshehata",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62500581,
@@ -689,17 +837,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-nohayoussry",
@@ -716,7 +864,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-nohayoussry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62660287,
@@ -733,17 +891,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 13.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -760,7 +918,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60954175,
@@ -776,18 +944,18 @@ window.ALLOCATION_RULES_DATA = {
       "this_month_consumption": 5.0,
       "consumption": 12.0,
       "renewed_with_new_ea": false,
-      "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "effective_covered": true,
+      "status": "Protected under 14d SLA (Current SS call 2026-11-28 21:57:44)",
+      "status_ar": "محمي بمكالمة المستشار الحالي بتاريخ 2026-11-28 21:57:44 لمدة 0:00 / 50:23 — غير مؤهل للاسترداد حتى 2026-12-12",
+      "action_ar": "لا استرداد. مكالمة ≥ 5 دقائق مع 5950-EGSS-hadeerahmed بتاريخ 2026-11-28 21:57:44 (0:00 / 50:23). المهلة حتى 2026-12-12 (متبقي 10 يوم).",
+      "badge": "contact_protected",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim. Current SS call >= 5 min on 2026-11-28 21:57:44 (0:00 / 50:23). Protected until 2026-12-12.",
+      "reclaim_priority": "Protected (Active Contact)",
+      "sla_due_date": "2026-12-12",
+      "sla_due_ar": "استحقاق: 2026-12-12 (متبقي 10 يوم)",
+      "days_remaining_sla": 10,
+      "due_badge": "upcoming",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -804,7 +972,21 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "protected",
+        "reason": "current_ss_qualifying_call",
+        "qualifying_call": {
+          "time": "2026-11-28 21:57:44",
+          "caller": "5950-EGSS-hadeerahmed",
+          "duration": "0:00 / 50:23"
+        },
+        "sla_due_date": "2026-12-12",
+        "days_remaining": 10,
+        "sources": [
+          "CRM Phone tab verified 2026-12-02"
+        ]
+      }
     },
     {
       "student_id": 61160055,
@@ -821,17 +1003,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -866,7 +1048,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61063091,
@@ -883,17 +1075,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ehabzaky01",
@@ -910,7 +1102,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ehabzaky01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63849428,
@@ -927,17 +1129,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 17.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ehabzaky01",
@@ -954,7 +1156,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ehabzaky01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60093722,
@@ -971,17 +1183,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-titooooo",
@@ -998,7 +1210,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-titooooo",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60749983,
@@ -1015,17 +1237,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-abdelrhmanshehata",
@@ -1042,7 +1264,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-abdelrhmanshehata",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60313860,
@@ -1059,17 +1291,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ibrahimismaiel",
@@ -1086,7 +1318,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ibrahimismaiel",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61991828,
@@ -1103,17 +1345,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 2.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -1130,7 +1372,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60666469,
@@ -1147,17 +1399,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -1174,7 +1426,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-khaledgonam",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62758090,
@@ -1191,17 +1453,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-samira01",
@@ -1218,7 +1480,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63157748,
@@ -1235,17 +1507,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-samira01",
@@ -1262,7 +1534,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63119806,
@@ -1279,17 +1561,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 8.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -1306,7 +1588,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63670999,
@@ -1323,17 +1615,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 10.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -1350,7 +1642,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60432314,
@@ -1367,17 +1669,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-marwaahmed",
@@ -1394,7 +1696,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-marwaahmed",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61967081,
@@ -1411,17 +1723,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 8.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoud04",
@@ -1438,7 +1750,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62378298,
@@ -1455,17 +1777,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 1.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-titooooo",
@@ -1482,7 +1804,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-titooooo",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62527195,
@@ -1499,17 +1831,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoud04",
@@ -1526,7 +1858,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62832229,
@@ -1543,17 +1885,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 5.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-alihesham01",
@@ -1570,7 +1912,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-alihesham01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62916222,
@@ -1587,17 +1939,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-nohayoussry",
@@ -1614,7 +1966,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-nohayoussry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63144369,
@@ -1631,17 +1993,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-alihesham01",
@@ -1658,7 +2020,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-alihesham01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63602520,
@@ -1675,17 +2047,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-marwaahmed",
@@ -1702,7 +2074,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-marwaahmed",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63224674,
@@ -1719,17 +2101,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-amrsafwat",
@@ -1746,7 +2128,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-amrsafwat",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62962424,
@@ -1763,17 +2155,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoud04",
@@ -1790,7 +2182,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61793992,
@@ -1807,17 +2209,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 10.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-amrsafwat",
@@ -1834,7 +2236,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-amrsafwat",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62863398,
@@ -1851,17 +2263,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoudkhamis",
@@ -1878,7 +2290,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoudkhamis",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59765233,
@@ -1895,17 +2317,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 6.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-omarmoneb",
@@ -1922,7 +2344,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-omarmoneb",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59822821,
@@ -1939,17 +2371,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -1966,7 +2398,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59601952,
@@ -1983,17 +2425,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 20.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -2010,7 +2452,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-khaledgonam",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63173416,
@@ -2027,17 +2479,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 11.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-marwaahmed",
@@ -2054,7 +2506,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-marwaahmed",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61228510,
@@ -2071,17 +2533,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 21.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -2098,7 +2560,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-khaledgonam",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59755379,
@@ -2115,17 +2587,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -2142,7 +2614,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-khaledgonam",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63015342,
@@ -2159,17 +2641,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-marwaahmed",
@@ -2186,7 +2668,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-marwaahmed",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62815432,
@@ -2203,17 +2695,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-abdelrhmanshehata",
@@ -2230,7 +2722,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-abdelrhmanshehata",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63223573,
@@ -2247,17 +2749,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -2292,7 +2794,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59354824,
@@ -2309,17 +2821,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -2336,7 +2848,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61783155,
@@ -2353,17 +2875,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -2380,7 +2902,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63867986,
@@ -2397,17 +2929,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 5.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-amrsafwat",
@@ -2424,7 +2956,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-amrsafwat",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60320488,
@@ -2441,17 +2983,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-samira01",
@@ -2468,7 +3010,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63332476,
@@ -2485,17 +3037,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ehabzaky01",
@@ -2512,7 +3064,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ehabzaky01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58633249,
@@ -2529,17 +3091,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 7.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -2556,7 +3118,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61986978,
@@ -2573,17 +3145,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 4.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-marwaahmed",
@@ -2600,7 +3172,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-marwaahmed",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62595312,
@@ -2617,17 +3199,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 9.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoudkhamis",
@@ -2644,7 +3226,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoudkhamis",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62823126,
@@ -2661,17 +3253,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-abdelrhmanshehata",
@@ -2688,7 +3280,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-abdelrhmanshehata",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63106766,
@@ -2705,17 +3307,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 10.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ehabzaky01",
@@ -2732,7 +3334,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ehabzaky01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59016592,
@@ -2749,17 +3361,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 17.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-abdelrhmanshehata",
@@ -2776,7 +3388,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-abdelrhmanshehata",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58328823,
@@ -2793,17 +3415,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 5.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-nohayoussry",
@@ -2820,7 +3442,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-nohayoussry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60012540,
@@ -2837,17 +3469,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 11.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-nohayoussry",
@@ -2864,7 +3496,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-nohayoussry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58575519,
@@ -2881,17 +3523,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -2908,7 +3550,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60725922,
@@ -2925,17 +3577,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 11.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-amrsafwat",
@@ -2952,7 +3604,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-amrsafwat",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63971790,
@@ -2969,17 +3631,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 11.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -2996,7 +3658,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58660535,
@@ -3012,18 +3684,18 @@ window.ALLOCATION_RULES_DATA = {
       "this_month_consumption": 1.0,
       "consumption": 21.0,
       "renewed_with_new_ea": false,
-      "effective_covered": true,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (كسر مهلة الـ 14 يوم بدون تواصل)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "2026-11-18",
-      "sla_due_ar": "مستحق فوراً (كسر الـ 14 يوم)",
-      "days_remaining_sla": -14,
-      "due_badge": "overdue",
+      "effective_covered": false,
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-hayamhassan",
@@ -3040,7 +3712,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-hayamhassan",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58972324,
@@ -3057,17 +3739,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 8.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-marwaahmed",
@@ -3084,7 +3766,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-marwaahmed",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60480969,
@@ -3101,17 +3793,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 5.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ehabzaky01",
@@ -3128,7 +3820,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ehabzaky01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60634354,
@@ -3145,17 +3847,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoud04",
@@ -3172,7 +3874,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63095268,
@@ -3189,17 +3901,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 6.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-amrsafwat",
@@ -3216,7 +3928,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-amrsafwat",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58644626,
@@ -3233,17 +3955,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-samira01",
@@ -3260,7 +3982,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61070820,
@@ -3277,17 +4009,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-samira01",
@@ -3304,7 +4036,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 57824085,
@@ -3321,17 +4063,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-titooooo",
@@ -3348,7 +4090,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-titooooo",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62843597,
@@ -3365,17 +4117,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoudkhamis",
@@ -3392,7 +4144,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoudkhamis",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63227952,
@@ -3409,17 +4171,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 7.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -3436,7 +4198,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58424122,
@@ -3453,17 +4225,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 23.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3498,7 +4270,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59115931,
@@ -3515,17 +4297,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3560,7 +4342,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59276644,
@@ -3577,17 +4369,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 13.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3622,7 +4414,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59407943,
@@ -3639,17 +4441,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 11.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3684,7 +4486,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59499083,
@@ -3701,17 +4513,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 3.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3746,7 +4558,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59513114,
@@ -3763,17 +4585,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3808,7 +4630,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60272656,
@@ -3825,17 +4657,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3870,7 +4702,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60735518,
@@ -3887,17 +4729,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3932,7 +4774,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61039085,
@@ -3949,17 +4801,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 13.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -3994,7 +4846,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61572137,
@@ -4011,17 +4873,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 19.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4056,7 +4918,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62209896,
@@ -4073,17 +4945,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4118,7 +4990,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62705729,
@@ -4135,17 +5017,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 13.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4180,7 +5062,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62712377,
@@ -4197,17 +5089,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4242,7 +5134,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62899980,
@@ -4259,17 +5161,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 28.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4304,7 +5206,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62970322,
@@ -4321,17 +5233,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 18.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4366,7 +5278,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63574926,
@@ -4383,17 +5305,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4428,7 +5350,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63724496,
@@ -4445,17 +5377,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4490,7 +5422,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 64205800,
@@ -4507,17 +5449,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4552,7 +5494,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 64395467,
@@ -4569,17 +5521,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4614,7 +5566,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 64700812,
@@ -4631,17 +5593,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 4.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4676,7 +5638,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63531989,
@@ -4742,6 +5714,17 @@ window.ALLOCATION_RULES_DATA = {
         ],
         "has_bt01_history": true,
         "ownership_status_ar": "🚨 عميل محول من قطاعنا (كان مع: EGSS-amrsafwat) — سدد عربون بالخارج لدى EGSS-karimelsawy (ME-EGSS29小组)"
+      },
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab",
+          "CRM Telephone Live Tab"
+        ]
       }
     },
     {
@@ -4759,17 +5742,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 17.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-titooooo",
@@ -4786,7 +5769,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-titooooo",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 61773594,
@@ -4803,17 +5796,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 14.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -4848,7 +5841,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63534996,
@@ -4865,17 +5868,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-samira01",
@@ -4892,7 +5895,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62149546,
@@ -4909,17 +5922,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 10.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ehabzaky01",
@@ -4936,7 +5949,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ehabzaky01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62810802,
@@ -4953,17 +5976,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 11.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-abdelrhmanshehata",
@@ -4980,7 +6003,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-abdelrhmanshehata",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63352417,
@@ -4997,17 +6030,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-nohayoussry",
@@ -5024,7 +6057,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-nohayoussry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60985778,
@@ -5041,17 +6084,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 2.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -5068,7 +6111,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62861314,
@@ -5085,17 +6138,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 17.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-hayamhassan",
@@ -5112,7 +6165,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-hayamhassan",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62877633,
@@ -5129,17 +6192,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 16.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -5156,7 +6219,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58660723,
@@ -5173,17 +6246,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 4.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -5218,7 +6291,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59372122,
@@ -5235,17 +6318,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 1.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-samira01",
@@ -5262,7 +6345,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-samira01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 57950524,
@@ -5279,17 +6372,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ibrahimismaiel",
@@ -5306,7 +6399,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ibrahimismaiel",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62149347,
@@ -5323,17 +6426,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -5350,7 +6453,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63390140,
@@ -5367,17 +6480,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -5394,7 +6507,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62834551,
@@ -5411,17 +6534,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 13.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-nohayoussry",
@@ -5438,7 +6561,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-nohayoussry",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63773624,
@@ -5455,17 +6588,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ibrahimismaiel",
@@ -5482,7 +6615,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ibrahimismaiel",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60918425,
@@ -5499,17 +6642,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 11.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-marwaahmed",
@@ -5526,7 +6669,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-marwaahmed",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62710713,
@@ -5543,17 +6696,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 12.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-marwaahmed",
@@ -5570,7 +6723,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-marwaahmed",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 58889225,
@@ -5587,17 +6750,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 1.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "Medium",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoud04",
@@ -5614,7 +6777,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 59160784,
@@ -5631,17 +6804,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 15.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-khaledgonam",
@@ -5658,7 +6831,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-khaledgonam",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63315633,
@@ -5675,17 +6858,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 5.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-juliamonir01",
@@ -5702,7 +6885,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-juliamonir01",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62456486,
@@ -5719,17 +6912,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 7.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-hayamhassan",
@@ -5746,7 +6939,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-hayamhassan",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 62686694,
@@ -5763,17 +6966,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 3.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-mahmoud04",
@@ -5790,7 +6993,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-mahmoud04",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63162127,
@@ -5807,17 +7020,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 10.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -5852,7 +7065,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 63487118,
@@ -5869,17 +7092,17 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 1.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Rule 1 Transferred)",
-      "status_ar": "مؤهل للاسترداد الفوري (لم يسجل أي تواصل - Rule 1)",
-      "action_ar": "تقديم طلب استرداد فوري واستعادة العميل للممثل الأصلي (Rule 1)",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request Lead Back immediately (Rule 1 Transferred)",
-      "reclaim_priority": "High",
-      "sla_due_date": "مستحق فوراً",
-      "sla_due_ar": "مستحق فوراً (بدون تواصل)",
-      "days_remaining_sla": 0,
-      "due_badge": "overdue",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ahmedshoukry",
@@ -5914,7 +7137,17 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ahmedshoukry + EGSS-mahmoudkhamis + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": [
+          "CRM Telephone Live Tab"
+        ]
+      }
     },
     {
       "student_id": 60824987,
@@ -5931,13 +7164,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -5990,7 +7223,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 60467727,
@@ -6007,13 +7252,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6066,7 +7311,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 60613264,
@@ -6083,13 +7340,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6142,7 +7399,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 60686307,
@@ -6159,13 +7428,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6218,7 +7487,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 60927944,
@@ -6235,13 +7516,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6294,7 +7575,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 60955936,
@@ -6311,13 +7604,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6370,7 +7663,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61008064,
@@ -6387,13 +7692,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6446,7 +7751,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61009100,
@@ -6463,13 +7780,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6522,7 +7839,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61021481,
@@ -6539,13 +7868,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6598,7 +7927,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61048455,
@@ -6615,13 +7956,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6674,7 +8015,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61058097,
@@ -6691,13 +8044,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6750,7 +8103,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61060932,
@@ -6767,13 +8132,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6826,7 +8191,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61073860,
@@ -6843,13 +8220,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6902,7 +8279,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61081702,
@@ -6919,13 +8308,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -6978,7 +8367,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61084227,
@@ -6995,13 +8396,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7054,7 +8455,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61087115,
@@ -7071,13 +8484,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7130,7 +8543,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61093155,
@@ -7147,13 +8572,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7206,7 +8631,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61100344,
@@ -7223,13 +8660,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7282,7 +8719,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61127043,
@@ -7299,13 +8748,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7358,7 +8807,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61132717,
@@ -7375,13 +8836,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7434,7 +8895,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61148810,
@@ -7451,13 +8924,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7510,7 +8983,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61159981,
@@ -7527,13 +9012,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7586,7 +9071,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     },
     {
       "student_id": 61184719,
@@ -7603,13 +9100,13 @@ window.ALLOCATION_RULES_DATA = {
       "consumption": 0.0,
       "renewed_with_new_ea": false,
       "effective_covered": false,
-      "status": "Ready to Reclaim (Expired Pool)",
-      "status_ar": "جاهز للاسترداد من حوض Expired (القاعدة 6)",
-      "action_ar": "طلب استعادة العميل من حوض المنتهين إلى الفريق الأصلي فوراً",
-      "badge": "reclaim_ready",
-      "is_reclaimable": true,
-      "recommended_action": "Request immediate pull from Expired Pool to original rep (Rule 6)",
-      "reclaim_priority": "Medium",
+      "status": "Reclaim blocked — phone tab not verified",
+      "status_ar": "موقوف: سجل المكالمات غير مؤكد. المسح الفاضي لا يثبت عدم التواصل",
+      "action_ar": "لا تُرسل طلب استرداد قبل فتح تبويب Phone والتأكد أن المستشار الحالي ليس لديه مكالمة ≥ 5 دقائق خلال 14 يوم.",
+      "badge": "call_unverified",
+      "is_reclaimable": false,
+      "recommended_action": "Do not reclaim until the Phone tab is verified. An empty scrape is not proof of no call.",
+      "reclaim_priority": "Hold (Unverified Calls)",
       "eligible_reclaimers": [
         {
           "agent": "EGSS-ashraqatal",
@@ -7662,7 +9159,19 @@ window.ALLOCATION_RULES_DATA = {
       ],
       "eligible_summary": "EGSS-ashraqatal + EGSS-ibrahimismaiel + EGSS-abdelrhmanshehata + EGSS-mohamedha + EGSS-adhmgadallah",
       "has_deposit": false,
-      "deposit_info": null
+      "deposit_info": null,
+      "call_gate": {
+        "verdict": "unverified",
+        "reason": "empty_or_missing_phone_tab_is_not_proof",
+        "qualifying_call": null,
+        "sla_due_date": null,
+        "days_remaining": null,
+        "sources": []
+      },
+      "sla_due_date": "بانتظار تحقق المكالمات",
+      "sla_due_ar": "لا يُحسب كسر الـ 14 يوم قبل تحقق تبويب Phone",
+      "days_remaining_sla": null,
+      "due_badge": "hold"
     }
   ],
   "defense_uncovered": [
