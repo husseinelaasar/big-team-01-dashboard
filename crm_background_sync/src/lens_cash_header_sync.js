@@ -45,8 +45,11 @@ function parseArgs(argv) {
     fullDashboard: argv.includes('--full-dashboard'),
     // Unsafe: patch kpis only without SS rows (creates split — blocked from publish).
     headlineOnlyUnsafe: argv.includes('--headline-only-unsafe'),
+    // When DOM Expand-all scrape cannot match header, run full Master Expand-all publish.
+    fallbackMaster: !argv.includes('--no-fallback-master'),
     outDir: get('--out', path.join(rootDir, 'state')),
     waitSec: Number(get('--wait-sec', '90')) || 90,
+    scrapeWaitSec: Number(get('--scrape-wait-sec', '45')) || 45,
   };
 }
 
@@ -295,58 +298,147 @@ async function prepareLensView(page) {
   await sleep(5000);
 }
 
+function findHierarchyCardInFrame(frame) {
+  return frame.evaluate(() => {
+    const allEls = Array.from(document.querySelectorAll('*'));
+    const titleEl = allEls.find((el) => {
+      const t = (el.innerText || '').trim();
+      return (
+        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
+        el.children.length === 0
+      );
+    });
+    if (!titleEl) return { ok: false, reason: 'no-hierarchy-title' };
+    const card =
+      titleEl.closest(
+        '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+      ) || titleEl.parentElement;
+    if (!card) return { ok: false, reason: 'no-hierarchy-card' };
+    card.scrollIntoView({ behavior: 'instant', block: 'center' });
+    return { ok: true, reason: 'hierarchy-card' };
+  });
+}
+
 async function clickExpandAllInFrame(frame) {
+  // Prefer expand operator inside Area/Big Team/Small Team/SS card.
+  // Never fall back to "last menu item" — that caused false Expand-all success.
   return frame.evaluate(async () => {
-    const op = document.querySelector(
-      '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"]'
-    );
-    if (!op) return { ok: false, reason: 'no-expand-op' };
-    op.scrollIntoView({ behavior: 'instant', block: 'center' });
-    op.click();
-    await new Promise((r) => setTimeout(r, 800));
-    const items = Array.from(
-      document.querySelectorAll(
-        '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, li, [role="menuitem"]'
+    const allEls = Array.from(document.querySelectorAll('*'));
+    const titleEl = allEls.find((el) => {
+      const t = (el.innerText || '').trim();
+      return (
+        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
+        el.children.length === 0
+      );
+    });
+    const card = titleEl
+      ? titleEl.closest(
+          '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+        ) || document
+      : document;
+
+    const ops = Array.from(
+      card.querySelectorAll(
+        '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"]'
       )
     );
-    const exp = items.find(
-      (i) =>
-        (i.innerText || '').trim().toLowerCase().includes('expand all') ||
-        (i.innerText || '').includes('全部展开')
-    );
-    if (exp) {
-      exp.click();
-      return { ok: true, reason: 'clicked-expand-all' };
+    if (!ops.length) return { ok: false, reason: 'no-expand-op', scoped: !!titleEl };
+
+    for (const op of ops) {
+      try {
+        op.scrollIntoView({ behavior: 'instant', block: 'center' });
+        op.click();
+      } catch (_) {
+        continue;
+      }
+      await new Promise((r) => setTimeout(r, 900));
+      const items = Array.from(
+        document.querySelectorAll(
+          '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, [role="menuitem"]'
+        )
+      );
+      const labels = items.map((i) => (i.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+      const exp = items.find((i) => {
+        const s = (i.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        return s.includes('expand all') || (i.innerText || '').includes('全部展开');
+      });
+      if (exp) {
+        exp.click();
+        return { ok: true, reason: 'clicked-expand-all', scoped: !!titleEl, menu: labels.slice(0, 8) };
+      }
+      // Dismiss non-matching menu before trying next operator
+      try {
+        document.body.click();
+      } catch (_) {}
     }
-    if (items.length) {
-      items[items.length - 1].click();
-      return { ok: true, reason: 'clicked-last-menu-item' };
+    return { ok: false, reason: 'expand-all-label-not-found', scoped: !!titleEl };
+  });
+}
+
+async function scrollHierarchyForVirtualRows(frame) {
+  return frame.evaluate(async () => {
+    const allEls = Array.from(document.querySelectorAll('*'));
+    const titleEl = allEls.find((el) => {
+      const t = (el.innerText || '').trim();
+      return (
+        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
+        el.children.length === 0
+      );
+    });
+    const card = titleEl
+      ? titleEl.closest(
+          '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+        )
+      : null;
+    const roots = card ? [card, document.body] : [document.body];
+    for (const root of roots) {
+      const scrollers = Array.from(root.querySelectorAll('*')).filter(
+        (el) => el.scrollHeight > el.clientHeight + 80
+      );
+      for (const el of scrollers.slice(0, 12)) {
+        for (const y of [0, 400, 900, 1400, 2000, 2800]) {
+          el.scrollTop = y;
+          await new Promise((r) => setTimeout(r, 200));
+        }
+        el.scrollTop = 0;
+      }
     }
-    return { ok: false, reason: 'no-menu-items' };
+    window.scrollTo(0, 1600);
+    return true;
   });
 }
 
 async function expandAllAcrossFrames(page) {
-  const frames = [{ frame: page.mainFrame(), url: page.url() }].concat(
-    (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }))
-  );
+  const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
+  // BI embed first — LP shell has no expand op.
+  frames.push({ frame: page.mainFrame(), url: page.url() });
   let last = { ok: false, reason: 'no-frames' };
   for (const t of frames) {
     try {
       await t.frame.evaluate(() => {
-        window.scrollTo(0, 1200);
+        window.scrollTo(0, 1500);
         for (const el of Array.from(document.querySelectorAll('*'))) {
-          if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 1200;
+          if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 1500;
         }
       });
-      last = await clickExpandAllInFrame(t.frame);
+      const card = await findHierarchyCardInFrame(t.frame);
       console.log(
-        '[lens-header] expand-all',
-        JSON.stringify({ ...last, frame: (t.url || '').slice(0, 100) })
+        '[lens-header] hierarchy-card',
+        JSON.stringify({ ...card, frame: (t.url || '').slice(0, 100) })
       );
-      if (last.ok) {
-        await sleep(5000);
-        return last;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        last = await clickExpandAllInFrame(t.frame);
+        console.log(
+          '[lens-header] expand-all',
+          JSON.stringify({ ...last, attempt, frame: (t.url || '').slice(0, 100) })
+        );
+        if (last.ok) {
+          await sleep(8000);
+          await scrollHierarchyForVirtualRows(t.frame);
+          await sleep(1500);
+          return last;
+        }
+        await sleep(1500);
       }
     } catch (e) {
       last = { ok: false, reason: e.message || String(e) };
@@ -356,60 +448,125 @@ async function expandAllAcrossFrames(page) {
 }
 
 /**
- * Scrape EGSS-* rows after Expand-all. Cash = first large-ish number on the row;
- * contracts = following small integer when present.
+ * Scrape EGSS-* leaf rows from the hierarchy table after Expand-all.
+ * Prefer rows inside Area/Big Team/Small Team/SS card; require cash-like values.
  */
 async function scrapeExpandedSs(frame) {
   return frame.evaluate(() => {
     const normalize = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const allEls = Array.from(document.querySelectorAll('*'));
+    const titleEl = allEls.find((el) => {
+      const t = (el.innerText || '').trim();
+      return (
+        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
+        el.children.length === 0
+      );
+    });
+    const card = titleEl
+      ? titleEl.closest(
+          '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+        )
+      : null;
+    const scope = card || document;
     const rows = [];
     const seen = new Set();
-    const trs = Array.from(document.querySelectorAll('tr, [role="row"], .bi-table-row, div'));
-    for (const el of trs) {
+    const candidates = Array.from(scope.querySelectorAll('tr, [role="row"]'));
+    for (const el of candidates) {
+      // Prefer leaf-ish rows: short text, contains EGSS-*, not team/area aggregates alone
       const t = normalize(el.innerText);
-      if (!t || t.length > 240) continue;
+      if (!t || t.length < 8 || t.length > 300) continue;
+      if (/Area\/Big Team|REVENUE CASH|CONTRACTS/i.test(t) && !/EGSS-/i.test(t)) continue;
       const m = t.match(/\bEGSS-([A-Za-z0-9_]+)\b/i);
       if (!m) continue;
+      // Skip pure team headers like ME-EGSS01 without specialist suffix handled above
       const name = 'EGSS-' + m[1];
       const key = name.toLowerCase();
       if (seen.has(key)) continue;
-      const after = t.slice(t.toLowerCase().indexOf(key) + key.length);
-      const nums = [...after.matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g)].map((x) =>
-        Number(String(x[1]).replace(/,/g, ''))
+
+      // Prefer td cells after the name cell for metrics
+      const cells = Array.from(el.querySelectorAll('td, [role="cell"], .bi-table-cell')).map((c) =>
+        normalize(c.innerText)
       );
+      let nums = [];
+      if (cells.length >= 2) {
+        const nameIdx = cells.findIndex((c) => new RegExp('EGSS-' + m[1], 'i').test(c));
+        const metricCells = nameIdx >= 0 ? cells.slice(nameIdx + 1) : cells;
+        nums = metricCells
+          .map((c) => c.replace(/,/g, ''))
+          .filter((c) => /^\d+(\.\d+)?$/.test(c))
+          .map((c) => Number(c));
+      }
+      if (!nums.length) {
+        const after = t.slice(t.toLowerCase().indexOf(key) + key.length);
+        nums = [...after.matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g)].map((x) =>
+          Number(String(x[1]).replace(/,/g, ''))
+        );
+      }
       if (!nums.length) continue;
-      // Prefer a cash-like number (>= 100) when present; else first number.
+
+      // REVENUE CASH is usually the first large metric; ignore tiny leading dims.
       let cashIdx = nums.findIndex((n) => n >= 100);
-      if (cashIdx < 0) cashIdx = 0;
+      if (cashIdx < 0) continue; // do not invent cash from tiny numbers like 49/day markers
       const revenueCash = nums[cashIdx];
       let contracts = 0;
-      for (let i = cashIdx + 1; i < nums.length; i++) {
-        if (nums[i] >= 0 && nums[i] <= 50) {
+      for (let i = cashIdx + 1; i < Math.min(cashIdx + 4, nums.length); i++) {
+        if (nums[i] >= 0 && nums[i] <= 80) {
           contracts = nums[i];
           break;
         }
       }
       seen.add(key);
-      rows.push({ name, revenueCash, contracts });
+      rows.push({ name, revenueCash, contracts, sample: t.slice(0, 120) });
     }
-    return rows;
+    return { rows, scoped: !!card, candidateRows: candidates.length };
   });
 }
 
 async function scrapeSsAcrossFrames(page) {
-  const frames = [{ frame: page.mainFrame(), url: page.url() }].concat(
-    (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }))
-  );
-  let best = { rows: [], frameUrl: '' };
+  const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
+  frames.push({ frame: page.mainFrame(), url: page.url() });
+  let best = { rows: [], frameUrl: '', meta: null };
   for (const t of frames) {
     try {
-      const rows = await scrapeExpandedSs(t.frame);
+      await scrollHierarchyForVirtualRows(t.frame);
+      const scraped = await scrapeExpandedSs(t.frame);
+      const rows = scraped.rows || scraped;
       if (rows.length > best.rows.length) {
-        best = { rows, frameUrl: t.url || '' };
+        best = { rows, frameUrl: t.url || '', meta: scraped };
       }
     } catch (_) {}
   }
   return best;
+}
+
+async function pollScrapeUntilMatch(page, headerCash, headerContracts, waitSec) {
+  const deadline = Date.now() + waitSec * 1000;
+  let best = { rows: [], frameUrl: '', sumCash: 0, sumContracts: 0 };
+  let attempt = 0;
+  while (Date.now() < deadline) {
+    attempt += 1;
+    await scrollHierarchyForVirtualRows((await findBiFrames(page))[0]?.frame || page.mainFrame());
+    const scraped = await scrapeSsAcrossFrames(page);
+    const sumCash = scraped.rows.reduce((a, r) => a + r.revenueCash, 0);
+    const sumContracts = scraped.rows.reduce((a, r) => a + r.contracts, 0);
+    best = { ...scraped, sumCash, sumContracts, attempt };
+    console.log(
+      `[lens-header] scrape attempt=${attempt} ss=${scraped.rows.length} sumCash=${sumCash} sumContracts=${sumContracts}`
+    );
+    if (
+      scraped.rows.length >= 5 &&
+      sumCash === headerCash &&
+      (headerContracts == null || sumContracts === headerContracts)
+    ) {
+      return { ...best, matched: true };
+    }
+    // Re-click Expand all periodically in case first click was partial
+    if (attempt === 2 || attempt === 5) {
+      await expandAllAcrossFrames(page);
+    }
+    await sleep(2500);
+  }
+  return { ...best, matched: false };
 }
 
 function teamCodeFromRep(live, ssName) {
@@ -572,23 +729,103 @@ async function run() {
     // Real match path: Expand-all → scrape SS → apply → consistency gate → publish
     const expand = await expandAllAcrossFrames(page);
     if (!expand.ok) {
-      throw new Error(
-        'Expand-all failed (' +
+      console.log(
+        '[lens-header] Expand-all DOM click failed: ' +
           (expand.reason || 'unknown') +
-          '). Cannot publish without SS-level match to Lens header.'
+          ' — will try scrape poll / Master fallback'
       );
     }
 
-    const scraped = await scrapeSsAcrossFrames(page);
+    let scraped = await pollScrapeUntilMatch(
+      page,
+      header.cash,
+      header.contracts,
+      args.scrapeWaitSec
+    );
     console.log(
       '[lens-header] scraped SS rows=' +
         scraped.rows.length +
+        ' sumCash=' +
+        scraped.sumCash +
+        ' matched=' +
+        !!scraped.matched +
         ' frame=' +
         JSON.stringify((scraped.frameUrl || '').slice(0, 120))
     );
-    if (!scraped.rows.length) {
+
+    const debugPath = path.join(args.outDir, 'lens_cash_expand_scrape_debug.json');
+    fs.writeFileSync(
+      debugPath,
+      JSON.stringify(
+        {
+          at: new Date().toISOString(),
+          header,
+          expand,
+          scraped: {
+            rowCount: scraped.rows.length,
+            sumCash: scraped.sumCash,
+            sumContracts: scraped.sumContracts,
+            matched: scraped.matched,
+            rows: scraped.rows,
+            frameUrl: scraped.frameUrl,
+            meta: scraped.meta || null,
+          },
+        },
+        null,
+        2
+      ),
+      'utf8'
+    );
+
+    if (!scraped.matched) {
+      if (args.fallbackMaster && args.publish) {
+        console.log(
+          '[lens-header] DOM scrape did not match header — falling back to Expand-all Master publish (Excel path)'
+        );
+        await browser.close().catch(() => {});
+        const masterJs = path.join(rootDir, 'src', 'expand_all_master_publish.js');
+        const master = spawnSync(
+          process.execPath,
+          [masterJs, '--live', '--with-dashboard', `--dashboard=${args.dashboardPs1}`],
+          { cwd: rootDir, stdio: 'inherit', env: process.env }
+        );
+        if (master.status !== 0) {
+          throw new Error(
+            'DOM scrape mismatched and Master Expand-all publish failed (exit ' +
+              master.status +
+              '). Debug: ' +
+              debugPath
+          );
+        }
+        const after = loadLive(args.livePath).live;
+        // Stamp Lens header as the expected truth and re-check internal consistency.
+        after.meta = after.meta || {};
+        after.meta.lensHeaderCash = header.cash;
+        after.meta.lensHeaderContracts = header.contracts;
+        const gateMaster = assertLiveCashConsistency(after);
+        if (!gateMaster.ok) {
+          // If Excel rebuild still lags header, refuse rather than invent SS rows.
+          throw new Error(
+            'Master publish finished but live file still inconsistent vs itself/header. ' +
+              'headerCash=' +
+              header.cash +
+              ' issues=' +
+              JSON.stringify(gateMaster.issues) +
+              ' debug=' +
+              debugPath
+          );
+        }
+        if (Number(after.kpis.totalCash) !== Number(header.cash)) {
+          throw new Error(
+            `Master publish totalCash ${after.kpis.totalCash} ≠ live Lens header ${header.cash}. Refusing. debug=${debugPath}`
+          );
+        }
+        console.log('[lens-header] Master fallback OK — live matches Lens header ' + header.cash);
+        return;
+      }
       throw new Error(
-        'Expand-all OK but no EGSS-* SS rows scraped. Check Lens hierarchy table visibility and retry.'
+        `Expand-all SS sum $${scraped.sumCash || 0} (rows=${scraped.rows.length}) ≠ Lens header REVENUE CASH $${header.cash}. ` +
+          `Refusing publish. See ${debugPath}. Re-run with publish to auto-fallback Master, or: powershell -NoProfile -ExecutionPolicy Bypass -File .\\windows\\Run-ExpandAllMasterPublish.ps1`
       );
     }
 
@@ -596,20 +833,6 @@ async function run() {
     const liveObj = loaded.live;
     const built = buildFixtureFromScrape(header, scraped.rows, liveObj);
     const sumCash = built.sumCash;
-    if (sumCash !== header.cash) {
-      throw new Error(
-        `Expand-all SS sum $${sumCash} ≠ Lens header REVENUE CASH $${header.cash}. Refusing publish until scrape matches CRM header.`
-      );
-    }
-    if (
-      header.contracts != null &&
-      Number.isFinite(header.contracts) &&
-      built.sumContracts !== header.contracts
-    ) {
-      throw new Error(
-        `Expand-all SS contracts sum ${built.sumContracts} ≠ Lens header CONTRACTS ${header.contracts}. Refusing publish until scrape matches CRM.`
-      );
-    }
 
     const fixturePath = path.join(args.outDir, 'lens_cash_expand_all_live.json');
     fs.writeFileSync(fixturePath, JSON.stringify(built.fixture, null, 2), 'utf8');
