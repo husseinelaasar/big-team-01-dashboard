@@ -1,0 +1,52 @@
+# Monitors published GH Pages freshness. Does NOT Expand-all or invent KPIs.
+# When Master PC is off, the site keeps the last publish; this workflow flags staleness.
+name: dashboard-freshness
+
+on:
+  schedule:
+    # :15 UTC each hour — loose check (Cairo is UTC+2/+3; Master publishes on local :10)
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch live_crm_data.js from GitHub Pages
+        id: fetch
+        run: |
+          set -e
+          URL="https://husseinelaasar.github.io/big-team-01-dashboard/live_crm_data.js?ts=$(date +%s)"
+          curl -fsSL "$URL" -o /tmp/live_crm_data.js
+          python3 <<'PY'
+          import json, re, sys
+          from datetime import datetime, timezone
+          t = open("/tmp/live_crm_data.js", encoding="utf-8", errors="replace").read()
+          m = re.search(r"window\.__LIVE_CRM_DATA__\s*=\s*(\{.*\})\s*;?\s*$", t, re.S)
+          if not m:
+              # fallback: first {...}
+              i, j = t.find("{"), t.rfind("}")
+              raw = t[i : j + 1]
+          else:
+              raw = m.group(1)
+          d = json.loads(raw)
+          gen = d.get("meta", {}).get("generatedAt") or ""
+          cash = d.get("kpis", {}).get("totalCash")
+          print(f"generatedAt={gen}")
+          print(f"totalCash={cash}")
+          # Parse "YYYY-MM-DD HH:MM:SS" as Africa/Cairo-naive → treat as UTC+2 for staleness approx
+          try:
+              dt = datetime.strptime(gen, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+          except Exception:
+              print("WARN: could not parse generatedAt; failing open as warning only")
+              sys.exit(0)
+          # generatedAt is local Cairo wall time without TZ; compare loosely in hours using UTC now - 2h offset
+          now = datetime.now(timezone.utc)
+          # Assume Cairo UTC+2 (winter); staleness threshold 3 hours
+          age_h = (now.timestamp() - (dt.timestamp() - 2 * 3600)) / 3600.0
+          print(f"approxAgeHours={age_h:.2f}")
+          if age_h > 3.0:
+              print("STALE: published live_crm_data.js older than ~3h — Master PC likely off or pipeline failed")
+              sys.exit(1)
+          print("OK: publish looks fresh enough")
+          PY

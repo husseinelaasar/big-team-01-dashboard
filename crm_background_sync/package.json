@@ -13,6 +13,10 @@
     "refresh-site:dry": "node src/refresh_site.js --dry-run",
     "expand-sim": "node src/expand_all_simulate.js",
     "expand-sim:strict": "node src/expand_all_simulate.js --strict",
-    "apply-lens-cash": "node src/apply_lens_cash_fixture.js"
+    "apply-lens-cash": "node src/apply_lens_cash_fixture.js",
+    "expand-plan": "node src/expand_all_master_publish.js --plan",
+    "expand-driver:plan": "node src/expand_all_multi_tab_driver.js --plan",
+    "expand-master:live": "node src/expand_all_master_publish.js --live --with-dashboard",
+    "expand-master:gate": "node src/expand_all_master_publish.js --gate-only"
   }
 }

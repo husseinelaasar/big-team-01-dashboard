@@ -31,3 +31,74 @@ node src\refresh_site.js
 أو: `windows\Run-LocalSiteRefresh.cmd`
 
 لا تفعّل `51Talk_Dashboard_Hourly_Update` طالما Master شغال.
+
+## 2b) تحديث الموقع كل ساعة عند :10 (مش كل ساعتين)
+
+المطلوب: كل رأس ساعة + 10 دقائق.  
+**غَيّر جدول Master** — متفعّلش مهمة Hourly القديمة جنب Master.
+
+```powershell
+cd "...\crm_background_sync"
+.\windows\Set-MasterPipelineHourlyAt10.ps1
+# أو: .\windows\Set-MasterPipelineHourlyAt10.cmd
+```
+
+ده بيخلّي `51Talk_2Hourly_Master_Pipeline` يشتغل كل **60 دقيقة** عند **:10**.  
+`51Talk_Dashboard_Hourly_Update` يفضل **Disabled**.
+
+## 2c) يشتغل والجهاز مقفول (شاشة القفل)
+
+الجهاز لازم يفضل **شغال بالكهرباء** (مش طافي). الطفي الكامل = مفيش تحديث.
+
+```powershell
+.\windows\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep
+```
+
+هيسألك عن باسورد ويندوز مرة واحدة (يتخزن في Task Scheduler على الجهاز — متبعتوش في الشات).  
+الأفضل: **Win+L** (قفل) مش Sign out، عشان Chrome/Expand-all يحتاج جلسة.
+
+## 2d) الجهاز اتقفل تمام (Shut down) — إزاي نحافظ على التحديث؟
+
+Task Scheduler **مش بيشتغل والجهاز طافي**. الموقع يفضل عارض **آخر نشر ناجح** لحد ما جهاز ينشر تاني.
+
+اختار واحدة:
+
+**أ) الأفضل يوميًا:** نام / اقفل الشاشة بدل Shut down
+
+```powershell
+.\windows\Enable-AlwaysOnPublish.ps1
+.\windows\Set-MasterPipelineHourlyAt10.ps1
+.\windows\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep
+```
+
+**ب) لو بتطفي الجهاز كتير:** جهاز تاني دائم التشغيل (mini PC) بنفس Master — راجع `windows\ALWAYS_ON_SECONDARY.md` (جهاز واحد بس ينشر على `master`).
+
+**ج) السحابة وحدها:** مش بتقدر تعمل Expand-all من بروفايل Chrome بتاعك؛ في workflow يراقب إن البيانات بقت قديمة فقط.
+
+## 3) Expand-all لكل الجداول الهرمية + نشر الموقع (DL-2)
+
+المسار ده بيوسّع **كل** تاب/بورد هرمي (مش الكاش بس)، بعدين يبني/ينشر الموقع.
+
+1. تأكد إن بروفايل الأتمتة فاتح جلسة LP مرة واحدة: `D:\Lens\automation_chrome_profile`
+2. خطة فقط (من غير Chrome):
+
+```powershell
+cd "...\crm_background_sync"
+npm run expand-plan
+```
+
+3. تشغيل حي على جهاز Master:
+
+```powershell
+.\windows\Run-ExpandAllMasterPublish.ps1
+```
+
+4. تسجيل Task Scheduler (Master كل ساعة :10، Expand-all عند :05، Hourly مقفول):
+
+```powershell
+.\windows\Set-MasterPipelineHourlyAt10.ps1
+.\windows\Register-ExpandAllMasterTask.ps1 -WorkDir "D:\Lens\Dashboard\crm_background_sync"
+Start-ScheduledTask -TaskName "51Talk_ExpandAll_Master_Publish"
+```
+
+بعد النشر: افتح الموقع وعمل hard refresh، أو `npm run expand-sim:strict` للتأكد إن الكاش متوافق مع Lens.

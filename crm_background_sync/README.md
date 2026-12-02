@@ -29,16 +29,36 @@ npm run refresh-site     # write local website overlay
 npm run refresh-site:dry # stub write without network
 npm run expand-sim       # simulate Expand-all catalog + Lens cash fixture vs live_crm_data.js
 npm run expand-sim:strict
+npm run expand-plan      # DL-2 plan: all hierarchical tabs needing Expand-all
+npm run expand-master:gate
+# On Master Windows only (logged-in automation profile):
+# npm run expand-master:live
 ```
 
 Expand-all catalog + fixtures: `fixtures/`. Report: `state/expand_all_simulation_report.json`.
 Unattended live Expand-all runs on the **Master Windows** Puppeteer profile — not via chat screenshots.
+
+### DL-2 Master Expand-all publish (Windows)
+
+1. Profile: `D:\Lens\automation_chrome_profile` logged into `lp.51talkjr.com`
+2. Plan: `npm run expand-plan`
+3. Live: `windows\Run-ExpandAllMasterPublish.ps1` (Expand-all all catalog tabs → `crm_auto_exporter.js` → `update_dashboard.ps1` → expand-sim gate)
+4. Register: `windows\Register-ExpandAllMasterTask.ps1` → task `51Talk_ExpandAll_Master_Publish`
+5. Keep Master running; keep Hourly **disabled**; no DingTalk/file sharing in this path
+6. **Hourly site cadence (:10):** run `windows\Set-MasterPipelineHourlyAt10.ps1` so Master publishes every 60 minutes at :10 — do **not** enable `51Talk_Dashboard_Hourly_Update`
+7. **Locked / sleep:** `Enable-RunWhenLocked.ps1`, `Enable-AlwaysOnPublish.ps1` (prefer Sleep over Shut down)
+8. **Fully powered off:** local publish stops; site keeps last snapshot — use always-on secondary (`windows/ALWAYS_ON_SECONDARY.md`) or accept stale until boot
 
 Windows:
 
 - `windows\Run-LocalHealthcheck.cmd`
 - `windows\Run-LocalSiteRefresh.cmd`
 - `windows\Register-BackgroundTask.ps1` (default Mode=`refresh`)
+- `windows\Set-MasterPipelineHourlyAt10.ps1` / `.cmd` (Master → every hour at :10)
+- `windows\Enable-RunWhenLocked.ps1` / `.cmd`
+- `windows\Enable-AlwaysOnPublish.ps1`
+- `windows\Run-ExpandAllMasterPublish.ps1`
+- `windows\Register-ExpandAllMasterTask.ps1` (default every hour at :05)
 
 PowerShell env syntax (quotes required):
 
