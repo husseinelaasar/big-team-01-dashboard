@@ -4,7 +4,7 @@
 # Chrome Expand-all (Puppeteer + automation_chrome_profile) is most reliable when you are
 # still logged in and only lock the screen (Win+L). True "log off" / Session 0 can break GUI Chrome.
 #
-# Usage (elevated PowerShell — will prompt once for Windows password; never paste it in chat):
+# Usage (elevated PowerShell - will prompt once for Windows password; never paste it in chat):
 #   .\Enable-RunWhenLocked.ps1
 #   .\Enable-RunWhenLocked.ps1 -AlsoExpandAll
 #   .\Enable-RunWhenLocked.ps1 -WhatIf
@@ -45,13 +45,18 @@ if ($AlsoExpandAll) { Write-Host "Expand-all:  $ExpandAllTaskName" }
 Write-Host "KEEP: 51Talk_Dashboard_Hourly_Update DISABLED"
 Write-Host ""
 Write-Host "You will be prompted for the Windows account password."
-Write-Host "Password stays on this PC in Task Scheduler — do NOT paste it in chat."
+Write-Host "Password stays on this PC in Task Scheduler - do NOT paste it in chat."
 Write-Host ""
 
 $master = Get-TaskOrThrow $MasterTaskName
 $targets = @(@{ Name = $MasterTaskName; Task = $master })
 if ($AlsoExpandAll) {
-  $targets += @{ Name = $ExpandAllTaskName; Task = (Get-TaskOrThrow $ExpandAllTaskName) }
+  $expand = Get-ScheduledTask -TaskName $ExpandAllTaskName -ErrorAction SilentlyContinue
+  if ($expand) {
+    $targets += @{ Name = $ExpandAllTaskName; Task = $expand }
+  } else {
+    Write-Host "SKIP: $ExpandAllTaskName not found yet (register it first)."
+  }
 }
 
 if ($WhatIf) {
@@ -77,7 +82,7 @@ foreach ($x in $targets) {
   Set-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Principal $principal -Settings $settings | Out-Null
   # Store password for "Run whether user is logged on or not"
   schtasks.exe /Change /TN $name /RU $user /RP $pass /RL HIGHEST | Out-Null
-  Write-Host "Updated: $name → Run whether user is logged on or not + WakeToRun"
+  Write-Host "Updated: $name -> Run whether user is logged on or not + WakeToRun"
 }
 
 if ($DisableSleep) {
@@ -97,6 +102,6 @@ Write-Host ""
 Write-Host "DONE."
 Write-Host "Recommended ops:"
 Write-Host "  1) Leave the PC powered ON (lid open / plugged in)."
-Write-Host "  2) Prefer Win+L (lock) instead of Sign out — Chrome Expand-all needs a session."
-Write-Host "  3) Verify: Task Scheduler → task → Properties → 'Run whether user is logged on or not'."
+Write-Host "  2) Prefer Win+L (lock) instead of Sign out - Chrome Expand-all needs a session."
+Write-Host "  3) Verify: Task Scheduler -> task -> Properties -> 'Run whether user is logged on or not'."
 Write-Host "  4) Do NOT enable 51Talk_Dashboard_Hourly_Update."

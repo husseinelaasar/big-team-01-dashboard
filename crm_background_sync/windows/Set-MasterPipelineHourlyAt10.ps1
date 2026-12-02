@@ -1,5 +1,5 @@
 # Retarget the active Master producer to hourly at :10 (Africa/Cairo local clock on the PC).
-# Does NOT enable 51Talk_Dashboard_Hourly_Update (must stay DISABLED — avoids two KPI writers).
+# Does NOT enable 51Talk_Dashboard_Hourly_Update (must stay DISABLED - avoids two KPI writers).
 #
 # Usage (elevated PowerShell):
 #   .\Set-MasterPipelineHourlyAt10.ps1
@@ -53,7 +53,7 @@ $settings = New-ScheduledTaskSettingsSet `
   -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 
 Set-ScheduledTask -TaskName $TaskName -Trigger $trigger -Settings $settings | Out-Null
-Write-Host "Updated '$TaskName' → hourly at :$([string]::Format('{0:D2}', $MinutePastHour)) + WakeToRun."
+Write-Host "Updated '$TaskName' -> hourly at :$([string]::Format('{0:D2}', $MinutePastHour)) + WakeToRun."
 Write-Host "Verify: Get-ScheduledTask -TaskName '$TaskName' | Get-ScheduledTaskInfo"
 Write-Host "Locked session: .\Enable-RunWhenLocked.ps1 -AlsoExpandAll -DisableSleep"
 Write-Host "Do NOT enable 51Talk_Dashboard_Hourly_Update while this Master task is the producer."
