@@ -84,19 +84,152 @@ function downloadWatchDirs(primaryDir) {
   return out;
 }
 
+/**
+ * Probe Puppeteer browser/page for disconnect / Aw Snap / RESULT_CODE_KILLED.
+ * Used during xlsx wait so we fail fast instead of hanging after Chrome dies.
+ */
+async function probeChromeAlive(page, browser) {
+  try {
+    if (browser && typeof browser.isConnected === 'function' && !browser.isConnected()) {
+      return { ok: false, reason: 'browser-disconnected' };
+    }
+  } catch (_) {
+    return { ok: false, reason: 'browser-probe-failed' };
+  }
+  try {
+    if (page && typeof page.isClosed === 'function' && page.isClosed()) {
+      return { ok: false, reason: 'page-closed' };
+    }
+  } catch (_) {
+    return { ok: false, reason: 'page-closed' };
+  }
+  if (!page) return { ok: true, reason: 'no-page' };
+  try {
+    const probe = await Promise.race([
+      page.evaluate(() => {
+        const t = ((document.title || '') + ' ' + ((document.body && document.body.innerText) || ''))
+          .replace(/\s+/g, ' ')
+          .slice(0, 400);
+        const crashed =
+          /Aw,? Snap|RESULT_CODE_KILLED|STATUS_.*CRASH|He's Dead, Jim|Sad tab|page crashed|无法访问此网页|喔唷/i.test(
+            t
+          );
+        return { crashed, title: document.title || '', snippet: t.slice(0, 160) };
+      }),
+      sleep(2500).then(() => ({ timedOut: true })),
+    ]);
+    if (probe && probe.timedOut) return { ok: false, reason: 'page-evaluate-timeout' };
+    if (probe && probe.crashed) {
+      return {
+        ok: false,
+        reason: 'aw-snap',
+        title: probe.title,
+        snippet: probe.snippet,
+      };
+    }
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    if (/Target closed|Session closed|Protocol error|Most likely the page has been closed|Browser closed/i.test(msg)) {
+      return { ok: false, reason: 'target-closed', detail: msg.slice(0, 160) };
+    }
+    // Transient evaluate errors on heavy BI pages — treat as alive unless repeated.
+    return { ok: true, reason: 'evaluate-error-soft', detail: msg.slice(0, 120) };
+  }
+  return { ok: true, reason: 'alive' };
+}
+
+/**
+ * Prefer CDP Browser.setDownloadBehavior (eventsEnabled) so downloads land in day folder
+ * even when Chrome default Downloads would otherwise be used. Do not kill Chrome here.
+ */
 async function setupDownload(page, browser, dir) {
   ensureDir(dir);
+  const state = {
+    dir,
+    sessions: [],
+    suggestedFilename: null,
+    guid: null,
+    progressState: null,
+    receivedBytes: 0,
+    completed: false,
+    canceled: false,
+  };
+
+  const attach = async (cdp, label) => {
+    if (!cdp) return;
+    state.sessions.push({ cdp, label });
+    const onWillBegin = (ev) => {
+      state.suggestedFilename = ev.suggestedFilename || state.suggestedFilename;
+      state.guid = ev.guid || state.guid;
+      console.log(
+        '[hierarchy-export] CDP downloadWillBegin ' +
+          JSON.stringify({
+            label,
+            guid: state.guid,
+            suggestedFilename: state.suggestedFilename,
+            url: (ev.url || '').slice(0, 120),
+          })
+      );
+    };
+    const onProgress = (ev) => {
+      state.progressState = ev.state || state.progressState;
+      state.receivedBytes = ev.receivedBytes != null ? ev.receivedBytes : state.receivedBytes;
+      if (ev.state === 'completed') state.completed = true;
+      if (ev.state === 'canceled') state.canceled = true;
+      if (ev.state === 'completed' || ev.state === 'canceled') {
+        console.log(
+          '[hierarchy-export] CDP downloadProgress ' +
+            JSON.stringify({
+              label,
+              state: ev.state,
+              guid: ev.guid,
+              receivedBytes: ev.receivedBytes,
+            })
+        );
+      }
+    };
+    try {
+      cdp.on('Browser.downloadWillBegin', onWillBegin);
+      cdp.on('Browser.downloadProgress', onProgress);
+      cdp.on('Page.downloadWillBegin', onWillBegin);
+      cdp.on('Page.downloadProgress', onProgress);
+    } catch (_) {}
+    try {
+      await cdp.send('Browser.setDownloadBehavior', {
+        behavior: 'allow',
+        downloadPath: dir,
+        eventsEnabled: true,
+      });
+      console.log('[hierarchy-export] CDP Browser.setDownloadBehavior ok path=' + dir + ' via=' + label);
+      return;
+    } catch (e1) {
+      try {
+        await cdp.send('Page.setDownloadBehavior', {
+          behavior: 'allow',
+          downloadPath: dir,
+        });
+        console.log('[hierarchy-export] CDP Page.setDownloadBehavior ok path=' + dir + ' via=' + label);
+      } catch (e2) {
+        console.log(
+          '[hierarchy-export] warn: setDownloadBehavior failed via=' +
+            label +
+            ' ' +
+            ((e2 && e2.message) || (e1 && e1.message) || 'unknown').toString().slice(0, 120)
+        );
+      }
+    }
+  };
+
   try {
-    const cdp = await page.target().createCDPSession();
-    await cdp.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir });
+    const pageCdp = await page.target().createCDPSession();
+    await attach(pageCdp, 'page');
   } catch (_) {}
   try {
-    const cdpBrowser = await browser.target().createCDPSession();
-    await cdpBrowser.send('Browser.setDownloadBehavior', {
-      behavior: 'allow',
-      downloadPath: dir,
-    });
+    const browserCdp = await browser.target().createCDPSession();
+    await attach(browserCdp, 'browser');
   } catch (_) {}
+
+  return state;
 }
 
 async function locateHierarchyMoreIcon(frame) {
@@ -265,11 +398,31 @@ function scoreXlsxName(name) {
   return s;
 }
 
+function settleXlsxPath(primaryDir, best) {
+  const primaryResolved = isWindowsAbs(primaryDir)
+    ? normalizeWatchDir(primaryDir)
+    : path.resolve(primaryDir);
+  if (normalizeWatchDir(path.dirname(best.full)) !== primaryResolved) {
+    const target = path.join(primaryDir, best.name);
+    try {
+      ensureDir(primaryDir);
+      fs.copyFileSync(best.full, target);
+      return target;
+    } catch (_) {
+      return best.full;
+    }
+  }
+  return best.full;
+}
+
 /**
- * Smarter download wait: primary day folder (e.g. Data Center\\3Dec) + Downloads +
- * sibling day folders. Extends while .crdownload is growing.
+ * Smarter download wait: CDP progress + Data Center\\{day} + Downloads.
+ * Fail-fast if Chrome Aw Snap / disconnect mid-wait (do not hang full timeout).
+ * Never kills Chrome — caller owns lifecycle.
+ *
+ * Returns { filePath|null, reason, crashed }.
  */
-async function waitForNewXlsx(primaryDir, startedAtMs, timeoutSec, filters) {
+async function waitForNewXlsx(primaryDir, startedAtMs, timeoutSec, filters, opts = {}) {
   ensureDir(primaryDir);
   const watchDirs = downloadWatchDirs(primaryDir);
   for (const d of watchDirs) {
@@ -287,22 +440,93 @@ async function waitForNewXlsx(primaryDir, startedAtMs, timeoutSec, filters) {
   let lastProgressLog = 0;
   let lastCrSize = -1;
   let stallMs = 0;
+  let softAliveFails = 0;
+  const page = opts.page || null;
+  const browser = opts.browser || null;
+  const downloadState = opts.downloadState || null;
 
   while (Date.now() < hardEnd) {
     await sleep(1000);
+
+    // Fail fast on Chrome crash / Aw Snap / RESULT_CODE_KILLED — do not wait out timeout.
+    if (page || browser) {
+      const alive = await probeChromeAlive(page, browser);
+      if (!alive.ok) {
+        // Brief grace: xlsx may have flushed just as renderer died.
+        await sleep(2000);
+        let lateHits = [];
+        for (const dir of watchDirs) {
+          lateHits = lateHits.concat(listRecentXlsx(dir, startedAtMs, minSize, filters));
+        }
+        if (lateHits.length) {
+          lateHits.sort((a, b) => scoreXlsxName(b.name) - scoreXlsxName(a.name) || b.mtime - a.mtime);
+          const pathOut = settleXlsxPath(primaryDir, lateHits[0]);
+          console.log(
+            '[hierarchy-export] Chrome dead but recovered xlsx after crash grace: ' + pathOut
+          );
+          return { filePath: pathOut, reason: 'recovered-after-chrome-death', crashed: true };
+        }
+        console.log(
+          '[hierarchy-export] FAIL FAST chrome not alive: ' +
+            JSON.stringify({ reason: alive.reason, detail: alive.detail || alive.snippet || null })
+        );
+        return {
+          filePath: null,
+          reason: 'chrome-crashed:' + alive.reason,
+          crashed: true,
+          alive,
+        };
+      }
+      if (alive.reason === 'evaluate-error-soft') {
+        softAliveFails += 1;
+        if (softAliveFails >= 5) {
+          console.log('[hierarchy-export] FAIL FAST repeated page evaluate errors during download wait');
+          return {
+            filePath: null,
+            reason: 'chrome-crashed:evaluate-errors',
+            crashed: true,
+            alive,
+          };
+        }
+      } else {
+        softAliveFails = 0;
+      }
+    }
+
+    if (downloadState && downloadState.canceled) {
+      return { filePath: null, reason: 'cdp-download-canceled', crashed: false };
+    }
+
     let hits = [];
     for (const dir of watchDirs) {
       for (const h of listRecentXlsx(dir, startedAtMs, minSize, filters)) {
         hits.push(h);
       }
     }
+    // Prefer CDP suggested filename when present.
+    if (downloadState && downloadState.suggestedFilename) {
+      const prefer = hits.filter((h) => h.name === downloadState.suggestedFilename);
+      if (prefer.length) hits = prefer.concat(hits.filter((h) => h.name !== downloadState.suggestedFilename));
+    }
 
     const inProgress = listInProgressDownloads(watchDirs, startedAtMs);
-    if (inProgress.length) {
-      inProgress.sort((a, b) => b.mtime - a.mtime);
-      const top = inProgress[0];
-      if (top.size !== lastCrSize) {
-        lastCrSize = top.size;
+    const cdpBusy =
+      downloadState &&
+      !downloadState.completed &&
+      !downloadState.canceled &&
+      (downloadState.guid || downloadState.progressState === 'inProgress');
+
+    if (inProgress.length || cdpBusy) {
+      const top = inProgress.length
+        ? inProgress.sort((a, b) => b.mtime - a.mtime)[0]
+        : {
+            name: downloadState.suggestedFilename || '(cdp)',
+            size: downloadState.receivedBytes || 0,
+            dir: primaryDir,
+          };
+      const sizeNow = top.size;
+      if (sizeNow !== lastCrSize) {
+        lastCrSize = sizeNow;
         stallMs = 0;
       } else {
         stallMs += 1000;
@@ -310,21 +534,44 @@ async function waitForNewXlsx(primaryDir, startedAtMs, timeoutSec, filters) {
       if (Date.now() - lastProgressLog > 8000) {
         console.log(
           '[hierarchy-export] download in progress ' +
-            JSON.stringify({ name: top.name, size: top.size, dir: top.dir, stallMs })
+            JSON.stringify({
+              name: top.name,
+              size: top.size,
+              dir: top.dir,
+              stallMs,
+              cdp: downloadState
+                ? {
+                    state: downloadState.progressState,
+                    bytes: downloadState.receivedBytes,
+                    completed: downloadState.completed,
+                  }
+                : null,
+            })
         );
         lastProgressLog = Date.now();
       }
-      // Keep waiting while Chrome is writing — do not abandon for another frame.
+      // Keep waiting while Chrome is writing — do NOT kill Chrome mid-download.
       continue;
     }
 
-    if (hits.length) {
+    if (hits.length || (downloadState && downloadState.completed)) {
+      if (!hits.length && downloadState && downloadState.suggestedFilename) {
+        // CDP says completed but file not yet visible — keep scanning briefly.
+        if (Date.now() - lastProgressLog > 5000) {
+          console.log(
+            '[hierarchy-export] CDP completed but xlsx not in watch dirs yet name=' +
+              downloadState.suggestedFilename
+          );
+          lastProgressLog = Date.now();
+        }
+        continue;
+      }
+      if (!hits.length) continue;
       hits.sort((a, b) => {
         const d = scoreXlsxName(b.name) - scoreXlsxName(a.name);
         return d !== 0 ? d : b.mtime - a.mtime;
       });
       const best = hits[0];
-      // Stabilize size (Chrome may still flush).
       await sleep(2000);
       try {
         const st1 = fs.statSync(best.full);
@@ -334,17 +581,7 @@ async function waitForNewXlsx(primaryDir, startedAtMs, timeoutSec, filters) {
       } catch (_) {
         continue;
       }
-      if (path.dirname(best.full) !== path.resolve(primaryDir)) {
-        const target = path.join(primaryDir, best.name);
-        try {
-          ensureDir(primaryDir);
-          fs.copyFileSync(best.full, target);
-          return target;
-        } catch (_) {
-          return best.full;
-        }
-      }
-      return best.full;
+      return { filePath: settleXlsxPath(primaryDir, best), reason: 'ok', crashed: false };
     }
 
     if (Date.now() - lastProgressLog > 20000) {
@@ -355,14 +592,12 @@ async function waitForNewXlsx(primaryDir, startedAtMs, timeoutSec, filters) {
       lastProgressLog = Date.now();
     }
 
-    // If a .crdownload sat stalled for >90s with no growth, keep waiting until hardEnd
-    // but log once — do not early-exit (slow Lens exports observed).
     if (stallMs > 90000 && lastCrSize >= 0) {
       console.log('[hierarchy-export] warn: download stall size unchanged for ' + stallMs + 'ms');
       stallMs = 0;
     }
   }
-  return null;
+  return { filePath: null, reason: 'download-timeout', crashed: false };
 }
 
 function parseAreaExportXlsx(xlsxPath) {
@@ -566,11 +801,12 @@ async function scrollToHierarchyCard(frame) {
 /**
  * Full export path on an already-open Lens page/frame set.
  * Exports Area hierarchy Sales Ledger only; waits long on day-folder + Downloads.
+ * On Chrome Aw Snap mid-wait: returns chrome-crashed immediately (caller may retry once).
  */
 async function exportHierarchyCashRows(page, browser, opts = {}) {
   const primaryDir = opts.downloadDir || exporterTargetDir();
   ensureDir(primaryDir);
-  await setupDownload(page, browser, primaryDir);
+  const downloadState = await setupDownload(page, browser, primaryDir);
   const timeoutSec = opts.timeoutSec || DEFAULT_DOWNLOAD_TIMEOUT_SEC;
   console.log(
     '[hierarchy-export] downloadDir=' +
@@ -595,6 +831,9 @@ async function exportHierarchyCashRows(page, browser, opts = {}) {
       }))
     )
   );
+
+  const waitOpts = { page, browser, downloadState };
+  const nameFilters = ['Area', 'SS Lens', 'Hierarchy', 'Team', 'Dashboard'];
 
   let last = { ok: false, reason: 'no-export' };
   for (const { frame, url, meta } of ranked) {
@@ -629,31 +868,47 @@ async function exportHierarchyCashRows(page, browser, opts = {}) {
       }
       console.log('[hierarchy-export] confirm', JSON.stringify(conf));
 
-      // CRITICAL: after Export confirm, wait HERE on day folder + Downloads.
+      // CRITICAL: after Export confirm, wait HERE. Never kill Chrome mid-download.
       // Do NOT click other frames (abandons Chrome download / wrong card).
-      const filePath = await waitForNewXlsx(
-        primaryDir,
-        started,
-        timeoutSec,
-        ['Area', 'SS Lens', 'Hierarchy', 'Team', 'Dashboard']
-      );
-      if (!filePath) {
-        last = { ok: false, reason: 'download-timeout', frameUrl: url };
+      const waited = await waitForNewXlsx(primaryDir, started, timeoutSec, nameFilters, waitOpts);
+      if (waited.crashed) {
+        return {
+          ok: false,
+          reason: waited.reason || 'chrome-crashed',
+          crashed: true,
+          frameUrl: url,
+          downloadDir: primaryDir,
+          watched: downloadWatchDirs(primaryDir),
+          alive: waited.alive || null,
+        };
+      }
+      if (!waited.filePath) {
+        last = { ok: false, reason: waited.reason || 'download-timeout', frameUrl: url };
         if (conf && conf.ok) {
           console.log(
             '[hierarchy-export] confirm OK but still no xlsx after ' +
               timeoutSec +
-              's — final extended wait (no other-frame clicks)'
+              's — final extended wait (no other-frame clicks, no Chrome kill)'
           );
-          const retry = await waitForNewXlsx(primaryDir, started, Math.max(90, Math.floor(timeoutSec / 2)), [
-            'Area',
-            'SS Lens',
-            'Hierarchy',
-            'Team',
-            'Dashboard',
-          ]);
-          if (retry) return finishParse(retry);
-          // Confirmed Export on Sales hierarchy — refuse silent Master fallback upstream.
+          const retry = await waitForNewXlsx(
+            primaryDir,
+            started,
+            Math.max(90, Math.floor(timeoutSec / 2)),
+            nameFilters,
+            waitOpts
+          );
+          if (retry.crashed) {
+            return {
+              ok: false,
+              reason: retry.reason || 'chrome-crashed',
+              crashed: true,
+              frameUrl: url,
+              downloadDir: primaryDir,
+              watched: downloadWatchDirs(primaryDir),
+              alive: retry.alive || null,
+            };
+          }
+          if (retry.filePath) return finishParse(retry.filePath);
           return {
             ok: false,
             reason: 'download-timeout-after-confirm',
@@ -664,9 +919,19 @@ async function exportHierarchyCashRows(page, browser, opts = {}) {
         }
         continue;
       }
-      return finishParse(filePath);
+      return finishParse(waited.filePath);
     } catch (e) {
-      last = { ok: false, reason: e.message || String(e) };
+      const msg = e && e.message ? e.message : String(e);
+      if (/Target closed|Session closed|Protocol error|Browser closed/i.test(msg)) {
+        return {
+          ok: false,
+          reason: 'chrome-crashed:exception',
+          crashed: true,
+          detail: msg.slice(0, 200),
+          frameUrl: url,
+        };
+      }
+      last = { ok: false, reason: msg };
     }
   }
   return last;
@@ -722,6 +987,7 @@ module.exports = {
   exporterTargetDir,
   downloadWatchDirs,
   waitForNewXlsx,
+  probeChromeAlive,
   DOWNLOADS_DIR,
   DEFAULT_DOWNLOAD_TIMEOUT_SEC,
   DASHBOARD_ROOT,

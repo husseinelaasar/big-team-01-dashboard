@@ -39,7 +39,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1m-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1n-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
 
@@ -84,11 +84,14 @@ function sleep(ms) {
 }
 
 /**
- * Same approach as crm_auto_exporter: stop Chrome holding automation_chrome_profile
- * and clear SingletonLock so Puppeteer can launch.
+ * Stop Chrome holding automation_chrome_profile and clear SingletonLock.
+ * ONLY call before launch / after confirmed crash — never mid-download wait.
  */
-function sanitizeChromeProfile(profileDir) {
-  console.log('[lens-header] sanitizing automation Chrome profile lock…');
+function sanitizeChromeProfile(profileDir, reason) {
+  console.log(
+    '[lens-header] sanitizing automation Chrome profile lock…' +
+      (reason ? ' reason=' + reason : '')
+  );
   try {
     execFileSync(
       'powershell.exe',
@@ -118,6 +121,104 @@ function sanitizeChromeProfile(profileDir) {
       if (fs.existsSync(p)) fs.unlinkSync(p);
     } catch (_) {}
   }
+}
+
+async function softCloseBrowser(browser) {
+  if (!browser) return;
+  try {
+    if (typeof browser.isConnected === 'function' && !browser.isConnected()) return;
+  } catch (_) {}
+  try {
+    await Promise.race([browser.close(), sleep(8000)]);
+  } catch (_) {}
+}
+
+async function launchAutomationBrowser(puppeteer, args) {
+  return puppeteer.launch({
+    executablePath: args.chromePath,
+    headless: args.headless ? 'new' : false,
+    defaultViewport: null,
+    userDataDir: args.profileDir,
+    args: [
+      '--start-maximized',
+      '--disable-popup-blocking',
+      '--disable-features=TranslateUI',
+      '--disable-session-crashed-bubble',
+      '--hide-crash-restore-bubble',
+    ],
+  });
+}
+
+/**
+ * Sales Ledger ready → Expand-all → hierarchy Export → parse SS rows matching header.
+ * Returns appliedExport-like object (+ crashed flag).
+ */
+async function attemptHierarchySalesExport(page, browser, args, header) {
+  const ready2 = await ensureCashAchievementReady(page);
+  console.log('[lens-header] pre-export cash-ready', JSON.stringify(ready2));
+  if (!ready2.ok) {
+    return {
+      ok: false,
+      reason: 'sales-ledger-not-ready',
+      ready: ready2,
+    };
+  }
+  const expand2 = await expandAllAcrossFrames(page);
+  console.log('[lens-header] pre-export expand-all', JSON.stringify(expand2));
+
+  const exportDir = exporterTargetDir();
+  console.log(
+    '[lens-header] export watch dirs ' + JSON.stringify(downloadWatchDirs(exportDir))
+  );
+  const exported = await exportHierarchyCashRows(page, browser, {
+    downloadDir: exportDir,
+    timeoutSec: args.exportTimeoutSec,
+    requireSalesLedger: true,
+  });
+  let appliedExport = exported;
+  if (!exported.ok) {
+    const scanDirs = downloadWatchDirs(exportDir).concat([
+      path.join(args.outDir, 'hierarchy_exports'),
+    ]);
+    const recent = findNewestAreaXlsx(scanDirs, 30 * 60 * 1000);
+    if (recent) {
+      console.log('[lens-header] scanning recent Area xlsx ' + recent);
+      const parsed = parseAreaExportXlsx(recent);
+      if (parsed.error === 'teachers_table_not_sales' || parsed.ledger === 'teachers') {
+        console.log(
+          '[lens-header] INTEGRITY VIOLATION: scanned file is Fixed Teachers, not Sales Ledger - ignore'
+        );
+      } else if (parsed.ok && parsed.rows && parsed.rows.length && parsed.ledger === 'sales') {
+        appliedExport = {
+          ok: true,
+          filePath: recent,
+          rows: parsed.rows,
+          sumCash: parsed.sumCash,
+          sumContracts: parsed.sumContracts,
+          headers: parsed.headers,
+          reason: 'recovered-from-disk-sales',
+        };
+      }
+    }
+  }
+  fs.writeFileSync(
+    path.join(args.outDir, 'lens_cash_hierarchy_export_debug.json'),
+    JSON.stringify(
+      {
+        at: new Date().toISOString(),
+        header,
+        exported,
+        appliedExport,
+        exportDir,
+        watchDirs: downloadWatchDirs(exportDir),
+        exportTimeoutSec: args.exportTimeoutSec,
+      },
+      null,
+      2
+    ),
+    'utf8'
+  );
+  return appliedExport;
 }
 
 async function findBiFrames(page) {
@@ -1269,16 +1370,10 @@ async function run() {
 
   const puppeteer = require(args.puppeteerPath);
   const apiHits = [];
-  sanitizeChromeProfile(args.profileDir);
+  sanitizeChromeProfile(args.profileDir, 'pre-launch');
   let browser;
   try {
-    browser = await puppeteer.launch({
-      executablePath: args.chromePath,
-      headless: args.headless ? 'new' : false,
-      defaultViewport: null,
-      userDataDir: args.profileDir,
-      args: ['--start-maximized', '--disable-popup-blocking'],
-    });
+    browser = await launchAutomationBrowser(puppeteer, args);
   } catch (e) {
     const msg = e && e.message ? e.message : String(e);
     if (/already running|userDataDir|SingletonLock/i.test(msg)) {
@@ -1291,7 +1386,7 @@ async function run() {
   }
 
   try {
-    const page = (await browser.pages())[0] || (await browser.newPage());
+    let page = (await browser.pages())[0] || (await browser.newPage());
     page.on('response', async (res) => {
       try {
         const url = res.url();
@@ -1442,77 +1537,62 @@ async function run() {
           scraped.rows.length +
           ' - re-assert CASH tab then Area hierarchy Sales Ledger Export'
       );
-      const ready2 = await ensureCashAchievementReady(page);
-      console.log('[lens-header] pre-export cash-ready', JSON.stringify(ready2));
-      if (!ready2.ok) {
+      let appliedExport = await attemptHierarchySalesExport(page, browser, args, header);
+
+      // Chrome Aw Snap / RESULT_CODE_KILLED mid-wait: fail fast, soft-close, sanitize, retry once.
+      if (
+        appliedExport &&
+        !appliedExport.ok &&
+        (appliedExport.crashed || /chrome-crashed/i.test(String(appliedExport.reason || '')))
+      ) {
+        console.log(
+          '[lens-header] Chrome crashed mid-Export wait (' +
+            (appliedExport.reason || 'chrome-crashed') +
+            ') — soft-close, sanitize, ONE fresh-browser Export retry'
+        );
+        await softCloseBrowser(browser);
+        browser = null;
+        sanitizeChromeProfile(args.profileDir, 'post-aw-snap-before-retry');
+        await sleep(2000);
+        browser = await launchAutomationBrowser(puppeteer, args);
+        page = (await browser.pages())[0] || (await browser.newPage());
+        console.log('[lens-header] retry browser launched; re-open Lens for Export retry');
+        await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
+        await prepareLensView(page);
+        const headerRetry = await pollCashAcrossFrames(page, Math.min(args.waitSec, 60));
+        console.log('[lens-header] retry header', JSON.stringify(headerRetry));
+        if (!headerRetry.ok || Number(headerRetry.cash) !== Number(header.cash)) {
+          throw new Error(
+            'After Chrome crash recovery, Lens header cash ' +
+              (headerRetry.cash != null ? headerRetry.cash : '?') +
+              ' ≠ prior header ' +
+              header.cash +
+              '. Close Aw Snap window, kill hung automation Chrome, re-run. build=' +
+              BUILD_STAMP
+          );
+        }
+        appliedExport = await attemptHierarchySalesExport(page, browser, args, header);
+        if (
+          appliedExport &&
+          !appliedExport.ok &&
+          (appliedExport.crashed || /chrome-crashed/i.test(String(appliedExport.reason || '')))
+        ) {
+          throw new Error(
+            'Hierarchy Export failed twice with Chrome crash mid-download (' +
+              (appliedExport.reason || 'chrome-crashed') +
+              '). Close Aw Snap / kill automation_chrome_profile Chrome, then re-run. build=' +
+              BUILD_STAMP
+          );
+        }
+      }
+
+      if (appliedExport && appliedExport.reason === 'sales-ledger-not-ready') {
         throw new Error(
           'Refusing hierarchy Export without Sales ledger UI (Teachers-only board or missing REVENUE CASH). build=' +
             BUILD_STAMP
         );
       }
-      // Ensure Expand-all again on Sales hierarchy before ⋯ Export (ss rows needed in xlsx).
-      const expand2 = await expandAllAcrossFrames(page);
-      console.log('[lens-header] pre-export expand-all', JSON.stringify(expand2));
 
-      const exportDir = exporterTargetDir();
-      console.log(
-        '[lens-header] export watch dirs ' +
-          JSON.stringify(downloadWatchDirs(exportDir))
-      );
-      const exported = await exportHierarchyCashRows(page, browser, {
-        downloadDir: exportDir,
-        timeoutSec: args.exportTimeoutSec,
-        requireSalesLedger: true,
-      });
-      let appliedExport = exported;
-      // If click+confirm worked but parse missed, scan day folder + Downloads for Sales xlsx.
-      if (!exported.ok) {
-        const scanDirs = downloadWatchDirs(exportDir).concat([
-          path.join(args.outDir, 'hierarchy_exports'),
-        ]);
-        const recent = findNewestAreaXlsx(scanDirs, 30 * 60 * 1000);
-        if (recent) {
-          console.log('[lens-header] scanning recent Area xlsx ' + recent);
-          const parsed = parseAreaExportXlsx(recent);
-          if (parsed.error === 'teachers_table_not_sales' || parsed.ledger === 'teachers') {
-            console.log(
-              '[lens-header] INTEGRITY VIOLATION: scanned file is Fixed Teachers, not Sales Ledger - ignore'
-            );
-          } else if (
-            parsed.ok &&
-            parsed.rows &&
-            parsed.rows.length &&
-            parsed.ledger === 'sales'
-          ) {
-            appliedExport = {
-              ok: true,
-              filePath: recent,
-              rows: parsed.rows,
-              sumCash: parsed.sumCash,
-              sumContracts: parsed.sumContracts,
-              headers: parsed.headers,
-              reason: 'recovered-from-disk-sales',
-            };
-          }
-        }
-      }
-      fs.writeFileSync(
-        path.join(args.outDir, 'lens_cash_hierarchy_export_debug.json'),
-        JSON.stringify(
-          {
-            at: new Date().toISOString(),
-            header,
-            exported,
-            appliedExport,
-            exportDir,
-            watchDirs: downloadWatchDirs(exportDir),
-            exportTimeoutSec: args.exportTimeoutSec,
-          },
-          null,
-          2
-        ),
-        'utf8'
-      );
       if (
         appliedExport.ok &&
         Array.isArray(appliedExport.rows) &&
@@ -1550,8 +1630,7 @@ async function run() {
         );
       } else {
         console.log(
-          '[lens-header] hierarchy export failed: ' +
-            (appliedExport.reason || exported.reason || 'unknown')
+          '[lens-header] hierarchy export failed: ' + (appliedExport.reason || 'unknown')
         );
       }
     }
@@ -1563,7 +1642,8 @@ async function run() {
           '[lens-header] WARN: --allow-master-fallback set, but Master Expand-all/crm_auto_exporter ' +
             'must still leave live totalCash === header. Prefer fixing hierarchy Export download.'
         );
-        await browser.close().catch(() => {});
+        await softCloseBrowser(browser);
+        browser = null;
         const masterJs = path.join(rootDir, 'src', 'expand_all_master_publish.js');
         const master = spawnSync(
           process.execPath,
@@ -1710,7 +1790,7 @@ async function run() {
       console.log('[lens-header] skipped publish (pass --publish to push site)');
     }
   } finally {
-    await browser.close().catch(() => {});
+    await softCloseBrowser(browser);
   }
 }
 
