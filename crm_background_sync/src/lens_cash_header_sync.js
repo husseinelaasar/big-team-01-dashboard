@@ -118,45 +118,52 @@ async function findBiFrames(page) {
   return scored;
 }
 
-async function clickAchievementTabInFrame(page, frame) {
-  // Prefer coordinate click (same pattern as crm_auto_exporter) because BI tabs
-  // often ignore element.click() from evaluate.
-  const tabCoord = await frame.evaluate(() => {
-    const nodes = Array.from(
-      document.querySelectorAll(
-        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], div, span, a, li'
-      )
-    );
-    const target = nodes.find((t) => {
-      const s = String(t.innerText || '')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .toUpperCase();
-      if (!s || s.length > 80) return false;
-      return (
-        s.includes('CASH & ACHIEVEMENT') ||
-        s.includes('业绩大盘') ||
-        (s.includes('ACHIEVEMENT') && s.includes('CASH'))
+async function clickLabeledControlInFrame(page, frame, matchers, opts = {}) {
+  // Prefer CDP coordinate click — QuickBI often ignores element.click().
+  const maxLen = opts.maxLen != null ? opts.maxLen : 100;
+  const tabCoord = await frame.evaluate(
+    (matcherList, limit) => {
+      const nodes = Array.from(
+        document.querySelectorAll(
+          '.bi-tab-item-text, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, div, span, a, li, button, label'
+        )
       );
-    });
-    if (!target) return null;
-    const clickable =
-      target.closest('.bi-tab-item, [class*="tab-item"], [role="tab"], li, a, button') || target;
-    try {
-      clickable.click();
-    } catch (_) {}
-    const r = clickable.getBoundingClientRect();
-    if (!r || r.width < 2 || r.height < 2) return { clicked: true, label: (target.innerText || '').trim() };
-    return {
-      clicked: true,
-      label: (target.innerText || '').trim().slice(0, 80),
-      x: r.x,
-      y: r.y,
-      w: r.width,
-      h: r.height,
-    };
-  });
-  if (!tabCoord) return { ok: false, reason: 'tab-not-found' };
+      const target = nodes.find((t) => {
+        const s = String(t.innerText || '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!s || s.length > limit) return false;
+        const up = s.toUpperCase();
+        return matcherList.some((m) => {
+          const mm = String(m || '').toUpperCase();
+          return up.includes(mm) || s.includes(String(m || ''));
+        });
+      });
+      if (!target) return null;
+      const clickable =
+        target.closest(
+          '.bi-tab-item, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, li, a, button, label'
+        ) || target;
+      try {
+        clickable.click();
+      } catch (_) {}
+      const r = clickable.getBoundingClientRect();
+      if (!r || r.width < 2 || r.height < 2) {
+        return { clicked: true, label: (target.innerText || '').trim().slice(0, 80) };
+      }
+      return {
+        clicked: true,
+        label: (target.innerText || '').trim().slice(0, 80),
+        x: r.x,
+        y: r.y,
+        w: r.width,
+        h: r.height,
+      };
+    },
+    matchers,
+    maxLen
+  );
+  if (!tabCoord) return { ok: false, reason: 'label-not-found' };
   if (tabCoord.x != null) {
     try {
       const fh = await frame.frameElement();
@@ -169,6 +176,26 @@ async function clickAchievementTabInFrame(page, frame) {
     } catch (_) {}
   }
   return { ok: true, label: tabCoord.label || '' };
+}
+
+async function clickFixedClassIfPresent(page, frame) {
+  // Hussein: on first load select Fixed class before CASH & ACHIEVEMENT, else Expand/scrape fails.
+  return clickLabeledControlInFrame(page, frame, [
+    'Fixed class',
+    'Fixed Class',
+    'FIXED CLASS',
+    '固定班',
+    '固定课',
+    '固定班级',
+  ], { maxLen: 40 });
+}
+
+async function clickAchievementTabInFrame(page, frame) {
+  return clickLabeledControlInFrame(page, frame, [
+    'CASH & ACHIEVEMENT',
+    'ACHIEVEMENT(hourly update)',
+    '业绩大盘',
+  ], { maxLen: 80 });
 }
 
 async function clickQueryIfPresent(frame) {
@@ -320,19 +347,66 @@ async function prepareLensView(page) {
     JSON.stringify(frames.slice(0, 6).map((f) => ({ score: f.score, url: (f.url || '').slice(0, 120) })))
   );
 
-  // Try tab + query on every promising frame (and main frame).
-  const targets = [{ frame: page.mainFrame(), url: page.url() }].concat(
-    frames.map((f) => ({ frame: f.frame, url: f.url }))
-  );
+  // BI embed first, then shell. Order matters: Fixed class → CASH & ACHIEVEMENT → Query.
+  const targets = frames
+    .map((f) => ({ frame: f.frame, url: f.url }))
+    .concat([{ frame: page.mainFrame(), url: page.url() }]);
+
+  for (const t of targets) {
+    try {
+      const fixed = await clickFixedClassIfPresent(page, t.frame);
+      if (fixed.ok) {
+        console.log(
+          '[lens-header] fixed-class',
+          JSON.stringify({ ...fixed, frame: (t.url || '').slice(0, 100) })
+        );
+        await sleep(2500);
+      }
+    } catch (_) {}
+  }
+
+  let cashTabOk = false;
   for (const t of targets) {
     try {
       const tab = await clickAchievementTabInFrame(page, t.frame);
-      if (tab.ok) console.log('[lens-header] tab', JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100) }));
+      if (tab.ok) {
+        cashTabOk = true;
+        console.log(
+          '[lens-header] tab',
+          JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100) })
+        );
+        await sleep(4000);
+      }
       const q = await clickQueryIfPresent(t.frame);
       if (q && q.clicked) console.log('[lens-header] clicked Query on', (t.url || '').slice(0, 100));
     } catch (_) {}
   }
+  if (!cashTabOk) {
+    console.log('[lens-header] warn: CASH & ACHIEVEMENT tab not clicked — Expand-all may miss hierarchy');
+  }
   await sleep(5000);
+}
+
+/** Re-assert Fixed class + CASH tab right before Expand-all (Hussein manual order). */
+async function ensureCashAchievementReady(page) {
+  const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
+  frames.push({ frame: page.mainFrame(), url: page.url() });
+  for (const t of frames) {
+    try {
+      const fixed = await clickFixedClassIfPresent(page, t.frame);
+      if (fixed.ok) {
+        console.log('[lens-header] pre-expand fixed-class', JSON.stringify(fixed));
+        await sleep(2000);
+      }
+      const tab = await clickAchievementTabInFrame(page, t.frame);
+      if (tab.ok) {
+        console.log('[lens-header] pre-expand tab', JSON.stringify(tab));
+        await sleep(4000);
+        return tab;
+      }
+    } catch (_) {}
+  }
+  return { ok: false, reason: 'cash-tab-not-ready' };
 }
 
 function findHierarchyCardInFrame(frame) {
@@ -776,7 +850,11 @@ async function run() {
       );
     }
 
-    // Real match path: Expand-all → scrape SS → apply → consistency gate → publish
+    // Real match path: Fixed class → CASH & ACHIEVEMENT → Expand-all → scrape SS → gate → publish
+    const ready = await ensureCashAchievementReady(page);
+    if (!ready.ok) {
+      console.log('[lens-header] warn: could not re-select CASH & ACHIEVEMENT before Expand-all');
+    }
     const expand = await expandAllAcrossFrames(page);
     if (!expand.ok) {
       console.log(
