@@ -28,8 +28,8 @@ const DEFAULT_PROFILE = 'D:\\Lens\\automation_chrome_profile';
 const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
-/** Printed every run so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1-20261203';
+/** Printed every run (first line) so Master logs prove the pulled commit is active. */
+const BUILD_STAMP = 'hierarchy-export-v1b-20261203';
 
 function parseArgs(argv) {
   const get = (k, d) => argv.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) || d;
@@ -864,13 +864,19 @@ function buildFixtureFromScrape(header, ssRows, live) {
 }
 
 async function run() {
+  // FIRST lines — before Chrome / frames — so Master can prove the pull without waiting.
+  console.log('[lens-header] build=' + BUILD_STAMP);
+  console.log('[lens-header] script=' + __filename);
+
   const args = parseArgs(process.argv.slice(2));
   ensureDir(args.outDir);
 
   if (!args.liveRun && !args.probeOnly) {
     console.log('[lens-header] Usage: --live [--publish] | --probe-only');
     console.log('[lens-header] Note: proven CRM student APIs do not expose Lens REVENUE CASH yet.');
-    console.log('[lens-header] This path reads the Lens header in Chrome (no Excel download).');
+    console.log(
+      '[lens-header] Path: Fixed class → CASH tab → Expand-all → DOM scrape → hierarchy ⋯ Export if ss=0.'
+    );
     process.exit(0);
   }
 
@@ -919,7 +925,7 @@ async function run() {
       } catch (_) {}
     });
 
-    console.log('[lens-header] build=' + BUILD_STAMP);
+    console.log('[lens-header] build=' + BUILD_STAMP + ' (pre-goto)');
     console.log('[lens-header] opening ' + LENS_URL);
     await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
     await prepareLensView(page);

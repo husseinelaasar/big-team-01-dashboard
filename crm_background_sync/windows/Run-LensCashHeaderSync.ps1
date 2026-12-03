@@ -1,5 +1,5 @@
-# Near-realtime Lens cash MATCH sync (no Excel download).
-# Expand-all → scrape SS rows → apply so sum(reps)=Lens REVENUE CASH → gate → publish.
+# Near-realtime Lens cash MATCH sync.
+# Fixed class → CASH tab → Expand-all → DOM scrape → hierarchy ⋯ Export if ss=0 → gate → publish.
 # Refuses headline-only split publishes. Keep 51Talk_Dashboard_Hourly_Update DISABLED.
 param(
   [string]$NodeExe = "C:\Program Files\nodejs\node.exe",
@@ -25,6 +25,23 @@ function Write-Log([string]$msg) {
 Write-Log "===== Lens Cash Header Sync START ====="
 Set-Location $WorkDir
 
+$jsPath = Join-Path $WorkDir "src\lens_cash_header_sync.js"
+$stamp = "MISSING"
+try {
+  $m = Select-String -Path $jsPath -Pattern "BUILD_STAMP\s*=\s*'([^']+)'" | Select-Object -First 1
+  if ($m) { $stamp = $m.Matches[0].Groups[1].Value }
+} catch {}
+Write-Log ("build-stamp-file=" + $stamp)
+Write-Log ("script=" + $jsPath)
+try {
+  $repoRoot = Split-Path -Parent $WorkDir
+  Push-Location $repoRoot
+  $head = (git rev-parse --short HEAD 2>$null)
+  $br = (git rev-parse --abbrev-ref HEAD 2>$null)
+  if ($head) { Write-Log ("git=" + $br + " @" + $head) }
+  Pop-Location
+} catch {}
+
 $argsList = @()
 if ($ProbeOnly) {
   $argsList += "--probe-only"
@@ -34,7 +51,7 @@ if ($ProbeOnly) {
 }
 
 Write-Log ("Running lens_cash_header_sync.js " + ($argsList -join " "))
-& $NodeExe (Join-Path $WorkDir "src\lens_cash_header_sync.js") @argsList
+& $NodeExe $jsPath @argsList
 $code = $LASTEXITCODE
 Write-Log "===== Lens Cash Header Sync END exit=$code ====="
 exit $code
