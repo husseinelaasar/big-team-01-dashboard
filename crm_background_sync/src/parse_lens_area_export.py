@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Parse ME Lens Area/Big Team/Small Team/SS Excel export into SS cash rows JSON.
 
+Rejects Fixed Teachers / non-Sales Ledger workbooks.
 Usage:
   python parse_lens_area_export.py <xlsx_path>
-Stdout: JSON { ok, headerCash?, rows:[{name,revenueCash,contracts,teamCode}], sumCash, sumContracts, issues }
+Stdout: JSON { ok, rows, sumCash, sumContracts, ledger, issues }
 """
 from __future__ import annotations
 
@@ -11,7 +12,6 @@ import json
 import re
 import sys
 
-# Windows cp1252 consoles choke on non-ASCII; keep stdout ASCII JSON only.
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception:
@@ -28,9 +28,43 @@ def norm(s):
     return re.sub(r"\s+", " ", str(s or "")).strip()
 
 
+def classify_ledger(header_upper):
+    joined = " | ".join(header_upper)
+    teacher_hits = sum(
+        1
+        for k in (
+            "TEACHER",
+            "TEACHERS",
+            "FIXED TEACHERS",
+            "TEACHING",
+            "授课",
+            "教师",
+            "课时",
+        )
+        if k in joined
+    )
+    sales_hits = sum(
+        1
+        for k in ("REVENUE CASH", "REVENUE", "CASH", "CONTRACTS", "CONTRACT", "现金收入", "订单")
+        if k in joined
+    )
+    if teacher_hits and not sales_hits:
+        return "teachers"
+    if sales_hits:
+        return "sales"
+    if teacher_hits:
+        return "teachers"
+    return "unknown"
+
+
 def main():
     if len(sys.argv) < 2:
-        print(json.dumps({"ok": False, "error": "usage: parse_lens_area_export.py <xlsx>"}, ensure_ascii=True))
+        print(
+            json.dumps(
+                {"ok": False, "error": "usage: parse_lens_area_export.py <xlsx>"},
+                ensure_ascii=True,
+            )
+        )
         sys.exit(1)
     path = sys.argv[1]
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
@@ -43,10 +77,21 @@ def main():
         sys.exit(1)
 
     upper = [h.upper() for h in header]
-    # Reject Fixed Teachers export
-    joined = " | ".join(upper)
-    if "TEACHER" in joined and "REVENUE" not in joined and "CASH" not in joined:
-        print(json.dumps({"ok": False, "error": "teachers_table_not_sales"}, ensure_ascii=True))
+    ledger = classify_ledger(upper)
+    if ledger != "sales":
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "error": "teachers_table_not_sales"
+                    if ledger == "teachers"
+                    else "not_sales_ledger",
+                    "ledger": ledger,
+                    "headers": header[:20],
+                },
+                ensure_ascii=True,
+            )
+        )
         sys.exit(3)
 
     def find_col(*needles):
@@ -61,13 +106,25 @@ def main():
     idx_contracts = find_col("CONTRACTS", "CONTRACT", "订单")
     idx_team = find_col("SMALL TEAM", "TEAM", "小组")
 
-    # Fallback: scan first row cells for EGSS later; still need cash column
     if idx_cash is None:
-        # Prefer first numeric-looking header after dimension cols
         for i, h in enumerate(upper):
-            if "REVENUE" in h or h.endswith("CASH") or "CASH" == h:
+            if "REVENUE" in h or h.endswith("CASH") or h == "CASH":
                 idx_cash = i
                 break
+
+    if idx_cash is None:
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "error": "no_revenue_cash_column",
+                    "ledger": ledger,
+                    "headers": header[:20],
+                },
+                ensure_ascii=True,
+            )
+        )
+        sys.exit(3)
 
     out_rows = []
     issues = []
@@ -97,17 +154,6 @@ def main():
                 cash = float(str(cells[idx_cash]).replace(",", ""))
             except ValueError:
                 cash = None
-        if cash is None:
-            # take largest number >= 100 on the row after the name
-            nums = []
-            for c in cells:
-                try:
-                    nums.append(float(str(c).replace(",", "")))
-                except ValueError:
-                    pass
-            big = [n for n in nums if n >= 100]
-            if big:
-                cash = max(big)
 
         if idx_contracts is not None and idx_contracts < len(cells):
             try:
@@ -121,7 +167,7 @@ def main():
                 team_code = tm.group(0).upper()
 
         if cash is None:
-            issues.append(f"no_cash_for_{name}")
+            issues.append("no_cash_for_" + name)
             continue
 
         seen.add(key)
@@ -134,12 +180,28 @@ def main():
             }
         )
 
+    if not out_rows:
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "error": "no_egss_sales_rows",
+                    "ledger": ledger,
+                    "headers": header[:20],
+                    "issues": issues[:20],
+                },
+                ensure_ascii=True,
+            )
+        )
+        sys.exit(3)
+
     sum_cash = sum(r["revenueCash"] for r in out_rows)
     sum_contracts = sum(r["contracts"] for r in out_rows)
     print(
         json.dumps(
             {
-                "ok": len(out_rows) > 0,
+                "ok": True,
+                "ledger": "sales",
                 "rows": out_rows,
                 "sumCash": sum_cash,
                 "sumContracts": sum_contracts,

@@ -37,7 +37,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1e-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1f-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 
 function parseArgs(argv) {
@@ -190,25 +190,257 @@ async function clickLabeledControlInFrame(page, frame, matchers, opts = {}) {
   return { ok: true, label: tabCoord.label || '' };
 }
 
+/**
+ * Product line -> Fixed class (Sales Ledger). Without this, Area Export returns Fixed Teachers.
+ * Strategies: open Product-line select, pick Fixed class option/chip, CDP click, then Query.
+ */
 async function clickFixedClassIfPresent(page, frame) {
-  // Hussein: on first load select Fixed class before CASH & ACHIEVEMENT, else Expand/scrape fails.
-  // Often lives under Product line filter — open that first, then pick Fixed class.
-  const product = await clickLabeledControlInFrame(
-    page,
-    frame,
-    ['Product line', 'Product Line', '产品线'],
-    { maxLen: 40 }
-  );
-  if (product.ok) {
-    console.log('[lens-header] product-line filter', JSON.stringify(product));
-    await sleep(1200);
+  const attempt = await frame.evaluate(() => {
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const up = (s) => norm(s).toUpperCase();
+    const isFixed = (s) => {
+      const u = up(s);
+      return (
+        u === 'FIXED CLASS' ||
+        u.includes('FIXED CLASS') ||
+        u.includes('固定班') ||
+        u.includes('固定课') ||
+        u.includes('固定班级')
+      );
+    };
+    const isProduct = (s) => {
+      const u = up(s);
+      return u === 'PRODUCT LINE' || u.startsWith('PRODUCT LINE') || u.includes('产品线');
+    };
+    const steps = [];
+
+    // 1) Direct Fixed class tab / chip / already-visible option
+    const all = Array.from(
+      document.querySelectorAll(
+        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, .ant-select-selection-item, .ant-tag, div, span, a, li, button, label'
+      )
+    );
+    let direct = all.find((el) => {
+      const t = norm(el.innerText);
+      if (!t || t.length > 48) return false;
+      return isFixed(t) && !/TEACHER/i.test(t);
+    });
+    if (direct) {
+      const clickable =
+        direct.closest(
+          '.bi-tab-item, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, li, a, button, label, .ant-tag'
+        ) || direct;
+      const r = clickable.getBoundingClientRect();
+      try {
+        clickable.click();
+      } catch (_) {}
+      steps.push('direct-fixed-class');
+      return {
+        ok: true,
+        reason: 'direct-fixed-class',
+        label: norm(direct.innerText).slice(0, 60),
+        x: r.x,
+        y: r.y,
+        w: r.width,
+        h: r.height,
+        steps,
+      };
+    }
+
+    // 2) Open Product line filter (label or select near it)
+    const productLabel = all.find((el) => {
+      const t = norm(el.innerText);
+      if (!t || t.length > 64) return false;
+      return isProduct(t) && el.children.length <= 3;
+    });
+    if (productLabel) {
+      const host =
+        productLabel.closest(
+          '.ant-select, .ant-select-selector, [class*="filter"], [class*="Filter"], .bi-filter, .component-card-wrapper'
+        ) || productLabel.parentElement;
+      const opener =
+        (host &&
+          host.querySelector(
+            '.ant-select-selector, .ant-select, [class*="select"], input, .ant-select-selection-search'
+          )) ||
+        productLabel;
+      try {
+        opener.click();
+      } catch (_) {}
+      try {
+        productLabel.click();
+      } catch (_) {}
+      const r = opener.getBoundingClientRect();
+      steps.push('opened-product-line');
+      return {
+        ok: false,
+        reason: 'opened-product-line-need-option',
+        needOption: true,
+        label: norm(productLabel.innerText).slice(0, 60),
+        x: r.x,
+        y: r.y,
+        w: r.width,
+        h: r.height,
+        steps,
+      };
+    }
+
+    // 3) Click any ant-select that looks like Product line multiple choices
+    const selects = Array.from(document.querySelectorAll('.ant-select-selector, .ant-select'));
+    for (const sel of selects) {
+      const t = norm(sel.innerText);
+      if (/product\s*line|multiple\s*choices|产品线/i.test(t)) {
+        try {
+          sel.click();
+        } catch (_) {}
+        const r = sel.getBoundingClientRect();
+        steps.push('opened-product-select');
+        return {
+          ok: false,
+          reason: 'opened-product-select-need-option',
+          needOption: true,
+          label: t.slice(0, 60),
+          x: r.x,
+          y: r.y,
+          w: r.width,
+          h: r.height,
+          steps,
+        };
+      }
+    }
+
+    return { ok: false, reason: 'label-not-found', steps };
+  });
+
+  // CDP click whatever we found
+  if (attempt && attempt.x != null) {
+    try {
+      const fh = await frame.frameElement();
+      const fb = fh ? await fh.boundingBox() : null;
+      if (fb) {
+        await page.mouse.click(
+          Math.round(fb.x + attempt.x + Math.max(attempt.w, 4) / 2),
+          Math.round(fb.y + attempt.y + Math.max(attempt.h, 4) / 2)
+        );
+      }
+    } catch (_) {}
   }
-  return clickLabeledControlInFrame(
+
+  if (attempt && attempt.ok) return attempt;
+
+  // After opening Product line, pick Fixed class from dropdown / panel
+  if (attempt && attempt.needOption) {
+    await sleep(900);
+    const option = await clickLabeledControlInFrame(
+      page,
+      frame,
+      ['Fixed class', 'Fixed Class', 'FIXED CLASS', '固定班', '固定课', '固定班级'],
+      { maxLen: 48 }
+    );
+    if (option.ok) {
+      return {
+        ok: true,
+        reason: 'product-line-then-fixed-class',
+        label: option.label,
+        steps: (attempt.steps || []).concat(['picked-fixed-class-option']),
+      };
+    }
+    // Dropdown items sometimes only in portal on same frame
+    const portal = await frame.evaluate(() => {
+      const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+      const items = Array.from(
+        document.querySelectorAll(
+          '.ant-select-item, .ant-select-item-option, [role="option"], .ant-dropdown-menu-item, li, label'
+        )
+      );
+      const hit = items.find((el) => {
+        const t = norm(el.innerText);
+        if (!t || t.length > 48) return false;
+        const u = t.toUpperCase();
+        return (
+          (u.includes('FIXED CLASS') || u.includes('固定班') || u.includes('固定课')) &&
+          !/TEACHER/i.test(t)
+        );
+      });
+      if (!hit) {
+        return {
+          ok: false,
+          reason: 'fixed-class-option-not-found',
+          menu: items
+            .map((i) => norm(i.innerText))
+            .filter(Boolean)
+            .slice(0, 12),
+        };
+      }
+      const r = hit.getBoundingClientRect();
+      try {
+        hit.click();
+      } catch (_) {}
+      return {
+        ok: true,
+        reason: 'portal-fixed-class',
+        label: norm(hit.innerText).slice(0, 60),
+        x: r.x,
+        y: r.y,
+        w: r.width,
+        h: r.height,
+      };
+    });
+    if (portal.ok && portal.x != null) {
+      try {
+        const fh = await frame.frameElement();
+        const fb = fh ? await fh.boundingBox() : null;
+        if (fb) {
+          await page.mouse.click(
+            Math.round(fb.x + portal.x + Math.max(portal.w, 4) / 2),
+            Math.round(fb.y + portal.y + Math.max(portal.h, 4) / 2)
+          );
+        }
+      } catch (_) {}
+    }
+    if (portal.ok) {
+      return {
+        ok: true,
+        reason: portal.reason,
+        label: portal.label,
+        steps: (attempt.steps || []).concat(['portal-fixed-class']),
+      };
+    }
+    return {
+      ok: false,
+      reason: portal.reason || 'fixed-class-option-not-found',
+      menu: portal.menu || null,
+      steps: attempt.steps || [],
+    };
+  }
+
+  // Last resort: plain label matcher (wider maxLen)
+  const plain = await clickLabeledControlInFrame(
     page,
     frame,
     ['Fixed class', 'Fixed Class', 'FIXED CLASS', '固定班', '固定课', '固定班级'],
-    { maxLen: 40 }
+    { maxLen: 64 }
   );
+  if (plain.ok) return { ...plain, reason: 'plain-label', steps: ['plain-label'] };
+  return attempt && attempt.reason
+    ? attempt
+    : { ok: false, reason: 'label-not-found', steps: [] };
+}
+
+async function verifySalesLedgerReady(frame) {
+  return frame.evaluate(() => {
+    const text = String((document.body && document.body.innerText) || '').replace(/\s+/g, ' ');
+    const hasRevenue = /REVENUE\s*CASH/i.test(text) || /现金收入/.test(text);
+    const hasTeacherBoard = /Fixed\s*Teachers|Teacher\s*Name|授课|教师数/i.test(text);
+    const hasFixedSelected =
+      /Fixed\s*class/i.test(text) || /固定班/.test(text) || /固定课/.test(text);
+    return {
+      hasRevenue,
+      hasTeacherBoard,
+      hasFixedSelected,
+      ok: hasRevenue && hasFixedSelected,
+    };
+  });
 }
 
 async function clickAchievementTabInFrame(page, frame) {
@@ -409,48 +641,68 @@ async function prepareLensView(page) {
   await sleep(5000);
 }
 
-/** Re-assert Fixed class + CASH tab; require CASH tab success before Expand-all. */
+/** Re-assert Fixed class + CASH tab; require both before Expand/Export (Sales Ledger). */
 async function ensureCashAchievementReady(page) {
   const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
   frames.push({ frame: page.mainFrame(), url: page.url() });
   let fixedOk = false;
   let cashOk = false;
+  let salesOk = false;
   let lastTab = null;
-  for (const t of frames) {
-    try {
-      const fixed = await clickFixedClassIfPresent(page, t.frame);
-      console.log(
-        '[lens-header] pre-expand fixed-class',
-        JSON.stringify({ ...fixed, frame: (t.url || '').slice(0, 100) })
-      );
-      if (fixed.ok) {
-        fixedOk = true;
-        await sleep(2000);
-        const q = await clickQueryIfPresent(t.frame);
-        if (q && q.clicked) {
-          console.log('[lens-header] pre-expand Query after Fixed class');
-          await sleep(3000);
+  let lastFixed = null;
+  let lastVerify = null;
+
+  for (let pass = 1; pass <= 3 && !(fixedOk && cashOk); pass++) {
+    for (const t of frames) {
+      try {
+        const fixed = await clickFixedClassIfPresent(page, t.frame);
+        lastFixed = { ...fixed, frame: (t.url || '').slice(0, 100), pass };
+        console.log('[lens-header] pre-expand fixed-class', JSON.stringify(lastFixed));
+        if (fixed.ok) {
+          fixedOk = true;
+          await sleep(1500);
+          const q = await clickQueryIfPresent(t.frame);
+          if (q && q.clicked) {
+            console.log('[lens-header] pre-expand Query after Fixed class');
+            await sleep(3500);
+          } else {
+            await sleep(2000);
+          }
         }
-      }
-      const tab = await clickAchievementTabInFrame(page, t.frame);
-      console.log(
-        '[lens-header] pre-expand tab',
-        JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100) })
-      );
-      if (tab.ok) {
-        cashOk = true;
-        lastTab = tab;
-        await sleep(5000);
-        break;
-      }
-    } catch (_) {}
+        const tab = await clickAchievementTabInFrame(page, t.frame);
+        console.log(
+          '[lens-header] pre-expand tab',
+          JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100), pass })
+        );
+        if (tab.ok) {
+          cashOk = true;
+          lastTab = tab;
+          await sleep(4000);
+        }
+        if (fixed.ok || cashOk) {
+          const v = await verifySalesLedgerReady(t.frame);
+          lastVerify = v;
+          console.log('[lens-header] sales-ledger-verify', JSON.stringify(v));
+          if (v.ok) salesOk = true;
+        }
+        if (fixedOk && cashOk) break;
+      } catch (_) {}
+    }
   }
+
   return {
-    ok: cashOk,
+    ok: cashOk && fixedOk,
     fixedOk,
     cashOk,
-    reason: cashOk ? 'ready' : 'cash-tab-not-ready',
+    salesOk,
+    reason: !fixedOk
+      ? 'fixed-class-not-ready'
+      : !cashOk
+        ? 'cash-tab-not-ready'
+        : 'ready',
     tab: lastTab,
+    fixed: lastFixed,
+    verify: lastVerify,
   };
 }
 
@@ -995,7 +1247,7 @@ async function run() {
       );
     }
 
-    // Real match path: Fixed class → CASH & ACHIEVEMENT → Expand-all → scrape SS → gate → publish
+    // Real match path: Fixed class -> CASH & ACHIEVEMENT -> Expand-all -> scrape/Export
     const ready = await ensureCashAchievementReady(page);
     console.log('[lens-header] cash-ready', JSON.stringify(ready));
     if (!ready.cashOk) {
@@ -1007,8 +1259,11 @@ async function run() {
       );
     }
     if (!ready.fixedOk) {
-      console.log(
-        '[lens-header] warn: Fixed class control not found/clicked — Expand may still miss hierarchy (Product line → Fixed class)'
+      throw new Error(
+        'Product line -> Fixed class was NOT selected (fixedOk=false). ' +
+          'Exporting now would download Fixed Teachers instead of Sales Ledger. ' +
+          'Open ME Lens manually, set Product line = Fixed class, Query, then re-run. build=' +
+          BUILD_STAMP
       );
     }
     const expand = await expandAllAcrossFrames(page);
@@ -1067,15 +1322,25 @@ async function run() {
 
     if (!scraped.matched) {
       // Hussein: DOM can't read SS rows after Expand-all - use hierarchy card Export.
+      // Re-assert Fixed class + CASH so Export is Sales Ledger, not Fixed Teachers.
       console.log(
         '[lens-header] DOM scrape ss=' +
           scraped.rows.length +
-          ' - trying hierarchy Export (download+parse)'
+          ' - re-assert Fixed class then hierarchy Export'
       );
+      const ready2 = await ensureCashAchievementReady(page);
+      console.log('[lens-header] pre-export cash-ready', JSON.stringify(ready2));
+      if (!ready2.fixedOk) {
+        throw new Error(
+          'Refusing hierarchy Export without Fixed class (would capture Fixed Teachers). build=' +
+            BUILD_STAMP
+        );
+      }
       const exportDir = exporterTargetDir();
       const exported = await exportHierarchyCashRows(page, browser, {
         downloadDir: exportDir,
         timeoutSec: 120,
+        requireSalesLedger: true,
       });
       let appliedExport = exported;
       // If click+confirm worked but parse missed, scan exporter/Downloads for a fresh Area xlsx.
@@ -1087,7 +1352,11 @@ async function run() {
         if (recent) {
           console.log('[lens-header] scanning recent Area xlsx ' + recent);
           const parsed = parseAreaExportXlsx(recent);
-          if (parsed.ok && parsed.rows && parsed.rows.length) {
+          if (parsed.error === 'teachers_table_not_sales' || parsed.ledger === 'teachers') {
+            console.log(
+              '[lens-header] INTEGRITY VIOLATION: scanned file is Fixed Teachers, not Sales Ledger - ignore'
+            );
+          } else if (parsed.ok && parsed.rows && parsed.rows.length && parsed.ledger !== 'unknown') {
             appliedExport = {
               ok: true,
               filePath: recent,
@@ -1095,7 +1364,7 @@ async function run() {
               sumCash: parsed.sumCash,
               sumContracts: parsed.sumContracts,
               headers: parsed.headers,
-              reason: 'recovered-from-disk',
+              reason: 'recovered-from-disk-sales',
             };
           }
         }

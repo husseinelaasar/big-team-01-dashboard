@@ -181,13 +181,68 @@ async function selectTabByLabels(page, frame, labels) {
 }
 
 async function clickFixedClassIfPresent(page, frame) {
-  return selectTabByLabels(page, frame, [
+  // Mirror header-sync: open Product line filter first, then Fixed class (Sales Ledger).
+  const product = await selectTabByLabels(page, frame, [
+    'Product line',
+    'Product Line',
+    '产品线',
+  ]);
+  if (product && product.ok) {
+    await new Promise((r) => setTimeout(r, 900));
+  }
+  let fixed = await selectTabByLabels(page, frame, [
     'Fixed class',
     'Fixed Class',
+    'FIXED CLASS',
     '固定班',
     '固定课',
     '固定班级',
   ]);
+  if (fixed && fixed.ok) return fixed;
+  // Dropdown options after Product line open
+  fixed = await frame.evaluate(() => {
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const items = Array.from(
+      document.querySelectorAll(
+        '.ant-select-item, .ant-select-item-option, [role="option"], li, label'
+      )
+    );
+    const hit = items.find((el) => {
+      const t = norm(el.innerText);
+      if (!t || t.length > 48) return false;
+      const u = t.toUpperCase();
+      return (
+        (u.includes('FIXED CLASS') || u.includes('固定班') || u.includes('固定课')) &&
+        !/TEACHER/i.test(t)
+      );
+    });
+    if (!hit) return { ok: false, reason: 'label-not-found' };
+    try {
+      hit.click();
+    } catch (_) {}
+    const r = hit.getBoundingClientRect();
+    return {
+      ok: true,
+      label: norm(hit.innerText).slice(0, 60),
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+    };
+  });
+  if (fixed && fixed.ok && fixed.x != null) {
+    try {
+      const fh = await frame.frameElement();
+      const fb = fh ? await fh.boundingBox() : null;
+      if (fb) {
+        await page.mouse.click(
+          Math.round(fb.x + fixed.x + Math.max(fixed.w, 4) / 2),
+          Math.round(fb.y + fixed.y + Math.max(fixed.h, 4) / 2)
+        );
+      }
+    } catch (_) {}
+  }
+  return fixed || { ok: false, reason: 'label-not-found' };
 }
 
 async function findBiFrame(page, worksHint, tries = 20) {

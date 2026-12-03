@@ -287,6 +287,16 @@ function findNewestAreaXlsx(searchDirs, maxAgeMs) {
     const d = score(b.name) - score(a.name);
     return d !== 0 ? d : b.mtime - a.mtime;
   });
+  // Prefer first Sales Ledger file; skip Fixed Teachers.
+  for (const h of hits.slice(0, 8)) {
+    const parsed = parseAreaExportXlsx(h.full);
+    if (parsed && parsed.ok && parsed.ledger === 'sales') return h.full;
+    if (parsed && (parsed.error === 'teachers_table_not_sales' || parsed.ledger === 'teachers')) {
+      console.log('[hierarchy-export] skip Teachers xlsx ' + h.full);
+      continue;
+    }
+    if (parsed && parsed.ok) return h.full;
+  }
   return hits[0] ? hits[0].full : null;
 }
 
@@ -433,14 +443,28 @@ function finishParse(filePath) {
     '[hierarchy-export] parsed',
     JSON.stringify({
       ok: parsed.ok,
+      ledger: parsed.ledger || null,
       ssCount: parsed.ssCount,
       sumCash: parsed.sumCash,
       sumContracts: parsed.sumContracts,
       error: parsed.error || null,
     })
   );
+  if (parsed.error === 'teachers_table_not_sales' || parsed.ledger === 'teachers') {
+    console.log(
+      '[hierarchy-export] INTEGRITY VIOLATION: Fixed Teachers table, not Sales Ledger - discarding ' +
+        filePath
+    );
+    try {
+      fs.unlinkSync(filePath);
+    } catch (_) {}
+    return { ok: false, reason: 'teachers_table_not_sales', parsed, filePath };
+  }
   if (!parsed.ok || !parsed.rows || !parsed.rows.length) {
     return { ok: false, reason: 'parse-failed', parsed, filePath };
+  }
+  if (parsed.ledger && parsed.ledger !== 'sales') {
+    return { ok: false, reason: 'not_sales_ledger', parsed, filePath };
   }
   return {
     ok: true,
@@ -449,6 +473,7 @@ function finishParse(filePath) {
     sumCash: parsed.sumCash,
     sumContracts: parsed.sumContracts,
     headers: parsed.headers,
+    ledger: 'sales',
   };
 }
 
