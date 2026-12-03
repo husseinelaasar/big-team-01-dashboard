@@ -37,7 +37,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1j-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1k-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 
 function parseArgs(argv) {
@@ -300,8 +300,9 @@ async function readProductLineValue(frame) {
 }
 
 async function verifySalesLedgerReady(frame) {
-  // Sales truth = CASH & ACHIEVEMENT with REVENUE CASH + CONTRACTS, not Teachers cols.
-  // Product line options = Adult/GCC/KID only. Sales = CASH tab + REVENUE CASH.
+  // Sales OK when CASH tab + REVENUE CASH + CONTRACTS are present.
+  // Teacher strings elsewhere on the page must NOT false-refuse (v1j teacherColHits=2 bug).
+  // Refuse Teachers only when teacher cols dominate WITHOUT revenue.
   return frame.evaluate(() => {
     const text = String((document.body && document.body.innerText) || '').replace(/\s+/g, ' ');
     const hasRevenue = /REVENUE\s*CASH/i.test(text) || /现金收入/.test(text);
@@ -318,21 +319,28 @@ async function verifySalesLedgerReady(frame) {
       /授课/.test(text),
       /教师/.test(text),
     ].filter(Boolean).length;
-    const hasTeacherBoard =
+    const teacherSignalsWithoutSales =
       teacherColHits >= 2 ||
-      (/Fixed\s*Teachers/i.test(text) && !hasRevenue) ||
+      /Fixed\s*Teachers/i.test(text) ||
       (/\bVALID\b/i.test(text) && /\bUNFIXED\b/i.test(text));
-    const ok = hasCashTab && hasRevenue && hasContractsCol && !hasTeacherBoard;
+    // Only treat as Teachers board when teacher UI dominates and Sales KPIs are missing.
+    const hasTeacherBoard = teacherSignalsWithoutSales && !hasRevenue;
+    const salesPresent = hasCashTab && hasRevenue && hasContractsCol;
+    const ok = salesPresent;
     return {
       hasCashTab,
       hasRevenue,
       hasContractsCol,
       hasTeacherBoard,
       teacherColHits,
+      teacherSignalsWithoutSales,
+      salesPresent,
       ok,
       note: hasTeacherBoard
-        ? 'Teachers board UI (VALID/FIXED/UNFIXED/% PARTICIPATING) - need CASH & ACHIEVEMENT Sales Ledger'
-        : null,
+        ? 'Teachers board UI dominates without REVENUE CASH - need CASH & ACHIEVEMENT Sales Ledger'
+        : salesPresent && teacherColHits > 0
+          ? 'Sales OK (REVENUE CASH+CONTRACTS); ignoring stray teacher strings elsewhere on page'
+          : null,
     };
   });
 }
@@ -584,13 +592,20 @@ async function ensureCashAchievementReady(page) {
           const v = await verifySalesLedgerReady(t.frame);
           lastVerify = v;
           console.log('[lens-header] sales-ledger-verify', JSON.stringify(v));
-          if (v.hasTeacherBoard) {
+          if (v.ok) {
+            salesOk = true;
+            if (v.teacherColHits > 0) {
+              console.log(
+                '[lens-header] Sales OK despite teacherColHits=' +
+                  v.teacherColHits +
+                  ' (stray strings ignored when REVENUE CASH present)'
+              );
+            }
+          } else if (v.hasTeacherBoard) {
             console.log(
-              '[lens-header] REFUSE Teachers board UI (VALID/FIXED/UNFIXED/% PARTICIPATING) - not Sales Ledger'
+              '[lens-header] REFUSE Teachers board UI without REVENUE CASH - not Sales Ledger'
             );
             salesOk = false;
-          } else if (v.ok) {
-            salesOk = true;
           }
         }
         if (cashOk && salesOk) break;
@@ -1257,9 +1272,9 @@ async function run() {
       );
       const ready2 = await ensureCashAchievementReady(page);
       console.log('[lens-header] pre-export cash-ready', JSON.stringify(ready2));
-      if (!ready2.ok || (ready2.verify && ready2.verify.hasTeacherBoard)) {
+      if (!ready2.ok) {
         throw new Error(
-          'Refusing hierarchy Export without Sales ledger UI (Teachers board or missing REVENUE CASH). build=' +
+          'Refusing hierarchy Export without Sales ledger UI (Teachers-only board or missing REVENUE CASH). build=' +
             BUILD_STAMP
         );
       }
