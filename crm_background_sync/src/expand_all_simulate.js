@@ -102,12 +102,9 @@ function validateLensCashFixture(fixture) {
 }
 
 function parseLiveCrmData(filePath) {
-  if (!fs.existsSync(filePath)) return null;
-  const text = fs.readFileSync(filePath, 'utf8');
-  const m = text.match(/window\.__LIVE_CRM_DATA__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
-  if (!m) return null;
   try {
-    return JSON.parse(m[1]);
+    const { loadLiveCrm } = require('./live_crm_io');
+    return loadLiveCrm(filePath).live;
   } catch {
     return null;
   }

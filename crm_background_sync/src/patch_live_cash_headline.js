@@ -32,10 +32,18 @@ function parseArgs(argv) {
 }
 
 function loadLive(filePath) {
-  const text = fs.readFileSync(filePath, 'utf8');
-  const m = text.match(/window\.__LIVE_CRM_DATA__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
-  if (!m) throw new Error('Could not parse __LIVE_CRM_DATA__ from ' + filePath);
-  return { text, live: JSON.parse(m[1]) };
+  const { loadLiveCrm } = require('./live_crm_io');
+  const loaded = loadLiveCrm(filePath);
+  return {
+    text:
+      loaded.text ||
+      (loaded.sourceKind === 'json'
+        ? 'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(loaded.live) + ';\n'
+        : ''),
+    live: loaded.live,
+    sourcePath: loaded.sourcePath,
+    sourceKind: loaded.sourceKind,
+  };
 }
 
 function stampNow() {
@@ -134,8 +142,10 @@ function main() {
     console.log('[cash-headline] dry-run: not writing');
     return;
   }
-  fs.writeFileSync(args.livePath, out, 'utf8');
-  console.log('[cash-headline] wrote ' + args.livePath);
+  const { writeLiveCrm } = require('./live_crm_io');
+  const wrote = writeLiveCrm(args.livePath, live);
+  console.log('[cash-headline] wrote ' + wrote.livePath);
+  console.log('[cash-headline] wrote snapshot ' + wrote.snapshotPath);
 }
 
 if (require.main === module) {

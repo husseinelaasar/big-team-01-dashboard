@@ -7,12 +7,15 @@
  *   or header/Expand-all meta disagree with those totals
  *
  *   node src/assert_live_cash_consistency.js [--live=../live_crm_data.js]
+ *   Also accepts --live=../live_crm_snapshot.json
+ *   If JS is unreadable after obfuscator, falls back to sibling snapshot JSON.
  *   Exit 0 = consistent, 2 = mismatch
  */
 
 const fs = require('fs');
 const path = require('path');
 const { rootDir } = require('./config');
+const { loadLiveCrm } = require('./live_crm_io');
 
 const repoRoot = path.join(rootDir, '..');
 
@@ -28,10 +31,12 @@ function parseArgs(argv) {
 }
 
 function loadLive(filePath) {
-  const text = fs.readFileSync(filePath, 'utf8');
-  const m = text.match(/window\.__LIVE_CRM_DATA__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
-  if (!m) throw new Error('Could not parse __LIVE_CRM_DATA__ from ' + filePath);
-  return JSON.parse(m[1]);
+  const loaded = loadLiveCrm(filePath);
+  return loaded.live;
+}
+
+function loadLiveWithSource(filePath) {
+  return loadLiveCrm(filePath);
 }
 
 function assertLiveCashConsistency(live, opts = {}) {
@@ -139,8 +144,14 @@ function assertLiveCashConsistency(live, opts = {}) {
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  const live = loadLive(args.livePath);
-  const result = assertLiveCashConsistency(live, { allowZero: args.allowZero });
+  const loaded = loadLiveWithSource(args.livePath);
+  console.log(
+    '[cash-consistency] source=' +
+      loaded.sourceKind +
+      ' path=' +
+      loaded.sourcePath
+  );
+  const result = assertLiveCashConsistency(loaded.live, { allowZero: args.allowZero });
   console.log('[cash-consistency]', JSON.stringify(result, null, 2));
   if (!result.ok) {
     console.error('[cash-consistency] FAIL — refuse publish until Expand-all SS cash matches Lens header');
@@ -149,7 +160,12 @@ function main() {
   console.log('[cash-consistency] OK');
 }
 
-module.exports = { assertLiveCashConsistency, loadLive, parseArgs };
+module.exports = {
+  assertLiveCashConsistency,
+  loadLive,
+  loadLiveWithSource,
+  parseArgs,
+};
 
 if (require.main === module) {
   try {

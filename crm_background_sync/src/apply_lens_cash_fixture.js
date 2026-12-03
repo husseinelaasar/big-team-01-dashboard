@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const { rootDir } = require('./config');
+const { loadLiveCrm, writeLiveCrm } = require('./live_crm_io');
 
 const repoRoot = path.join(rootDir, '..');
 
@@ -33,10 +34,7 @@ function normName(n) {
 }
 
 function loadLive(filePath) {
-  const text = fs.readFileSync(filePath, 'utf8');
-  const m = text.match(/window\.__LIVE_CRM_DATA__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
-  if (!m) throw new Error('Could not parse __LIVE_CRM_DATA__ from ' + filePath);
-  return JSON.parse(m[1]);
+  return loadLiveCrm(filePath).live;
 }
 
 /**
@@ -170,12 +168,17 @@ function applyFixtureToLive(live, fixture, opts = {}) {
 }
 
 function writeLive(filePath, live) {
-  fs.writeFileSync(filePath, 'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(live) + ';\n', 'utf8');
+  // Always write JS + sibling live_crm_snapshot.json so cash-consistency can
+  // read canonical JSON after obfuscator breaks the JS wrapper.
+  return writeLiveCrm(filePath, live);
 }
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  if (!fs.existsSync(args.live)) throw new Error('Missing live file: ' + args.live);
+  const snapSibling = path.join(path.dirname(args.live), 'live_crm_snapshot.json');
+  if (!fs.existsSync(args.live) && !fs.existsSync(snapSibling)) {
+    throw new Error('Missing live file: ' + args.live + ' (and no ' + snapSibling + ')');
+  }
   if (!fs.existsSync(args.fixture)) throw new Error('Missing fixture: ' + args.fixture);
 
   const live = loadLive(args.live);
@@ -183,8 +186,9 @@ function main() {
   const summary = applyFixtureToLive(live, fixture, {
     sourceLabel: path.relative(repoRoot, args.fixture),
   });
-  writeLive(args.live, live);
-  console.log(`[lens-apply] Wrote ${args.live}`);
+  const wrote = writeLive(args.live, live);
+  console.log(`[lens-apply] Wrote ${wrote.livePath}`);
+  console.log(`[lens-apply] Wrote snapshot ${wrote.snapshotPath}`);
   console.log(
     `[lens-apply] totalCash=${summary.revenueCash} contracts=${summary.contracts} repsPatched=${summary.ssPatched}`
   );
