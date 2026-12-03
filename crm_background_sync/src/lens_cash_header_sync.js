@@ -21,6 +21,7 @@ const { rootDir } = require('./config');
 const { loadLive } = require('./patch_live_cash_headline');
 const { applyFixtureToLive, writeLive } = require('./apply_lens_cash_fixture');
 const { assertLiveCashConsistency } = require('./assert_live_cash_consistency');
+const { exportHierarchyCashRows, rowsToFixture } = require('./export_hierarchy_cash');
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const DEFAULT_PROFILE = 'D:\\Lens\\automation_chrome_profile';
@@ -28,7 +29,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'fixed-class-v2-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1-20261203';
 
 function parseArgs(argv) {
   const get = (k, d) => argv.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) || d;
@@ -1023,10 +1024,68 @@ async function run() {
       'utf8'
     );
 
+    let rowSource = 'dom_scrape';
+    let ssRows = scraped.rows;
+    let built = null;
+
+    if (!scraped.matched) {
+      // Hussein: DOM can't read SS rows after Expand-all — use hierarchy card ⋯ → Export.
+      console.log(
+        '[lens-header] DOM scrape ss=' +
+          scraped.rows.length +
+          ' — trying hierarchy ⋯ Export (download+parse)'
+      );
+      const exported = await exportHierarchyCashRows(page, browser, {
+        downloadDir: path.join(args.outDir, 'hierarchy_exports'),
+        timeoutSec: 90,
+      });
+      fs.writeFileSync(
+        path.join(args.outDir, 'lens_cash_hierarchy_export_debug.json'),
+        JSON.stringify({ at: new Date().toISOString(), header, exported }, null, 2),
+        'utf8'
+      );
+      if (exported.ok && Number(exported.sumCash) === Number(header.cash)) {
+        console.log(
+          '[lens-header] hierarchy export MATCH header cash=' +
+            header.cash +
+            ' ss=' +
+            exported.rows.length
+        );
+        ssRows = exported.rows;
+        rowSource = 'hierarchy_export_xlsx';
+        scraped = {
+          matched: true,
+          rows: exported.rows,
+          sumCash: exported.sumCash,
+          sumContracts: exported.sumContracts,
+          frameUrl: 'hierarchy-export',
+        };
+      } else if (
+        exported.ok &&
+        header.contracts != null &&
+        Number(exported.sumContracts) === Number(header.contracts) &&
+        Number(exported.sumCash) === Number(header.cash)
+      ) {
+        ssRows = exported.rows;
+        rowSource = 'hierarchy_export_xlsx';
+        scraped.matched = true;
+      } else if (exported.ok) {
+        console.log(
+          '[lens-header] hierarchy export sumCash=' +
+            exported.sumCash +
+            ' ≠ header ' +
+            header.cash +
+            ' — refusing to apply mismatched export'
+        );
+      } else {
+        console.log('[lens-header] hierarchy export failed: ' + (exported.reason || 'unknown'));
+      }
+    }
+
     if (!scraped.matched) {
       if (args.fallbackMaster && args.publish) {
         console.log(
-          '[lens-header] DOM scrape did not match header — falling back to Expand-all Master publish (Excel path)'
+          '[lens-header] DOM+Export did not match header — falling back to Expand-all Master publish'
         );
         await browser.close().catch(() => {});
         const masterJs = path.join(rootDir, 'src', 'expand_all_master_publish.js');
@@ -1037,20 +1096,18 @@ async function run() {
         );
         if (master.status !== 0) {
           throw new Error(
-            'DOM scrape mismatched and Master Expand-all publish failed (exit ' +
+            'DOM/Export mismatched and Master Expand-all publish failed (exit ' +
               master.status +
               '). Debug: ' +
               debugPath
           );
         }
         const after = loadLive(args.livePath).live;
-        // Stamp Lens header as the expected truth and re-check internal consistency.
         after.meta = after.meta || {};
         after.meta.lensHeaderCash = header.cash;
         after.meta.lensHeaderContracts = header.contracts;
         const gateMaster = assertLiveCashConsistency(after);
         if (!gateMaster.ok) {
-          // If Excel rebuild still lags header, refuse rather than invent SS rows.
           throw new Error(
             'Master publish finished but live file still inconsistent vs itself/header. ' +
               'headerCash=' +
@@ -1070,22 +1127,36 @@ async function run() {
         return;
       }
       throw new Error(
-        `Expand-all SS sum $${scraped.sumCash || 0} (rows=${scraped.rows.length}) ≠ Lens header REVENUE CASH $${header.cash}. ` +
-          `Refusing publish. See ${debugPath}. Re-run with publish to auto-fallback Master, or: powershell -NoProfile -ExecutionPolicy Bypass -File .\\windows\\Run-ExpandAllMasterPublish.ps1`
+        `SS cash could not be matched to Lens header REVENUE CASH $${header.cash} via DOM scrape or ⋯ Export. ` +
+          `See ${debugPath}.`
       );
     }
 
     const loaded = loadLive(args.livePath);
     const liveObj = loaded.live;
-    const built = buildFixtureFromScrape(header, scraped.rows, liveObj);
+    if (rowSource === 'hierarchy_export_xlsx') {
+      built = rowsToFixture(header.cash, header.contracts, ssRows);
+      // If export contracts sum differs but header contracts known, keep header on KPI;
+      // applyFixtureToLive checksums reps vs header — map contracts from export rows only if sum matches.
+      if (
+        header.contracts != null &&
+        Number(built.sumContracts) !== Number(header.contracts)
+      ) {
+        throw new Error(
+          `Export contracts sum ${built.sumContracts} ≠ Lens header CONTRACTS ${header.contracts}`
+        );
+      }
+    } else {
+      built = buildFixtureFromScrape(header, ssRows, liveObj);
+    }
     const sumCash = built.sumCash;
 
     const fixturePath = path.join(args.outDir, 'lens_cash_expand_all_live.json');
     fs.writeFileSync(fixturePath, JSON.stringify(built.fixture, null, 2), 'utf8');
-    console.log('[lens-header] wrote fixture ' + fixturePath);
+    console.log('[lens-header] wrote fixture ' + fixturePath + ' source=' + rowSource);
 
     const summary = applyFixtureToLive(liveObj, built.fixture, {
-      sourceLabel: 'lens_expand_all_dom_live',
+      sourceLabel: rowSource,
     });
     // Stamp generation time in Cairo-ish local wall on Master
     const now = new Date();
