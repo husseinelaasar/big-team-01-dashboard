@@ -155,6 +155,24 @@ function main() {
   console.log('[cash-consistency]', JSON.stringify(result, null, 2));
   if (!result.ok) {
     console.error('[cash-consistency] FAIL — refuse publish until Expand-all SS cash matches Lens header');
+    const split =
+      result.totalCash != null &&
+      result.sumCash != null &&
+      Number(result.totalCash) !== Number(result.sumCash);
+    const staleHint =
+      split ||
+      (result.lensHeaderCash == null && Number(result.totalCash) > 0) ||
+      (result.lensHeaderCash != null &&
+        result.lensExpandAllCash != null &&
+        Number(result.lensHeaderCash) !== Number(result.lensExpandAllCash));
+    if (staleHint) {
+      console.error(
+        '[cash-consistency] HINT: hard-reset restores stale committed live (e.g. 21940/18240). ' +
+          'Re-run full Lens sync (crm_background_sync\\windows\\Run-LensCashHeaderSync.ps1), ' +
+          'or if state\\lens_cash_expand_all_last_good.json survived: ' +
+          'node src\\lens_cash_header_sync.js --reapply-last-fixture --publish'
+      );
+    }
     process.exit(2);
   }
   console.log('[cash-consistency] OK');

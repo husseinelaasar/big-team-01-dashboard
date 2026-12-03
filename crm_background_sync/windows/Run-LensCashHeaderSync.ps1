@@ -8,7 +8,9 @@ param(
   [string]$WorkDir = "",
   [switch]$ProbeOnly,
   [switch]$SkipPublish,
-  [switch]$AllowStampMismatch
+  [switch]$AllowStampMismatch,
+  # After git reset wiped committed live: re-apply last Area Sales fixture from state/ (no Chrome).
+  [switch]$ReapplyLastFixture
 )
 
 $ErrorActionPreference = "Stop"
@@ -79,7 +81,10 @@ if ($stamp -eq "MISSING" -or $required -eq "MISSING" -or $stamp -ne $required) {
 }
 
 $argsList = @()
-if ($ProbeOnly) {
+if ($ReapplyLastFixture) {
+  $argsList += "--reapply-last-fixture"
+  if (-not $SkipPublish) { $argsList += "--publish" }
+} elseif ($ProbeOnly) {
   $argsList += "--probe-only"
 } else {
   $argsList += "--live"

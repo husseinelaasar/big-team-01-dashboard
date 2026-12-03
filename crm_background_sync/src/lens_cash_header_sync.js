@@ -37,8 +37,9 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1k-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1l-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
+const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
 
 function parseArgs(argv) {
   const get = (k, d) => argv.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) || d;
@@ -59,6 +60,8 @@ function parseArgs(argv) {
     headlineOnlyUnsafe: argv.includes('--headline-only-unsafe'),
     // When DOM Expand-all scrape cannot match header, run full Master Expand-all publish.
     fallbackMaster: !argv.includes('--no-fallback-master'),
+    // After git reset wiped committed live: re-apply last Area Sales fixture from state/ (gitignored).
+    reapplyLastFixture: argv.includes('--reapply-last-fixture'),
     outDir: get('--out', path.join(rootDir, 'state')),
     waitSec: Number(get('--wait-sec', '90')) || 90,
     scrapeWaitSec: Number(get('--scrape-wait-sec', '45')) || 45,
@@ -1073,6 +1076,146 @@ function assertBuildStampOrExit() {
   }
 }
 
+function lastGoodFixturePath(outDir) {
+  return path.join(outDir, LAST_GOOD_FIXTURE);
+}
+
+function persistLastGoodFixture(outDir, fixturePath, fixture) {
+  const dest = lastGoodFixturePath(outDir);
+  try {
+    if (fixture) {
+      fs.writeFileSync(dest, JSON.stringify(fixture, null, 2), 'utf8');
+    } else if (fixturePath && fs.existsSync(fixturePath)) {
+      fs.copyFileSync(fixturePath, dest);
+    }
+    console.log('[lens-header] persisted last-good fixture ' + dest);
+  } catch (e) {
+    console.log('[lens-header] warn: could not persist last-good fixture: ' + e.message);
+  }
+  return dest;
+}
+
+/**
+ * Write JS+snapshot to disk FIRST, then assert by reloading from disk.
+ * Prevents in-memory OK while git-reset / obfuscator left stale committed live on disk.
+ */
+function writeLiveThenAssertFromDisk(livePath, liveObj, label) {
+  const wrote = writeLive(livePath, liveObj);
+  console.log(
+    '[lens-header] wrote live before assert/obfuscator ' +
+      wrote.livePath +
+      ' + ' +
+      wrote.snapshotPath +
+      (label ? ' (' + label + ')' : '')
+  );
+  const loaded = loadLive(livePath);
+  const diskLive = loaded.live || loaded;
+  const gate = assertLiveCashConsistency(diskLive);
+  if (!gate.ok) {
+    console.error('[lens-header] consistency gate', JSON.stringify(gate.issues));
+    throw new Error(
+      'Consistency gate failed after disk rewrite' +
+        (label ? ' (' + label + ')' : '') +
+        '. Hard-reset may have restored stale committed live — re-run Area Sales sync.'
+    );
+  }
+  return { wrote, gate, diskLive };
+}
+
+function resolveLastFixturePath(outDir) {
+  const candidates = [
+    lastGoodFixturePath(outDir),
+    path.join(outDir, 'lens_cash_expand_all_live.json'),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function reapplyLastFixtureToLive(args) {
+  const fixturePath = resolveLastFixturePath(args.outDir);
+  if (!fixturePath) {
+    throw new Error(
+      'No last Area Sales fixture in ' +
+        args.outDir +
+        ' (' +
+        LAST_GOOD_FIXTURE +
+        ' or lens_cash_expand_all_live.json). Re-run full Lens sync first.'
+    );
+  }
+  const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
+  const hdr = fixture.header || {};
+  if (hdr.revenueCash == null) {
+    throw new Error('Last fixture missing header.revenueCash: ' + fixturePath);
+  }
+  console.log(
+    '[lens-header] reapply-last-fixture path=' +
+      fixturePath +
+      ' cash=' +
+      hdr.revenueCash +
+      ' contracts=' +
+      (hdr.contracts != null ? hdr.contracts : '?')
+  );
+  const loaded = loadLive(args.livePath);
+  const liveObj = loaded.live || loaded;
+  const summary = applyFixtureToLive(liveObj, fixture, {
+    sourceLabel: 'reapply_last_fixture:' + path.basename(fixturePath),
+  });
+  const now = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  liveObj.meta.generatedAt =
+    now.getFullYear() +
+    '-' +
+    p(now.getMonth() + 1) +
+    '-' +
+    p(now.getDate()) +
+    ' ' +
+    p(now.getHours()) +
+    ':' +
+    p(now.getMinutes()) +
+    ':' +
+    p(now.getSeconds());
+  liveObj.meta.reappliedFromLastFixture = fixturePath;
+  writeLiveThenAssertFromDisk(args.livePath, liveObj, 'reapply-last-fixture');
+  persistLastGoodFixture(args.outDir, fixturePath, fixture);
+  console.log(
+    '[lens-header] reapply DONE OK totalCash=' +
+      summary.revenueCash +
+      ' contracts=' +
+      summary.contracts
+  );
+  return { fixture, summary, fixturePath };
+}
+
+function lightweightPublish(args, cash, contracts) {
+  const lightPs1 = path.join(rootDir, 'windows', 'Publish-LiveCrmHeadline.ps1');
+  if (!fs.existsSync(lightPs1)) {
+    throw new Error('Missing lightweight publisher: ' + lightPs1);
+  }
+  const msg =
+    'Expand-all cash match ' +
+    cash +
+    (contracts != null ? ' / contracts ' + contracts : '');
+  console.log('[lens-header] lightweight publish: ' + lightPs1);
+  const light = spawnSync(
+    'powershell.exe',
+    [
+      '-NoProfile',
+      '-ExecutionPolicy',
+      'Bypass',
+      '-File',
+      lightPs1,
+      '-RepoRoot',
+      path.join(rootDir, '..'),
+      '-Message',
+      msg,
+    ],
+    { stdio: 'inherit' }
+  );
+  if (light.status !== 0) throw new Error('Publish-LiveCrmHeadline.ps1 exit ' + light.status);
+}
+
 async function run() {
   // FIRST lines — before Chrome / frames — so Master can prove the pull without waiting.
   assertBuildStampOrExit();
@@ -1080,11 +1223,29 @@ async function run() {
   const args = parseArgs(process.argv.slice(2));
   ensureDir(args.outDir);
 
+  // No Chrome: restore live from last Area Sales fixture after git reset wiped committed live.
+  if (args.reapplyLastFixture) {
+    const { summary } = reapplyLastFixtureToLive(args);
+    if (args.publish) {
+      lightweightPublish(args, summary.revenueCash, summary.contracts);
+    } else {
+      console.log('[lens-header] skipped publish (pass --publish to push site)');
+    }
+    return;
+  }
+
   if (!args.liveRun && !args.probeOnly) {
-    console.log('[lens-header] Usage: --live [--publish] | --probe-only');
+    console.log(
+      '[lens-header] Usage: --live [--publish] | --probe-only | --reapply-last-fixture [--publish]'
+    );
     console.log('[lens-header] Note: proven CRM student APIs do not expose Lens REVENUE CASH yet.');
     console.log(
       '[lens-header] Path: CASH & ACHIEVEMENT -> Expand-all -> DOM scrape -> hierarchy Export if ss=0.'
+    );
+    console.log(
+      '[lens-header] After hard-reset wiped live: --reapply-last-fixture uses state/' +
+        LAST_GOOD_FIXTURE +
+        ' (gitignored) before full Lens sync.'
     );
     process.exit(0);
   }
@@ -1439,12 +1600,10 @@ async function run() {
       ':' +
       p(now.getSeconds());
 
-    const gate = assertLiveCashConsistency(liveObj);
-    if (!gate.ok) {
-      console.error('[lens-header] consistency gate', JSON.stringify(gate.issues));
-      throw new Error('Consistency gate failed after Expand-all apply');
-    }
-    writeLive(args.livePath, liveObj);
+    // Disk rewrite BEFORE assert / obfuscator / publish so hard-reset cannot leave
+    // the gate reading stale committed 21940/18240 while memory had the Area Sales match.
+    persistLastGoodFixture(args.outDir, fixturePath, built.fixture);
+    writeLiveThenAssertFromDisk(args.livePath, liveObj, 'post-area-sales-export');
     console.log(
       `[lens-header] applied Expand-all live ${summary.revenueCash} / contracts ${summary.contracts} ss=${summary.ssPatched}`
     );
@@ -1463,6 +1622,7 @@ async function run() {
           sumSsCash: sumCash,
           livePath: args.livePath,
           fixturePath,
+          lastGoodFixture: lastGoodFixturePath(args.outDir),
           frameUrl: header.frameUrl || null,
         },
         null,
@@ -1476,6 +1636,7 @@ async function run() {
         if (!fs.existsSync(args.dashboardPs1)) {
           throw new Error('Publish script missing: ' + args.dashboardPs1);
         }
+        // Live already rewritten above — obfuscator/Excel rebuild runs on matched files.
         console.log('[lens-header] full publish via ' + args.dashboardPs1);
         const pub = spawnSync(
           'powershell.exe',
@@ -1483,41 +1644,15 @@ async function run() {
           { stdio: 'inherit' }
         );
         if (pub.status !== 0) throw new Error('update_dashboard.ps1 exit ' + pub.status);
-        // Re-apply Expand-all fixture after Excel rebuild so stale workbook cannot wipe match.
+        // Re-apply Expand-all fixture after Excel/obfuscator rebuild so stale workbook cannot wipe match.
         const again = loadLive(args.livePath);
         const againLive = again.live || again;
         applyFixtureToLive(againLive, built.fixture, { sourceLabel: 'lens_expand_all_dom_live' });
-        const gate2 = assertLiveCashConsistency(againLive);
-        if (!gate2.ok) throw new Error('Consistency gate failed after full dashboard rebuild');
-        writeLive(args.livePath, againLive);
+        writeLiveThenAssertFromDisk(args.livePath, againLive, 'post-full-dashboard-rebuild');
         console.log('[lens-header] re-applied Expand-all fixture after full dashboard rebuild');
       }
 
-      const lightPs1 = path.join(rootDir, 'windows', 'Publish-LiveCrmHeadline.ps1');
-      if (!fs.existsSync(lightPs1)) {
-        throw new Error('Missing lightweight publisher: ' + lightPs1);
-      }
-      const msg =
-        'Expand-all cash match ' +
-        header.cash +
-        (header.contracts != null ? ' / contracts ' + header.contracts : '');
-      console.log('[lens-header] lightweight publish: ' + lightPs1);
-      const light = spawnSync(
-        'powershell.exe',
-        [
-          '-NoProfile',
-          '-ExecutionPolicy',
-          'Bypass',
-          '-File',
-          lightPs1,
-          '-RepoRoot',
-          path.join(rootDir, '..'),
-          '-Message',
-          msg,
-        ],
-        { stdio: 'inherit' }
-      );
-      if (light.status !== 0) throw new Error('Publish-LiveCrmHeadline.ps1 exit ' + light.status);
+      lightweightPublish(args, header.cash, header.contracts);
     } else {
       console.log('[lens-header] skipped publish (pass --publish to push site)');
     }
