@@ -1,7 +1,8 @@
 # Near-realtime Lens cash MATCH sync.
-# Fixed class → CASH tab → Expand-all → DOM scrape → hierarchy ⋯ Export if ss=0 → gate → publish.
+# Fixed class -> CASH tab -> Expand-all -> DOM scrape -> hierarchy Export if ss=0 -> gate -> publish.
 # REFUSES to start unless REQUIRED_BUILD_STAMP matches lens_cash_header_sync.js BUILD_STAMP.
 # Keep 51Talk_Dashboard_Hourly_Update DISABLED.
+# ASCII-only file: PowerShell 5.1 breaks on Unicode arrows/dashes in double-quoted strings.
 param(
   [string]$NodeExe = "C:\Program Files\nodejs\node.exe",
   [string]$WorkDir = "",
@@ -36,7 +37,7 @@ $stamp = "MISSING"
 $required = "MISSING"
 
 if (-not (Test-Path $jsPath)) {
-  Write-Log "REFUSE: missing $jsPath — wrong WorkDir / checkout"
+  Write-Log ("REFUSE: missing " + $jsPath + " - wrong WorkDir / checkout")
   Write-Log "===== Lens Cash Header Sync END exit=96 ====="
   exit 96
 }
@@ -54,8 +55,6 @@ Write-Log ("required-stamp=" + $required)
 Write-Log ("script=" + $jsPath)
 
 $repoRoot = Split-Path -Parent $WorkDir
-$head = $null
-$br = $null
 try {
   Push-Location $repoRoot
   $head = (git rev-parse --short HEAD 2>$null)
@@ -68,15 +67,15 @@ try {
 }
 
 if ($stamp -eq "MISSING" -or $required -eq "MISSING" -or $stamp -ne $required) {
-  Write-Log "REFUSE: BUILD_STAMP gate failed (js='$stamp' required='$required')."
+  Write-Log ("REFUSE: BUILD_STAMP gate failed (js='" + $stamp + "' required='" + $required + "').")
   Write-Log "This WorkDir is an OLD or partial checkout, or Task Scheduler points elsewhere."
-  Write-Log "Fix: cd to the real Dashboard repo → git fetch → git reset --hard origin/cursor/fix-headline-cash-display-9c84"
-  Write-Log "Also check: Get-ScheduledTaskInfo / Actions for 51Talk_LensCash_Header_Sync WorkingDirectory."
+  Write-Log "Fix: cd to the real Dashboard repo, then: git fetch, git reset --hard origin/cursor/fix-headline-cash-display-9c84"
+  Write-Log "Also check Scheduled Task Actions WorkingDirectory for 51Talk_LensCash_Header_Sync."
   if (-not $AllowStampMismatch) {
     Write-Log "===== Lens Cash Header Sync END exit=97 ====="
     exit 97
   }
-  Write-Log "WARN: -AllowStampMismatch set — continuing anyway (unsafe)"
+  Write-Log "WARN: -AllowStampMismatch set - continuing anyway (unsafe)"
 }
 
 $argsList = @()
@@ -90,5 +89,5 @@ if ($ProbeOnly) {
 Write-Log ("Running lens_cash_header_sync.js " + ($argsList -join " "))
 & $NodeExe $jsPath @argsList
 $code = $LASTEXITCODE
-Write-Log "===== Lens Cash Header Sync END exit=$code ====="
+Write-Log ("===== Lens Cash Header Sync END exit=" + $code + " =====")
 exit $code
