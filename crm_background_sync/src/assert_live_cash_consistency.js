@@ -23,6 +23,7 @@ function parseArgs(argv) {
   };
   return {
     livePath: get('--live', path.join(repoRoot, 'live_crm_data.js')),
+    allowZero: argv.includes('--allow-zero'),
   };
 }
 
@@ -33,7 +34,7 @@ function loadLive(filePath) {
   return JSON.parse(m[1]);
 }
 
-function assertLiveCashConsistency(live) {
+function assertLiveCashConsistency(live, opts = {}) {
   const issues = [];
   const k = live.kpis || {};
   const meta = live.meta || {};
@@ -51,6 +52,17 @@ function assertLiveCashConsistency(live) {
       repsSum: sumCash,
       totalCash,
       delta: sumCash - totalCash,
+    });
+  }
+
+  // 0===0 is NOT a successful Lens match during an active month.
+  const day = Number((meta && meta.dayOfMonth) || k.dayOfMonth || 0);
+  if (!opts.allowZero && day >= 1 && totalCash === 0 && sumCash === 0) {
+    issues.push({
+      field: 'all-zero cash',
+      detail:
+        'totalCash and sum(reps.cash) are both 0 — this is not a real CRM match. Close automation Chrome, re-run Expand-all cash sync, then re-check.',
+      dayOfMonth: day,
     });
   }
 
@@ -114,7 +126,7 @@ function assertLiveCashConsistency(live) {
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const live = loadLive(args.livePath);
-  const result = assertLiveCashConsistency(live);
+  const result = assertLiveCashConsistency(live, { allowZero: args.allowZero });
   console.log('[cash-consistency]', JSON.stringify(result, null, 2));
   if (!result.ok) {
     console.error('[cash-consistency] FAIL — refuse publish until Expand-all SS cash matches Lens header');

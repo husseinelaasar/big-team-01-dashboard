@@ -16,7 +16,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawnSync, execFileSync } = require('child_process');
 const { rootDir } = require('./config');
 const { loadLive } = require('./patch_live_cash_headline');
 const { applyFixtureToLive, writeLive } = require('./apply_lens_cash_fixture');
@@ -59,6 +59,43 @@ function ensureDir(d) {
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
+}
+
+/**
+ * Same approach as crm_auto_exporter: stop Chrome holding automation_chrome_profile
+ * and clear SingletonLock so Puppeteer can launch.
+ */
+function sanitizeChromeProfile(profileDir) {
+  console.log('[lens-header] sanitizing automation Chrome profile lock…');
+  try {
+    execFileSync(
+      'powershell.exe',
+      [
+        '-NoProfile',
+        '-ExecutionPolicy',
+        'Bypass',
+        '-Command',
+        "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'chrome.exe' -and $_.CommandLine -like '*automation_chrome_profile*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
+      ],
+      { stdio: 'ignore' }
+    );
+  } catch (_) {}
+  const end = Date.now() + 800;
+  while (Date.now() < end) {}
+  const lockFiles = [
+    'DevToolsActivePort',
+    'LOCK',
+    'SingletonLock',
+    'SingletonSocket',
+    'SingletonCookie',
+    'lockfile',
+  ];
+  for (const lf of lockFiles) {
+    try {
+      const p = path.join(profileDir, lf);
+      if (fs.existsSync(p)) fs.unlinkSync(p);
+    } catch (_) {}
+  }
 }
 
 async function findBiFrames(page) {
@@ -665,13 +702,26 @@ async function run() {
 
   const puppeteer = require(args.puppeteerPath);
   const apiHits = [];
-  const browser = await puppeteer.launch({
-    executablePath: args.chromePath,
-    headless: args.headless ? 'new' : false,
-    defaultViewport: null,
-    userDataDir: args.profileDir,
-    args: ['--start-maximized', '--disable-popup-blocking'],
-  });
+  sanitizeChromeProfile(args.profileDir);
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      executablePath: args.chromePath,
+      headless: args.headless ? 'new' : false,
+      defaultViewport: null,
+      userDataDir: args.profileDir,
+      args: ['--start-maximized', '--disable-popup-blocking'],
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    if (/already running|userDataDir|SingletonLock/i.test(msg)) {
+      throw new Error(
+        msg +
+          ' — Close any Chrome using D:\\Lens\\automation_chrome_profile (Task Manager → chrome.exe), then re-run. Sync now auto-kills that profile on start; if it still fails, sign out of other automation Chrome windows first.'
+      );
+    }
+    throw e;
+  }
 
   try {
     const page = (await browser.pages())[0] || (await browser.newPage());
