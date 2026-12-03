@@ -17,6 +17,13 @@
 const fs = require('fs');
 const path = require('path');
 const { rootDir } = require('./config');
+const {
+  findNewestAreaXlsx,
+  parseAreaExportXlsx,
+  exporterTargetDir,
+  DOWNLOADS_DIR,
+  rowsToFixture,
+} = require('./export_hierarchy_cash');
 
 const fixturesDir = path.join(rootDir, 'fixtures');
 const repoRoot = path.join(rootDir, '..');
@@ -236,21 +243,68 @@ function writeReport(report) {
   return outPath;
 }
 
+function buildCheckFromAreaXlsx(xlsxPath) {
+  const parsed = parseAreaExportXlsx(xlsxPath);
+  if (!parsed.ok || !parsed.rows || !parsed.rows.length) {
+    return { ok: false, issues: [parsed.error || 'area_parse_failed'], fromArea: true, path: xlsxPath };
+  }
+  const built = rowsToFixture(parsed.sumCash, parsed.sumContracts, parsed.rows);
+  const check = validateLensCashFixture(built.fixture);
+  check.fromArea = true;
+  check.path = xlsxPath;
+  check.source = 'fresh_area_xlsx';
+  return check;
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   console.log('[expand-sim] Studying CRM Expand-all catalog + fixtures (no Chrome)...');
 
   const catalog = loadJson(path.join(fixturesDir, 'expand_all_catalog.json'));
-  const lensFixture = loadJson(path.join(fixturesDir, 'lens_cash_achievement_2026-12-02.json'));
-  const fixtureCheck = validateLensCashFixture(lensFixture);
+  const staleFixture = loadJson(path.join(fixturesDir, 'lens_cash_achievement_2026-12-02.json'));
+  const staleCheck = validateLensCashFixture(staleFixture);
   const catalogSim = simulateCatalog(catalog);
 
-  console.log(
-    `[expand-sim] Lens fixture integrity: ${fixtureCheck.ok ? 'OK' : 'FAIL'} ss=${fixtureCheck.ssCount} cash=${fixtureCheck.sumSsCash} contracts=${fixtureCheck.sumSsContracts}`
+  // Prefer a fresh Area Hierarchy xlsx from exporter Data Center / Downloads over stale fixture.
+  const areaPath = findNewestAreaXlsx(
+    [
+      exporterTargetDir(),
+      path.join(rootDir, 'state', 'hierarchy_exports'),
+      DOWNLOADS_DIR,
+      path.join(repoRoot, 'Data Center'),
+    ],
+    12 * 60 * 60 * 1000
   );
-  for (const issue of fixtureCheck.issues) console.error('[expand-sim] FIXTURE', issue);
+  let fixtureCheck = staleCheck;
+  let truthSource = 'stale_fixture_' + path.basename(path.join(fixturesDir, 'lens_cash_achievement_2026-12-02.json'));
+  if (areaPath) {
+    const areaCheck = buildCheckFromAreaXlsx(areaPath);
+    console.log(
+      '[expand-sim] Fresh Area xlsx: ' +
+        areaPath +
+        ' ok=' +
+        !!areaCheck.ok +
+        ' cash=' +
+        areaCheck.sumSsCash +
+        ' ss=' +
+        areaCheck.ssCount
+    );
+    if (areaCheck.ok) {
+      fixtureCheck = areaCheck;
+      truthSource = 'fresh_area_xlsx:' + path.basename(areaPath);
+    } else {
+      console.warn('[expand-sim] Area parse failed; falling back to bundled fixture (may be stale)');
+      for (const issue of areaCheck.issues || []) console.warn('[expand-sim] AREA', issue);
+    }
+  } else {
+    console.warn('[expand-sim] No recent Area xlsx found - bundled fixture may be stale vs live');
+  }
 
-  // Prefer freshly fetched GH Pages copy if local missing
+  console.log(
+    `[expand-sim] Lens truth (${truthSource}): ${fixtureCheck.ok ? 'OK' : 'FAIL'} ss=${fixtureCheck.ssCount} cash=${fixtureCheck.sumSsCash} contracts=${fixtureCheck.sumSsContracts}`
+  );
+  for (const issue of fixtureCheck.issues || []) console.error('[expand-sim] FIXTURE', issue);
+
   let livePath = args.livePath;
   let live = parseLiveCrmData(livePath);
   if (!live && fs.existsSync('/tmp/live_crm_data.js')) {
@@ -262,7 +316,7 @@ function main() {
   console.log(`[expand-sim] Live compare file: ${live ? livePath : '(none)'}`);
   if (live) {
     console.log(
-      `[expand-sim] Live kpis.totalCash=${cmp.liveCash} vs Lens Expand-all ${fixtureCheck.sumSsCash}`
+      `[expand-sim] Live kpis.totalCash=${cmp.liveCash} vs Lens truth ${fixtureCheck.sumSsCash}`
     );
   }
   for (const w of cmp.warnings) console.warn('[expand-sim] WARN', w);
@@ -278,12 +332,15 @@ function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     mode: 'expand_all_simulation',
+    truthSource,
+    areaPath: areaPath || null,
     fixtureIntegrityOk: fixtureCheck.ok,
     lensCash: {
       revenueCash: fixtureCheck.sumSsCash,
       contracts: fixtureCheck.sumSsContracts,
       ssCount: fixtureCheck.ssCount,
     },
+    staleFixtureCash: staleCheck.sumSsCash,
     liveCompare: {
       path: live ? livePath : null,
       totalCash: cmp.liveCash,
@@ -300,10 +357,10 @@ function main() {
     },
     futureUnattendedPath: [
       'Windows Master PC: Puppeteer + automation_chrome_profile (logged into LP)',
-      'For each catalog row with expandAllRequired: open board/tab → Expand all → scrape/export',
+      'For each catalog row with expandAllRequired: open board/tab -> Expand all -> scrape/export',
       'Reconcile REVENUE CASH to live_crm_data.js kpis/reps before publish',
       'Re-run: node src/expand_all_simulate.js --strict after each Master publish',
-      'Cloud agent reviews published live_crm_data.js + this report — no per-cycle screenshots',
+      'Strict compare uses newest Area Hierarchy xlsx when present (not stale Dec-2 fixture)',
     ],
     nextCapturesNeeded: catalogSim
       .filter((r) => r.boardStatus === 'stub_need_live_expand')
@@ -321,10 +378,10 @@ function main() {
     process.exit(1);
   }
   if (args.strict && cmp.mismatches.some((m) => m.severity === 'P0')) {
-    console.error('[expand-sim] DONE FAIL (strict site mismatch vs Lens Expand-all)');
+    console.error('[expand-sim] DONE FAIL (strict site mismatch vs Lens truth)');
     process.exit(2);
   }
-  console.log('[expand-sim] DONE OK — simulation ready for future cycles');
+  console.log('[expand-sim] DONE OK - simulation ready for future cycles');
   process.exit(0);
 }
 

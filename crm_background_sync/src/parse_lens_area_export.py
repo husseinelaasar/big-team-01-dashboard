@@ -11,10 +11,16 @@ import json
 import re
 import sys
 
+# Windows cp1252 consoles choke on non-ASCII; keep stdout ASCII JSON only.
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 try:
     import openpyxl
 except ImportError:
-    print(json.dumps({"ok": False, "error": "openpyxl missing"}))
+    print(json.dumps({"ok": False, "error": "openpyxl missing"}, ensure_ascii=True))
     sys.exit(2)
 
 
@@ -24,7 +30,7 @@ def norm(s):
 
 def main():
     if len(sys.argv) < 2:
-        print(json.dumps({"ok": False, "error": "usage: parse_lens_area_export.py <xlsx>"}))
+        print(json.dumps({"ok": False, "error": "usage: parse_lens_area_export.py <xlsx>"}, ensure_ascii=True))
         sys.exit(1)
     path = sys.argv[1]
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
@@ -33,14 +39,14 @@ def main():
     try:
         header = [norm(c) for c in next(rows_iter)]
     except StopIteration:
-        print(json.dumps({"ok": False, "error": "empty sheet"}))
+        print(json.dumps({"ok": False, "error": "empty sheet"}, ensure_ascii=True))
         sys.exit(1)
 
     upper = [h.upper() for h in header]
     # Reject Fixed Teachers export
     joined = " | ".join(upper)
     if "TEACHER" in joined and "REVENUE" not in joined and "CASH" not in joined:
-        print(json.dumps({"ok": False, "error": "teachers_table_not_sales"}))
+        print(json.dumps({"ok": False, "error": "teachers_table_not_sales"}, ensure_ascii=True))
         sys.exit(3)
 
     def find_col(*needles):
@@ -141,7 +147,7 @@ def main():
                 "headers": header[:20],
                 "issues": issues[:20],
             },
-            ensure_ascii=False,
+            ensure_ascii=True,
         )
     )
 

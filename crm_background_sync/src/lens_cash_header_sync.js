@@ -22,7 +22,14 @@ const { rootDir } = require('./config');
 const { loadLive } = require('./patch_live_cash_headline');
 const { applyFixtureToLive, writeLive } = require('./apply_lens_cash_fixture');
 const { assertLiveCashConsistency } = require('./assert_live_cash_consistency');
-const { exportHierarchyCashRows, rowsToFixture } = require('./export_hierarchy_cash');
+const {
+  exportHierarchyCashRows,
+  rowsToFixture,
+  findNewestAreaXlsx,
+  parseAreaExportXlsx,
+  exporterTargetDir,
+  DOWNLOADS_DIR,
+} = require('./export_hierarchy_cash');
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const DEFAULT_PROFILE = 'D:\\Lens\\automation_chrome_profile';
@@ -30,7 +37,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1d-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1e-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 
 function parseArgs(argv) {
@@ -1059,56 +1066,73 @@ async function run() {
     let built = null;
 
     if (!scraped.matched) {
-      // Hussein: DOM can't read SS rows after Expand-all — use hierarchy card ⋯ → Export.
+      // Hussein: DOM can't read SS rows after Expand-all - use hierarchy card Export.
       console.log(
         '[lens-header] DOM scrape ss=' +
           scraped.rows.length +
-          ' — trying hierarchy ⋯ Export (download+parse)'
+          ' - trying hierarchy Export (download+parse)'
       );
+      const exportDir = exporterTargetDir();
       const exported = await exportHierarchyCashRows(page, browser, {
-        downloadDir: path.join(args.outDir, 'hierarchy_exports'),
-        timeoutSec: 90,
+        downloadDir: exportDir,
+        timeoutSec: 120,
       });
+      let appliedExport = exported;
+      // If click+confirm worked but parse missed, scan exporter/Downloads for a fresh Area xlsx.
+      if (!exported.ok) {
+        const recent = findNewestAreaXlsx(
+          [exportDir, path.join(args.outDir, 'hierarchy_exports'), DOWNLOADS_DIR],
+          20 * 60 * 1000
+        );
+        if (recent) {
+          console.log('[lens-header] scanning recent Area xlsx ' + recent);
+          const parsed = parseAreaExportXlsx(recent);
+          if (parsed.ok && parsed.rows && parsed.rows.length) {
+            appliedExport = {
+              ok: true,
+              filePath: recent,
+              rows: parsed.rows,
+              sumCash: parsed.sumCash,
+              sumContracts: parsed.sumContracts,
+              headers: parsed.headers,
+              reason: 'recovered-from-disk',
+            };
+          }
+        }
+      }
       fs.writeFileSync(
         path.join(args.outDir, 'lens_cash_hierarchy_export_debug.json'),
-        JSON.stringify({ at: new Date().toISOString(), header, exported }, null, 2),
+        JSON.stringify({ at: new Date().toISOString(), header, exported, appliedExport }, null, 2),
         'utf8'
       );
-      if (exported.ok && Number(exported.sumCash) === Number(header.cash)) {
+      if (appliedExport.ok && Number(appliedExport.sumCash) === Number(header.cash)) {
         console.log(
           '[lens-header] hierarchy export MATCH header cash=' +
             header.cash +
             ' ss=' +
-            exported.rows.length
+            appliedExport.rows.length
         );
-        ssRows = exported.rows;
+        ssRows = appliedExport.rows;
         rowSource = 'hierarchy_export_xlsx';
         scraped = {
           matched: true,
-          rows: exported.rows,
-          sumCash: exported.sumCash,
-          sumContracts: exported.sumContracts,
+          rows: appliedExport.rows,
+          sumCash: appliedExport.sumCash,
+          sumContracts: appliedExport.sumContracts,
           frameUrl: 'hierarchy-export',
         };
-      } else if (
-        exported.ok &&
-        header.contracts != null &&
-        Number(exported.sumContracts) === Number(header.contracts) &&
-        Number(exported.sumCash) === Number(header.cash)
-      ) {
-        ssRows = exported.rows;
-        rowSource = 'hierarchy_export_xlsx';
-        scraped.matched = true;
-      } else if (exported.ok) {
+      } else if (appliedExport.ok) {
         console.log(
           '[lens-header] hierarchy export sumCash=' +
-            exported.sumCash +
-            ' ≠ header ' +
+            appliedExport.sumCash +
+            ' != header ' +
             header.cash +
-            ' — refusing to apply mismatched export'
+            ' - refusing to apply mismatched export'
         );
       } else {
-        console.log('[lens-header] hierarchy export failed: ' + (exported.reason || 'unknown'));
+        console.log(
+          '[lens-header] hierarchy export failed: ' + (appliedExport.reason || exported.reason || 'unknown')
+        );
       }
     }
 
