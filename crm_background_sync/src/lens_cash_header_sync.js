@@ -38,7 +38,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1o-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1p-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
 const RUN_LOCK_NAME = 'lens_cash_header_sync.lock';
@@ -194,6 +194,36 @@ function sanitizeChromeProfile(profileDir, reason) {
       if (fs.existsSync(p)) fs.unlinkSync(p);
     } catch (_) {}
   }
+  // Allow multiple automatic downloads (QuickBI Export → Download) without a prompt.
+  try {
+    const prefPath = path.join(profileDir, 'Default', 'Preferences');
+    if (fs.existsSync(prefPath)) {
+      const prefs = JSON.parse(fs.readFileSync(prefPath, 'utf8'));
+      if (!prefs.profile) prefs.profile = {};
+      prefs.profile.exit_type = 'Normal';
+      prefs.profile.exited_cleanly = true;
+      if (!prefs.profile.default_content_setting_values) {
+        prefs.profile.default_content_setting_values = {};
+      }
+      prefs.profile.default_content_setting_values.automatic_downloads = 1;
+      fs.writeFileSync(prefPath, JSON.stringify(prefs));
+      console.log('[lens-header] chrome prefs: automatic_downloads=1');
+    }
+  } catch (_) {}
+}
+
+function lastGoodExists(outDir) {
+  return fs.existsSync(path.join(outDir, LAST_GOOD_FIXTURE));
+}
+
+function reapplyHint(outDir) {
+  if (!lastGoodExists(outDir)) {
+    return 'No state/' + LAST_GOOD_FIXTURE + ' on disk — run a successful Export first.';
+  }
+  return (
+    'Interim restore after hard-reset: .\\windows\\Run-LensCashHeaderSync.ps1 -ReapplyLastFixture ' +
+    '(restores last Area Sales fixture; then retest live Export for current header).'
+  );
 }
 
 async function softCloseBrowser(browser) {
@@ -1619,20 +1649,23 @@ async function run() {
       );
       let appliedExport = await attemptHierarchySalesExport(page, browser, args, header);
 
-      // Chrome Aw Snap / RESULT_CODE_KILLED mid-wait: fail fast, soft-close, sanitize, retry once.
-      if (
+      // One fresh-browser retry on crash OR no-download-begin (Export confirm without CDP download).
+      const retryable =
         appliedExport &&
         !appliedExport.ok &&
-        (appliedExport.crashed || /chrome-crashed/i.test(String(appliedExport.reason || '')))
-      ) {
+        (appliedExport.crashed ||
+          /chrome-crashed|no-download-begin|download-timeout-after-confirm|cdp-completed-file-missing/i.test(
+            String(appliedExport.reason || '')
+          ));
+      if (retryable) {
         console.log(
-          '[lens-header] Chrome crashed mid-Export wait (' +
-            (appliedExport.reason || 'chrome-crashed') +
+          '[lens-header] Export incomplete (' +
+            (appliedExport.reason || 'unknown') +
             ') — soft-close, sanitize, ONE fresh-browser Export retry'
         );
         await softCloseBrowser(browser);
         browser = null;
-        sanitizeChromeProfile(args.profileDir, 'post-aw-snap-before-retry');
+        sanitizeChromeProfile(args.profileDir, 'post-export-fail-before-retry');
         await sleep(2000);
         browser = await launchAutomationBrowser(puppeteer, args);
         page = (await browser.pages())[0] || (await browser.newPage());
@@ -1643,11 +1676,13 @@ async function run() {
         console.log('[lens-header] retry header', JSON.stringify(headerRetry));
         if (!headerRetry.ok || Number(headerRetry.cash) !== Number(header.cash)) {
           throw new Error(
-            'After Chrome crash recovery, Lens header cash ' +
+            'After Export retry relaunch, Lens header cash ' +
               (headerRetry.cash != null ? headerRetry.cash : '?') +
               ' ≠ prior header ' +
               header.cash +
-              '. Close Aw Snap window, kill hung automation Chrome, re-run. build=' +
+              '. ' +
+              reapplyHint(args.outDir) +
+              ' build=' +
               BUILD_STAMP
           );
         }
@@ -1655,12 +1690,19 @@ async function run() {
         if (
           appliedExport &&
           !appliedExport.ok &&
-          (appliedExport.crashed || /chrome-crashed/i.test(String(appliedExport.reason || '')))
+          (appliedExport.crashed ||
+            /chrome-crashed|no-download-begin|download-timeout/i.test(
+              String(appliedExport.reason || '')
+            ))
         ) {
           throw new Error(
-            'Hierarchy Export failed twice with Chrome crash mid-download (' +
-              (appliedExport.reason || 'chrome-crashed') +
-              '). Close Aw Snap / kill automation_chrome_profile Chrome, then re-run. build=' +
+            'Hierarchy Export failed twice (' +
+              (appliedExport.reason || 'unknown') +
+              '). Prefer fixing Export/Download so CDP Page.downloadWillBegin fires for header ' +
+              header.cash +
+              '. ' +
+              reapplyHint(args.outDir) +
+              ' build=' +
               BUILD_STAMP
           );
         }
@@ -1765,9 +1807,10 @@ async function run() {
       throw new Error(
         `Refusing publish: SS cash did not match Lens header REVENUE CASH $${header.cash} ` +
           `(DOM scrape ss=${(scraped.rows && scraped.rows.length) || 0}; hierarchy Export required). ` +
-          `Master expand_all_master_publish/crm_auto_exporter fallback is DISABLED by default ` +
-          `(pass --allow-master-fallback only if you accept that gate). ` +
-          `Check download dir ${exporterTargetDir()} and Downloads. See ${debugPath}. build=${BUILD_STAMP}`
+          `Master expand_all_master_publish/crm_auto_exporter fallback is DISABLED by default. ` +
+          `Check download dir ${exporterTargetDir()} and Downloads. See ${debugPath}. ` +
+          reapplyHint(args.outDir) +
+          ` build=${BUILD_STAMP}`
       );
     }
 

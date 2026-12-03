@@ -1,7 +1,8 @@
 # Near-realtime Lens cash MATCH sync.
-# CASH tab -> Expand-all -> DOM scrape -> Area Sales hierarchy Export if ss=0 -> gate -> publish.
-# CDP Page.downloadWillBegin/Progress; phased begin/finish wait (no 300s+150s hang).
-# Single-instance lock refuses overlapping runs. Fail-fast + one Aw Snap retry.
+# CASH tab -> Expand-all -> DOM scrape -> Area Sales hierarchy Export/Download if ss=0 -> gate -> publish.
+# CDP Page.downloadWillBegin/Progress; Export dialog + post-Export Download link; phased wait.
+# Single-instance lock refuses overlapping runs. Fail-fast + one fresh-browser retry.
+# After hard-reset wiped live: -ReapplyLastFixture restores state/lens_cash_expand_all_last_good.json.
 # No Master exporter fallback by default. Never kill Chrome mid-download wait.
 # REFUSES to start unless REQUIRED_BUILD_STAMP matches lens_cash_header_sync.js BUILD_STAMP.
 # Keep 51Talk_Dashboard_Hourly_Update DISABLED.

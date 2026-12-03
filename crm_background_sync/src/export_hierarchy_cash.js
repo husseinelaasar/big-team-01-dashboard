@@ -313,28 +313,34 @@ async function locateHierarchyMoreIcon(frame) {
 }
 
 function pickExportMenuItemInDom() {
-  // Runs in browser. Prefer exact Export / 导出 — never "Export image" / PDF helpers.
+  // Prefer Export dialog path (exact Export/导出). Fallback: Download / 下载 menu
+  // (QuickBI card ⋯ sometimes exposes Download instead of Export).
   const items = Array.from(
     document.querySelectorAll(
-      '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, [role="menuitem"], li.ant-dropdown-menu-item'
+      '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled), .ant-dropdown:not(.ant-dropdown-hidden) [role="menuitem"], .bi-menu-item, .qbi-dropdown-menu-item, li.ant-dropdown-menu-item'
     )
   );
   const labels = items.map((i) => (i.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
-  const score = (txt) => {
-    const t = (txt || '').trim();
+  const score = (el) => {
+    const t = ((el && el.innerText) || '').replace(/\s+/g, ' ').trim();
     const low = t.toLowerCase();
+    if (/image|pdf|png|jpg|截图|图片|copy|复制/i.test(t)) return -50;
     if (t === 'Export' || t === '导出') return 100;
-    if (low === 'export data' || t === '导出数据') return 90;
-    if (/image|pdf|png|jpg|截图|图片/i.test(t)) return -50;
-    if (low.startsWith('export') || t.startsWith('导出')) return 40;
-    if (low.includes('export') || t.includes('导出')) return 10;
+    if (low === 'export data' || t === '导出数据') return 95;
+    if (t === 'Download' || t === '下载' || low === 'download excel') return 85;
+    if (el && el.querySelector && el.querySelector('i.anticon-download, i.anticon-export, [data-icon="download"], [data-icon="export"]')) {
+      return 70;
+    }
+    if (low.startsWith('export') || t.startsWith('导出')) return 50;
+    if (low.startsWith('download') || t.startsWith('下载')) return 45;
+    if (low.includes('export') || t.includes('导出')) return 20;
+    if (low.includes('download') || t.includes('下载')) return 15;
     return -1;
   };
   let best = null;
   let bestScore = 0;
   for (const i of items) {
-    const txt = (i.innerText || '').replace(/\s+/g, ' ').trim();
-    const s = score(txt);
+    const s = score(i);
     if (s > bestScore) {
       bestScore = s;
       best = i;
@@ -346,7 +352,10 @@ function pickExportMenuItemInDom() {
   const r = best.getBoundingClientRect();
   const label = (best.innerText || '').replace(/\s+/g, ' ').trim();
   try {
+    best.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, view: window }));
+    best.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window }));
     best.click();
+    best.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
   } catch (_) {}
   return {
     ok: true,
@@ -403,33 +412,202 @@ async function clickExportMenu(page, frame) {
   return { ...dots, ...menu };
 }
 
-async function clickModalConfirm(page, frame) {
-  const hit = await frame.evaluate(() => {
-    const nodes = Array.from(document.querySelectorAll('button, span, a, div'));
-    const btn = nodes.find((n) => {
-      const t = (n.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase();
-      return t === 'ok' || t === 'confirm' || t === '确定' || t === '导出' || t === 'export';
-    });
-    if (!btn) return null;
-    const el = btn.closest('button') || btn;
-    const r = el.getBoundingClientRect();
+/**
+ * QuickBI Export dialog confirm — ported from crm_auto_exporter clickModalConfirm.
+ * Modals mount via createPortal on page AND iframes; prefer real modal footer OK/Export/Download.
+ */
+async function clickModalConfirm(page, frame, maxAttempts = 12) {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    await sleep(700);
+    const contexts = [frame, page.mainFrame()];
     try {
-      el.click();
+      for (const f of page.frames()) {
+        if (f && !contexts.includes(f)) contexts.push(f);
+      }
     } catch (_) {}
-    return { x: r.x, y: r.y, w: r.width, h: r.height, label: (btn.innerText || '').trim() };
-  });
-  if (!hit) return { ok: false };
-  try {
-    const fh = await frame.frameElement();
-    const fb = fh ? await fh.boundingBox() : null;
-    if (fb && hit.x != null) {
-      await page.mouse.click(
-        Math.round(fb.x + hit.x + hit.w / 2),
-        Math.round(fb.y + hit.y + hit.h / 2)
-      );
+
+    for (const ctx of contexts.filter(Boolean)) {
+      try {
+        // Prefer Excel/xlsx radio if present before OK.
+        try {
+          await ctx.evaluate(() => {
+            const labels = Array.from(document.querySelectorAll('label, span, div, .ant-radio-wrapper'));
+            const excel = labels.find((n) => {
+              const t = (n.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase();
+              return t === 'excel' || t === 'xlsx' || t.includes('excel') || t.includes('.xlsx');
+            });
+            if (excel) {
+              try {
+                excel.click();
+              } catch (_) {}
+            }
+          });
+        } catch (_) {}
+
+        const btnResult = await ctx.evaluate(() => {
+          const modalSels =
+            '.ant-modal, [role="dialog"], .ant-modal-content, .next-dialog, .next-overlay-wrapper, .qbi-modal-content, .bi-modal-content';
+          const modals = Array.from(document.querySelectorAll(modalSels)).reverse();
+          for (const m of modals) {
+            const wrap = m.closest('.ant-modal-wrap, .next-overlay-wrapper, [class*="modal-wrap"]');
+            if (
+              wrap &&
+              (wrap.classList.contains('ant-modal-wrap-hidden') || wrap.style.display === 'none')
+            ) {
+              continue;
+            }
+            const style = window.getComputedStyle(m);
+            if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
+              continue;
+            }
+            if (m.offsetWidth === 0 || m.offsetHeight === 0) continue;
+
+            const buttons = Array.from(m.querySelectorAll('button, .ant-btn, .next-btn')).filter(
+              (b) => b.offsetWidth > 0 && !b.hasAttribute('disabled')
+            );
+            const confirmWords = [
+              'ok',
+              '确定',
+              '确认',
+              'confirm',
+              'export',
+              '导出',
+              'download',
+              '下载',
+              'yes',
+            ];
+            let btn = buttons.find((b) => {
+              const cleanTxt = (b.innerText || '').replace(/\s+/g, '').toLowerCase();
+              return confirmWords.some((w) => cleanTxt === w || cleanTxt.includes(w));
+            });
+            if (!btn) {
+              btn =
+                m.querySelector(
+                  '.ant-modal-footer .ant-btn-primary:not([disabled]), .ant-modal-footer button.ant-btn-primary'
+                ) ||
+                m.querySelector('.next-dialog-footer .next-btn-primary:not([disabled])') ||
+                buttons.find((b) => b.classList.contains('ant-btn-primary'));
+            }
+            if (!btn) continue;
+            btn.scrollIntoView({ behavior: 'instant', block: 'center' });
+            btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, view: window }));
+            btn.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window }));
+            try {
+              btn.click();
+            } catch (_) {}
+            btn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+            const r = btn.getBoundingClientRect();
+            return {
+              x: r.x,
+              y: r.y,
+              w: r.width,
+              h: r.height,
+              label: (btn.innerText || '').replace(/\s+/g, ' ').trim(),
+            };
+          }
+          return null;
+        });
+
+        if (!btnResult) continue;
+
+        let clickX = btnResult.x + btnResult.w / 2;
+        let clickY = btnResult.y + btnResult.h / 2;
+        if (ctx !== page.mainFrame() && typeof ctx.frameElement === 'function') {
+          try {
+            const fh = await ctx.frameElement();
+            const fb = fh ? await fh.boundingBox() : null;
+            if (fb) {
+              clickX += fb.x;
+              clickY += fb.y;
+            }
+          } catch (_) {}
+        }
+        if (clickX > 0 && clickY > 0) {
+          await page.mouse.move(Math.round(clickX), Math.round(clickY));
+          await sleep(100);
+          await page.mouse.click(Math.round(clickX), Math.round(clickY));
+        }
+        try {
+          await page.keyboard.press('Enter');
+        } catch (_) {}
+        await sleep(1200);
+        return { ok: true, label: btnResult.label, attempt: attempt + 1 };
+      } catch (_) {}
     }
-  } catch (_) {}
-  return { ok: true, label: hit.label };
+  }
+  return { ok: false, reason: 'modal-confirm-not-found' };
+}
+
+/**
+ * After Export dialog OK, QuickBI may show a toast/link "Download" instead of
+ * starting a browser download immediately — click it so CDP downloadWillBegin fires.
+ */
+async function clickPostExportDownloadLink(page, maxWaitSec = 25) {
+  const end = Date.now() + maxWaitSec * 1000;
+  while (Date.now() < end) {
+    const contexts = [page.mainFrame()];
+    try {
+      for (const f of page.frames()) {
+        if (f && !contexts.includes(f)) contexts.push(f);
+      }
+    } catch (_) {}
+    for (const ctx of contexts) {
+      try {
+        const hit = await ctx.evaluate(() => {
+          const nodes = Array.from(
+            document.querySelectorAll('a, button, span, .ant-btn, .ant-notification-notice a, .ant-message a')
+          );
+          const target = nodes.find((n) => {
+            const t = (n.innerText || n.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+            const low = t.toLowerCase();
+            if (!t || t.length > 40) return false;
+            if (n.offsetWidth === 0 && n.offsetHeight === 0) return false;
+            return (
+              t === 'Download' ||
+              t === '下载' ||
+              low === 'download excel' ||
+              low === 'click to download' ||
+              (low.includes('download') && !/image|pdf|png/i.test(t))
+            );
+          });
+          if (!target) return null;
+          const r = target.getBoundingClientRect();
+          try {
+            target.click();
+          } catch (_) {}
+          return {
+            label: (target.innerText || '').replace(/\s+/g, ' ').trim(),
+            x: r.x,
+            y: r.y,
+            w: r.width,
+            h: r.height,
+            href: target.href || null,
+          };
+        });
+        if (hit) {
+          let clickX = hit.x + hit.w / 2;
+          let clickY = hit.y + hit.h / 2;
+          if (ctx !== page.mainFrame() && typeof ctx.frameElement === 'function') {
+            try {
+              const fh = await ctx.frameElement();
+              const fb = fh ? await fh.boundingBox() : null;
+              if (fb) {
+                clickX += fb.x;
+                clickY += fb.y;
+              }
+            } catch (_) {}
+          }
+          if (hit.w > 0) {
+            await page.mouse.click(Math.round(clickX), Math.round(clickY));
+          }
+          console.log('[hierarchy-export] clicked post-Export Download link ' + JSON.stringify(hit));
+          return { ok: true, ...hit };
+        }
+      } catch (_) {}
+    }
+    await sleep(1000);
+  }
+  return { ok: false, reason: 'no-post-export-download-link' };
 }
 
 function listRecentXlsx(dir, startedAtMs, minSize, filters) {
@@ -1081,16 +1259,75 @@ async function exportHierarchyCashRows(page, browser, opts = {}) {
       if (!last.ok) continue;
 
       await sleep(1500);
-      // Confirm may live on the same BI frame or on page (portal).
+      // Export dialog (Excel) confirm — search all frames like crm_auto_exporter.
       let conf = await clickModalConfirm(page, frame);
-      if (!conf.ok) {
-        conf = await clickModalConfirm(page, page.mainFrame());
-      }
       console.log('[hierarchy-export] confirm', JSON.stringify(conf));
 
-      // CRITICAL: after Export confirm, phased CDP wait HERE. Never kill Chrome mid-download.
-      // Do NOT click other frames; do NOT blind-wait 300s+150s.
-      const waited = await waitForNewXlsx(primaryDir, started, timeoutSec, nameFilters, {
+      // If dialog OK did not start CDP download, QuickBI may show a Download toast/link.
+      const earlyBegin = await waitForNewXlsx(primaryDir, started, 12, nameFilters, {
+        ...waitOpts,
+        beginTimeoutSec: 10,
+        finishTimeoutSec: 8,
+      });
+      if (earlyBegin.filePath) {
+        return finishParse(earlyBegin.filePath);
+      }
+      if (earlyBegin.crashed) {
+        return {
+          ok: false,
+          reason: earlyBegin.reason || 'chrome-crashed',
+          crashed: true,
+          frameUrl: url,
+          downloadDir: primaryDir,
+          watched: downloadWatchDirs(primaryDir),
+          alive: earlyBegin.alive || null,
+        };
+      }
+      if (earlyBegin.reason === 'no-download-begin' || !downloadState.beganAtMs) {
+        console.log(
+          '[hierarchy-export] no CDP download after Export confirm — try Download link / Downloads menu path'
+        );
+        const dlLink = await clickPostExportDownloadLink(page, 20);
+        console.log('[hierarchy-export] post-export download link', JSON.stringify(dlLink));
+        // Also try card ⋯ Download menu once if Export dialog produced no file.
+        if (!dlLink.ok) {
+          await scrollToHierarchyCard(frame);
+          await sleep(500);
+          // Re-open ⋯ and prefer Download item.
+          const dots2 = await locateHierarchyMoreIcon(frame);
+          if (dots2.ok) {
+            try {
+              const fh = await frame.frameElement();
+              const fb = fh ? await fh.boundingBox() : null;
+              if (fb && dots2.x != null) {
+                await page.mouse.click(
+                  Math.round(fb.x + dots2.x + Math.max(dots2.w, 4) / 2),
+                  Math.round(fb.y + dots2.y + Math.max(dots2.h, 4) / 2)
+                );
+              }
+            } catch (_) {}
+            await sleep(1000);
+            await frame.evaluate(() => {
+              const items = Array.from(
+                document.querySelectorAll(
+                  '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, [role="menuitem"]'
+                )
+              );
+              const target = items.find((i) => {
+                const t = (i.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase();
+                return t === 'download' || t === '下载' || t.includes('download') || t.includes('下载');
+              });
+              if (target) target.click();
+            });
+            await sleep(1200);
+            await clickModalConfirm(page, frame, 8);
+          }
+        }
+      }
+
+      // CRITICAL: phased CDP wait from post-confirm/download-link moment (not abandoned start).
+      const waitStarted = Date.now();
+      const waited = await waitForNewXlsx(primaryDir, waitStarted, timeoutSec, nameFilters, {
         ...waitOpts,
         beginTimeoutSec: opts.beginTimeoutSec || DEFAULT_DOWNLOAD_BEGIN_SEC,
         finishTimeoutSec: opts.finishTimeoutSec || DEFAULT_DOWNLOAD_FINISH_SEC,
