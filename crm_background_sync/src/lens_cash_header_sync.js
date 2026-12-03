@@ -1,10 +1,11 @@
 'use strict';
 
 /**
- * Near-realtime Lens cash sync with real Expand-all matching (no Excel).
+ * Near-realtime Lens cash sync with real Expand-all matching.
  *
- * Opens ME Lens CASH & ACHIEVEMENT, Expand-alls the hierarchy, scrapes SS rows,
- * applies them so sum(reps.cash) === header REVENUE CASH === CRM, gates, publishes.
+ * Opens ME Lens CASH & ACHIEVEMENT, Expand-alls the hierarchy, scrapes SS rows
+ * (or hierarchy ⋯ Export xlsx if DOM ss=0), applies so sum(reps.cash) === header
+ * REVENUE CASH, gates, publishes.
  *
  * Headline-only patch (kpis without SS rows) is NOT used for publish — that created
  * the $21,940 vs $18,240 split. Pass --headline-only-unsafe only for diagnostics.
@@ -29,7 +30,8 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1b-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1c-20261203';
+const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 
 function parseArgs(argv) {
   const get = (k, d) => argv.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) || d;
@@ -863,10 +865,32 @@ function buildFixtureFromScrape(header, ssRows, live) {
   };
 }
 
+function assertBuildStampOrExit() {
+  let required = BUILD_STAMP;
+  try {
+    if (fs.existsSync(REQUIRED_STAMP_FILE)) {
+      required = fs.readFileSync(REQUIRED_STAMP_FILE, 'utf8').trim().split(/\r?\n/)[0].trim();
+    }
+  } catch (_) {}
+  console.log('[lens-header] build=' + BUILD_STAMP);
+  console.log('[lens-header] required=' + required);
+  console.log('[lens-header] script=' + __filename);
+  console.log('[lens-header] cwd=' + process.cwd());
+  if (BUILD_STAMP !== required) {
+    console.error(
+      '[lens-header] REFUSE: BUILD_STAMP mismatch file=' +
+        required +
+        ' js=' +
+        BUILD_STAMP +
+        '. Wrong checkout / partial pull. Hard-reset to origin/cursor/fix-headline-cash-display-9c84.'
+    );
+    process.exit(97);
+  }
+}
+
 async function run() {
   // FIRST lines — before Chrome / frames — so Master can prove the pull without waiting.
-  console.log('[lens-header] build=' + BUILD_STAMP);
-  console.log('[lens-header] script=' + __filename);
+  assertBuildStampOrExit();
 
   const args = parseArgs(process.argv.slice(2));
   ensureDir(args.outDir);

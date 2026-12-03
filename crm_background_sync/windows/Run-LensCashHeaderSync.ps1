@@ -1,11 +1,13 @@
 # Near-realtime Lens cash MATCH sync.
 # Fixed class → CASH tab → Expand-all → DOM scrape → hierarchy ⋯ Export if ss=0 → gate → publish.
-# Refuses headline-only split publishes. Keep 51Talk_Dashboard_Hourly_Update DISABLED.
+# REFUSES to start unless REQUIRED_BUILD_STAMP matches lens_cash_header_sync.js BUILD_STAMP.
+# Keep 51Talk_Dashboard_Hourly_Update DISABLED.
 param(
   [string]$NodeExe = "C:\Program Files\nodejs\node.exe",
   [string]$WorkDir = "",
   [switch]$ProbeOnly,
-  [switch]$SkipPublish
+  [switch]$SkipPublish,
+  [switch]$AllowStampMismatch
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,24 +25,59 @@ function Write-Log([string]$msg) {
 }
 
 Write-Log "===== Lens Cash Header Sync START ====="
+Write-Log ("wrapper=" + $PSCommandPath)
+Write-Log ("WorkDir=" + $WorkDir)
+Write-Log ("pwd=" + (Get-Location).Path)
 Set-Location $WorkDir
 
 $jsPath = Join-Path $WorkDir "src\lens_cash_header_sync.js"
+$reqPath = Join-Path $WorkDir "REQUIRED_BUILD_STAMP"
 $stamp = "MISSING"
+$required = "MISSING"
+
+if (-not (Test-Path $jsPath)) {
+  Write-Log "REFUSE: missing $jsPath — wrong WorkDir / checkout"
+  Write-Log "===== Lens Cash Header Sync END exit=96 ====="
+  exit 96
+}
+
 try {
   $m = Select-String -Path $jsPath -Pattern "BUILD_STAMP\s*=\s*'([^']+)'" | Select-Object -First 1
   if ($m) { $stamp = $m.Matches[0].Groups[1].Value }
 } catch {}
+if (Test-Path $reqPath) {
+  $required = (Get-Content -Path $reqPath -TotalCount 1).Trim()
+}
+
 Write-Log ("build-stamp-file=" + $stamp)
+Write-Log ("required-stamp=" + $required)
 Write-Log ("script=" + $jsPath)
+
+$repoRoot = Split-Path -Parent $WorkDir
+$head = $null
+$br = $null
 try {
-  $repoRoot = Split-Path -Parent $WorkDir
   Push-Location $repoRoot
   $head = (git rev-parse --short HEAD 2>$null)
   $br = (git rev-parse --abbrev-ref HEAD 2>$null)
   if ($head) { Write-Log ("git=" + $br + " @" + $head) }
+  Write-Log ("repoRoot=" + $repoRoot)
   Pop-Location
-} catch {}
+} catch {
+  try { Pop-Location } catch {}
+}
+
+if ($stamp -eq "MISSING" -or $required -eq "MISSING" -or $stamp -ne $required) {
+  Write-Log "REFUSE: BUILD_STAMP gate failed (js='$stamp' required='$required')."
+  Write-Log "This WorkDir is an OLD or partial checkout, or Task Scheduler points elsewhere."
+  Write-Log "Fix: cd to the real Dashboard repo → git fetch → git reset --hard origin/cursor/fix-headline-cash-display-9c84"
+  Write-Log "Also check: Get-ScheduledTaskInfo / Actions for 51Talk_LensCash_Header_Sync WorkingDirectory."
+  if (-not $AllowStampMismatch) {
+    Write-Log "===== Lens Cash Header Sync END exit=97 ====="
+    exit 97
+  }
+  Write-Log "WARN: -AllowStampMismatch set — continuing anyway (unsafe)"
+}
 
 $argsList = @()
 if ($ProbeOnly) {
