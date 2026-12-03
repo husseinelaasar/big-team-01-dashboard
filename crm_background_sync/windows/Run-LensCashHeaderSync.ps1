@@ -1,6 +1,7 @@
 # Near-realtime Lens cash MATCH sync.
 # CASH tab -> Expand-all -> DOM scrape -> Area Sales hierarchy Export if ss=0 -> gate -> publish.
-# Export watches Data Center\{day} (e.g. 3Dec) + Downloads via CDP; fail-fast + one retry on Aw Snap.
+# CDP Page.downloadWillBegin/Progress; phased begin/finish wait (no 300s+150s hang).
+# Single-instance lock refuses overlapping runs. Fail-fast + one Aw Snap retry.
 # No Master exporter fallback by default. Never kill Chrome mid-download wait.
 # REFUSES to start unless REQUIRED_BUILD_STAMP matches lens_cash_header_sync.js BUILD_STAMP.
 # Keep 51Talk_Dashboard_Hourly_Update DISABLED.
@@ -12,7 +13,9 @@ param(
   [switch]$SkipPublish,
   [switch]$AllowStampMismatch,
   # After git reset wiped committed live: re-apply last Area Sales fixture from state/ (no Chrome).
-  [switch]$ReapplyLastFixture
+  [switch]$ReapplyLastFixture,
+  # Force clear stale/hung run lock (only when sure no other sync is running).
+  [switch]$ForceClearRunLock
 )
 
 $ErrorActionPreference = "Stop"
@@ -80,6 +83,33 @@ if ($stamp -eq "MISSING" -or $required -eq "MISSING" -or $stamp -ne $required) {
     exit 97
   }
   Write-Log "WARN: -AllowStampMismatch set - continuing anyway (unsafe)"
+}
+
+$lockPath = Join-Path $logDir "lens_cash_header_sync.lock"
+if ($ForceClearRunLock -and (Test-Path $lockPath)) {
+  Write-Log ("ForceClearRunLock: removing " + $lockPath)
+  Remove-Item -Force -ErrorAction SilentlyContinue $lockPath
+}
+
+# Wrapper pre-check: refuse if another Node sync still holds the lock (overlap 20:02+20:12).
+if ((Test-Path $lockPath) -and -not $ReapplyLastFixture) {
+  try {
+    $lockObj = Get-Content -Raw -Path $lockPath | ConvertFrom-Json
+    $lockPid = [int]$lockObj.pid
+    $alive = $false
+    if ($lockPid -gt 0) {
+      $alive = $null -ne (Get-Process -Id $lockPid -ErrorAction SilentlyContinue)
+    }
+    if ($alive) {
+      Write-Log ("REFUSE overlapping run: lock pid=" + $lockPid + " still alive. Stop 51Talk_LensCash_Header_Sync / hung node, or -ForceClearRunLock if sure.")
+      Write-Log "===== Lens Cash Header Sync END exit=98 ====="
+      exit 98
+    }
+    Write-Log ("stale lock pid dead - clearing " + $lockPath)
+    Remove-Item -Force -ErrorAction SilentlyContinue $lockPath
+  } catch {
+    Write-Log ("lock pre-check soft-fail: " + $_.Exception.Message)
+  }
 }
 
 $argsList = @()

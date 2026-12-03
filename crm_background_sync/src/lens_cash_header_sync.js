@@ -25,8 +25,7 @@ const { assertLiveCashConsistency } = require('./assert_live_cash_consistency');
 const {
   exportHierarchyCashRows,
   rowsToFixture,
-  findNewestAreaXlsx,
-  parseAreaExportXlsx,
+  findFreshMatchingSalesExport,
   exporterTargetDir,
   downloadWatchDirs,
   DOWNLOADS_DIR,
@@ -39,9 +38,10 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1n-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1o-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
+const RUN_LOCK_NAME = 'lens_cash_header_sync.lock';
 
 function parseArgs(argv) {
   const get = (k, d) => argv.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) || d;
@@ -81,6 +81,79 @@ function ensureDir(d) {
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
+}
+
+function runLockPath(outDir) {
+  return path.join(outDir, RUN_LOCK_NAME);
+}
+
+function pidAlive(pid) {
+  if (!pid || !Number.isFinite(Number(pid))) return false;
+  try {
+    process.kill(Number(pid), 0);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/**
+ * Single-instance lock: refuse overlapping LensCashHeaderSync while prior run
+ * is still waiting on Export/xlsx (Hussein 20:02 + 20:12 overlap).
+ */
+function acquireRunLock(outDir) {
+  ensureDir(outDir);
+  const lockPath = runLockPath(outDir);
+  if (fs.existsSync(lockPath)) {
+    let prev = null;
+    try {
+      prev = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+    } catch (_) {}
+    const prevPid = prev && prev.pid;
+    if (pidAlive(prevPid) && Number(prevPid) !== process.pid) {
+      const ageSec = prev && prev.startedAtMs ? Math.round((Date.now() - prev.startedAtMs) / 1000) : '?';
+      const err = new Error(
+        'REFUSE overlapping LensCashHeaderSync: lock held by pid=' +
+          prevPid +
+          ' ageSec=' +
+          ageSec +
+          ' lock=' +
+          lockPath +
+          '. Stop the hung/previous run (or scheduled task) before starting another.'
+      );
+      err.code = 'RUN_LOCK';
+      err.exitCode = 98;
+      throw err;
+    }
+    console.log(
+      '[lens-header] clearing stale run lock (pid dead): ' +
+        JSON.stringify({ prevPid, lockPath })
+    );
+    try {
+      fs.unlinkSync(lockPath);
+    } catch (_) {}
+  }
+  const payload = {
+    pid: process.pid,
+    startedAtMs: Date.now(),
+    startedAt: new Date().toISOString(),
+    build: BUILD_STAMP,
+  };
+  fs.writeFileSync(lockPath, JSON.stringify(payload, null, 2), 'utf8');
+  console.log('[lens-header] acquired run lock ' + lockPath + ' pid=' + process.pid);
+  return lockPath;
+}
+
+function releaseRunLock(outDir) {
+  const lockPath = runLockPath(outDir);
+  try {
+    if (!fs.existsSync(lockPath)) return;
+    const prev = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+    if (prev && Number(prev.pid) === process.pid) {
+      fs.unlinkSync(lockPath);
+      console.log('[lens-header] released run lock ' + lockPath);
+    }
+  } catch (_) {}
 }
 
 /**
@@ -170,35 +243,38 @@ async function attemptHierarchySalesExport(page, browser, args, header) {
   console.log(
     '[lens-header] export watch dirs ' + JSON.stringify(downloadWatchDirs(exportDir))
   );
+  const exportStartedMs = Date.now();
   const exported = await exportHierarchyCashRows(page, browser, {
     downloadDir: exportDir,
     timeoutSec: args.exportTimeoutSec,
     requireSalesLedger: true,
   });
   let appliedExport = exported;
+  // Disk scan only if mtime is fresh for THIS export attempt AND sumCash === live header.
+  // Never reuse a stale 26860 workbook when header has moved (e.g. 29340).
   if (!exported.ok) {
     const scanDirs = downloadWatchDirs(exportDir).concat([
       path.join(args.outDir, 'hierarchy_exports'),
+      DOWNLOADS_DIR,
     ]);
-    const recent = findNewestAreaXlsx(scanDirs, 30 * 60 * 1000);
-    if (recent) {
-      console.log('[lens-header] scanning recent Area xlsx ' + recent);
-      const parsed = parseAreaExportXlsx(recent);
-      if (parsed.error === 'teachers_table_not_sales' || parsed.ledger === 'teachers') {
-        console.log(
-          '[lens-header] INTEGRITY VIOLATION: scanned file is Fixed Teachers, not Sales Ledger - ignore'
-        );
-      } else if (parsed.ok && parsed.rows && parsed.rows.length && parsed.ledger === 'sales') {
-        appliedExport = {
-          ok: true,
-          filePath: recent,
-          rows: parsed.rows,
-          sumCash: parsed.sumCash,
-          sumContracts: parsed.sumContracts,
-          headers: parsed.headers,
-          reason: 'recovered-from-disk-sales',
-        };
-      }
+    const matched = findFreshMatchingSalesExport(scanDirs, header.cash, {
+      maxAgeMs: 8 * 60 * 1000,
+      notBeforeMs: exportStartedMs - 60 * 1000,
+    });
+    if (matched && matched.ok) {
+      console.log(
+        '[lens-header] recovered fresh header-matching Area xlsx ' +
+          matched.filePath +
+          ' ageSec=' +
+          matched.ageSec
+      );
+      appliedExport = matched;
+    } else {
+      console.log(
+        '[lens-header] no fresh header-matching Area xlsx for cash=' +
+          header.cash +
+          ' (refusing stale disk recovery)'
+      );
     }
   }
   fs.writeFileSync(
@@ -1368,6 +1444,9 @@ async function run() {
     throw new Error('puppeteer-core missing: ' + args.puppeteerPath);
   }
 
+  // Refuse overlapping scheduled runs while a prior sync is still waiting on xlsx.
+  acquireRunLock(args.outDir);
+
   const puppeteer = require(args.puppeteerPath);
   const apiHits = [];
   sanitizeChromeProfile(args.profileDir, 'pre-launch');
@@ -1375,6 +1454,7 @@ async function run() {
   try {
     browser = await launchAutomationBrowser(puppeteer, args);
   } catch (e) {
+    releaseRunLock(args.outDir);
     const msg = e && e.message ? e.message : String(e);
     if (/already running|userDataDir|SingletonLock/i.test(msg)) {
       throw new Error(
@@ -1791,13 +1871,22 @@ async function run() {
     }
   } finally {
     await softCloseBrowser(browser);
+    releaseRunLock(args.outDir);
   }
 }
 
 if (require.main === module) {
   run().catch((e) => {
     console.error('[lens-header] FAIL: ' + e.message);
-    process.exit(1);
+    const code = e && e.exitCode ? e.exitCode : e && e.code === 'RUN_LOCK' ? 98 : 1;
+    try {
+      // Best-effort unlock only if we own the lock (acquire may have thrown).
+      if (e && e.code !== 'RUN_LOCK') {
+        const outGuess = path.join(__dirname, '..', 'state');
+        releaseRunLock(outGuess);
+      }
+    } catch (_) {}
+    process.exit(code);
   });
 }
 
