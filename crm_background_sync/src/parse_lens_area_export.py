@@ -30,6 +30,7 @@ def norm(s):
 
 def classify_ledger(header_upper):
     joined = " | ".join(header_upper)
+    # Hussein negative screenshot: VALID / FIXED / UNFIXED / % PARTICIPATING = Teachers
     teacher_hits = sum(
         1
         for k in (
@@ -37,6 +38,10 @@ def classify_ledger(header_upper):
             "TEACHERS",
             "FIXED TEACHERS",
             "TEACHING",
+            "VALID",
+            "UNFIXED",
+            "PARTICIPATING",
+            "% PARTICIPATING",
             "授课",
             "教师",
             "课时",

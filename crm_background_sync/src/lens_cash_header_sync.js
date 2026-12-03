@@ -37,7 +37,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1g-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1h-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 
 function parseArgs(argv) {
@@ -482,17 +482,45 @@ async function clickFixedClassIfPresent(page, frame) {
 }
 
 async function verifySalesLedgerReady(frame) {
+  // Negative example (Hussein screenshot): Area table with VALID / FIXED / UNFIXED /
+  // % PARTICIPATING = Fixed Teachers board, NOT Sales Ledger. Refuse that UI.
   return frame.evaluate(() => {
     const text = String((document.body && document.body.innerText) || '').replace(/\s+/g, ' ');
     const hasRevenue = /REVENUE\s*CASH/i.test(text) || /现金收入/.test(text);
-    const hasTeacherBoard = /Fixed\s*Teachers|Teacher\s*Name|授课|教师数/i.test(text);
+    const hasContractsCol = /\bCONTRACTS?\b/i.test(text) || /订单/.test(text);
+    const teacherColHits = [
+      /\bVALID\b/i.test(text),
+      /\bUNFIXED\b/i.test(text),
+      /%\s*PARTICIPATING/i.test(text),
+      /PARTICIPATING/i.test(text),
+      /Fixed\s*Teachers/i.test(text),
+      /Teacher\s*Name/i.test(text),
+      /授课/.test(text),
+      /教师/.test(text),
+    ].filter(Boolean).length;
+    // FIXED alone is ambiguous (Product line Fixed class); require teacher-ish neighbors.
+    const hasTeacherBoard =
+      teacherColHits >= 2 ||
+      (/Fixed\s*Teachers/i.test(text) && !hasRevenue) ||
+      (/\bVALID\b/i.test(text) && /\bUNFIXED\b/i.test(text));
+    const productLineStillOpen =
+      /Product\s*line\s*Multiple\s*choices/i.test(text) &&
+      !/Product\s*line[\s\S]{0,40}Fixed\s*class/i.test(text);
     const hasFixedSelected =
-      /Fixed\s*class/i.test(text) || /固定班/.test(text) || /固定课/.test(text);
+      (/Fixed\s*class/i.test(text) || /固定班/.test(text) || /固定课/.test(text)) &&
+      !hasTeacherBoard;
+    const ok = hasRevenue && hasContractsCol && hasFixedSelected && !hasTeacherBoard;
     return {
       hasRevenue,
+      hasContractsCol,
       hasTeacherBoard,
+      teacherColHits,
+      productLineStillOpen,
       hasFixedSelected,
-      ok: hasRevenue && hasFixedSelected,
+      ok,
+      note: hasTeacherBoard
+        ? 'Teachers board UI (VALID/FIXED/UNFIXED/% PARTICIPATING) — need CASH & ACHIEVEMENT Sales Ledger'
+        : null,
     };
   });
 }
@@ -737,23 +765,36 @@ async function ensureCashAchievementReady(page) {
           const v = await verifySalesLedgerReady(t.frame);
           lastVerify = v;
           console.log('[lens-header] sales-ledger-verify', JSON.stringify(v));
-          if (v.ok) salesOk = true;
+          if (v.hasTeacherBoard) {
+            console.log(
+              '[lens-header] REFUSE Teachers board UI (VALID/FIXED/UNFIXED/% PARTICIPATING) — not Sales Ledger'
+            );
+            fixedOk = false;
+            salesOk = false;
+          } else if (v.ok) {
+            salesOk = true;
+          }
         }
-        if (fixedOk && cashOk) break;
+        if (fixedOk && cashOk && salesOk) break;
       } catch (_) {}
     }
   }
 
+  const teacherBlocked = !!(lastVerify && lastVerify.hasTeacherBoard);
   return {
-    ok: cashOk && fixedOk,
-    fixedOk,
+    ok: cashOk && fixedOk && salesOk && !teacherBlocked,
+    fixedOk: fixedOk && !teacherBlocked,
     cashOk,
-    salesOk,
-    reason: !fixedOk
-      ? 'fixed-class-not-ready'
-      : !cashOk
-        ? 'cash-tab-not-ready'
-        : 'ready',
+    salesOk: salesOk && !teacherBlocked,
+    reason: teacherBlocked
+      ? 'teachers-board-ui'
+      : !fixedOk
+        ? 'fixed-class-not-ready'
+        : !cashOk
+          ? 'cash-tab-not-ready'
+          : !salesOk
+            ? 'sales-ledger-not-ready'
+            : 'ready',
     tab: lastTab,
     fixed: lastFixed,
     verify: lastVerify,
@@ -1312,18 +1353,26 @@ async function run() {
           ' in the log.'
       );
     }
-    if (!ready.fixedOk) {
+    if (!ready.fixedOk || ready.reason === 'teachers-board-ui' || !ready.salesOk) {
       const ask =
-        (ready.fixed && ready.fixed.askUser) ||
-        'Please reply with the exact Product line Multiple choices option labels (Fixed class may not be under that dropdown).';
+        ready.reason === 'teachers-board-ui'
+          ? 'WRONG BOARD: Area table with VALID/FIXED/UNFIXED/% PARTICIPATING is Teachers, not Sales. Need CASH & ACHIEVEMENT tab + Product line = Fixed class, then screenshot the Product line option list.'
+          : (ready.fixed && ready.fixed.askUser) ||
+            'Please reply with exact Product line Multiple choices option labels (or where Fixed class appears).';
       const cand = (ready.fixed && ready.fixed.candidates) || [];
       fs.writeFileSync(
         path.join(args.outDir, 'lens_fixed_class_candidates.json'),
-        JSON.stringify({ at: new Date().toISOString(), fixed: ready.fixed, ask }, null, 2),
+        JSON.stringify(
+          { at: new Date().toISOString(), ready, ask, negativeExample: 'VALID/FIXED/UNFIXED/% PARTICIPATING' },
+          null,
+          2
+        ),
         'utf8'
       );
       throw new Error(
-        'Fixed class not selected (fixedOk=false; would export Fixed Teachers). ' +
+        'Sales Ledger not ready (reason=' +
+          ready.reason +
+          '). ' +
           ask +
           (cand.length ? ' candidates=' + JSON.stringify(cand.slice(0, 20)) : '') +
           ' build=' +
