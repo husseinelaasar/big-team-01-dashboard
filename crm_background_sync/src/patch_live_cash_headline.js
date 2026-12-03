@@ -1,10 +1,12 @@
 'use strict';
 
 /**
- * Patch website live_crm_data.js headline cash/contracts from a Lens header read.
- * Does NOT invent per-SS breakdown — SS rows may lag until Expand-all Master runs.
+ * DEPRECATED for site publish: headline-only cash patch creates split totals
+ * (kpis.totalCash ≠ sum(reps.cash)). Prefer Expand-all scrape + apply_lens_cash_fixture.
  *
- *   node src/patch_live_cash_headline.js --cash=20280 [--contracts=21] [--live=../live_crm_data.js]
+ * Still available for diagnostics with --allow-split (will NOT pass consistency gate).
+ *
+ *   node src/patch_live_cash_headline.js --cash=21940 [--contracts=22] --allow-split
  */
 
 const fs = require('fs');
@@ -25,20 +27,28 @@ function parseArgs(argv) {
     contracts: contractsRaw === '' ? null : Number(String(contractsRaw).replace(/,/g, '')),
     source: get('--source', 'lens_header_dom'),
     dryRun: argv.includes('--dry-run'),
+    allowSplit: argv.includes('--allow-split'),
   };
 }
 
 function loadLive(filePath) {
-  const text = fs.readFileSync(filePath, 'utf8');
-  const m = text.match(/window\.__LIVE_CRM_DATA__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
-  if (!m) throw new Error('Could not parse __LIVE_CRM_DATA__ from ' + filePath);
-  return { text, live: JSON.parse(m[1]) };
+  const { loadLiveCrm } = require('./live_crm_io');
+  const loaded = loadLiveCrm(filePath);
+  return {
+    text:
+      loaded.text ||
+      (loaded.sourceKind === 'json'
+        ? 'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(loaded.live) + ';\n'
+        : ''),
+    live: loaded.live,
+    sourcePath: loaded.sourcePath,
+    sourceKind: loaded.sourceKind,
+  };
 }
 
 function stampNow() {
   const d = new Date();
   const p = (n) => String(n).padStart(2, '0');
-  // Local wall clock on the Master PC (Africa/Cairo when Windows TZ is set).
   return (
     d.getFullYear() +
     '-' +
@@ -54,12 +64,24 @@ function stampNow() {
   );
 }
 
-function patchLive(live, { cash, contracts, source }) {
+function sumRepsCash(live) {
+  return (live.reps || []).reduce((a, r) => a + Number(r.cash || r.mtdCash || 0), 0);
+}
+
+function patchLive(live, { cash, contracts, source, allowSplit }) {
   if (!live.kpis) live.kpis = {};
   if (!live.meta) live.meta = {};
 
   const prevCash = Number(live.kpis.totalCash || 0);
   const prevContracts = Number(live.kpis.totalContracts || 0);
+  const repsSum = sumRepsCash(live);
+
+  if (cash != null && Number.isFinite(cash) && cash !== repsSum && !allowSplit) {
+    throw new Error(
+      `Refusing headline-only patch: Lens cash ${cash} ≠ sum(reps.cash) ${repsSum}. ` +
+        `Run Expand-all sync (lens_cash_header_sync --live --publish) or pass --allow-split for diagnostics only.`
+    );
+  }
 
   if (cash != null && Number.isFinite(cash)) {
     live.kpis.totalCash = cash;
@@ -72,8 +94,13 @@ function patchLive(live, { cash, contracts, source }) {
 
   live.meta.generatedAt = stampNow();
   live.meta.cashHeadlineSource = source;
-  live.meta.cashHeadlineNote =
-    'Headline cash from Lens CASH & ACHIEVEMENT header (no Excel). SS-level rows may lag until Expand-all Master publish.';
+  live.meta.cashConsistent = cash != null && Number(cash) === repsSum;
+  if (!live.meta.cashConsistent) {
+    live.meta.cashHeadlineNote =
+      'UNSAFE headline-only patch (--allow-split). SS rows do not match header — do not publish.';
+  } else {
+    delete live.meta.cashHeadlineNote;
+  }
 
   const mtd = live.mtdTimeline;
   if (Array.isArray(mtd) && mtd.length && cash != null && Number.isFinite(cash)) {
@@ -84,7 +111,13 @@ function patchLive(live, { cash, contracts, source }) {
     }
   }
 
-  return { prevCash, prevContracts, nextCash: live.kpis.totalCash, nextContracts: live.kpis.totalContracts };
+  return {
+    prevCash,
+    prevContracts,
+    nextCash: live.kpis.totalCash,
+    nextContracts: live.kpis.totalContracts,
+    repsSum,
+  };
 }
 
 function main() {
@@ -94,35 +127,25 @@ function main() {
   }
   const { live } = loadLive(args.livePath);
   const summary = patchLive(live, args);
-  const out =
-    'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(live) + ';\n';
+  const out = 'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(live) + ';\n';
 
   console.log(
     `[cash-headline] ${summary.prevCash} -> ${summary.nextCash}` +
       (args.contracts != null
         ? ` | contracts ${summary.prevContracts} -> ${summary.nextContracts}`
         : '') +
-      ` | source=${args.source}`
+      ` | repsSum=${summary.repsSum} | source=${args.source}` +
+      (args.allowSplit ? ' | ALLOW_SPLIT' : '')
   );
 
   if (args.dryRun) {
     console.log('[cash-headline] dry-run: not writing');
     return;
   }
-  fs.writeFileSync(args.livePath, out, 'utf8');
-  // Companion snapshot if present
-  const snap = path.join(path.dirname(args.livePath), 'live_crm_snapshot.json');
-  if (fs.existsSync(snap)) {
-    try {
-      const j = JSON.parse(fs.readFileSync(snap, 'utf8'));
-      patchLive(j, args);
-      fs.writeFileSync(snap, JSON.stringify(j, null, 2), 'utf8');
-      console.log('[cash-headline] updated live_crm_snapshot.json');
-    } catch (e) {
-      console.log('[cash-headline] snapshot skip: ' + e.message);
-    }
-  }
-  console.log('[cash-headline] wrote ' + args.livePath);
+  const { writeLiveCrm } = require('./live_crm_io');
+  const wrote = writeLiveCrm(args.livePath, live);
+  console.log('[cash-headline] wrote ' + wrote.livePath);
+  console.log('[cash-headline] wrote snapshot ' + wrote.snapshotPath);
 }
 
 if (require.main === module) {
@@ -134,4 +157,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { patchLive, loadLive, parseArgs };
+module.exports = { patchLive, loadLive, parseArgs, sumRepsCash };

@@ -20,6 +20,7 @@
     "expand-master:gate": "node src/expand_all_master_publish.js --gate-only",
     "cash-headline:patch": "node src/patch_live_cash_headline.js",
     "cash-header:live": "node src/lens_cash_header_sync.js --live --publish",
-    "cash-header:probe": "node src/lens_cash_header_sync.js --probe-only"
+    "cash-header:probe": "node src/lens_cash_header_sync.js --probe-only",
+    "cash-consistency": "node src/assert_live_cash_consistency.js"
   }
 }

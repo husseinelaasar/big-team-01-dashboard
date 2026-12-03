@@ -2,16 +2,16 @@
 
 /**
  * Apply ME Lens Expand-all cash fixture onto live_crm_data.js (website publish input).
- * Does not need Chrome. Prefer full Master republish when available; this closes
- * the known undercount (e.g. $439 vs Expand-all $18,240) without screenshot handoffs.
+ * Writes consistent kpis + per-SS reps so sum(reps.cash) === header REVENUE CASH.
  *
  * Usage:
- *   node src/apply_lens_cash_fixture.js [--live=../live_crm_data.js] [--fixture=../fixtures/lens_cash_achievement_2026-12-02.json]
+ *   node src/apply_lens_cash_fixture.js [--live=../live_crm_data.js] [--fixture=...]
  */
 
 const fs = require('fs');
 const path = require('path');
 const { rootDir } = require('./config');
+const { loadLiveCrm, writeLiveCrm } = require('./live_crm_io');
 
 const repoRoot = path.join(rootDir, '..');
 
@@ -34,26 +34,28 @@ function normName(n) {
 }
 
 function loadLive(filePath) {
-  const text = fs.readFileSync(filePath, 'utf8');
-  const m = text.match(/window\.__LIVE_CRM_DATA__\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
-  if (!m) throw new Error('Could not parse __LIVE_CRM_DATA__ from ' + filePath);
-  return JSON.parse(m[1]);
+  return loadLiveCrm(filePath).live;
 }
 
-function main() {
-  const args = parseArgs(process.argv.slice(2));
-  if (!fs.existsSync(args.live)) throw new Error('Missing live file: ' + args.live);
-  if (!fs.existsSync(args.fixture)) throw new Error('Missing fixture: ' + args.fixture);
-
-  const live = loadLive(args.live);
-  const fixture = JSON.parse(fs.readFileSync(args.fixture, 'utf8'));
+/**
+ * Mutates `live` in place from an Expand-all fixture. Throws on checksum fail.
+ * @param {object} live
+ * @param {object} fixture
+ * @param {{ sourceLabel?: string }} [opts]
+ */
+function applyFixtureToLive(live, fixture, opts = {}) {
+  if (!live.kpis) live.kpis = {};
+  if (!live.meta) live.meta = {};
   const hdr = fixture.header;
+  if (!hdr || hdr.revenueCash == null) {
+    throw new Error('Fixture missing header.revenueCash');
+  }
 
   const ssMap = new Map();
   const teamMap = new Map();
-  for (const team of fixture.hierarchy.teams) {
+  for (const team of (fixture.hierarchy && fixture.hierarchy.teams) || []) {
     teamMap.set(team.teamCode, team);
-    for (const ss of team.ss) ssMap.set(normName(ss.name), ss);
+    for (const ss of team.ss || []) ssMap.set(normName(ss.name), ss);
   }
 
   for (const r of live.reps || []) {
@@ -98,7 +100,10 @@ function main() {
 
   live.kpis.totalCash = hdr.revenueCash;
   live.kpis.totalContracts = hdr.contracts;
-  live.kpis.avgTicket = hdr.unitPrice;
+  if (hdr.unitPrice != null) live.kpis.avgTicket = hdr.unitPrice;
+  else if (hdr.contracts) {
+    live.kpis.avgTicket = Math.round(hdr.revenueCash / hdr.contracts);
+  }
   live.kpis.sectorAchPct = live.kpis.totalTarget
     ? Math.round((live.kpis.totalCash / live.kpis.totalTarget) * 1000) / 10
     : 0;
@@ -106,14 +111,21 @@ function main() {
   live.kpis.expectedPctByToday = bm;
   live.kpis.paceDeltaPct = Math.round((live.kpis.sectorAchPct - bm) * 10) / 10;
 
+  // Consistent Expand-all apply — clear any split headline markers.
   live.meta.lensExpandAllReconciled = true;
   live.meta.lensExpandAllCash = hdr.revenueCash;
   live.meta.lensExpandAllContracts = hdr.contracts;
-  live.meta.lensExpandAllSource = path.relative(repoRoot, args.fixture);
+  live.meta.lensHeaderCash = hdr.revenueCash;
+  live.meta.lensHeaderContracts = hdr.contracts;
+  live.meta.cashHeadlineSource = 'lens_expand_all_dom';
+  delete live.meta.cashHeadlineNote;
+  live.meta.lensExpandAllSource =
+    opts.sourceLabel ||
+    (fixture.source ? String(fixture.source) : 'expand_all_fixture');
   live.meta.reconcileNote =
-    'Cash/contracts from ME Lens Expand-all fixture; targets may still be pending; prefer full Master republish when ready.';
+    'Cash/contracts from ME Lens Expand-all (header === sum SS). No headline-only split.';
+  live.meta.cashConsistent = true;
 
-  // Reconcile MTD curve so cumCash matches Individuals totalCash (DL-3).
   const mtd = live.mtdTimeline || [];
   if (mtd.length) {
     const total = hdr.revenueCash;
@@ -126,8 +138,6 @@ function main() {
     } else {
       const prev = mtd[mtd.length - 2];
       const last = mtd[mtd.length - 1];
-      const priorCum = Math.max(0, total - Math.max(today, last.dailyCash || 0));
-      // Prefer todayCash when present; else keep last daily and back into prior cum.
       if (today > 0 && today <= total) {
         prev.cumCash = total - today;
         if (mtd.length === 2) prev.dailyCash = prev.cumCash;
@@ -148,14 +158,56 @@ function main() {
     throw new Error(`Checksum fail sumCash=${sumCash} sumContracts=${sumContracts}`);
   }
 
-  fs.writeFileSync(
-    args.live,
-    'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(live) + ';\n',
-    'utf8'
+  return {
+    revenueCash: hdr.revenueCash,
+    contracts: hdr.contracts,
+    ssPatched: ssMap.size,
+    sumCash,
+    sumContracts,
+  };
+}
+
+function writeLive(filePath, live) {
+  // Always write JS + sibling live_crm_snapshot.json so cash-consistency can
+  // read canonical JSON after obfuscator breaks the JS wrapper.
+  return writeLiveCrm(filePath, live);
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const snapSibling = path.join(path.dirname(args.live), 'live_crm_snapshot.json');
+  if (!fs.existsSync(args.live) && !fs.existsSync(snapSibling)) {
+    throw new Error('Missing live file: ' + args.live + ' (and no ' + snapSibling + ')');
+  }
+  if (!fs.existsSync(args.fixture)) throw new Error('Missing fixture: ' + args.fixture);
+
+  const live = loadLive(args.live);
+  const fixture = JSON.parse(fs.readFileSync(args.fixture, 'utf8'));
+  const summary = applyFixtureToLive(live, fixture, {
+    sourceLabel: path.relative(repoRoot, args.fixture),
+  });
+  const wrote = writeLive(args.live, live);
+  console.log(`[lens-apply] Wrote ${wrote.livePath}`);
+  console.log(`[lens-apply] Wrote snapshot ${wrote.snapshotPath}`);
+  console.log(
+    `[lens-apply] totalCash=${summary.revenueCash} contracts=${summary.contracts} repsPatched=${summary.ssPatched}`
   );
-  console.log(`[lens-apply] Wrote ${args.live}`);
-  console.log(`[lens-apply] totalCash=${hdr.revenueCash} contracts=${hdr.contracts} repsPatched=${ssMap.size}`);
   console.log('[lens-apply] DONE OK — merge/publish to master for GitHub Pages');
 }
 
-main();
+module.exports = {
+  applyFixtureToLive,
+  loadLive,
+  writeLive,
+  normName,
+  parseArgs,
+};
+
+if (require.main === module) {
+  try {
+    main();
+  } catch (e) {
+    console.error('[lens-apply] FAIL: ' + e.message);
+    process.exit(1);
+  }
+}

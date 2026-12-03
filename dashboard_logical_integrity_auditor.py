@@ -1,6 +1,6 @@
 """
 ========================================================================================
-51TALK BIG TEAM 01 — EXECUTIVE DASHBOARD LOGICAL SANITY & INTEGRITY AUDITOR
+51TALK BIG TEAM 01 - EXECUTIVE DASHBOARD LOGICAL SANITY & INTEGRITY AUDITOR
 Automated Post-Update Verification, Mathematical Consistency Check & Live Sync Guard
 ========================================================================================
 Runs automatically after every live CRM sync or dashboard compilation.
@@ -52,14 +52,14 @@ class DashboardSanityAuditor:
 
     def run_all_checks(self):
         print("\n" + "=" * 80)
-        print(" 🔍 STARTING DASHBOARD LOGICAL SANITY & LIVE SYNC INTEGRITY AUDIT")
+        print(" STARTING DASHBOARD LOGICAL SANITY & LIVE SYNC INTEGRITY AUDIT")
         print(f" Timestamp: {self.now.strftime('%Y-%m-%d %H:%M:%S')} | Calendar Day: {self.current_day}/{self.days_in_month}")
         print("=" * 80)
 
         snap = self.load_live_snapshot()
         if not snap:
             anomaly = "live_crm_snapshot.json not found or unreadable!"
-            print(f"  ❌ [FAIL] Check 0: {anomaly}")
+            print(f"  [FAIL] Check 0: {anomaly}")
             self.anomalies.append(anomaly)
             self.audit_passed = False
             self.write_audit_reports()
@@ -78,10 +78,10 @@ class DashboardSanityAuditor:
         # CHECK 1: Live Snapshot Freshness & live_crm_data.js Sync
         if not os.path.exists(LIVE_JS_PATH) or os.path.getsize(LIVE_JS_PATH) < 1024:
             anomaly = "live_crm_data.js missing or empty!"
-            print(f"  ❌ [FAIL] Check 1: {anomaly}")
+            print(f"  [FAIL] Check 1: {anomaly}")
             self.anomalies.append(anomaly)
         else:
-            print(f"  ✅ [PASS] Check 1: live_crm_snapshot.json & live_crm_data.js verified ({os.path.getsize(LIVE_JS_PATH):,} bytes).")
+            print(f"  [PASS] Check 1: live_crm_snapshot.json & live_crm_data.js verified ({os.path.getsize(LIVE_JS_PATH):,} bytes).")
 
         # CHECK 2: Cash / Target / Achievement Mathematical Integrity
         total_cash = float(kpis.get("totalCash", 0))
@@ -93,10 +93,10 @@ class DashboardSanityAuditor:
 
         if abs(ach_pct - expected_ach) > 0.15 or abs(sum_team_cash - total_cash) > 5 or abs(sum_rep_cash - total_cash) > 5:
             anomaly = f"Cash mismatch: kpis.totalCash=${total_cash}, sum(teams)=${sum_team_cash}, sum(reps)=${sum_rep_cash}, ach={ach_pct}% vs {expected_ach}%"
-            print(f"  ❌ [FAIL] Check 2: {anomaly}")
+            print(f"  [FAIL] Check 2: {anomaly}")
             self.anomalies.append(anomaly)
         else:
-            print(f"  ✅ [PASS] Check 2: Cash (${total_cash:,.0f}) = Sum({len(teams)} Teams) = Sum({len(reps)} Reps) & Ach ({ach_pct}%) exact.")
+            print(f"  [PASS] Check 2: Cash (${total_cash:,.0f}) = Sum({len(teams)} Teams) = Sum({len(reps)} Reps) & Ach ({ach_pct}%) exact.")
 
         # CHECK 3: Contracts Breakdown Consistency (Normal + Upgrade == Total)
         tot_cont = int(kpis.get("totalContracts", 0))
@@ -104,19 +104,19 @@ class DashboardSanityAuditor:
         upg_ord = int(kpis.get("mtdUpgradeOrders", 0))
         if norm_ord + upg_ord != tot_cont:
             anomaly = f"Contracts breakdown mismatch: Normal ({norm_ord}) + Upgrade ({upg_ord}) != Total ({tot_cont})"
-            print(f"  ❌ [FAIL] Check 3: {anomaly}")
+            print(f"  [FAIL] Check 3: {anomaly}")
             self.anomalies.append(anomaly)
         else:
-            print(f"  ✅ [PASS] Check 3: Contracts breakdown consistent ({norm_ord} Normal + {upg_ord} Upgrade = {tot_cont} Total).")
+            print(f"  [PASS] Check 3: Contracts breakdown consistent ({norm_ord} Normal + {upg_ord} Upgrade = {tot_cont} Total).")
 
         # CHECK 4: Strict Small Teams Ranking Descending by Target Achievement %
         team_achs = [float(t.get("officialAch", 0)) for t in teams]
         if len(teams) != 5 or team_achs != sorted(team_achs, reverse=True):
             anomaly = f"Small Teams ranking invalid or not strictly sorted descending by Achievement %: {[(t.get('team'), t.get('officialAch')) for t in teams]}"
-            print(f"  ❌ [FAIL] Check 4: {anomaly}")
+            print(f"  [FAIL] Check 4: {anomaly}")
             self.anomalies.append(anomaly)
         else:
-            print(f"  ✅ [PASS] Check 4: All 5 Small Teams strictly sorted descending by Ach %: {[(t.get('team'), t.get('officialAch')) for t in teams]}.")
+            print(f"  [PASS] Check 4: All 5 Small Teams strictly sorted descending by Ach %: {[(t.get('team'), t.get('officialAch')) for t in teams]}.")
 
         # CHECK 5: SCRM 13 Student Pools + 8 QuickBI Coverage Verification
         pool_cnt = len(crm360.get("scrmPools", []))
@@ -125,10 +125,10 @@ class DashboardSanityAuditor:
         missing_ops = [k for k in ["englishClub", "consumption", "sop", "unfixed"] if not ops.get(k)]
         if pool_cnt < 10 or missing_crm360 or missing_ops:
             anomaly = f"CRM 360 coverage incomplete: pools={pool_cnt}, missingCrm360={missing_crm360}, missingOps={missing_ops}"
-            print(f"  ❌ [FAIL] Check 5: {anomaly}")
+            print(f"  [FAIL] Check 5: {anomaly}")
             self.anomalies.append(anomaly)
         else:
-            print(f"  ✅ [PASS] Check 5: All {pool_cnt} SCRM Pools + all 8 QuickBI data feeds (calls, hosting, referral, paymentFailures, deposits, installments, EnglishClub, SA-SSdata/globalRank) present.")
+            print(f"  [PASS] Check 5: All {pool_cnt} SCRM Pools + all 8 QuickBI data feeds (calls, hosting, referral, paymentFailures, deposits, installments, EnglishClub, SA-SSdata/globalRank) present.")
 
         # CHECK 6: index.html Structural Health, Zero Mojibake & Script Hooks
         index_html_path = os.path.join(DASH_DIR, "index.html")
@@ -146,11 +146,11 @@ class DashboardSanityAuditor:
 
             if fffd_count > 0:
                 anomaly = f"index.html contains {fffd_count} U+FFFD replacement characters!"
-                print(f"  ❌ [FAIL] Check 6a: {anomaly}")
+                print(f"  [FAIL] Check 6a: {anomaly}")
                 self.anomalies.append(anomaly)
             elif dup_cashtarget != 1 or not has_live_js or not has_crmlive_tab:
                 anomaly = f"index.html structural check failed (cashTarget={dup_cashtarget}, liveJs={has_live_js}, crmliveTab={has_crmlive_tab})"
-                print(f"  ❌ [FAIL] Check 6b: {anomaly}")
+                print(f"  [FAIL] Check 6b: {anomaly}")
                 self.anomalies.append(anomaly)
             else:
                 # Keep static fallback values aligned cleanly with live snapshot
@@ -163,7 +163,7 @@ class DashboardSanityAuditor:
                     with open(index_html_path, "w", encoding="utf-8") as fw:
                         fw.write(html_new)
                     needs_html_save = True
-                print(f"  ✅ [PASS] Check 6: index.html structural integrity & live DOM bindings clean (zero U+FFFD, updated_fallback={needs_html_save}).")
+                print(f"  [PASS] Check 6: index.html structural integrity & live DOM bindings clean (zero U+FFFD, updated_fallback={needs_html_save}).")
 
         # CHECK 7: dashboard.src.js & compiled dashboard.js Synchronization
         src_js_path = os.path.join(DASH_DIR, "dashboard.src.js")
@@ -179,23 +179,23 @@ class DashboardSanityAuditor:
             src_mtime = os.path.getmtime(src_js_path)
             if missing_fns:
                 anomaly = f"dashboard.src.js missing live wiring functions: {missing_fns}"
-                print(f"  ❌ [FAIL] Check 7: {anomaly}")
+                print(f"  [FAIL] Check 7: {anomaly}")
                 self.anomalies.append(anomaly)
             elif dist_mtime + 2 < src_mtime:
-                anomaly = "Compiled dashboard.js is older than dashboard.src.js — recompile with obfuscator_engine.js!"
-                print(f"  ❌ [FAIL] Check 7: {anomaly}")
+                anomaly = "Compiled dashboard.js is older than dashboard.src.js - recompile with obfuscator_engine.js!"
+                print(f"  [FAIL] Check 7: {anomaly}")
                 self.anomalies.append(anomaly)
             else:
-                print(f"  ✅ [PASS] Check 7: dashboard.src.js & compiled dashboard.js ({os.path.getsize(dist_js_path):,} bytes) up-to-date and live-wired.")
+                print(f"  [PASS] Check 7: dashboard.src.js & compiled dashboard.js ({os.path.getsize(dist_js_path):,} bytes) up-to-date and live-wired.")
 
         self.audit_passed = (len(self.anomalies) == 0) or (len(self.healed_fixes) == len(self.anomalies))
         self.write_audit_reports()
 
         print("\n" + "=" * 80)
         if self.audit_passed:
-            print(" 🌟 AUDIT STATUS: 100% CLEAN — ALL LIVE CRM & DASHBOARD CHECKS PASSED!")
+            print(" * AUDIT STATUS: 100% CLEAN - ALL LIVE CRM & DASHBOARD CHECKS PASSED!")
         else:
-            print(f" 🚨 AUDIT STATUS: {len(self.anomalies)} ANOMALIES DETECTED!")
+            print(f" ! AUDIT STATUS: {len(self.anomalies)} ANOMALIES DETECTED!")
         print("=" * 80 + "\n")
         return self.audit_passed
 

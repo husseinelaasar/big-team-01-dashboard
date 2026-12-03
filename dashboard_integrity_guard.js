@@ -213,6 +213,20 @@
       notes.push(String(meta.cashHeadlineNote));
     }
 
+    // Factual split only — do not invent or force a display number.
+    const repsSum = (d.reps || []).reduce(function (a, r) {
+      return a + Number(r.cash || r.mtdCash || 0);
+    }, 0);
+    if (k.totalCash != null && Number(repsSum) !== Number(k.totalCash)) {
+      notes.push(
+        'DATA NOT MATCHED: sum(Individuals cash) $' +
+          Number(repsSum).toLocaleString() +
+          ' ≠ kpis.totalCash $' +
+          Number(k.totalCash).toLocaleString() +
+          '. Run Master Expand-all cash sync before trusting either figure.'
+      );
+    }
+
     const el = ensureBanner();
     if (!notes.length) {
       el.style.display = 'none';

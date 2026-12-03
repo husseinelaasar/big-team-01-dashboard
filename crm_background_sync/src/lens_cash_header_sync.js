@@ -1,33 +1,45 @@
 'use strict';
 
 /**
- * Near-realtime Lens cash headline sync (no Excel download).
+ * Near-realtime Lens cash sync with real Expand-all matching.
  *
- * Opens ME Lens CASH & ACHIEVEMENT via automation Chrome profile, reads the
- * on-screen REVENUE CASH (and CONTRACTS when visible), patches live_crm_data.js,
- * optionally publishes via update_dashboard.ps1, and writes a network probe log
- * of candidate API URLs for a future pure-API path.
+ * Opens ME Lens CASH & ACHIEVEMENT, Expand-alls the hierarchy, scrapes SS rows
+ * (or hierarchy ⋯ Export xlsx if DOM ss=0), applies so sum(reps.cash) === header
+ * REVENUE CASH, gates, publishes.
  *
- * Proven igateway student APIs do NOT currently expose Lens team REVENUE CASH —
- * this DOM header path is the fast bridge until that API is identified.
+ * Headline-only patch (kpis without SS rows) is NOT used for publish — that created
+ * the $21,940 vs $18,240 split. Pass --headline-only-unsafe only for diagnostics.
  *
  * Windows Master only:
- *   node src/lens_cash_header_sync.js --live
  *   node src/lens_cash_header_sync.js --live --publish
  *   node src/lens_cash_header_sync.js --probe-only
  */
 
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawnSync, execFileSync } = require('child_process');
 const { rootDir } = require('./config');
-const { patchLive, loadLive } = require('./patch_live_cash_headline');
+const { loadLive } = require('./patch_live_cash_headline');
+const { applyFixtureToLive, writeLive } = require('./apply_lens_cash_fixture');
+const { assertLiveCashConsistency } = require('./assert_live_cash_consistency');
+const {
+  exportHierarchyCashRows,
+  rowsToFixture,
+  findNewestAreaXlsx,
+  parseAreaExportXlsx,
+  exporterTargetDir,
+  DOWNLOADS_DIR,
+} = require('./export_hierarchy_cash');
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const DEFAULT_PROFILE = 'D:\\Lens\\automation_chrome_profile';
 const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
+/** Printed every run (first line) so Master logs prove the pulled commit is active. */
+const BUILD_STAMP = 'hierarchy-export-v1l-20261203';
+const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
+const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
 
 function parseArgs(argv) {
   const get = (k, d) => argv.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) || d;
@@ -41,11 +53,18 @@ function parseArgs(argv) {
     profileDir: process.env.LENS_AUTOMATION_PROFILE || get('--profile', DEFAULT_PROFILE),
     puppeteerPath: process.env.LENS_PUPPETEER_PATH || get('--puppeteer', DEFAULT_PUPPETEER),
     dashboardPs1: get('--dashboard', 'D:\\Lens\\Dashboard\\update_dashboard.ps1'),
-    // Default: lightweight headline git publish (no Excel rebuild).
+    // Default: lightweight git publish after Expand-all apply (no Excel rebuild).
     // Pass --full-dashboard to run update_dashboard.ps1 instead.
     fullDashboard: argv.includes('--full-dashboard'),
+    // Unsafe: patch kpis only without SS rows (creates split — blocked from publish).
+    headlineOnlyUnsafe: argv.includes('--headline-only-unsafe'),
+    // When DOM Expand-all scrape cannot match header, run full Master Expand-all publish.
+    fallbackMaster: !argv.includes('--no-fallback-master'),
+    // After git reset wiped committed live: re-apply last Area Sales fixture from state/ (gitignored).
+    reapplyLastFixture: argv.includes('--reapply-last-fixture'),
     outDir: get('--out', path.join(rootDir, 'state')),
     waitSec: Number(get('--wait-sec', '90')) || 90,
+    scrapeWaitSec: Number(get('--scrape-wait-sec', '45')) || 45,
   };
 }
 
@@ -55,6 +74,43 @@ function ensureDir(d) {
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
+}
+
+/**
+ * Same approach as crm_auto_exporter: stop Chrome holding automation_chrome_profile
+ * and clear SingletonLock so Puppeteer can launch.
+ */
+function sanitizeChromeProfile(profileDir) {
+  console.log('[lens-header] sanitizing automation Chrome profile lock…');
+  try {
+    execFileSync(
+      'powershell.exe',
+      [
+        '-NoProfile',
+        '-ExecutionPolicy',
+        'Bypass',
+        '-Command',
+        "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'chrome.exe' -and $_.CommandLine -like '*automation_chrome_profile*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }",
+      ],
+      { stdio: 'ignore' }
+    );
+  } catch (_) {}
+  const end = Date.now() + 800;
+  while (Date.now() < end) {}
+  const lockFiles = [
+    'DevToolsActivePort',
+    'LOCK',
+    'SingletonLock',
+    'SingletonSocket',
+    'SingletonCookie',
+    'lockfile',
+  ];
+  for (const lf of lockFiles) {
+    try {
+      const p = path.join(profileDir, lf);
+      if (fs.existsSync(p)) fs.unlinkSync(p);
+    } catch (_) {}
+  }
 }
 
 async function findBiFrames(page) {
@@ -77,45 +133,52 @@ async function findBiFrames(page) {
   return scored;
 }
 
-async function clickAchievementTabInFrame(page, frame) {
-  // Prefer coordinate click (same pattern as crm_auto_exporter) because BI tabs
-  // often ignore element.click() from evaluate.
-  const tabCoord = await frame.evaluate(() => {
-    const nodes = Array.from(
-      document.querySelectorAll(
-        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], div, span, a, li'
-      )
-    );
-    const target = nodes.find((t) => {
-      const s = String(t.innerText || '')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .toUpperCase();
-      if (!s || s.length > 80) return false;
-      return (
-        s.includes('CASH & ACHIEVEMENT') ||
-        s.includes('业绩大盘') ||
-        (s.includes('ACHIEVEMENT') && s.includes('CASH'))
+async function clickLabeledControlInFrame(page, frame, matchers, opts = {}) {
+  // Prefer CDP coordinate click — QuickBI often ignores element.click().
+  const maxLen = opts.maxLen != null ? opts.maxLen : 100;
+  const tabCoord = await frame.evaluate(
+    (matcherList, limit) => {
+      const nodes = Array.from(
+        document.querySelectorAll(
+          '.bi-tab-item-text, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, div, span, a, li, button, label'
+        )
       );
-    });
-    if (!target) return null;
-    const clickable =
-      target.closest('.bi-tab-item, [class*="tab-item"], [role="tab"], li, a, button') || target;
-    try {
-      clickable.click();
-    } catch (_) {}
-    const r = clickable.getBoundingClientRect();
-    if (!r || r.width < 2 || r.height < 2) return { clicked: true, label: (target.innerText || '').trim() };
-    return {
-      clicked: true,
-      label: (target.innerText || '').trim().slice(0, 80),
-      x: r.x,
-      y: r.y,
-      w: r.width,
-      h: r.height,
-    };
-  });
-  if (!tabCoord) return { ok: false, reason: 'tab-not-found' };
+      const target = nodes.find((t) => {
+        const s = String(t.innerText || '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!s || s.length > limit) return false;
+        const up = s.toUpperCase();
+        return matcherList.some((m) => {
+          const mm = String(m || '').toUpperCase();
+          return up.includes(mm) || s.includes(String(m || ''));
+        });
+      });
+      if (!target) return null;
+      const clickable =
+        target.closest(
+          '.bi-tab-item, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, li, a, button, label'
+        ) || target;
+      try {
+        clickable.click();
+      } catch (_) {}
+      const r = clickable.getBoundingClientRect();
+      if (!r || r.width < 2 || r.height < 2) {
+        return { clicked: true, label: (target.innerText || '').trim().slice(0, 80) };
+      }
+      return {
+        clicked: true,
+        label: (target.innerText || '').trim().slice(0, 80),
+        x: r.x,
+        y: r.y,
+        w: r.width,
+        h: r.height,
+      };
+    },
+    matchers,
+    maxLen
+  );
+  if (!tabCoord) return { ok: false, reason: 'label-not-found' };
   if (tabCoord.x != null) {
     try {
       const fh = await frame.frameElement();
@@ -128,6 +191,170 @@ async function clickAchievementTabInFrame(page, frame) {
     } catch (_) {}
   }
   return { ok: true, label: tabCoord.label || '' };
+}
+
+function inventoryFilterLabels(frame) {
+  return frame.evaluate(() => {
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const out = [];
+    const nodes = Array.from(
+      document.querySelectorAll(
+        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, .ant-select-selection-item, .ant-tag, .ant-checkbox-wrapper, label, li, span, div, a, button'
+      )
+    );
+    for (const el of nodes) {
+      const t = norm(el.innerText);
+      if (!t || t.length > 60 || t.length < 2) continue;
+      if (/exclude\s*mode/i.test(t)) continue;
+      if (
+        /fixed|class|product|line|open\s*class|班|课|产品|teacher|sales|revenue/i.test(t) ||
+        t.length <= 24
+      ) {
+        out.push(t);
+      }
+    }
+    return Array.from(new Set(out)).slice(0, 40);
+  });
+}
+
+/**
+ * Product line options are ONLY Adult / GCC / KID (Hussein confirmed) — there is NO
+ * "Fixed class" value. User meant CASH & ACHIEVEMENT tab as the Sales board.
+ * Leave Multiple choices, or optionally pick KID; never search for Fixed class here.
+ */
+async function ensureProductLineNeutral(page, frame) {
+  const cur = await readProductLineValue(frame).catch(() => ({ value: null }));
+  const v = (cur && cur.value) || '';
+  if (!v || /multiple\s*choices/i.test(v) || /^kid$/i.test(v)) {
+    return {
+      ok: true,
+      reason: 'product-line-ok',
+      label: v || 'Multiple choices',
+      steps: ['leave-product-line'],
+    };
+  }
+  // Best-effort: clear selection via clear icon near Product line
+  const cleared = await frame.evaluate(() => {
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const labs = Array.from(document.querySelectorAll('*')).filter((el) => {
+      const t = norm(el.innerText);
+      return t === 'Product line' || t === '产品线';
+    });
+    for (const lab of labs.slice(0, 3)) {
+      const host = lab.closest('[class*="filter"], .ant-select, div') || lab.parentElement;
+      if (!host) continue;
+      const clearBtn = host.querySelector(
+        '.ant-select-clear, [class*="clear"], .anticon-close-circle, [aria-label*="clear" i]'
+      );
+      if (clearBtn) {
+        try {
+          clearBtn.click();
+          return { ok: true, reason: 'cleared-product-line' };
+        } catch (_) {}
+      }
+    }
+    return { ok: false, reason: 'leave-as-is' };
+  });
+  if (cleared.ok) {
+    await sleep(800);
+    await clickQueryIfPresent(frame);
+    return { ok: true, reason: cleared.reason, label: 'cleared', steps: ['clear-product-line'] };
+  }
+  // Optional: select KID if menu already open / easy
+  const kid = await clickLabeledControlInFrame(page, frame, ['KID', 'Kid', 'kid'], { maxLen: 12 });
+  if (kid.ok) {
+    await sleep(500);
+    await clickQueryIfPresent(frame);
+    return { ok: true, reason: 'selected-kid', label: kid.label, steps: ['select-kid'] };
+  }
+  return {
+    ok: true,
+    reason: 'product-line-untouched',
+    label: v || 'unknown',
+    knownOptions: ['Adult', 'GCC', 'KID'],
+    steps: ['no-fixed-class-in-product-line'],
+  };
+}
+
+async function readProductLineValue(frame) {
+  return frame.evaluate(() => {
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const text = norm((document.body && document.body.innerText) || '');
+    const m = text.match(/Product\s*line\s+([A-Za-z0-9 _/-]{1,40})/i);
+    let value = m ? norm(m[1]) : null;
+    if (value) {
+      value = value.replace(/\s*(Big Team|Small Team|SS Name|T-1|Query|CASH).*/i, '').trim();
+    }
+    // Prefer visible selection chips near Product line label
+    const labels = Array.from(document.querySelectorAll('*')).filter((el) => {
+      const t = norm(el.innerText);
+      return t === 'Product line' || t === '产品线';
+    });
+    for (const lab of labels.slice(0, 3)) {
+      const host = lab.parentElement || lab;
+      const chip = host.querySelector('.ant-select-selection-item, .ant-tag, .ant-select-selector');
+      if (chip) {
+        const ct = norm(chip.innerText).replace(/multiple\s*choices/i, '').trim();
+        if (ct) return { value: ct.slice(0, 40), source: 'chip' };
+      }
+    }
+    return { value: value || null, source: value ? 'body-text' : 'unknown' };
+  });
+}
+
+async function verifySalesLedgerReady(frame) {
+  // Sales OK when CASH tab + REVENUE CASH + CONTRACTS are present.
+  // Teacher strings elsewhere on the page must NOT false-refuse (v1j teacherColHits=2 bug).
+  // Refuse Teachers only when teacher cols dominate WITHOUT revenue.
+  return frame.evaluate(() => {
+    const text = String((document.body && document.body.innerText) || '').replace(/\s+/g, ' ');
+    const hasRevenue = /REVENUE\s*CASH/i.test(text) || /现金收入/.test(text);
+    const hasContractsCol = /\bCONTRACTS?\b/i.test(text) || /订单/.test(text);
+    const hasCashTab =
+      /CASH\s*&\s*ACHIEVEMENT/i.test(text) || /业绩大盘/.test(text);
+    const teacherColHits = [
+      /\bVALID\b/i.test(text),
+      /\bUNFIXED\b/i.test(text),
+      /%\s*PARTICIPATING/i.test(text),
+      /PARTICIPATING/i.test(text),
+      /Fixed\s*Teachers/i.test(text),
+      /Teacher\s*Name/i.test(text),
+      /授课/.test(text),
+      /教师/.test(text),
+    ].filter(Boolean).length;
+    const teacherSignalsWithoutSales =
+      teacherColHits >= 2 ||
+      /Fixed\s*Teachers/i.test(text) ||
+      (/\bVALID\b/i.test(text) && /\bUNFIXED\b/i.test(text));
+    // Only treat as Teachers board when teacher UI dominates and Sales KPIs are missing.
+    const hasTeacherBoard = teacherSignalsWithoutSales && !hasRevenue;
+    const salesPresent = hasCashTab && hasRevenue && hasContractsCol;
+    const ok = salesPresent;
+    return {
+      hasCashTab,
+      hasRevenue,
+      hasContractsCol,
+      hasTeacherBoard,
+      teacherColHits,
+      teacherSignalsWithoutSales,
+      salesPresent,
+      ok,
+      note: hasTeacherBoard
+        ? 'Teachers board UI dominates without REVENUE CASH - need CASH & ACHIEVEMENT Sales Ledger'
+        : salesPresent && teacherColHits > 0
+          ? 'Sales OK (REVENUE CASH+CONTRACTS); ignoring stray teacher strings elsewhere on page'
+          : null,
+    };
+  });
+}
+
+async function clickAchievementTabInFrame(page, frame) {
+  return clickLabeledControlInFrame(
+    page,
+    frame,
+    ['CASH & ACHIEVEMENT', 'ACHIEVEMENT(hourly update)', '业绩大盘'],
+    { maxLen: 80 }
+  );
 }
 
 async function clickQueryIfPresent(frame) {
@@ -279,29 +506,747 @@ async function prepareLensView(page) {
     JSON.stringify(frames.slice(0, 6).map((f) => ({ score: f.score, url: (f.url || '').slice(0, 120) })))
   );
 
-  // Try tab + query on every promising frame (and main frame).
-  const targets = [{ frame: page.mainFrame(), url: page.url() }].concat(
-    frames.map((f) => ({ frame: f.frame, url: f.url }))
-  );
+  // Order: optional Product line neutral -> CASH & ACHIEVEMENT -> Query.
+  // "Fixed class" is NOT a Product line option (options = Adult/GCC/KID only).
+  const targets = frames
+    .map((f) => ({ frame: f.frame, url: f.url }))
+    .concat([{ frame: page.mainFrame(), url: page.url() }]);
+
+  for (const t of targets) {
+    try {
+      const pl = await ensureProductLineNeutral(page, t.frame);
+      console.log(
+        '[lens-header] product-line',
+        JSON.stringify({ ...pl, frame: (t.url || '').slice(0, 100) })
+      );
+    } catch (_) {}
+  }
+
+  let cashTabOk = false;
   for (const t of targets) {
     try {
       const tab = await clickAchievementTabInFrame(page, t.frame);
-      if (tab.ok) console.log('[lens-header] tab', JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100) }));
+      if (tab.ok) {
+        cashTabOk = true;
+        console.log(
+          '[lens-header] tab',
+          JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100) })
+        );
+        await sleep(4000);
+      }
       const q = await clickQueryIfPresent(t.frame);
       if (q && q.clicked) console.log('[lens-header] clicked Query on', (t.url || '').slice(0, 100));
     } catch (_) {}
   }
+  if (!cashTabOk) {
+    console.log('[lens-header] warn: CASH & ACHIEVEMENT tab not clicked - Expand-all may miss hierarchy');
+  }
   await sleep(5000);
 }
 
+/**
+ * Require CASH & ACHIEVEMENT Sales Ledger (REVENUE CASH), refuse Teachers UI.
+ * Product line is Adult/GCC/KID only - never require Fixed class there.
+ */
+async function ensureCashAchievementReady(page) {
+  const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
+  frames.push({ frame: page.mainFrame(), url: page.url() });
+  let cashOk = false;
+  let salesOk = false;
+  let lastTab = null;
+  let lastVerify = null;
+  let productLine = null;
+  let productLineAction = null;
+
+  for (let pass = 1; pass <= 3 && !(cashOk && salesOk); pass++) {
+    for (const t of frames) {
+      try {
+        try {
+          productLine = await readProductLineValue(t.frame);
+          productLineAction = await ensureProductLineNeutral(page, t.frame);
+          console.log(
+            '[lens-header] product-line',
+            JSON.stringify({
+              value: productLine,
+              action: productLineAction,
+              frame: (t.url || '').slice(0, 100),
+              pass,
+            })
+          );
+        } catch (_) {}
+
+        const tab = await clickAchievementTabInFrame(page, t.frame);
+        console.log(
+          '[lens-header] pre-expand tab',
+          JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100), pass })
+        );
+        if (tab.ok) {
+          cashOk = true;
+          lastTab = tab;
+          await sleep(4000);
+          const q = await clickQueryIfPresent(t.frame);
+          if (q && q.clicked) {
+            console.log('[lens-header] Query after CASH tab');
+            await sleep(3000);
+          }
+        }
+
+        if (cashOk) {
+          const v = await verifySalesLedgerReady(t.frame);
+          lastVerify = v;
+          console.log('[lens-header] sales-ledger-verify', JSON.stringify(v));
+          if (v.ok) {
+            salesOk = true;
+            if (v.teacherColHits > 0) {
+              console.log(
+                '[lens-header] Sales OK despite teacherColHits=' +
+                  v.teacherColHits +
+                  ' (stray strings ignored when REVENUE CASH present)'
+              );
+            }
+          } else if (v.hasTeacherBoard) {
+            console.log(
+              '[lens-header] REFUSE Teachers board UI without REVENUE CASH - not Sales Ledger'
+            );
+            salesOk = false;
+          }
+        }
+        if (cashOk && salesOk) break;
+      } catch (_) {}
+    }
+  }
+
+  const teacherBlocked = !!(lastVerify && lastVerify.hasTeacherBoard);
+  return {
+    ok: cashOk && salesOk && !teacherBlocked,
+    cashOk,
+    salesOk: salesOk && !teacherBlocked,
+    productLine,
+    productLineAction,
+    reason: teacherBlocked
+      ? 'teachers-board-ui'
+      : !cashOk
+        ? 'cash-tab-not-ready'
+        : !salesOk
+          ? 'sales-ledger-not-ready'
+          : 'ready',
+    tab: lastTab,
+    verify: lastVerify,
+  };
+}
+
+function findHierarchyCardInFrame(frame) {
+  return frame.evaluate(() => {
+    const allEls = Array.from(document.querySelectorAll('*'));
+    const titleEl = allEls.find((el) => {
+      const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!t || t.length > 80) return false;
+      return t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team');
+    });
+    if (!titleEl) return { ok: false, reason: 'no-hierarchy-title' };
+    const card =
+      titleEl.closest(
+        '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+      ) || titleEl.parentElement;
+    if (!card) return { ok: false, reason: 'no-hierarchy-card' };
+    card.scrollIntoView({ behavior: 'instant', block: 'center' });
+    return { ok: true, reason: 'hierarchy-card' };
+  });
+}
+
+async function pollHierarchyReady(page, waitSec) {
+  const deadline = Date.now() + waitSec * 1000;
+  let last = { ok: false, reason: 'timeout' };
+  while (Date.now() < deadline) {
+    const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
+    for (const t of frames) {
+      try {
+        await t.frame.evaluate(() => {
+          window.scrollTo(0, 1500);
+          for (const el of Array.from(document.querySelectorAll('*'))) {
+            if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 1500;
+          }
+        });
+        last = await findHierarchyCardInFrame(t.frame);
+        last.frameUrl = (t.url || '').slice(0, 100);
+        if (last.ok) return last;
+      } catch (_) {}
+    }
+    await sleep(2000);
+  }
+  return last;
+}
+
+async function locateExpandOp(frame) {
+  return frame.evaluate(() => {
+    const allEls = Array.from(document.querySelectorAll('*'));
+    const titleEl = allEls.find((el) => {
+      const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!t || t.length > 80) return false;
+      return t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team');
+    });
+    const card = titleEl
+      ? titleEl.closest(
+          '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+        ) || document
+      : document;
+    const sels =
+      '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"], [class*="Expand"], .anticon-down, .anticon-caret-down';
+    let ops = Array.from(card.querySelectorAll(sels));
+    if (!ops.length) ops = Array.from(document.querySelectorAll(sels));
+    // Also try header cells that look like dimension expanders near Area/
+    if (!ops.length && titleEl) {
+      const ths = Array.from(card.querySelectorAll('th, [role="columnheader"]'));
+      ops = ths.filter((th) => /area|big team|small team|ss/i.test(th.innerText || ''));
+    }
+    if (!ops.length) return { ok: false, reason: 'no-expand-op', scoped: !!titleEl, opCount: 0 };
+    const op = ops[0];
+    op.scrollIntoView({ behavior: 'instant', block: 'center' });
+    const r = op.getBoundingClientRect();
+    return {
+      ok: true,
+      scoped: !!titleEl,
+      opCount: ops.length,
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+    };
+  });
+}
+
+async function clickExpandAllInFrame(page, frame) {
+  // CDP coordinate click on expand op, then choose Expand all — never last-menu-item.
+  const loc = await locateExpandOp(frame);
+  if (!loc.ok) return loc;
+  try {
+    const fh = await frame.frameElement();
+    const fb = fh ? await fh.boundingBox() : null;
+    if (fb && loc.x != null) {
+      const cx = Math.round(fb.x + loc.x + Math.max(loc.w, 4) / 2);
+      const cy = Math.round(fb.y + loc.y + Math.max(loc.h, 4) / 2);
+      await page.mouse.click(cx, cy);
+    } else {
+      await frame.evaluate(() => {
+        const op = document.querySelector(
+          '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"]'
+        );
+        if (op) op.click();
+      });
+    }
+  } catch (_) {}
+  await sleep(900);
+  const menu = await frame.evaluate(() => {
+    const items = Array.from(
+      document.querySelectorAll(
+        '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, [role="menuitem"]'
+      )
+    );
+    const labels = items.map((i) => (i.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const exp = items.find((i) => {
+      const s = (i.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      return s.includes('expand all') || (i.innerText || '').includes('全部展开');
+    });
+    if (!exp) return { ok: false, reason: 'expand-all-label-not-found', menu: labels.slice(0, 8) };
+    const r = exp.getBoundingClientRect();
+    try {
+      exp.click();
+    } catch (_) {}
+    return {
+      ok: true,
+      reason: 'clicked-expand-all',
+      menu: labels.slice(0, 8),
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+    };
+  });
+  if (menu.ok && menu.x != null) {
+    try {
+      const fh = await frame.frameElement();
+      const fb = fh ? await fh.boundingBox() : null;
+      if (fb) {
+        await page.mouse.click(
+          Math.round(fb.x + menu.x + menu.w / 2),
+          Math.round(fb.y + menu.y + menu.h / 2)
+        );
+      }
+    } catch (_) {}
+  }
+  return { ...loc, ...menu, scoped: loc.scoped };
+}
+
+async function scrollHierarchyForVirtualRows(frame) {
+  return frame.evaluate(async () => {
+    const allEls = Array.from(document.querySelectorAll('*'));
+    const titleEl = allEls.find((el) => {
+      const t = (el.innerText || '').trim();
+      return (
+        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
+        el.children.length === 0
+      );
+    });
+    const card = titleEl
+      ? titleEl.closest(
+          '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+        )
+      : null;
+    const roots = card ? [card, document.body] : [document.body];
+    for (const root of roots) {
+      const scrollers = Array.from(root.querySelectorAll('*')).filter(
+        (el) => el.scrollHeight > el.clientHeight + 80
+      );
+      for (const el of scrollers.slice(0, 12)) {
+        for (const y of [0, 400, 900, 1400, 2000, 2800]) {
+          el.scrollTop = y;
+          await new Promise((r) => setTimeout(r, 200));
+        }
+        el.scrollTop = 0;
+      }
+    }
+    window.scrollTo(0, 1600);
+    return true;
+  });
+}
+
+async function expandAllAcrossFrames(page) {
+  const hier = await pollHierarchyReady(page, 30);
+  console.log('[lens-header] hierarchy-ready', JSON.stringify(hier));
+  if (!hier.ok) {
+    return { ok: false, reason: 'hierarchy-not-ready-after-cash-tab' };
+  }
+
+  const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
+  // BI embed first — LP shell has no expand op.
+  frames.push({ frame: page.mainFrame(), url: page.url() });
+  let last = { ok: false, reason: 'no-frames' };
+  for (const t of frames) {
+    try {
+      await t.frame.evaluate(() => {
+        window.scrollTo(0, 1500);
+        for (const el of Array.from(document.querySelectorAll('*'))) {
+          if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 1500;
+        }
+      });
+      const card = await findHierarchyCardInFrame(t.frame);
+      console.log(
+        '[lens-header] hierarchy-card',
+        JSON.stringify({ ...card, frame: (t.url || '').slice(0, 100) })
+      );
+      for (let attempt = 1; attempt <= 4; attempt++) {
+        last = await clickExpandAllInFrame(page, t.frame);
+        console.log(
+          '[lens-header] expand-all',
+          JSON.stringify({ ...last, attempt, frame: (t.url || '').slice(0, 100) })
+        );
+        if (last.ok) {
+          await sleep(8000);
+          await scrollHierarchyForVirtualRows(t.frame);
+          await sleep(1500);
+          return last;
+        }
+        await sleep(2000);
+      }
+    } catch (e) {
+      last = { ok: false, reason: e.message || String(e) };
+    }
+  }
+  return last;
+}
+
+/**
+ * Scrape EGSS-* leaf rows from the hierarchy table after Expand-all.
+ * Prefer rows inside Area/Big Team/Small Team/SS card; require cash-like values.
+ */
+async function scrapeExpandedSs(frame) {
+  return frame.evaluate(() => {
+    const normalize = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const allEls = Array.from(document.querySelectorAll('*'));
+    const titleEl = allEls.find((el) => {
+      const t = (el.innerText || '').trim();
+      return (
+        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
+        el.children.length === 0
+      );
+    });
+    const card = titleEl
+      ? titleEl.closest(
+          '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+        )
+      : null;
+    const scope = card || document;
+    const rows = [];
+    const seen = new Set();
+    const candidates = Array.from(scope.querySelectorAll('tr, [role="row"]'));
+    for (const el of candidates) {
+      // Prefer leaf-ish rows: short text, contains EGSS-*, not team/area aggregates alone
+      const t = normalize(el.innerText);
+      if (!t || t.length < 8 || t.length > 300) continue;
+      if (/Area\/Big Team|REVENUE CASH|CONTRACTS/i.test(t) && !/EGSS-/i.test(t)) continue;
+      const m = t.match(/\bEGSS-([A-Za-z0-9_]+)\b/i);
+      if (!m) continue;
+      // Skip pure team headers like ME-EGSS01 without specialist suffix handled above
+      const name = 'EGSS-' + m[1];
+      const key = name.toLowerCase();
+      if (seen.has(key)) continue;
+
+      // Prefer td cells after the name cell for metrics
+      const cells = Array.from(el.querySelectorAll('td, [role="cell"], .bi-table-cell')).map((c) =>
+        normalize(c.innerText)
+      );
+      let nums = [];
+      if (cells.length >= 2) {
+        const nameIdx = cells.findIndex((c) => new RegExp('EGSS-' + m[1], 'i').test(c));
+        const metricCells = nameIdx >= 0 ? cells.slice(nameIdx + 1) : cells;
+        nums = metricCells
+          .map((c) => c.replace(/,/g, ''))
+          .filter((c) => /^\d+(\.\d+)?$/.test(c))
+          .map((c) => Number(c));
+      }
+      if (!nums.length) {
+        const after = t.slice(t.toLowerCase().indexOf(key) + key.length);
+        nums = [...after.matchAll(/(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g)].map((x) =>
+          Number(String(x[1]).replace(/,/g, ''))
+        );
+      }
+      if (!nums.length) continue;
+
+      // REVENUE CASH is usually the first large metric; ignore tiny leading dims.
+      let cashIdx = nums.findIndex((n) => n >= 100);
+      if (cashIdx < 0) continue; // do not invent cash from tiny numbers like 49/day markers
+      const revenueCash = nums[cashIdx];
+      let contracts = 0;
+      for (let i = cashIdx + 1; i < Math.min(cashIdx + 4, nums.length); i++) {
+        if (nums[i] >= 0 && nums[i] <= 80) {
+          contracts = nums[i];
+          break;
+        }
+      }
+      seen.add(key);
+      rows.push({ name, revenueCash, contracts, sample: t.slice(0, 120) });
+    }
+    return { rows, scoped: !!card, candidateRows: candidates.length };
+  });
+}
+
+async function scrapeSsAcrossFrames(page) {
+  const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
+  frames.push({ frame: page.mainFrame(), url: page.url() });
+  let best = { rows: [], frameUrl: '', meta: null };
+  for (const t of frames) {
+    try {
+      await scrollHierarchyForVirtualRows(t.frame);
+      const scraped = await scrapeExpandedSs(t.frame);
+      const rows = scraped.rows || scraped;
+      if (rows.length > best.rows.length) {
+        best = { rows, frameUrl: t.url || '', meta: scraped };
+      }
+    } catch (_) {}
+  }
+  return best;
+}
+
+async function pollScrapeUntilMatch(page, headerCash, headerContracts, waitSec) {
+  const deadline = Date.now() + waitSec * 1000;
+  let best = { rows: [], frameUrl: '', sumCash: 0, sumContracts: 0 };
+  let attempt = 0;
+  while (Date.now() < deadline) {
+    attempt += 1;
+    await scrollHierarchyForVirtualRows((await findBiFrames(page))[0]?.frame || page.mainFrame());
+    const scraped = await scrapeSsAcrossFrames(page);
+    const sumCash = scraped.rows.reduce((a, r) => a + r.revenueCash, 0);
+    const sumContracts = scraped.rows.reduce((a, r) => a + r.contracts, 0);
+    best = { ...scraped, sumCash, sumContracts, attempt };
+    console.log(
+      `[lens-header] scrape attempt=${attempt} ss=${scraped.rows.length} sumCash=${sumCash} sumContracts=${sumContracts}`
+    );
+    if (
+      scraped.rows.length >= 5 &&
+      sumCash === headerCash &&
+      (headerContracts == null || sumContracts === headerContracts)
+    ) {
+      return { ...best, matched: true };
+    }
+    // Re-click Expand all periodically in case first click was partial
+    if (attempt === 2 || attempt === 5) {
+      await expandAllAcrossFrames(page);
+    }
+    await sleep(2500);
+  }
+  return { ...best, matched: false };
+}
+
+function teamCodeFromRep(live, ssName) {
+  const norm = (n) =>
+    String(n || '')
+      .toLowerCase()
+      .replace(/^egss-/, '')
+      .replace(/[^a-z0-9]/g, '');
+  const hit = (live.reps || []).find((r) => norm(r.name) === norm(ssName));
+  if (hit && hit.team) {
+    const m = String(hit.team).match(/EGSS\d+/i);
+    if (m) return m[0].toUpperCase();
+    return String(hit.team);
+  }
+  return 'UNKNOWN';
+}
+
+function buildFixtureFromScrape(header, ssRows, live) {
+  const byTeam = new Map();
+  for (const row of ssRows) {
+    const code = teamCodeFromRep(live, row.name);
+    if (!byTeam.has(code)) {
+      byTeam.set(code, {
+        team: 'ME-' + code + '小组',
+        teamCode: code,
+        revenueCash: 0,
+        contracts: 0,
+        ss: [],
+      });
+    }
+    const team = byTeam.get(code);
+    team.ss.push({
+      name: row.name,
+      revenueCash: row.revenueCash,
+      contracts: row.contracts,
+    });
+    team.revenueCash += row.revenueCash;
+    team.contracts += row.contracts;
+  }
+
+  const sumCash = ssRows.reduce((a, r) => a + r.revenueCash, 0);
+  const sumContracts = ssRows.reduce((a, r) => a + r.contracts, 0);
+  const contracts =
+    header.contracts != null && Number.isFinite(header.contracts)
+      ? header.contracts
+      : sumContracts;
+
+  return {
+    fixture: {
+      boardId: 'me_lens',
+      tabId: 'cash_achievement',
+      capturedAt: new Date().toISOString(),
+      timezoneNote: 'Master PC local (Africa/Cairo when TZ set)',
+      source: 'lens_expand_all_dom_live',
+      header: {
+        revenueCash: header.cash,
+        refund: 0,
+        cashRefund: header.cash,
+        contracts,
+        unitPrice: contracts ? Math.round(header.cash / contracts) : null,
+        basicCashTarget: null,
+        cashAchievement: null,
+      },
+      expandAll: true,
+      hierarchy: {
+        area: 'EG',
+        bigTeam: 'MEKSA-EGSS01大组',
+        teams: Array.from(byTeam.values()),
+      },
+      notes: [
+        'Live Expand-all DOM scrape — header must equal sum(SS) before publish.',
+      ],
+    },
+    sumCash,
+    sumContracts,
+  };
+}
+
+function assertBuildStampOrExit() {
+  let required = BUILD_STAMP;
+  try {
+    if (fs.existsSync(REQUIRED_STAMP_FILE)) {
+      required = fs.readFileSync(REQUIRED_STAMP_FILE, 'utf8').trim().split(/\r?\n/)[0].trim();
+    }
+  } catch (_) {}
+  console.log('[lens-header] build=' + BUILD_STAMP);
+  console.log('[lens-header] required=' + required);
+  console.log('[lens-header] script=' + __filename);
+  console.log('[lens-header] cwd=' + process.cwd());
+  if (BUILD_STAMP !== required) {
+    console.error(
+      '[lens-header] REFUSE: BUILD_STAMP mismatch file=' +
+        required +
+        ' js=' +
+        BUILD_STAMP +
+        '. Wrong checkout / partial pull. Hard-reset to origin/cursor/fix-headline-cash-display-9c84.'
+    );
+    process.exit(97);
+  }
+}
+
+function lastGoodFixturePath(outDir) {
+  return path.join(outDir, LAST_GOOD_FIXTURE);
+}
+
+function persistLastGoodFixture(outDir, fixturePath, fixture) {
+  const dest = lastGoodFixturePath(outDir);
+  try {
+    if (fixture) {
+      fs.writeFileSync(dest, JSON.stringify(fixture, null, 2), 'utf8');
+    } else if (fixturePath && fs.existsSync(fixturePath)) {
+      fs.copyFileSync(fixturePath, dest);
+    }
+    console.log('[lens-header] persisted last-good fixture ' + dest);
+  } catch (e) {
+    console.log('[lens-header] warn: could not persist last-good fixture: ' + e.message);
+  }
+  return dest;
+}
+
+/**
+ * Write JS+snapshot to disk FIRST, then assert by reloading from disk.
+ * Prevents in-memory OK while git-reset / obfuscator left stale committed live on disk.
+ */
+function writeLiveThenAssertFromDisk(livePath, liveObj, label) {
+  const wrote = writeLive(livePath, liveObj);
+  console.log(
+    '[lens-header] wrote live before assert/obfuscator ' +
+      wrote.livePath +
+      ' + ' +
+      wrote.snapshotPath +
+      (label ? ' (' + label + ')' : '')
+  );
+  const loaded = loadLive(livePath);
+  const diskLive = loaded.live || loaded;
+  const gate = assertLiveCashConsistency(diskLive);
+  if (!gate.ok) {
+    console.error('[lens-header] consistency gate', JSON.stringify(gate.issues));
+    throw new Error(
+      'Consistency gate failed after disk rewrite' +
+        (label ? ' (' + label + ')' : '') +
+        '. Hard-reset may have restored stale committed live — re-run Area Sales sync.'
+    );
+  }
+  return { wrote, gate, diskLive };
+}
+
+function resolveLastFixturePath(outDir) {
+  const candidates = [
+    lastGoodFixturePath(outDir),
+    path.join(outDir, 'lens_cash_expand_all_live.json'),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function reapplyLastFixtureToLive(args) {
+  const fixturePath = resolveLastFixturePath(args.outDir);
+  if (!fixturePath) {
+    throw new Error(
+      'No last Area Sales fixture in ' +
+        args.outDir +
+        ' (' +
+        LAST_GOOD_FIXTURE +
+        ' or lens_cash_expand_all_live.json). Re-run full Lens sync first.'
+    );
+  }
+  const fixture = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
+  const hdr = fixture.header || {};
+  if (hdr.revenueCash == null) {
+    throw new Error('Last fixture missing header.revenueCash: ' + fixturePath);
+  }
+  console.log(
+    '[lens-header] reapply-last-fixture path=' +
+      fixturePath +
+      ' cash=' +
+      hdr.revenueCash +
+      ' contracts=' +
+      (hdr.contracts != null ? hdr.contracts : '?')
+  );
+  const loaded = loadLive(args.livePath);
+  const liveObj = loaded.live || loaded;
+  const summary = applyFixtureToLive(liveObj, fixture, {
+    sourceLabel: 'reapply_last_fixture:' + path.basename(fixturePath),
+  });
+  const now = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  liveObj.meta.generatedAt =
+    now.getFullYear() +
+    '-' +
+    p(now.getMonth() + 1) +
+    '-' +
+    p(now.getDate()) +
+    ' ' +
+    p(now.getHours()) +
+    ':' +
+    p(now.getMinutes()) +
+    ':' +
+    p(now.getSeconds());
+  liveObj.meta.reappliedFromLastFixture = fixturePath;
+  writeLiveThenAssertFromDisk(args.livePath, liveObj, 'reapply-last-fixture');
+  persistLastGoodFixture(args.outDir, fixturePath, fixture);
+  console.log(
+    '[lens-header] reapply DONE OK totalCash=' +
+      summary.revenueCash +
+      ' contracts=' +
+      summary.contracts
+  );
+  return { fixture, summary, fixturePath };
+}
+
+function lightweightPublish(args, cash, contracts) {
+  const lightPs1 = path.join(rootDir, 'windows', 'Publish-LiveCrmHeadline.ps1');
+  if (!fs.existsSync(lightPs1)) {
+    throw new Error('Missing lightweight publisher: ' + lightPs1);
+  }
+  const msg =
+    'Expand-all cash match ' +
+    cash +
+    (contracts != null ? ' / contracts ' + contracts : '');
+  console.log('[lens-header] lightweight publish: ' + lightPs1);
+  const light = spawnSync(
+    'powershell.exe',
+    [
+      '-NoProfile',
+      '-ExecutionPolicy',
+      'Bypass',
+      '-File',
+      lightPs1,
+      '-RepoRoot',
+      path.join(rootDir, '..'),
+      '-Message',
+      msg,
+    ],
+    { stdio: 'inherit' }
+  );
+  if (light.status !== 0) throw new Error('Publish-LiveCrmHeadline.ps1 exit ' + light.status);
+}
+
 async function run() {
+  // FIRST lines — before Chrome / frames — so Master can prove the pull without waiting.
+  assertBuildStampOrExit();
+
   const args = parseArgs(process.argv.slice(2));
   ensureDir(args.outDir);
 
+  // No Chrome: restore live from last Area Sales fixture after git reset wiped committed live.
+  if (args.reapplyLastFixture) {
+    const { summary } = reapplyLastFixtureToLive(args);
+    if (args.publish) {
+      lightweightPublish(args, summary.revenueCash, summary.contracts);
+    } else {
+      console.log('[lens-header] skipped publish (pass --publish to push site)');
+    }
+    return;
+  }
+
   if (!args.liveRun && !args.probeOnly) {
-    console.log('[lens-header] Usage: --live [--publish] | --probe-only');
+    console.log(
+      '[lens-header] Usage: --live [--publish] | --probe-only | --reapply-last-fixture [--publish]'
+    );
     console.log('[lens-header] Note: proven CRM student APIs do not expose Lens REVENUE CASH yet.');
-    console.log('[lens-header] This path reads the Lens header in Chrome (no Excel download).');
+    console.log(
+      '[lens-header] Path: CASH & ACHIEVEMENT -> Expand-all -> DOM scrape -> hierarchy Export if ss=0.'
+    );
+    console.log(
+      '[lens-header] After hard-reset wiped live: --reapply-last-fixture uses state/' +
+        LAST_GOOD_FIXTURE +
+        ' (gitignored) before full Lens sync.'
+    );
     process.exit(0);
   }
 
@@ -314,13 +1259,26 @@ async function run() {
 
   const puppeteer = require(args.puppeteerPath);
   const apiHits = [];
-  const browser = await puppeteer.launch({
-    executablePath: args.chromePath,
-    headless: args.headless ? 'new' : false,
-    defaultViewport: null,
-    userDataDir: args.profileDir,
-    args: ['--start-maximized', '--disable-popup-blocking'],
-  });
+  sanitizeChromeProfile(args.profileDir);
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      executablePath: args.chromePath,
+      headless: args.headless ? 'new' : false,
+      defaultViewport: null,
+      userDataDir: args.profileDir,
+      args: ['--start-maximized', '--disable-popup-blocking'],
+    });
+  } catch (e) {
+    const msg = e && e.message ? e.message : String(e);
+    if (/already running|userDataDir|SingletonLock/i.test(msg)) {
+      throw new Error(
+        msg +
+          ' — Close any Chrome using D:\\Lens\\automation_chrome_profile (Task Manager → chrome.exe), then re-run. Sync now auto-kills that profile on start; if it still fails, sign out of other automation Chrome windows first.'
+      );
+    }
+    throw e;
+  }
 
   try {
     const page = (await browser.pages())[0] || (await browser.newPage());
@@ -337,6 +1295,7 @@ async function run() {
       } catch (_) {}
     });
 
+    console.log('[lens-header] build=' + BUILD_STAMP + ' (pre-goto)');
     console.log('[lens-header] opening ' + LENS_URL);
     await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
     await prepareLensView(page);
@@ -369,16 +1328,284 @@ async function run() {
       );
     }
 
-    const { live } = loadLive(args.livePath);
-    const summary = patchLive(live, {
-      cash: header.cash,
-      contracts: header.contracts,
-      source: 'lens_header_dom',
-    });
-    fs.writeFileSync(args.livePath, 'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(live) + ';\n', 'utf8');
+    if (args.headlineOnlyUnsafe) {
+      throw new Error(
+        'Refusing --headline-only-unsafe: site publish requires Expand-all SS match. Remove the flag and re-run.'
+      );
+    }
+
+    // Real match path: CASH & ACHIEVEMENT (Sales) -> Expand-all -> scrape/Export
+    const ready = await ensureCashAchievementReady(page);
+    console.log('[lens-header] cash-ready', JSON.stringify(ready));
+    if (!ready.cashOk) {
+      throw new Error(
+        'CASH & ACHIEVEMENT tab click failed before Expand-all. ' +
+          'Confirm automation profile is on ME Lens and pull shows build=' +
+          BUILD_STAMP +
+          ' in the log.'
+      );
+    }
+    if (!ready.ok || ready.reason === 'teachers-board-ui') {
+      const ask =
+        ready.reason === 'teachers-board-ui'
+          ? 'WRONG BOARD: VALID/FIXED/UNFIXED/% PARTICIPATING is Teachers. Switch to CASH & ACHIEVEMENT (REVENUE CASH).'
+          : 'Need CASH & ACHIEVEMENT with REVENUE CASH visible (not Teachers).';
+      fs.writeFileSync(
+        path.join(args.outDir, 'lens_sales_ledger_ready.json'),
+        JSON.stringify(
+          {
+            at: new Date().toISOString(),
+            ready,
+            ask,
+            uxNote:
+              'Product line options are Adult/GCC/KID only. Sales board = CASH & ACHIEVEMENT tab.',
+            negativeExample: 'VALID/FIXED/UNFIXED/% PARTICIPATING',
+          },
+          null,
+          2
+        ),
+        'utf8'
+      );
+      throw new Error(
+        'Sales Ledger not ready (reason=' + ready.reason + '). ' + ask + ' build=' + BUILD_STAMP
+      );
+    }
+    const expand = await expandAllAcrossFrames(page);
+    if (!expand.ok) {
+      console.log(
+        '[lens-header] Expand-all DOM click failed: ' +
+          (expand.reason || 'unknown') +
+          ' — will try scrape poll / Master fallback'
+      );
+    }
+
+    let scraped = await pollScrapeUntilMatch(
+      page,
+      header.cash,
+      header.contracts,
+      args.scrapeWaitSec
+    );
     console.log(
-      `[lens-header] patched live ${summary.prevCash} -> ${summary.nextCash}` +
-        (header.contracts != null ? ` contracts ${summary.prevContracts} -> ${summary.nextContracts}` : '')
+      '[lens-header] scraped SS rows=' +
+        scraped.rows.length +
+        ' sumCash=' +
+        scraped.sumCash +
+        ' matched=' +
+        !!scraped.matched +
+        ' frame=' +
+        JSON.stringify((scraped.frameUrl || '').slice(0, 120))
+    );
+
+    const debugPath = path.join(args.outDir, 'lens_cash_expand_scrape_debug.json');
+    fs.writeFileSync(
+      debugPath,
+      JSON.stringify(
+        {
+          at: new Date().toISOString(),
+          header,
+          expand,
+          scraped: {
+            rowCount: scraped.rows.length,
+            sumCash: scraped.sumCash,
+            sumContracts: scraped.sumContracts,
+            matched: scraped.matched,
+            rows: scraped.rows,
+            frameUrl: scraped.frameUrl,
+            meta: scraped.meta || null,
+          },
+        },
+        null,
+        2
+      ),
+      'utf8'
+    );
+
+    let rowSource = 'dom_scrape';
+    let ssRows = scraped.rows;
+    let built = null;
+
+    if (!scraped.matched) {
+      // Hussein: DOM can't read SS rows after Expand-all - use hierarchy card Export.
+      console.log(
+        '[lens-header] DOM scrape ss=' +
+          scraped.rows.length +
+          ' - re-assert CASH tab then hierarchy Export'
+      );
+      const ready2 = await ensureCashAchievementReady(page);
+      console.log('[lens-header] pre-export cash-ready', JSON.stringify(ready2));
+      if (!ready2.ok) {
+        throw new Error(
+          'Refusing hierarchy Export without Sales ledger UI (Teachers-only board or missing REVENUE CASH). build=' +
+            BUILD_STAMP
+        );
+      }
+      const exportDir = exporterTargetDir();
+      const exported = await exportHierarchyCashRows(page, browser, {
+        downloadDir: exportDir,
+        timeoutSec: 120,
+        requireSalesLedger: true,
+      });
+      let appliedExport = exported;
+      // If click+confirm worked but parse missed, scan exporter/Downloads for a fresh Area xlsx.
+      if (!exported.ok) {
+        const recent = findNewestAreaXlsx(
+          [exportDir, path.join(args.outDir, 'hierarchy_exports'), DOWNLOADS_DIR],
+          20 * 60 * 1000
+        );
+        if (recent) {
+          console.log('[lens-header] scanning recent Area xlsx ' + recent);
+          const parsed = parseAreaExportXlsx(recent);
+          if (parsed.error === 'teachers_table_not_sales' || parsed.ledger === 'teachers') {
+            console.log(
+              '[lens-header] INTEGRITY VIOLATION: scanned file is Fixed Teachers, not Sales Ledger - ignore'
+            );
+          } else if (parsed.ok && parsed.rows && parsed.rows.length && parsed.ledger !== 'unknown') {
+            appliedExport = {
+              ok: true,
+              filePath: recent,
+              rows: parsed.rows,
+              sumCash: parsed.sumCash,
+              sumContracts: parsed.sumContracts,
+              headers: parsed.headers,
+              reason: 'recovered-from-disk-sales',
+            };
+          }
+        }
+      }
+      fs.writeFileSync(
+        path.join(args.outDir, 'lens_cash_hierarchy_export_debug.json'),
+        JSON.stringify({ at: new Date().toISOString(), header, exported, appliedExport }, null, 2),
+        'utf8'
+      );
+      if (appliedExport.ok && Number(appliedExport.sumCash) === Number(header.cash)) {
+        console.log(
+          '[lens-header] hierarchy export MATCH header cash=' +
+            header.cash +
+            ' ss=' +
+            appliedExport.rows.length
+        );
+        ssRows = appliedExport.rows;
+        rowSource = 'hierarchy_export_xlsx';
+        scraped = {
+          matched: true,
+          rows: appliedExport.rows,
+          sumCash: appliedExport.sumCash,
+          sumContracts: appliedExport.sumContracts,
+          frameUrl: 'hierarchy-export',
+        };
+      } else if (appliedExport.ok) {
+        console.log(
+          '[lens-header] hierarchy export sumCash=' +
+            appliedExport.sumCash +
+            ' != header ' +
+            header.cash +
+            ' - refusing to apply mismatched export'
+        );
+      } else {
+        console.log(
+          '[lens-header] hierarchy export failed: ' + (appliedExport.reason || exported.reason || 'unknown')
+        );
+      }
+    }
+
+    if (!scraped.matched) {
+      if (args.fallbackMaster && args.publish) {
+        console.log(
+          '[lens-header] DOM+Export did not match header — falling back to Expand-all Master publish'
+        );
+        await browser.close().catch(() => {});
+        const masterJs = path.join(rootDir, 'src', 'expand_all_master_publish.js');
+        const master = spawnSync(
+          process.execPath,
+          [masterJs, '--live', '--with-dashboard', `--dashboard=${args.dashboardPs1}`],
+          { cwd: rootDir, stdio: 'inherit', env: process.env }
+        );
+        if (master.status !== 0) {
+          throw new Error(
+            'DOM/Export mismatched and Master Expand-all publish failed (exit ' +
+              master.status +
+              '). Debug: ' +
+              debugPath
+          );
+        }
+        const after = loadLive(args.livePath).live;
+        after.meta = after.meta || {};
+        after.meta.lensHeaderCash = header.cash;
+        after.meta.lensHeaderContracts = header.contracts;
+        const gateMaster = assertLiveCashConsistency(after);
+        if (!gateMaster.ok) {
+          throw new Error(
+            'Master publish finished but live file still inconsistent vs itself/header. ' +
+              'headerCash=' +
+              header.cash +
+              ' issues=' +
+              JSON.stringify(gateMaster.issues) +
+              ' debug=' +
+              debugPath
+          );
+        }
+        if (Number(after.kpis.totalCash) !== Number(header.cash)) {
+          throw new Error(
+            `Master publish totalCash ${after.kpis.totalCash} ≠ live Lens header ${header.cash}. Refusing. debug=${debugPath}`
+          );
+        }
+        console.log('[lens-header] Master fallback OK — live matches Lens header ' + header.cash);
+        return;
+      }
+      throw new Error(
+        `SS cash could not be matched to Lens header REVENUE CASH $${header.cash} via DOM scrape or ⋯ Export. ` +
+          `See ${debugPath}.`
+      );
+    }
+
+    const loaded = loadLive(args.livePath);
+    const liveObj = loaded.live;
+    if (rowSource === 'hierarchy_export_xlsx') {
+      built = rowsToFixture(header.cash, header.contracts, ssRows);
+      // If export contracts sum differs but header contracts known, keep header on KPI;
+      // applyFixtureToLive checksums reps vs header — map contracts from export rows only if sum matches.
+      if (
+        header.contracts != null &&
+        Number(built.sumContracts) !== Number(header.contracts)
+      ) {
+        throw new Error(
+          `Export contracts sum ${built.sumContracts} ≠ Lens header CONTRACTS ${header.contracts}`
+        );
+      }
+    } else {
+      built = buildFixtureFromScrape(header, ssRows, liveObj);
+    }
+    const sumCash = built.sumCash;
+
+    const fixturePath = path.join(args.outDir, 'lens_cash_expand_all_live.json');
+    fs.writeFileSync(fixturePath, JSON.stringify(built.fixture, null, 2), 'utf8');
+    console.log('[lens-header] wrote fixture ' + fixturePath + ' source=' + rowSource);
+
+    const summary = applyFixtureToLive(liveObj, built.fixture, {
+      sourceLabel: rowSource,
+    });
+    // Stamp generation time in Cairo-ish local wall on Master
+    const now = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    liveObj.meta.generatedAt =
+      now.getFullYear() +
+      '-' +
+      p(now.getMonth() + 1) +
+      '-' +
+      p(now.getDate()) +
+      ' ' +
+      p(now.getHours()) +
+      ':' +
+      p(now.getMinutes()) +
+      ':' +
+      p(now.getSeconds());
+
+    // Disk rewrite BEFORE assert / obfuscator / publish so hard-reset cannot leave
+    // the gate reading stale committed 21940/18240 while memory had the Area Sales match.
+    persistLastGoodFixture(args.outDir, fixturePath, built.fixture);
+    writeLiveThenAssertFromDisk(args.livePath, liveObj, 'post-area-sales-export');
+    console.log(
+      `[lens-header] applied Expand-all live ${summary.revenueCash} / contracts ${summary.contracts} ss=${summary.ssPatched}`
     );
 
     const resultPath = path.join(args.outDir, 'lens_cash_header_last.json');
@@ -387,11 +1614,15 @@ async function run() {
       JSON.stringify(
         {
           ok: true,
+          mode: 'expand_all_match',
           at: new Date().toISOString(),
           cash: header.cash,
           contracts: header.contracts,
-          prevCash: summary.prevCash,
+          ssRows: scraped.rows.length,
+          sumSsCash: sumCash,
           livePath: args.livePath,
+          fixturePath,
+          lastGoodFixture: lastGoodFixturePath(args.outDir),
           frameUrl: header.frameUrl || null,
         },
         null,
@@ -405,6 +1636,7 @@ async function run() {
         if (!fs.existsSync(args.dashboardPs1)) {
           throw new Error('Publish script missing: ' + args.dashboardPs1);
         }
+        // Live already rewritten above — obfuscator/Excel rebuild runs on matched files.
         console.log('[lens-header] full publish via ' + args.dashboardPs1);
         const pub = spawnSync(
           'powershell.exe',
@@ -412,46 +1644,15 @@ async function run() {
           { stdio: 'inherit' }
         );
         if (pub.status !== 0) throw new Error('update_dashboard.ps1 exit ' + pub.status);
-        // Re-apply headline after Excel rebuild so stale workbook cannot wipe Lens header cash.
+        // Re-apply Expand-all fixture after Excel/obfuscator rebuild so stale workbook cannot wipe match.
         const again = loadLive(args.livePath);
-        patchLive(again.live, {
-          cash: header.cash,
-          contracts: header.contracts,
-          source: 'lens_header_dom',
-        });
-        fs.writeFileSync(
-          args.livePath,
-          'window.__LIVE_CRM_DATA__ = ' + JSON.stringify(again.live) + ';\n',
-          'utf8'
-        );
-        console.log('[lens-header] re-applied headline after full dashboard rebuild');
+        const againLive = again.live || again;
+        applyFixtureToLive(againLive, built.fixture, { sourceLabel: 'lens_expand_all_dom_live' });
+        writeLiveThenAssertFromDisk(args.livePath, againLive, 'post-full-dashboard-rebuild');
+        console.log('[lens-header] re-applied Expand-all fixture after full dashboard rebuild');
       }
 
-      const lightPs1 = path.join(rootDir, 'windows', 'Publish-LiveCrmHeadline.ps1');
-      if (!fs.existsSync(lightPs1)) {
-        throw new Error('Missing lightweight publisher: ' + lightPs1);
-      }
-      const msg =
-        'Headline cash sync ' +
-        header.cash +
-        (header.contracts != null ? ' / contracts ' + header.contracts : '');
-      console.log('[lens-header] lightweight publish: ' + lightPs1);
-      const light = spawnSync(
-        'powershell.exe',
-        [
-          '-NoProfile',
-          '-ExecutionPolicy',
-          'Bypass',
-          '-File',
-          lightPs1,
-          '-RepoRoot',
-          path.join(rootDir, '..'),
-          '-Message',
-          msg,
-        ],
-        { stdio: 'inherit' }
-      );
-      if (light.status !== 0) throw new Error('Publish-LiveCrmHeadline.ps1 exit ' + light.status);
+      lightweightPublish(args, header.cash, header.contracts);
     } else {
       console.log('[lens-header] skipped publish (pass --publish to push site)');
     }
