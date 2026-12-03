@@ -3,7 +3,8 @@
 /**
  * Export Area/Big Team/Small Team/SS hierarchy via card menu -> Export,
  * then parse xlsx into SS cash rows (when DOM scrape ss=0).
- * Download wait mirrors crm_auto_exporter Area path (Data Center + Downloads).
+ * Download wait watches Data Center day folder (e.g. 3Dec) + Downloads +
+ * in-progress .crdownload files. Prefer Sales Ledger only.
  */
 
 const fs = require('fs');
@@ -12,6 +13,9 @@ const { spawnSync } = require('child_process');
 const { rootDir } = require('./config');
 
 const DOWNLOADS_DIR = process.env.LENS_DOWNLOADS_DIR || 'C:\\Users\\husse\\Downloads';
+const DASHBOARD_ROOT = process.env.LENS_DASHBOARD_ROOT || 'D:\\Lens\\Dashboard';
+/** Default post-confirm wait (seconds). Hierarchy Export can be slow after Expand-all. */
+const DEFAULT_DOWNLOAD_TIMEOUT_SEC = 300;
 
 function ensureDir(d) {
   fs.mkdirSync(d, { recursive: true });
@@ -21,19 +25,63 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-function defaultExporterTargetDir() {
-  const now = new Date();
+function dayFolderName(d = new Date()) {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return path.join(
-    rootDir,
-    '..',
-    'Data Center',
-    `${now.getDate()}${months[now.getMonth()]}`
-  );
+  return `${d.getDate()}${months[d.getMonth()]}`;
+}
+
+function defaultExporterTargetDir() {
+  return path.join(rootDir, '..', 'Data Center', dayFolderName());
 }
 
 function exporterTargetDir() {
   return process.env.LENS_EXPORT_DIR || defaultExporterTargetDir();
+}
+
+function isWindowsAbs(p) {
+  return /^[A-Za-z]:[\\/]/.test(String(p || ''));
+}
+
+function joinMaybeWin(root, ...parts) {
+  if (isWindowsAbs(root)) {
+    const sep = '\\';
+    const cleaned = parts.map((p) => String(p).replace(/^[/\\]+/, '').replace(/[/\\]+/g, sep));
+    return [String(root).replace(/[/\\]+$/g, ''), ...cleaned].join(sep);
+  }
+  return path.join(root, ...parts);
+}
+
+function normalizeWatchDir(d) {
+  if (!d) return null;
+  if (isWindowsAbs(d)) return String(d).replace(/\//g, '\\');
+  return path.resolve(d);
+}
+
+/**
+ * All dirs that Chrome / exporter may drop the Area hierarchy xlsx into.
+ * Always includes D:\\Lens\\Dashboard\\Data Center\\{day} even if repo root differs.
+ */
+function downloadWatchDirs(primaryDir) {
+  const day = dayFolderName();
+  const dirs = [
+    primaryDir,
+    exporterTargetDir(),
+    joinMaybeWin(DASHBOARD_ROOT, 'Data Center', day),
+    path.join(rootDir, '..', 'Data Center', day),
+    DOWNLOADS_DIR,
+    path.join(rootDir, 'state', 'hierarchy_exports'),
+  ];
+  const out = [];
+  const seen = new Set();
+  for (const d of dirs) {
+    const norm = normalizeWatchDir(d);
+    if (!norm) continue;
+    const key = norm.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(norm);
+  }
+  return out;
 }
 
 async function setupDownload(page, browser, dir) {
@@ -169,61 +217,149 @@ function listRecentXlsx(dir, startedAtMs, minSize, filters) {
   }
   const out = [];
   for (const f of files) {
-    if (filters && filters.length && !filters.some((kw) => f.includes(kw))) {
-      // name filter soft — still allow if very recent
-    }
+    // Soft name filter: prefer keyword hits but never drop a brand-new xlsx after Export confirm.
+    const softMiss =
+      filters && filters.length && !filters.some((kw) => f.toLowerCase().includes(String(kw).toLowerCase()));
     try {
       const full = path.join(dir, f);
       const st = fs.statSync(full);
+      const veryRecent = st.mtimeMs >= startedAtMs - 15000;
       if (st.mtimeMs >= startedAtMs - 8000 && st.size >= minSize) {
-        out.push({ full, mtime: st.mtimeMs, size: st.size, name: f });
+        if (softMiss && !veryRecent) continue;
+        out.push({ full, mtime: st.mtimeMs, size: st.size, name: f, softMiss: !!softMiss });
       }
     } catch (_) {}
   }
   return out;
 }
 
+function listInProgressDownloads(dirs, startedAtMs) {
+  const hits = [];
+  for (const dir of dirs) {
+    if (!dir || !fs.existsSync(dir)) continue;
+    let files = [];
+    try {
+      files = fs.readdirSync(dir);
+    } catch (_) {
+      continue;
+    }
+    for (const f of files) {
+      if (!/\.(crdownload|tmp|partial)$/i.test(f) && !f.endsWith('.xlsx.crdownload')) continue;
+      try {
+        const full = path.join(dir, f);
+        const st = fs.statSync(full);
+        if (st.mtimeMs >= startedAtMs - 15000) {
+          hits.push({ full, mtime: st.mtimeMs, size: st.size, name: f, dir });
+        }
+      } catch (_) {}
+    }
+  }
+  return hits;
+}
+
+function scoreXlsxName(name) {
+  let s = 0;
+  if (/Area/i.test(name)) s += 4;
+  if (/SS Lens|Hierarchy|Dashboard|Team/i.test(name)) s += 2;
+  if (/Fixed|Teacher|授课|教师/i.test(name)) s -= 5;
+  return s;
+}
+
 /**
- * Like crm_auto_exporter waitForNewDownload: primary dir + Downloads copy-in.
+ * Smarter download wait: primary day folder (e.g. Data Center\\3Dec) + Downloads +
+ * sibling day folders. Extends while .crdownload is growing.
  */
 async function waitForNewXlsx(primaryDir, startedAtMs, timeoutSec, filters) {
   ensureDir(primaryDir);
-  const end = Date.now() + timeoutSec * 1000;
-  const minSize = 2000;
-  while (Date.now() < end) {
-    await sleep(1000);
-    let hits = listRecentXlsx(primaryDir, startedAtMs, minSize, filters);
+  const watchDirs = downloadWatchDirs(primaryDir);
+  for (const d of watchDirs) {
+    try {
+      ensureDir(d);
+    } catch (_) {}
+  }
+  console.log(
+    '[hierarchy-export] watching download dirs: ' +
+      watchDirs.map((d) => JSON.stringify(d)).join(', ')
+  );
 
-    if (!hits.length && fs.existsSync(DOWNLOADS_DIR)) {
-      const dlHits = listRecentXlsx(DOWNLOADS_DIR, startedAtMs, minSize, filters);
-      for (const h of dlHits) {
-        const target = path.join(primaryDir, h.name);
-        try {
-          fs.copyFileSync(h.full, target);
-          hits.push({ full: target, mtime: h.mtime, size: h.size, name: h.name });
-        } catch (_) {}
+  const hardEnd = Date.now() + (timeoutSec || DEFAULT_DOWNLOAD_TIMEOUT_SEC) * 1000;
+  const minSize = 2000;
+  let lastProgressLog = 0;
+  let lastCrSize = -1;
+  let stallMs = 0;
+
+  while (Date.now() < hardEnd) {
+    await sleep(1000);
+    let hits = [];
+    for (const dir of watchDirs) {
+      for (const h of listRecentXlsx(dir, startedAtMs, minSize, filters)) {
+        hits.push(h);
       }
     }
 
-    // Also scan exporter Data Center day folder if different from primary
-    const exporterDir = exporterTargetDir();
-    if (!hits.length && exporterDir !== primaryDir && fs.existsSync(exporterDir)) {
-      hits = listRecentXlsx(exporterDir, startedAtMs, minSize, filters);
-      for (const h of hits.slice()) {
-        if (path.dirname(h.full) !== primaryDir) {
-          const target = path.join(primaryDir, h.name);
-          try {
-            fs.copyFileSync(h.full, target);
-            h.full = target;
-          } catch (_) {}
-        }
+    const inProgress = listInProgressDownloads(watchDirs, startedAtMs);
+    if (inProgress.length) {
+      inProgress.sort((a, b) => b.mtime - a.mtime);
+      const top = inProgress[0];
+      if (top.size !== lastCrSize) {
+        lastCrSize = top.size;
+        stallMs = 0;
+      } else {
+        stallMs += 1000;
       }
+      if (Date.now() - lastProgressLog > 8000) {
+        console.log(
+          '[hierarchy-export] download in progress ' +
+            JSON.stringify({ name: top.name, size: top.size, dir: top.dir, stallMs })
+        );
+        lastProgressLog = Date.now();
+      }
+      // Keep waiting while Chrome is writing — do not abandon for another frame.
+      continue;
     }
 
     if (hits.length) {
-      hits.sort((a, b) => b.mtime - a.mtime);
-      await sleep(1500);
-      return hits[0].full;
+      hits.sort((a, b) => {
+        const d = scoreXlsxName(b.name) - scoreXlsxName(a.name);
+        return d !== 0 ? d : b.mtime - a.mtime;
+      });
+      const best = hits[0];
+      // Stabilize size (Chrome may still flush).
+      await sleep(2000);
+      try {
+        const st1 = fs.statSync(best.full);
+        await sleep(1500);
+        const st2 = fs.statSync(best.full);
+        if (st2.size !== st1.size || st2.size < minSize) continue;
+      } catch (_) {
+        continue;
+      }
+      if (path.dirname(best.full) !== path.resolve(primaryDir)) {
+        const target = path.join(primaryDir, best.name);
+        try {
+          ensureDir(primaryDir);
+          fs.copyFileSync(best.full, target);
+          return target;
+        } catch (_) {
+          return best.full;
+        }
+      }
+      return best.full;
+    }
+
+    if (Date.now() - lastProgressLog > 20000) {
+      console.log(
+        '[hierarchy-export] still waiting for xlsx… remainingSec=' +
+          Math.max(0, Math.round((hardEnd - Date.now()) / 1000))
+      );
+      lastProgressLog = Date.now();
+    }
+
+    // If a .crdownload sat stalled for >90s with no growth, keep waiting until hardEnd
+    // but log once — do not early-exit (slow Lens exports observed).
+    if (stallMs > 90000 && lastCrSize >= 0) {
+      console.log('[hierarchy-export] warn: download stall size unchanged for ' + stallMs + 'ms');
+      stallMs = 0;
     }
   }
   return null;
@@ -375,56 +511,156 @@ function rankFrames(page) {
 }
 
 /**
+ * Prefer frames that show Area hierarchy + Sales (REVENUE CASH), not Teachers board.
+ */
+async function rankFramesForSalesExport(page) {
+  const ranked = rankFrames(page);
+  const enriched = [];
+  for (const item of ranked) {
+    let bonus = 0;
+    let meta = { hierarchy: false, sales: false, teachers: false };
+    try {
+      meta = await item.frame.evaluate(() => {
+        const text = (document.body && document.body.innerText) || '';
+        const t = text.replace(/\s+/g, ' ');
+        return {
+          hierarchy: /Area\/Big Team\/Small Team\/SS|Area\/Big Team/i.test(t),
+          sales: /REVENUE CASH|CONTRACTS/i.test(t),
+          teachers: /VALID|UNFIXED|% PARTICIPATING|FIXED TEACHERS/i.test(t) && !/REVENUE CASH/i.test(t),
+        };
+      });
+      if (meta.hierarchy) bonus += 20;
+      if (meta.sales) bonus += 15;
+      if (meta.teachers) bonus -= 40;
+    } catch (_) {}
+    enriched.push({ ...item, score: item.score + bonus, meta });
+  }
+  enriched.sort((a, b) => b.score - a.score);
+  return enriched;
+}
+
+async function scrollToHierarchyCard(frame) {
+  try {
+    await frame.evaluate(() => {
+      window.scrollTo(0, 1500);
+      const allEls = Array.from(document.querySelectorAll('*'));
+      const titleEl = allEls.find((el) => {
+        const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+        if (!t || t.length > 80) return false;
+        return t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team');
+      });
+      if (titleEl) {
+        const card =
+          titleEl.closest(
+            '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+          ) || titleEl.parentElement;
+        if (card) card.scrollIntoView({ behavior: 'instant', block: 'center' });
+      }
+      for (const el of Array.from(document.querySelectorAll('*'))) {
+        if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 1500;
+      }
+    });
+  } catch (_) {}
+}
+
+/**
  * Full export path on an already-open Lens page/frame set.
+ * Exports Area hierarchy Sales Ledger only; waits long on day-folder + Downloads.
  */
 async function exportHierarchyCashRows(page, browser, opts = {}) {
   const primaryDir = opts.downloadDir || exporterTargetDir();
   ensureDir(primaryDir);
   await setupDownload(page, browser, primaryDir);
-  console.log('[hierarchy-export] downloadDir=' + primaryDir);
+  const timeoutSec = opts.timeoutSec || DEFAULT_DOWNLOAD_TIMEOUT_SEC;
+  console.log(
+    '[hierarchy-export] downloadDir=' +
+      primaryDir +
+      ' timeoutSec=' +
+      timeoutSec +
+      ' requireSalesLedger=' +
+      !!opts.requireSalesLedger
+  );
 
-  const ranked = rankFrames(page);
+  const ranked = await rankFramesForSalesExport(page);
   if (!ranked.length) {
     return { ok: false, reason: 'no-bi-frame' };
   }
+  console.log(
+    '[hierarchy-export] frames',
+    JSON.stringify(
+      ranked.slice(0, 6).map((r) => ({
+        score: r.score,
+        meta: r.meta || null,
+        url: (r.url || '').slice(0, 100),
+      }))
+    )
+  );
 
   let last = { ok: false, reason: 'no-export' };
-  for (const { frame, url } of ranked) {
+  for (const { frame, url, meta } of ranked) {
     try {
-      await frame.evaluate(() => {
-        window.scrollTo(0, 1500);
-      });
+      if (opts.requireSalesLedger && meta && meta.teachers && !meta.sales) {
+        console.log(
+          '[hierarchy-export] skip Teachers-only frame ' + JSON.stringify((url || '').slice(0, 100))
+        );
+        continue;
+      }
+      if (opts.requireSalesLedger && meta && !meta.hierarchy && !meta.sales) {
+        console.log(
+          '[hierarchy-export] skip frame without Area hierarchy / REVENUE CASH ' +
+            JSON.stringify((url || '').slice(0, 100))
+        );
+        continue;
+      }
+
+      await scrollToHierarchyCard(frame);
+      await sleep(800);
+
       const started = Date.now();
       last = await clickExportMenu(page, frame);
       console.log('[hierarchy-export] menu', JSON.stringify({ ...last, frameUrl: (url || '').slice(0, 120) }));
       if (!last.ok) continue;
 
       await sleep(1500);
-      const conf = await clickModalConfirm(page, frame);
+      // Confirm may live on the same BI frame or on page (portal).
+      let conf = await clickModalConfirm(page, frame);
+      if (!conf.ok) {
+        conf = await clickModalConfirm(page, page.mainFrame());
+      }
       console.log('[hierarchy-export] confirm', JSON.stringify(conf));
 
-      // CRITICAL: wait for download HERE before trying other frames
-      // (second frame often no-hierarchy-title and must not abandon the download).
+      // CRITICAL: after Export confirm, wait HERE on day folder + Downloads.
+      // Do NOT click other frames (abandons Chrome download / wrong card).
       const filePath = await waitForNewXlsx(
         primaryDir,
         started,
-        opts.timeoutSec || 120,
+        timeoutSec,
         ['Area', 'SS Lens', 'Hierarchy', 'Team', 'Dashboard']
       );
       if (!filePath) {
         last = { ok: false, reason: 'download-timeout', frameUrl: url };
-        // still continue to next frame only if confirm also failed
         if (conf && conf.ok) {
-          console.log('[hierarchy-export] confirm OK but download timeout on this frame - keep waiting dirs once more');
-          const retry = await waitForNewXlsx(primaryDir, started, 45, [
+          console.log(
+            '[hierarchy-export] confirm OK but still no xlsx after ' +
+              timeoutSec +
+              's — final extended wait (no other-frame clicks)'
+          );
+          const retry = await waitForNewXlsx(primaryDir, started, Math.max(90, Math.floor(timeoutSec / 2)), [
             'Area',
             'SS Lens',
             'Hierarchy',
             'Team',
             'Dashboard',
           ]);
-          if (!retry) continue;
-          return finishParse(retry);
+          if (retry) return finishParse(retry);
+          // Confirmed Export on Sales hierarchy — refuse silent Master fallback upstream.
+          return {
+            ok: false,
+            reason: 'download-timeout-after-confirm',
+            frameUrl: url,
+            downloadDir: primaryDir,
+            watched: downloadWatchDirs(primaryDir),
+          };
         }
         continue;
       }
@@ -484,5 +720,9 @@ module.exports = {
   rowsToFixture,
   findNewestAreaXlsx,
   exporterTargetDir,
+  downloadWatchDirs,
+  waitForNewXlsx,
   DOWNLOADS_DIR,
+  DEFAULT_DOWNLOAD_TIMEOUT_SEC,
+  DASHBOARD_ROOT,
 };

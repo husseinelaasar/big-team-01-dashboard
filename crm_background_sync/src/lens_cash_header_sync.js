@@ -28,7 +28,9 @@ const {
   findNewestAreaXlsx,
   parseAreaExportXlsx,
   exporterTargetDir,
+  downloadWatchDirs,
   DOWNLOADS_DIR,
+  DEFAULT_DOWNLOAD_TIMEOUT_SEC,
 } = require('./export_hierarchy_cash');
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
@@ -37,7 +39,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1l-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1m-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
 
@@ -58,13 +60,18 @@ function parseArgs(argv) {
     fullDashboard: argv.includes('--full-dashboard'),
     // Unsafe: patch kpis only without SS rows (creates split — blocked from publish).
     headlineOnlyUnsafe: argv.includes('--headline-only-unsafe'),
-    // When DOM Expand-all scrape cannot match header, run full Master Expand-all publish.
-    fallbackMaster: !argv.includes('--no-fallback-master'),
+    // OFF by default: Master Expand-all + crm_auto_exporter does NOT produce SS cash = header
+    // when hierarchy Export timed out / scrape ss=0 (Hussein 2026-12-03 ~18:42).
+    // Opt-in only: --allow-master-fallback (still gated on live totals === header).
+    fallbackMaster: argv.includes('--allow-master-fallback'),
     // After git reset wiped committed live: re-apply last Area Sales fixture from state/ (gitignored).
     reapplyLastFixture: argv.includes('--reapply-last-fixture'),
     outDir: get('--out', path.join(rootDir, 'state')),
     waitSec: Number(get('--wait-sec', '90')) || 90,
     scrapeWaitSec: Number(get('--scrape-wait-sec', '45')) || 45,
+    exportTimeoutSec:
+      Number(get('--export-timeout-sec', String(DEFAULT_DOWNLOAD_TIMEOUT_SEC))) ||
+      DEFAULT_DOWNLOAD_TIMEOUT_SEC,
   };
 }
 
@@ -1240,7 +1247,10 @@ async function run() {
     );
     console.log('[lens-header] Note: proven CRM student APIs do not expose Lens REVENUE CASH yet.');
     console.log(
-      '[lens-header] Path: CASH & ACHIEVEMENT -> Expand-all -> DOM scrape -> hierarchy Export if ss=0.'
+      '[lens-header] Path: CASH & ACHIEVEMENT -> Expand-all -> DOM scrape -> Area Sales hierarchy Export if ss=0.'
+    );
+    console.log(
+      '[lens-header] Refuses Master expand_all_master_publish fallback unless --allow-master-fallback.'
     );
     console.log(
       '[lens-header] After hard-reset wiped live: --reapply-last-fixture uses state/' +
@@ -1375,7 +1385,7 @@ async function run() {
       console.log(
         '[lens-header] Expand-all DOM click failed: ' +
           (expand.reason || 'unknown') +
-          ' — will try scrape poll / Master fallback'
+          ' — will try scrape poll / hierarchy Sales Export (no Master fallback by default)'
       );
     }
 
@@ -1426,10 +1436,11 @@ async function run() {
 
     if (!scraped.matched) {
       // Hussein: DOM can't read SS rows after Expand-all - use hierarchy card Export.
+      // Never publish ss=0 or Master exporter fallback when cash does not match header.
       console.log(
         '[lens-header] DOM scrape ss=' +
           scraped.rows.length +
-          ' - re-assert CASH tab then hierarchy Export'
+          ' - re-assert CASH tab then Area hierarchy Sales Ledger Export'
       );
       const ready2 = await ensureCashAchievementReady(page);
       console.log('[lens-header] pre-export cash-ready', JSON.stringify(ready2));
@@ -1439,19 +1450,27 @@ async function run() {
             BUILD_STAMP
         );
       }
+      // Ensure Expand-all again on Sales hierarchy before ⋯ Export (ss rows needed in xlsx).
+      const expand2 = await expandAllAcrossFrames(page);
+      console.log('[lens-header] pre-export expand-all', JSON.stringify(expand2));
+
       const exportDir = exporterTargetDir();
+      console.log(
+        '[lens-header] export watch dirs ' +
+          JSON.stringify(downloadWatchDirs(exportDir))
+      );
       const exported = await exportHierarchyCashRows(page, browser, {
         downloadDir: exportDir,
-        timeoutSec: 120,
+        timeoutSec: args.exportTimeoutSec,
         requireSalesLedger: true,
       });
       let appliedExport = exported;
-      // If click+confirm worked but parse missed, scan exporter/Downloads for a fresh Area xlsx.
+      // If click+confirm worked but parse missed, scan day folder + Downloads for Sales xlsx.
       if (!exported.ok) {
-        const recent = findNewestAreaXlsx(
-          [exportDir, path.join(args.outDir, 'hierarchy_exports'), DOWNLOADS_DIR],
-          20 * 60 * 1000
-        );
+        const scanDirs = downloadWatchDirs(exportDir).concat([
+          path.join(args.outDir, 'hierarchy_exports'),
+        ]);
+        const recent = findNewestAreaXlsx(scanDirs, 30 * 60 * 1000);
         if (recent) {
           console.log('[lens-header] scanning recent Area xlsx ' + recent);
           const parsed = parseAreaExportXlsx(recent);
@@ -1459,7 +1478,12 @@ async function run() {
             console.log(
               '[lens-header] INTEGRITY VIOLATION: scanned file is Fixed Teachers, not Sales Ledger - ignore'
             );
-          } else if (parsed.ok && parsed.rows && parsed.rows.length && parsed.ledger !== 'unknown') {
+          } else if (
+            parsed.ok &&
+            parsed.rows &&
+            parsed.rows.length &&
+            parsed.ledger === 'sales'
+          ) {
             appliedExport = {
               ok: true,
               filePath: recent,
@@ -1474,10 +1498,27 @@ async function run() {
       }
       fs.writeFileSync(
         path.join(args.outDir, 'lens_cash_hierarchy_export_debug.json'),
-        JSON.stringify({ at: new Date().toISOString(), header, exported, appliedExport }, null, 2),
+        JSON.stringify(
+          {
+            at: new Date().toISOString(),
+            header,
+            exported,
+            appliedExport,
+            exportDir,
+            watchDirs: downloadWatchDirs(exportDir),
+            exportTimeoutSec: args.exportTimeoutSec,
+          },
+          null,
+          2
+        ),
         'utf8'
       );
-      if (appliedExport.ok && Number(appliedExport.sumCash) === Number(header.cash)) {
+      if (
+        appliedExport.ok &&
+        Array.isArray(appliedExport.rows) &&
+        appliedExport.rows.length > 0 &&
+        Number(appliedExport.sumCash) === Number(header.cash)
+      ) {
         console.log(
           '[lens-header] hierarchy export MATCH header cash=' +
             header.cash +
@@ -1493,6 +1534,12 @@ async function run() {
           sumContracts: appliedExport.sumContracts,
           frameUrl: 'hierarchy-export',
         };
+      } else if (appliedExport.ok && (!appliedExport.rows || !appliedExport.rows.length)) {
+        console.log(
+          '[lens-header] hierarchy export ss=0 — refusing publish (need SS rows matching header ' +
+            header.cash +
+            ')'
+        );
       } else if (appliedExport.ok) {
         console.log(
           '[lens-header] hierarchy export sumCash=' +
@@ -1503,15 +1550,18 @@ async function run() {
         );
       } else {
         console.log(
-          '[lens-header] hierarchy export failed: ' + (appliedExport.reason || exported.reason || 'unknown')
+          '[lens-header] hierarchy export failed: ' +
+            (appliedExport.reason || exported.reason || 'unknown')
         );
       }
     }
 
-    if (!scraped.matched) {
+    // Hard refuse: never publish empty SS / mismatched cash via Master exporter path.
+    if (!scraped.matched || !ssRows || !ssRows.length) {
       if (args.fallbackMaster && args.publish) {
         console.log(
-          '[lens-header] DOM+Export did not match header — falling back to Expand-all Master publish'
+          '[lens-header] WARN: --allow-master-fallback set, but Master Expand-all/crm_auto_exporter ' +
+            'must still leave live totalCash === header. Prefer fixing hierarchy Export download.'
         );
         await browser.close().catch(() => {});
         const masterJs = path.join(rootDir, 'src', 'expand_all_master_publish.js');
@@ -1553,8 +1603,11 @@ async function run() {
         return;
       }
       throw new Error(
-        `SS cash could not be matched to Lens header REVENUE CASH $${header.cash} via DOM scrape or ⋯ Export. ` +
-          `See ${debugPath}.`
+        `Refusing publish: SS cash did not match Lens header REVENUE CASH $${header.cash} ` +
+          `(DOM scrape ss=${(scraped.rows && scraped.rows.length) || 0}; hierarchy Export required). ` +
+          `Master expand_all_master_publish/crm_auto_exporter fallback is DISABLED by default ` +
+          `(pass --allow-master-fallback only if you accept that gate). ` +
+          `Check download dir ${exporterTargetDir()} and Downloads. See ${debugPath}. build=${BUILD_STAMP}`
       );
     }
 

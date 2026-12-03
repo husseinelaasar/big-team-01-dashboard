@@ -1,5 +1,6 @@
 # Near-realtime Lens cash MATCH sync.
-# Fixed class -> CASH tab -> Expand-all -> DOM scrape -> hierarchy Export if ss=0 -> gate -> publish.
+# CASH tab -> Expand-all -> DOM scrape -> Area Sales hierarchy Export if ss=0 -> gate -> publish.
+# Export watches Data Center\{day} (e.g. 3Dec) + Downloads; no Master exporter fallback by default.
 # REFUSES to start unless REQUIRED_BUILD_STAMP matches lens_cash_header_sync.js BUILD_STAMP.
 # Keep 51Talk_Dashboard_Hourly_Update DISABLED.
 # ASCII-only file: PowerShell 5.1 breaks on Unicode arrows/dashes in double-quoted strings.
