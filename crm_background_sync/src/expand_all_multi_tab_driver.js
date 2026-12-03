@@ -61,57 +61,79 @@ function planJobs(catalog, boardFilter) {
   return jobs;
 }
 
-async function clickExpandAllInFrame(frame) {
-  // Prefer expand op inside Area/Big Team hierarchy card; never fake-success via last menu item.
-  return frame.evaluate(async () => {
+async function clickExpandAllInFrame(page, frame) {
+  // Prefer expand op inside Area/Big Team hierarchy card; CDP click; never last-menu-item.
+  const loc = await frame.evaluate(() => {
     const allEls = Array.from(document.querySelectorAll('*'));
     const titleEl = allEls.find((el) => {
-      const t = (el.innerText || '').trim();
-      return (
-        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
-        el.children.length === 0
-      );
+      const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!t || t.length > 80) return false;
+      return t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team');
     });
     const card = titleEl
       ? titleEl.closest(
           '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
         ) || document
       : document;
-    const ops = Array.from(
-      card.querySelectorAll(
-        '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"]'
+    const sels =
+      '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"], [class*="Expand"]';
+    let ops = Array.from(card.querySelectorAll(sels));
+    if (!ops.length) ops = Array.from(document.querySelectorAll(sels));
+    if (!ops.length) return { ok: false, reason: 'no-expand-op', scoped: !!titleEl };
+    const op = ops[0];
+    op.scrollIntoView({ behavior: 'instant', block: 'center' });
+    const r = op.getBoundingClientRect();
+    return { ok: true, scoped: !!titleEl, x: r.x, y: r.y, w: r.width, h: r.height, opCount: ops.length };
+  });
+  if (!loc.ok) return loc;
+  try {
+    const fh = await frame.frameElement();
+    const fb = fh ? await fh.boundingBox() : null;
+    if (page && fb && loc.x != null) {
+      await page.mouse.click(
+        Math.round(fb.x + loc.x + Math.max(loc.w, 4) / 2),
+        Math.round(fb.y + loc.y + Math.max(loc.h, 4) / 2)
+      );
+    }
+  } catch (_) {}
+  await new Promise((r) => setTimeout(r, 900));
+  const menu = await frame.evaluate(() => {
+    const items = Array.from(
+      document.querySelectorAll(
+        '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, [role="menuitem"]'
       )
     );
-    if (!ops.length) return { ok: false, reason: 'no-expand-op', scoped: !!titleEl };
-
-    for (const op of ops) {
-      try {
-        op.scrollIntoView({ behavior: 'instant', block: 'center' });
-        op.click();
-      } catch (_) {
-        continue;
-      }
-      await new Promise((r) => setTimeout(r, 900));
-      const items = Array.from(
-        document.querySelectorAll(
-          '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, [role="menuitem"]'
-        )
-      );
-      const exp = items.find(
-        (i) =>
-          (i.innerText || '').trim().toLowerCase().includes('expand all') ||
-          (i.innerText || '').includes('全部展开')
-      );
-      if (exp) {
-        exp.click();
-        return { ok: true, reason: 'clicked-expand-all', scoped: !!titleEl };
-      }
-      try {
-        document.body.click();
-      } catch (_) {}
+    const exp = items.find(
+      (i) =>
+        (i.innerText || '').trim().toLowerCase().includes('expand all') ||
+        (i.innerText || '').includes('全部展开')
+    );
+    if (!exp) {
+      return {
+        ok: false,
+        reason: 'expand-all-label-not-found',
+        menu: items.map((i) => (i.innerText || '').trim()).filter(Boolean).slice(0, 8),
+      };
     }
-    return { ok: false, reason: 'expand-all-label-not-found', scoped: !!titleEl };
+    try {
+      exp.click();
+    } catch (_) {}
+    const r = exp.getBoundingClientRect();
+    return { ok: true, reason: 'clicked-expand-all', x: r.x, y: r.y, w: r.width, h: r.height };
   });
+  if (menu.ok && page && menu.x != null) {
+    try {
+      const fh = await frame.frameElement();
+      const fb = fh ? await fh.boundingBox() : null;
+      if (fb) {
+        await page.mouse.click(
+          Math.round(fb.x + menu.x + menu.w / 2),
+          Math.round(fb.y + menu.y + menu.h / 2)
+        );
+      }
+    } catch (_) {}
+  }
+  return { ...loc, ...menu };
 }
 
 async function selectTabByLabels(page, frame, labels) {
@@ -250,14 +272,29 @@ async function runLive(opts, jobs) {
           }
         });
         await new Promise((r) => setTimeout(r, 2000));
-        entry.expand = await clickExpandAllInFrame(frame);
-        // Retry once for cash tab if hierarchy not ready yet.
+        entry.expand = await clickExpandAllInFrame(page, frame);
+        // Retry for cash tab if hierarchy/expand op not ready yet.
         if ((!entry.expand || !entry.expand.ok) && job.tabId === 'cash_achievement') {
-          await new Promise((r) => setTimeout(r, 3000));
-          frame = (await findBiFrame(page, job.worksIdHint, 10)) || frame;
-          await selectTabByLabels(page, frame, job.uiLabels.length ? job.uiLabels : ['CASH & ACHIEVEMENT']);
-          await new Promise((r) => setTimeout(r, 4000));
-          entry.expand = await clickExpandAllInFrame(frame);
+          for (let retry = 1; retry <= 2 && (!entry.expand || !entry.expand.ok); retry++) {
+            await new Promise((r) => setTimeout(r, 3000));
+            frame = (await findBiFrame(page, job.worksIdHint, 10)) || frame;
+            await clickFixedClassIfPresent(page, frame);
+            await new Promise((r) => setTimeout(r, 1500));
+            await selectTabByLabels(
+              page,
+              frame,
+              job.uiLabels.length ? job.uiLabels : ['CASH & ACHIEVEMENT']
+            );
+            await new Promise((r) => setTimeout(r, 5000));
+            await frame.evaluate(() => {
+              window.scrollTo(0, 1500);
+              for (const el of Array.from(document.querySelectorAll('*'))) {
+                if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 1500;
+              }
+            });
+            entry.expand = await clickExpandAllInFrame(page, frame);
+            entry.expandRetry = retry;
+          }
         }
         await new Promise((r) => setTimeout(r, 5000));
         entry.status = entry.expand && entry.expand.ok ? 'EXPAND_OK' : 'EXPAND_MISS';

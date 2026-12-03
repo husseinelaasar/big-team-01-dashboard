@@ -27,6 +27,8 @@ const DEFAULT_PROFILE = 'D:\\Lens\\automation_chrome_profile';
 const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
+/** Printed every run so Master logs prove the pulled commit is active. */
+const BUILD_STAMP = 'fixed-class-v2-20261203';
 
 function parseArgs(argv) {
   const get = (k, d) => argv.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1) || d;
@@ -180,22 +182,32 @@ async function clickLabeledControlInFrame(page, frame, matchers, opts = {}) {
 
 async function clickFixedClassIfPresent(page, frame) {
   // Hussein: on first load select Fixed class before CASH & ACHIEVEMENT, else Expand/scrape fails.
-  return clickLabeledControlInFrame(page, frame, [
-    'Fixed class',
-    'Fixed Class',
-    'FIXED CLASS',
-    '固定班',
-    '固定课',
-    '固定班级',
-  ], { maxLen: 40 });
+  // Often lives under Product line filter — open that first, then pick Fixed class.
+  const product = await clickLabeledControlInFrame(
+    page,
+    frame,
+    ['Product line', 'Product Line', '产品线'],
+    { maxLen: 40 }
+  );
+  if (product.ok) {
+    console.log('[lens-header] product-line filter', JSON.stringify(product));
+    await sleep(1200);
+  }
+  return clickLabeledControlInFrame(
+    page,
+    frame,
+    ['Fixed class', 'Fixed Class', 'FIXED CLASS', '固定班', '固定课', '固定班级'],
+    { maxLen: 40 }
+  );
 }
 
 async function clickAchievementTabInFrame(page, frame) {
-  return clickLabeledControlInFrame(page, frame, [
-    'CASH & ACHIEVEMENT',
-    'ACHIEVEMENT(hourly update)',
-    '业绩大盘',
-  ], { maxLen: 80 });
+  return clickLabeledControlInFrame(
+    page,
+    frame,
+    ['CASH & ACHIEVEMENT', 'ACHIEVEMENT(hourly update)', '业绩大盘'],
+    { maxLen: 80 }
+  );
 }
 
 async function clickQueryIfPresent(frame) {
@@ -387,37 +399,58 @@ async function prepareLensView(page) {
   await sleep(5000);
 }
 
-/** Re-assert Fixed class + CASH tab right before Expand-all (Hussein manual order). */
+/** Re-assert Fixed class + CASH tab; require CASH tab success before Expand-all. */
 async function ensureCashAchievementReady(page) {
   const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
   frames.push({ frame: page.mainFrame(), url: page.url() });
+  let fixedOk = false;
+  let cashOk = false;
+  let lastTab = null;
   for (const t of frames) {
     try {
       const fixed = await clickFixedClassIfPresent(page, t.frame);
+      console.log(
+        '[lens-header] pre-expand fixed-class',
+        JSON.stringify({ ...fixed, frame: (t.url || '').slice(0, 100) })
+      );
       if (fixed.ok) {
-        console.log('[lens-header] pre-expand fixed-class', JSON.stringify(fixed));
+        fixedOk = true;
         await sleep(2000);
+        const q = await clickQueryIfPresent(t.frame);
+        if (q && q.clicked) {
+          console.log('[lens-header] pre-expand Query after Fixed class');
+          await sleep(3000);
+        }
       }
       const tab = await clickAchievementTabInFrame(page, t.frame);
+      console.log(
+        '[lens-header] pre-expand tab',
+        JSON.stringify({ ...tab, frame: (t.url || '').slice(0, 100) })
+      );
       if (tab.ok) {
-        console.log('[lens-header] pre-expand tab', JSON.stringify(tab));
-        await sleep(4000);
-        return tab;
+        cashOk = true;
+        lastTab = tab;
+        await sleep(5000);
+        break;
       }
     } catch (_) {}
   }
-  return { ok: false, reason: 'cash-tab-not-ready' };
+  return {
+    ok: cashOk,
+    fixedOk,
+    cashOk,
+    reason: cashOk ? 'ready' : 'cash-tab-not-ready',
+    tab: lastTab,
+  };
 }
 
 function findHierarchyCardInFrame(frame) {
   return frame.evaluate(() => {
     const allEls = Array.from(document.querySelectorAll('*'));
     const titleEl = allEls.find((el) => {
-      const t = (el.innerText || '').trim();
-      return (
-        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
-        el.children.length === 0
-      );
+      const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!t || t.length > 80) return false;
+      return t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team');
     });
     if (!titleEl) return { ok: false, reason: 'no-hierarchy-title' };
     const card =
@@ -430,60 +463,127 @@ function findHierarchyCardInFrame(frame) {
   });
 }
 
-async function clickExpandAllInFrame(frame) {
-  // Prefer expand operator inside Area/Big Team/Small Team/SS card.
-  // Never fall back to "last menu item" — that caused false Expand-all success.
-  return frame.evaluate(async () => {
+async function pollHierarchyReady(page, waitSec) {
+  const deadline = Date.now() + waitSec * 1000;
+  let last = { ok: false, reason: 'timeout' };
+  while (Date.now() < deadline) {
+    const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
+    for (const t of frames) {
+      try {
+        await t.frame.evaluate(() => {
+          window.scrollTo(0, 1500);
+          for (const el of Array.from(document.querySelectorAll('*'))) {
+            if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = 1500;
+          }
+        });
+        last = await findHierarchyCardInFrame(t.frame);
+        last.frameUrl = (t.url || '').slice(0, 100);
+        if (last.ok) return last;
+      } catch (_) {}
+    }
+    await sleep(2000);
+  }
+  return last;
+}
+
+async function locateExpandOp(frame) {
+  return frame.evaluate(() => {
     const allEls = Array.from(document.querySelectorAll('*'));
     const titleEl = allEls.find((el) => {
-      const t = (el.innerText || '').trim();
-      return (
-        (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
-        el.children.length === 0
-      );
+      const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!t || t.length > 80) return false;
+      return t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team');
     });
     const card = titleEl
       ? titleEl.closest(
           '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
         ) || document
       : document;
+    const sels =
+      '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"], [class*="Expand"], .anticon-down, .anticon-caret-down';
+    let ops = Array.from(card.querySelectorAll(sels));
+    if (!ops.length) ops = Array.from(document.querySelectorAll(sels));
+    // Also try header cells that look like dimension expanders near Area/
+    if (!ops.length && titleEl) {
+      const ths = Array.from(card.querySelectorAll('th, [role="columnheader"]'));
+      ops = ths.filter((th) => /area|big team|small team|ss/i.test(th.innerText || ''));
+    }
+    if (!ops.length) return { ok: false, reason: 'no-expand-op', scoped: !!titleEl, opCount: 0 };
+    const op = ops[0];
+    op.scrollIntoView({ behavior: 'instant', block: 'center' });
+    const r = op.getBoundingClientRect();
+    return {
+      ok: true,
+      scoped: !!titleEl,
+      opCount: ops.length,
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+    };
+  });
+}
 
-    const ops = Array.from(
-      card.querySelectorAll(
-        '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"]'
+async function clickExpandAllInFrame(page, frame) {
+  // CDP coordinate click on expand op, then choose Expand all — never last-menu-item.
+  const loc = await locateExpandOp(frame);
+  if (!loc.ok) return loc;
+  try {
+    const fh = await frame.frameElement();
+    const fb = fh ? await fh.boundingBox() : null;
+    if (fb && loc.x != null) {
+      const cx = Math.round(fb.x + loc.x + Math.max(loc.w, 4) / 2);
+      const cy = Math.round(fb.y + loc.y + Math.max(loc.h, 4) / 2);
+      await page.mouse.click(cx, cy);
+    } else {
+      await frame.evaluate(() => {
+        const op = document.querySelector(
+          '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"]'
+        );
+        if (op) op.click();
+      });
+    }
+  } catch (_) {}
+  await sleep(900);
+  const menu = await frame.evaluate(() => {
+    const items = Array.from(
+      document.querySelectorAll(
+        '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, [role="menuitem"]'
       )
     );
-    if (!ops.length) return { ok: false, reason: 'no-expand-op', scoped: !!titleEl };
-
-    for (const op of ops) {
-      try {
-        op.scrollIntoView({ behavior: 'instant', block: 'center' });
-        op.click();
-      } catch (_) {
-        continue;
-      }
-      await new Promise((r) => setTimeout(r, 900));
-      const items = Array.from(
-        document.querySelectorAll(
-          '.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .bi-menu-item, [role="menuitem"]'
-        )
-      );
-      const labels = items.map((i) => (i.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
-      const exp = items.find((i) => {
-        const s = (i.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase();
-        return s.includes('expand all') || (i.innerText || '').includes('全部展开');
-      });
-      if (exp) {
-        exp.click();
-        return { ok: true, reason: 'clicked-expand-all', scoped: !!titleEl, menu: labels.slice(0, 8) };
-      }
-      // Dismiss non-matching menu before trying next operator
-      try {
-        document.body.click();
-      } catch (_) {}
-    }
-    return { ok: false, reason: 'expand-all-label-not-found', scoped: !!titleEl };
+    const labels = items.map((i) => (i.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const exp = items.find((i) => {
+      const s = (i.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      return s.includes('expand all') || (i.innerText || '').includes('全部展开');
+    });
+    if (!exp) return { ok: false, reason: 'expand-all-label-not-found', menu: labels.slice(0, 8) };
+    const r = exp.getBoundingClientRect();
+    try {
+      exp.click();
+    } catch (_) {}
+    return {
+      ok: true,
+      reason: 'clicked-expand-all',
+      menu: labels.slice(0, 8),
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+    };
   });
+  if (menu.ok && menu.x != null) {
+    try {
+      const fh = await frame.frameElement();
+      const fb = fh ? await fh.boundingBox() : null;
+      if (fb) {
+        await page.mouse.click(
+          Math.round(fb.x + menu.x + menu.w / 2),
+          Math.round(fb.y + menu.y + menu.h / 2)
+        );
+      }
+    } catch (_) {}
+  }
+  return { ...loc, ...menu, scoped: loc.scoped };
 }
 
 async function scrollHierarchyForVirtualRows(frame) {
@@ -520,6 +620,12 @@ async function scrollHierarchyForVirtualRows(frame) {
 }
 
 async function expandAllAcrossFrames(page) {
+  const hier = await pollHierarchyReady(page, 30);
+  console.log('[lens-header] hierarchy-ready', JSON.stringify(hier));
+  if (!hier.ok) {
+    return { ok: false, reason: 'hierarchy-not-ready-after-cash-tab' };
+  }
+
   const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
   // BI embed first — LP shell has no expand op.
   frames.push({ frame: page.mainFrame(), url: page.url() });
@@ -537,8 +643,8 @@ async function expandAllAcrossFrames(page) {
         '[lens-header] hierarchy-card',
         JSON.stringify({ ...card, frame: (t.url || '').slice(0, 100) })
       );
-      for (let attempt = 1; attempt <= 3; attempt++) {
-        last = await clickExpandAllInFrame(t.frame);
+      for (let attempt = 1; attempt <= 4; attempt++) {
+        last = await clickExpandAllInFrame(page, t.frame);
         console.log(
           '[lens-header] expand-all',
           JSON.stringify({ ...last, attempt, frame: (t.url || '').slice(0, 100) })
@@ -549,7 +655,7 @@ async function expandAllAcrossFrames(page) {
           await sleep(1500);
           return last;
         }
-        await sleep(1500);
+        await sleep(2000);
       }
     } catch (e) {
       last = { ok: false, reason: e.message || String(e) };
@@ -812,6 +918,7 @@ async function run() {
       } catch (_) {}
     });
 
+    console.log('[lens-header] build=' + BUILD_STAMP);
     console.log('[lens-header] opening ' + LENS_URL);
     await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
     await prepareLensView(page);
@@ -852,8 +959,19 @@ async function run() {
 
     // Real match path: Fixed class → CASH & ACHIEVEMENT → Expand-all → scrape SS → gate → publish
     const ready = await ensureCashAchievementReady(page);
-    if (!ready.ok) {
-      console.log('[lens-header] warn: could not re-select CASH & ACHIEVEMENT before Expand-all');
+    console.log('[lens-header] cash-ready', JSON.stringify(ready));
+    if (!ready.cashOk) {
+      throw new Error(
+        'CASH & ACHIEVEMENT tab click failed before Expand-all. ' +
+          'Confirm automation profile is on ME Lens and pull shows build=' +
+          BUILD_STAMP +
+          ' in the log.'
+      );
+    }
+    if (!ready.fixedOk) {
+      console.log(
+        '[lens-header] warn: Fixed class control not found/clicked — Expand may still miss hierarchy (Product line → Fixed class)'
+      );
     }
     const expand = await expandAllAcrossFrames(page);
     if (!expand.ok) {
