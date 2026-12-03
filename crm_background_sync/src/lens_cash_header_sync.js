@@ -37,7 +37,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1f-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1g-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 
 function parseArgs(argv) {
@@ -190,231 +190,278 @@ async function clickLabeledControlInFrame(page, frame, matchers, opts = {}) {
   return { ok: true, label: tabCoord.label || '' };
 }
 
-/**
- * Product line -> Fixed class (Sales Ledger). Without this, Area Export returns Fixed Teachers.
- * Strategies: open Product-line select, pick Fixed class option/chip, CDP click, then Query.
- */
-async function clickFixedClassIfPresent(page, frame) {
-  const attempt = await frame.evaluate(() => {
+function inventoryFilterLabels(frame) {
+  return frame.evaluate(() => {
     const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-    const up = (s) => norm(s).toUpperCase();
-    const isFixed = (s) => {
-      const u = up(s);
-      return (
-        u === 'FIXED CLASS' ||
-        u.includes('FIXED CLASS') ||
-        u.includes('固定班') ||
-        u.includes('固定课') ||
-        u.includes('固定班级')
-      );
-    };
-    const isProduct = (s) => {
-      const u = up(s);
-      return u === 'PRODUCT LINE' || u.startsWith('PRODUCT LINE') || u.includes('产品线');
-    };
-    const steps = [];
-
-    // 1) Direct Fixed class tab / chip / already-visible option
-    const all = Array.from(
+    const out = [];
+    const nodes = Array.from(
       document.querySelectorAll(
-        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, .ant-select-selection-item, .ant-tag, div, span, a, li, button, label'
+        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, .ant-select-selection-item, .ant-tag, .ant-checkbox-wrapper, label, li, span, div, a, button'
       )
     );
-    let direct = all.find((el) => {
+    for (const el of nodes) {
       const t = norm(el.innerText);
-      if (!t || t.length > 48) return false;
-      return isFixed(t) && !/TEACHER/i.test(t);
-    });
-    if (direct) {
-      const clickable =
-        direct.closest(
-          '.bi-tab-item, [class*="tab-item"], [role="tab"], [role="option"], .ant-select-item, li, a, button, label, .ant-tag'
-        ) || direct;
-      const r = clickable.getBoundingClientRect();
-      try {
-        clickable.click();
-      } catch (_) {}
-      steps.push('direct-fixed-class');
-      return {
-        ok: true,
-        reason: 'direct-fixed-class',
-        label: norm(direct.innerText).slice(0, 60),
-        x: r.x,
-        y: r.y,
-        w: r.width,
-        h: r.height,
-        steps,
-      };
-    }
-
-    // 2) Open Product line filter (label or select near it)
-    const productLabel = all.find((el) => {
-      const t = norm(el.innerText);
-      if (!t || t.length > 64) return false;
-      return isProduct(t) && el.children.length <= 3;
-    });
-    if (productLabel) {
-      const host =
-        productLabel.closest(
-          '.ant-select, .ant-select-selector, [class*="filter"], [class*="Filter"], .bi-filter, .component-card-wrapper'
-        ) || productLabel.parentElement;
-      const opener =
-        (host &&
-          host.querySelector(
-            '.ant-select-selector, .ant-select, [class*="select"], input, .ant-select-selection-search'
-          )) ||
-        productLabel;
-      try {
-        opener.click();
-      } catch (_) {}
-      try {
-        productLabel.click();
-      } catch (_) {}
-      const r = opener.getBoundingClientRect();
-      steps.push('opened-product-line');
-      return {
-        ok: false,
-        reason: 'opened-product-line-need-option',
-        needOption: true,
-        label: norm(productLabel.innerText).slice(0, 60),
-        x: r.x,
-        y: r.y,
-        w: r.width,
-        h: r.height,
-        steps,
-      };
-    }
-
-    // 3) Click any ant-select that looks like Product line multiple choices
-    const selects = Array.from(document.querySelectorAll('.ant-select-selector, .ant-select'));
-    for (const sel of selects) {
-      const t = norm(sel.innerText);
-      if (/product\s*line|multiple\s*choices|产品线/i.test(t)) {
-        try {
-          sel.click();
-        } catch (_) {}
-        const r = sel.getBoundingClientRect();
-        steps.push('opened-product-select');
-        return {
-          ok: false,
-          reason: 'opened-product-select-need-option',
-          needOption: true,
-          label: t.slice(0, 60),
-          x: r.x,
-          y: r.y,
-          w: r.width,
-          h: r.height,
-          steps,
-        };
+      if (!t || t.length > 60 || t.length < 2) continue;
+      if (/exclude\s*mode/i.test(t)) continue;
+      if (
+        /fixed|class|product|line|open\s*class|班|课|产品|teacher|sales|revenue/i.test(t) ||
+        t.length <= 24
+      ) {
+        out.push(t);
       }
     }
-
-    return { ok: false, reason: 'label-not-found', steps };
+    return Array.from(new Set(out)).slice(0, 40);
   });
+}
 
-  // CDP click whatever we found
-  if (attempt && attempt.x != null) {
+/**
+ * Select Fixed class (Sales Ledger). v1f learned Product-line click often opens
+ * only "Exclude mode" (filter chrome) — values live in the Multiple-choices select,
+ * or Fixed class is a separate tab/chip. Never treat Exclude mode as success.
+ */
+async function clickFixedClassIfPresent(page, frame) {
+  const cdpClick = async (box) => {
+    if (!box || box.x == null) return;
     try {
       const fh = await frame.frameElement();
       const fb = fh ? await fh.boundingBox() : null;
-      if (fb) {
-        await page.mouse.click(
-          Math.round(fb.x + attempt.x + Math.max(attempt.w, 4) / 2),
-          Math.round(fb.y + attempt.y + Math.max(attempt.h, 4) / 2)
-        );
-      }
+      if (!fb) return;
+      await page.mouse.click(
+        Math.round(fb.x + box.x + Math.max(box.w || 4, 4) / 2),
+        Math.round(fb.y + box.y + Math.max(box.h || 4, 4) / 2)
+      );
     } catch (_) {}
-  }
+  };
 
-  if (attempt && attempt.ok) return attempt;
-
-  // After opening Product line, pick Fixed class from dropdown / panel
-  if (attempt && attempt.needOption) {
-    await sleep(900);
-    const option = await clickLabeledControlInFrame(
-      page,
-      frame,
-      ['Fixed class', 'Fixed Class', 'FIXED CLASS', '固定班', '固定课', '固定班级'],
-      { maxLen: 48 }
-    );
-    if (option.ok) {
-      return {
-        ok: true,
-        reason: 'product-line-then-fixed-class',
-        label: option.label,
-        steps: (attempt.steps || []).concat(['picked-fixed-class-option']),
-      };
-    }
-    // Dropdown items sometimes only in portal on same frame
+  const pickFixedFromOpenMenus = async () => {
     const portal = await frame.evaluate(() => {
       const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
       const items = Array.from(
         document.querySelectorAll(
-          '.ant-select-item, .ant-select-item-option, [role="option"], .ant-dropdown-menu-item, li, label'
+          '.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item, .ant-select-item-option, [role="option"], .ant-select-item-option-content, .ant-checkbox-wrapper, label, li'
         )
       );
+      const menu = items
+        .map((i) => norm(i.innerText))
+        .filter((t) => t && t.length <= 80 && !/^exclude\s*mode$/i.test(t))
+        .slice(0, 20);
       const hit = items.find((el) => {
         const t = norm(el.innerText);
         if (!t || t.length > 48) return false;
+        if (/exclude\s*mode|teacher/i.test(t)) return false;
         const u = t.toUpperCase();
         return (
-          (u.includes('FIXED CLASS') || u.includes('固定班') || u.includes('固定课')) &&
-          !/TEACHER/i.test(t)
+          u === 'FIXED CLASS' ||
+          u.includes('FIXED CLASS') ||
+          u.includes('FIXEDCLASS') ||
+          t.includes('固定班') ||
+          t.includes('固定课') ||
+          t.includes('固定班级')
         );
       });
-      if (!hit) {
-        return {
-          ok: false,
-          reason: 'fixed-class-option-not-found',
-          menu: items
-            .map((i) => norm(i.innerText))
-            .filter(Boolean)
-            .slice(0, 12),
-        };
-      }
+      if (!hit) return { ok: false, reason: 'fixed-class-option-not-found', menu };
       const r = hit.getBoundingClientRect();
       try {
         hit.click();
       } catch (_) {}
       return {
         ok: true,
-        reason: 'portal-fixed-class',
+        reason: 'menu-fixed-class',
         label: norm(hit.innerText).slice(0, 60),
         x: r.x,
         y: r.y,
         w: r.width,
         h: r.height,
+        menu,
       };
     });
-    if (portal.ok && portal.x != null) {
-      try {
-        const fh = await frame.frameElement();
-        const fb = fh ? await fh.boundingBox() : null;
-        if (fb) {
-          await page.mouse.click(
-            Math.round(fb.x + portal.x + Math.max(portal.w, 4) / 2),
-            Math.round(fb.y + portal.y + Math.max(portal.h, 4) / 2)
+    if (portal.ok) await cdpClick(portal);
+    return portal;
+  };
+
+  // A) Direct Fixed class tab/chip (not under Product line)
+  const direct = await frame.evaluate(() => {
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const nodes = Array.from(
+      document.querySelectorAll(
+        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], .ant-radio-wrapper, .ant-tag, .ant-select-selection-item, span, div, a, button, label'
+      )
+    );
+    const hit = nodes.find((el) => {
+      const t = norm(el.innerText);
+      if (!t || t.length > 40) return false;
+      if (/teacher|exclude\s*mode/i.test(t)) return false;
+      const u = t.toUpperCase();
+      return (
+        u === 'FIXED CLASS' ||
+        /^FIXED\s*CLASS\b/.test(u) ||
+        t === '固定班' ||
+        t === '固定课' ||
+        t === '固定班级'
+      );
+    });
+    if (!hit) return { ok: false };
+    const clickable =
+      hit.closest(
+        '.bi-tab-item, [class*="tab-item"], [role="tab"], .ant-radio-wrapper, .ant-tag, button, a, label'
+      ) || hit;
+    const r = clickable.getBoundingClientRect();
+    try {
+      clickable.click();
+    } catch (_) {}
+    return {
+      ok: true,
+      reason: 'direct-fixed-class',
+      label: norm(hit.innerText).slice(0, 60),
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+      steps: ['direct-fixed-class'],
+    };
+  });
+  if (direct.ok) {
+    await cdpClick(direct);
+    return direct;
+  }
+
+  // B) Open Product line VALUE select (Multiple choices), not Exclude-mode chrome
+  const opened = await frame.evaluate(() => {
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const steps = [];
+    const all = Array.from(document.querySelectorAll('*'));
+    const productLabel = all.find((el) => {
+      const t = norm(el.innerText);
+      if (!t || t.length > 40) return false;
+      if (el.children && el.children.length > 4) return false;
+      return /^product\s*line$/i.test(t) || t === '产品线';
+    });
+
+    const avoidExclude = (el) => {
+      const t = norm(el && el.innerText);
+      return !/exclude\s*mode/i.test(t);
+    };
+
+    let opener = null;
+    if (productLabel) {
+      // Walk up a few parents; prefer .ant-select that shows Multiple choices
+      let host = productLabel.parentElement;
+      for (let i = 0; i < 6 && host; i++) {
+        const selects = Array.from(host.querySelectorAll('.ant-select-selector, .ant-select'));
+        const valueSelect = selects.find((s) => {
+          const t = norm(s.innerText);
+          return (
+            avoidExclude(s) &&
+            (/multiple\s*choices|product\s*line|产品线/i.test(t) || t.length < 80)
           );
+        });
+        if (valueSelect) {
+          opener = valueSelect;
+          break;
         }
-      } catch (_) {}
+        host = host.parentElement;
+      }
+      // Sibling search to the right of the label
+      if (!opener && productLabel.parentElement) {
+        const sibs = Array.from(productLabel.parentElement.querySelectorAll('.ant-select-selector'));
+        opener = sibs.find(avoidExclude) || null;
+      }
     }
-    if (portal.ok) {
-      return {
-        ok: true,
-        reason: portal.reason,
-        label: portal.label,
-        steps: (attempt.steps || []).concat(['portal-fixed-class']),
-      };
+
+    if (!opener) {
+      const selects = Array.from(document.querySelectorAll('.ant-select-selector'));
+      opener =
+        selects.find((s) => {
+          const t = norm(s.innerText);
+          return /product\s*line/i.test(t) && avoidExclude(s);
+        }) ||
+        selects.find((s) => {
+          const t = norm(s.innerText);
+          // Heuristic: filter row Multi choices near Product line label in page text order
+          return /^multiple\s*choices$/i.test(t) && avoidExclude(s);
+        }) ||
+        null;
     }
+
+    if (!opener) {
+      return { ok: false, reason: 'product-line-select-not-found', needOption: false, steps };
+    }
+
+    // Prefer clicking the search input / arrow inside selector, not mode toggles
+    const input =
+      opener.querySelector('input') ||
+      opener.querySelector('.ant-select-selection-search') ||
+      opener;
+    try {
+      input.click();
+    } catch (_) {}
+    try {
+      opener.click();
+    } catch (_) {}
+    const r = (input.getBoundingClientRect && input.getBoundingClientRect()) || opener.getBoundingClientRect();
+    steps.push('opened-product-value-select');
     return {
       ok: false,
-      reason: portal.reason || 'fixed-class-option-not-found',
-      menu: portal.menu || null,
-      steps: attempt.steps || [],
+      reason: 'opened-product-value-select',
+      needOption: true,
+      label: norm(opener.innerText).slice(0, 60),
+      x: r.x,
+      y: r.y,
+      w: r.width,
+      h: r.height,
+      steps,
+    };
+  });
+
+  if (opened && opened.x != null) await cdpClick(opened);
+
+  if (opened && opened.needOption) {
+    await sleep(700);
+    // Type to filter options if search input focused
+    try {
+      await page.keyboard.type('Fixed', { delay: 40 });
+      await sleep(500);
+    } catch (_) {}
+
+    let picked = await pickFixedFromOpenMenus();
+    if (picked.ok) {
+      return {
+        ok: true,
+        reason: picked.reason,
+        label: picked.label,
+        menu: picked.menu,
+        steps: (opened.steps || []).concat(['typed-Fixed', picked.reason]),
+      };
+    }
+
+    // Clear search and try without filter
+    try {
+      for (let i = 0; i < 8; i++) await page.keyboard.press('Backspace');
+      await sleep(300);
+    } catch (_) {}
+    picked = await pickFixedFromOpenMenus();
+    if (picked.ok) {
+      return {
+        ok: true,
+        reason: picked.reason,
+        label: picked.label,
+        menu: picked.menu,
+        steps: (opened.steps || []).concat([picked.reason]),
+      };
+    }
+
+    const candidates = await inventoryFilterLabels(frame);
+    return {
+      ok: false,
+      reason: 'fixed-class-option-not-found',
+      menu: picked.menu || ['Exclude mode?'],
+      candidates,
+      askUser:
+        'Product line dropdown did not list Fixed class (often only Exclude mode). Please reply with the exact option labels you see under Product line Multiple choices (screenshot or typed list).',
+      steps: opened.steps || [],
     };
   }
 
-  // Last resort: plain label matcher (wider maxLen)
   const plain = await clickLabeledControlInFrame(
     page,
     frame,
@@ -422,9 +469,16 @@ async function clickFixedClassIfPresent(page, frame) {
     { maxLen: 64 }
   );
   if (plain.ok) return { ...plain, reason: 'plain-label', steps: ['plain-label'] };
-  return attempt && attempt.reason
-    ? attempt
-    : { ok: false, reason: 'label-not-found', steps: [] };
+
+  const candidates = await inventoryFilterLabels(frame);
+  return {
+    ok: false,
+    reason: (opened && opened.reason) || 'label-not-found',
+    candidates,
+    askUser:
+      'Could not find Fixed class control. Please send the exact Product line option labels (or where Fixed class appears on ME Lens).',
+    steps: (opened && opened.steps) || [],
+  };
 }
 
 async function verifySalesLedgerReady(frame) {
@@ -1259,10 +1313,20 @@ async function run() {
       );
     }
     if (!ready.fixedOk) {
+      const ask =
+        (ready.fixed && ready.fixed.askUser) ||
+        'Please reply with the exact Product line Multiple choices option labels (Fixed class may not be under that dropdown).';
+      const cand = (ready.fixed && ready.fixed.candidates) || [];
+      fs.writeFileSync(
+        path.join(args.outDir, 'lens_fixed_class_candidates.json'),
+        JSON.stringify({ at: new Date().toISOString(), fixed: ready.fixed, ask }, null, 2),
+        'utf8'
+      );
       throw new Error(
-        'Product line -> Fixed class was NOT selected (fixedOk=false). ' +
-          'Exporting now would download Fixed Teachers instead of Sales Ledger. ' +
-          'Open ME Lens manually, set Product line = Fixed class, Query, then re-run. build=' +
+        'Fixed class not selected (fixedOk=false; would export Fixed Teachers). ' +
+          ask +
+          (cand.length ? ' candidates=' + JSON.stringify(cand.slice(0, 20)) : '') +
+          ' build=' +
           BUILD_STAMP
       );
     }

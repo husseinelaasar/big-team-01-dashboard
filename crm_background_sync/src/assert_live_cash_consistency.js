@@ -75,11 +75,25 @@ function assertLiveCashConsistency(live, opts = {}) {
     });
   }
 
-  if (meta.lensHeaderCash != null && Number(meta.lensHeaderCash) !== totalCash) {
+  // Stale internal OK (e.g. 3160===3160) without a stamped Lens header is NOT a real match.
+  if (meta.lensHeaderCash == null || !Number.isFinite(Number(meta.lensHeaderCash))) {
+    issues.push({
+      field: 'meta.lensHeaderCash',
+      detail:
+        'missing — refuse cash-consistency OK until Lens header sync stamps meta.lensHeaderCash from live REVENUE CASH',
+      totalCash,
+    });
+  } else if (Number(meta.lensHeaderCash) !== totalCash) {
     issues.push({
       field: 'meta.lensHeaderCash vs kpis.totalCash',
       lensHeaderCash: Number(meta.lensHeaderCash),
       totalCash,
+    });
+  } else if (Number(meta.lensHeaderCash) <= 0) {
+    issues.push({
+      field: 'meta.lensHeaderCash',
+      detail: 'non-positive Lens header cash',
+      lensHeaderCash: Number(meta.lensHeaderCash),
     });
   }
 
