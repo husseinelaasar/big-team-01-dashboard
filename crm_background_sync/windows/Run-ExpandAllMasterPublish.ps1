@@ -35,9 +35,22 @@ function Write-Log([string]$msg) {
 }
 
 Write-Log "===== Expand-all Master Publish START ====="
+Write-Log ("wrapper=" + $PSCommandPath)
 Write-Log "WorkDir=$WorkDir RepoRoot=$RepoRoot"
 Write-Log "Profile expected: D:\Lens\automation_chrome_profile"
 Write-Log "Hourly task must stay DISABLED; Master remains producer."
+# Identity lines — if a "cash sync" log shows these instead of lens-header build=, Scheduler ran Master not header sync.
+try {
+  $head = (git -C $RepoRoot rev-parse --short HEAD 2>$null)
+  $br = (git -C $RepoRoot rev-parse --abbrev-ref HEAD 2>$null)
+  if ($head) { Write-Log ("git=" + $br + " @" + $head) }
+} catch {}
+$req = Join-Path $WorkDir "REQUIRED_BUILD_STAMP"
+if (Test-Path $req) {
+  Write-Log ("header-sync-required-stamp=" + ((Get-Content $req -TotalCount 1).Trim()))
+} else {
+  Write-Log "header-sync-required-stamp=MISSING (this checkout lacks PR#11 gate files)"
+}
 
 Set-Location $WorkDir
 

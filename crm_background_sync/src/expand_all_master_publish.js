@@ -83,6 +83,20 @@ function main() {
   const startedAt = new Date().toISOString();
   const steps = [];
 
+  // Identity — EXPAND_MISS logs come from this path, NOT lens_cash_header_sync.
+  console.log('[master-publish] path=expand_all_master_publish');
+  console.log('[master-publish] script=' + __filename);
+  try {
+    const stampFile = path.join(rootDir, 'REQUIRED_BUILD_STAMP');
+    if (fs.existsSync(stampFile)) {
+      console.log(
+        '[master-publish] header-sync-stamp-file=' +
+          fs.readFileSync(stampFile, 'utf8').trim().split(/\r?\n/)[0]
+      );
+    } else {
+      console.log('[master-publish] header-sync-stamp-file=MISSING');
+    }
+  } catch (_) {}
   console.log('[master-publish] DL-2 Master Expand-all live publish');
   console.log(`[master-publish] Expand-all required tabs: ${jobs.length}`);
   console.log('[master-publish] Scope: website only — no DingTalk / file sharing');
