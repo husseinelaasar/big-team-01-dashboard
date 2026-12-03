@@ -37,7 +37,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1h-20261203';
+const BUILD_STAMP = 'hierarchy-export-v1j-20261203';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 
 function parseArgs(argv) {
@@ -215,279 +215,99 @@ function inventoryFilterLabels(frame) {
 }
 
 /**
- * Select Fixed class (Sales Ledger). v1f learned Product-line click often opens
- * only "Exclude mode" (filter chrome) — values live in the Multiple-choices select,
- * or Fixed class is a separate tab/chip. Never treat Exclude mode as success.
+ * Product line options are ONLY Adult / GCC / KID (Hussein confirmed) — there is NO
+ * "Fixed class" value. User meant CASH & ACHIEVEMENT tab as the Sales board.
+ * Leave Multiple choices, or optionally pick KID; never search for Fixed class here.
  */
-async function clickFixedClassIfPresent(page, frame) {
-  const cdpClick = async (box) => {
-    if (!box || box.x == null) return;
-    try {
-      const fh = await frame.frameElement();
-      const fb = fh ? await fh.boundingBox() : null;
-      if (!fb) return;
-      await page.mouse.click(
-        Math.round(fb.x + box.x + Math.max(box.w || 4, 4) / 2),
-        Math.round(fb.y + box.y + Math.max(box.h || 4, 4) / 2)
-      );
-    } catch (_) {}
-  };
-
-  const pickFixedFromOpenMenus = async () => {
-    const portal = await frame.evaluate(() => {
-      const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-      const items = Array.from(
-        document.querySelectorAll(
-          '.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item, .ant-select-item-option, [role="option"], .ant-select-item-option-content, .ant-checkbox-wrapper, label, li'
-        )
-      );
-      const menu = items
-        .map((i) => norm(i.innerText))
-        .filter((t) => t && t.length <= 80 && !/^exclude\s*mode$/i.test(t))
-        .slice(0, 20);
-      const hit = items.find((el) => {
-        const t = norm(el.innerText);
-        if (!t || t.length > 48) return false;
-        if (/exclude\s*mode|teacher/i.test(t)) return false;
-        const u = t.toUpperCase();
-        return (
-          u === 'FIXED CLASS' ||
-          u.includes('FIXED CLASS') ||
-          u.includes('FIXEDCLASS') ||
-          t.includes('固定班') ||
-          t.includes('固定课') ||
-          t.includes('固定班级')
-        );
-      });
-      if (!hit) return { ok: false, reason: 'fixed-class-option-not-found', menu };
-      const r = hit.getBoundingClientRect();
-      try {
-        hit.click();
-      } catch (_) {}
-      return {
-        ok: true,
-        reason: 'menu-fixed-class',
-        label: norm(hit.innerText).slice(0, 60),
-        x: r.x,
-        y: r.y,
-        w: r.width,
-        h: r.height,
-        menu,
-      };
-    });
-    if (portal.ok) await cdpClick(portal);
-    return portal;
-  };
-
-  // A) Direct Fixed class tab/chip (not under Product line)
-  const direct = await frame.evaluate(() => {
-    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-    const nodes = Array.from(
-      document.querySelectorAll(
-        '.bi-tab-item-text, [class*="tab-item"], [role="tab"], .ant-radio-wrapper, .ant-tag, .ant-select-selection-item, span, div, a, button, label'
-      )
-    );
-    const hit = nodes.find((el) => {
-      const t = norm(el.innerText);
-      if (!t || t.length > 40) return false;
-      if (/teacher|exclude\s*mode/i.test(t)) return false;
-      const u = t.toUpperCase();
-      return (
-        u === 'FIXED CLASS' ||
-        /^FIXED\s*CLASS\b/.test(u) ||
-        t === '固定班' ||
-        t === '固定课' ||
-        t === '固定班级'
-      );
-    });
-    if (!hit) return { ok: false };
-    const clickable =
-      hit.closest(
-        '.bi-tab-item, [class*="tab-item"], [role="tab"], .ant-radio-wrapper, .ant-tag, button, a, label'
-      ) || hit;
-    const r = clickable.getBoundingClientRect();
-    try {
-      clickable.click();
-    } catch (_) {}
+async function ensureProductLineNeutral(page, frame) {
+  const cur = await readProductLineValue(frame).catch(() => ({ value: null }));
+  const v = (cur && cur.value) || '';
+  if (!v || /multiple\s*choices/i.test(v) || /^kid$/i.test(v)) {
     return {
       ok: true,
-      reason: 'direct-fixed-class',
-      label: norm(hit.innerText).slice(0, 60),
-      x: r.x,
-      y: r.y,
-      w: r.width,
-      h: r.height,
-      steps: ['direct-fixed-class'],
+      reason: 'product-line-ok',
+      label: v || 'Multiple choices',
+      steps: ['leave-product-line'],
     };
-  });
-  if (direct.ok) {
-    await cdpClick(direct);
-    return direct;
   }
-
-  // B) Open Product line VALUE select (Multiple choices), not Exclude-mode chrome
-  const opened = await frame.evaluate(() => {
+  // Best-effort: clear selection via clear icon near Product line
+  const cleared = await frame.evaluate(() => {
     const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-    const steps = [];
-    const all = Array.from(document.querySelectorAll('*'));
-    const productLabel = all.find((el) => {
+    const labs = Array.from(document.querySelectorAll('*')).filter((el) => {
       const t = norm(el.innerText);
-      if (!t || t.length > 40) return false;
-      if (el.children && el.children.length > 4) return false;
-      return /^product\s*line$/i.test(t) || t === '产品线';
+      return t === 'Product line' || t === '产品线';
     });
-
-    const avoidExclude = (el) => {
-      const t = norm(el && el.innerText);
-      return !/exclude\s*mode/i.test(t);
-    };
-
-    let opener = null;
-    if (productLabel) {
-      // Walk up a few parents; prefer .ant-select that shows Multiple choices
-      let host = productLabel.parentElement;
-      for (let i = 0; i < 6 && host; i++) {
-        const selects = Array.from(host.querySelectorAll('.ant-select-selector, .ant-select'));
-        const valueSelect = selects.find((s) => {
-          const t = norm(s.innerText);
-          return (
-            avoidExclude(s) &&
-            (/multiple\s*choices|product\s*line|产品线/i.test(t) || t.length < 80)
-          );
-        });
-        if (valueSelect) {
-          opener = valueSelect;
-          break;
-        }
-        host = host.parentElement;
-      }
-      // Sibling search to the right of the label
-      if (!opener && productLabel.parentElement) {
-        const sibs = Array.from(productLabel.parentElement.querySelectorAll('.ant-select-selector'));
-        opener = sibs.find(avoidExclude) || null;
+    for (const lab of labs.slice(0, 3)) {
+      const host = lab.closest('[class*="filter"], .ant-select, div') || lab.parentElement;
+      if (!host) continue;
+      const clearBtn = host.querySelector(
+        '.ant-select-clear, [class*="clear"], .anticon-close-circle, [aria-label*="clear" i]'
+      );
+      if (clearBtn) {
+        try {
+          clearBtn.click();
+          return { ok: true, reason: 'cleared-product-line' };
+        } catch (_) {}
       }
     }
-
-    if (!opener) {
-      const selects = Array.from(document.querySelectorAll('.ant-select-selector'));
-      opener =
-        selects.find((s) => {
-          const t = norm(s.innerText);
-          return /product\s*line/i.test(t) && avoidExclude(s);
-        }) ||
-        selects.find((s) => {
-          const t = norm(s.innerText);
-          // Heuristic: filter row Multi choices near Product line label in page text order
-          return /^multiple\s*choices$/i.test(t) && avoidExclude(s);
-        }) ||
-        null;
-    }
-
-    if (!opener) {
-      return { ok: false, reason: 'product-line-select-not-found', needOption: false, steps };
-    }
-
-    // Prefer clicking the search input / arrow inside selector, not mode toggles
-    const input =
-      opener.querySelector('input') ||
-      opener.querySelector('.ant-select-selection-search') ||
-      opener;
-    try {
-      input.click();
-    } catch (_) {}
-    try {
-      opener.click();
-    } catch (_) {}
-    const r = (input.getBoundingClientRect && input.getBoundingClientRect()) || opener.getBoundingClientRect();
-    steps.push('opened-product-value-select');
-    return {
-      ok: false,
-      reason: 'opened-product-value-select',
-      needOption: true,
-      label: norm(opener.innerText).slice(0, 60),
-      x: r.x,
-      y: r.y,
-      w: r.width,
-      h: r.height,
-      steps,
-    };
+    return { ok: false, reason: 'leave-as-is' };
   });
-
-  if (opened && opened.x != null) await cdpClick(opened);
-
-  if (opened && opened.needOption) {
-    await sleep(700);
-    // Type to filter options if search input focused
-    try {
-      await page.keyboard.type('Fixed', { delay: 40 });
-      await sleep(500);
-    } catch (_) {}
-
-    let picked = await pickFixedFromOpenMenus();
-    if (picked.ok) {
-      return {
-        ok: true,
-        reason: picked.reason,
-        label: picked.label,
-        menu: picked.menu,
-        steps: (opened.steps || []).concat(['typed-Fixed', picked.reason]),
-      };
-    }
-
-    // Clear search and try without filter
-    try {
-      for (let i = 0; i < 8; i++) await page.keyboard.press('Backspace');
-      await sleep(300);
-    } catch (_) {}
-    picked = await pickFixedFromOpenMenus();
-    if (picked.ok) {
-      return {
-        ok: true,
-        reason: picked.reason,
-        label: picked.label,
-        menu: picked.menu,
-        steps: (opened.steps || []).concat([picked.reason]),
-      };
-    }
-
-    const candidates = await inventoryFilterLabels(frame);
-    return {
-      ok: false,
-      reason: 'fixed-class-option-not-found',
-      menu: picked.menu || ['Exclude mode?'],
-      candidates,
-      askUser:
-        'Product line dropdown did not list Fixed class (often only Exclude mode). Please reply with the exact option labels you see under Product line Multiple choices (screenshot or typed list).',
-      steps: opened.steps || [],
-    };
+  if (cleared.ok) {
+    await sleep(800);
+    await clickQueryIfPresent(frame);
+    return { ok: true, reason: cleared.reason, label: 'cleared', steps: ['clear-product-line'] };
   }
-
-  const plain = await clickLabeledControlInFrame(
-    page,
-    frame,
-    ['Fixed class', 'Fixed Class', 'FIXED CLASS', '固定班', '固定课', '固定班级'],
-    { maxLen: 64 }
-  );
-  if (plain.ok) return { ...plain, reason: 'plain-label', steps: ['plain-label'] };
-
-  const candidates = await inventoryFilterLabels(frame);
+  // Optional: select KID if menu already open / easy
+  const kid = await clickLabeledControlInFrame(page, frame, ['KID', 'Kid', 'kid'], { maxLen: 12 });
+  if (kid.ok) {
+    await sleep(500);
+    await clickQueryIfPresent(frame);
+    return { ok: true, reason: 'selected-kid', label: kid.label, steps: ['select-kid'] };
+  }
   return {
-    ok: false,
-    reason: (opened && opened.reason) || 'label-not-found',
-    candidates,
-    askUser:
-      'Could not find Fixed class control. Please send the exact Product line option labels (or where Fixed class appears on ME Lens).',
-    steps: (opened && opened.steps) || [],
+    ok: true,
+    reason: 'product-line-untouched',
+    label: v || 'unknown',
+    knownOptions: ['Adult', 'GCC', 'KID'],
+    steps: ['no-fixed-class-in-product-line'],
   };
 }
 
+async function readProductLineValue(frame) {
+  return frame.evaluate(() => {
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    const text = norm((document.body && document.body.innerText) || '');
+    const m = text.match(/Product\s*line\s+([A-Za-z0-9 _/-]{1,40})/i);
+    let value = m ? norm(m[1]) : null;
+    if (value) {
+      value = value.replace(/\s*(Big Team|Small Team|SS Name|T-1|Query|CASH).*/i, '').trim();
+    }
+    // Prefer visible selection chips near Product line label
+    const labels = Array.from(document.querySelectorAll('*')).filter((el) => {
+      const t = norm(el.innerText);
+      return t === 'Product line' || t === '产品线';
+    });
+    for (const lab of labels.slice(0, 3)) {
+      const host = lab.parentElement || lab;
+      const chip = host.querySelector('.ant-select-selection-item, .ant-tag, .ant-select-selector');
+      if (chip) {
+        const ct = norm(chip.innerText).replace(/multiple\s*choices/i, '').trim();
+        if (ct) return { value: ct.slice(0, 40), source: 'chip' };
+      }
+    }
+    return { value: value || null, source: value ? 'body-text' : 'unknown' };
+  });
+}
+
 async function verifySalesLedgerReady(frame) {
-  // Negative example (Hussein screenshot): Area table with VALID / FIXED / UNFIXED /
-  // % PARTICIPATING = Fixed Teachers board, NOT Sales Ledger. Refuse that UI.
+  // Sales truth = CASH & ACHIEVEMENT with REVENUE CASH + CONTRACTS, not Teachers cols.
+  // Product line options = Adult/GCC/KID only. Sales = CASH tab + REVENUE CASH.
   return frame.evaluate(() => {
     const text = String((document.body && document.body.innerText) || '').replace(/\s+/g, ' ');
     const hasRevenue = /REVENUE\s*CASH/i.test(text) || /现金收入/.test(text);
     const hasContractsCol = /\bCONTRACTS?\b/i.test(text) || /订单/.test(text);
+    const hasCashTab =
+      /CASH\s*&\s*ACHIEVEMENT/i.test(text) || /业绩大盘/.test(text);
     const teacherColHits = [
       /\bVALID\b/i.test(text),
       /\bUNFIXED\b/i.test(text),
@@ -498,28 +318,20 @@ async function verifySalesLedgerReady(frame) {
       /授课/.test(text),
       /教师/.test(text),
     ].filter(Boolean).length;
-    // FIXED alone is ambiguous (Product line Fixed class); require teacher-ish neighbors.
     const hasTeacherBoard =
       teacherColHits >= 2 ||
       (/Fixed\s*Teachers/i.test(text) && !hasRevenue) ||
       (/\bVALID\b/i.test(text) && /\bUNFIXED\b/i.test(text));
-    const productLineStillOpen =
-      /Product\s*line\s*Multiple\s*choices/i.test(text) &&
-      !/Product\s*line[\s\S]{0,40}Fixed\s*class/i.test(text);
-    const hasFixedSelected =
-      (/Fixed\s*class/i.test(text) || /固定班/.test(text) || /固定课/.test(text)) &&
-      !hasTeacherBoard;
-    const ok = hasRevenue && hasContractsCol && hasFixedSelected && !hasTeacherBoard;
+    const ok = hasCashTab && hasRevenue && hasContractsCol && !hasTeacherBoard;
     return {
+      hasCashTab,
       hasRevenue,
       hasContractsCol,
       hasTeacherBoard,
       teacherColHits,
-      productLineStillOpen,
-      hasFixedSelected,
       ok,
       note: hasTeacherBoard
-        ? 'Teachers board UI (VALID/FIXED/UNFIXED/% PARTICIPATING) — need CASH & ACHIEVEMENT Sales Ledger'
+        ? 'Teachers board UI (VALID/FIXED/UNFIXED/% PARTICIPATING) - need CASH & ACHIEVEMENT Sales Ledger'
         : null,
     };
   });
@@ -683,21 +495,19 @@ async function prepareLensView(page) {
     JSON.stringify(frames.slice(0, 6).map((f) => ({ score: f.score, url: (f.url || '').slice(0, 120) })))
   );
 
-  // BI embed first, then shell. Order matters: Fixed class → CASH & ACHIEVEMENT → Query.
+  // Order: optional Product line neutral -> CASH & ACHIEVEMENT -> Query.
+  // "Fixed class" is NOT a Product line option (options = Adult/GCC/KID only).
   const targets = frames
     .map((f) => ({ frame: f.frame, url: f.url }))
     .concat([{ frame: page.mainFrame(), url: page.url() }]);
 
   for (const t of targets) {
     try {
-      const fixed = await clickFixedClassIfPresent(page, t.frame);
-      if (fixed.ok) {
-        console.log(
-          '[lens-header] fixed-class',
-          JSON.stringify({ ...fixed, frame: (t.url || '').slice(0, 100) })
-        );
-        await sleep(2500);
-      }
+      const pl = await ensureProductLineNeutral(page, t.frame);
+      console.log(
+        '[lens-header] product-line',
+        JSON.stringify({ ...pl, frame: (t.url || '').slice(0, 100) })
+      );
     } catch (_) {}
   }
 
@@ -718,39 +528,42 @@ async function prepareLensView(page) {
     } catch (_) {}
   }
   if (!cashTabOk) {
-    console.log('[lens-header] warn: CASH & ACHIEVEMENT tab not clicked — Expand-all may miss hierarchy');
+    console.log('[lens-header] warn: CASH & ACHIEVEMENT tab not clicked - Expand-all may miss hierarchy');
   }
   await sleep(5000);
 }
 
-/** Re-assert Fixed class + CASH tab; require both before Expand/Export (Sales Ledger). */
+/**
+ * Require CASH & ACHIEVEMENT Sales Ledger (REVENUE CASH), refuse Teachers UI.
+ * Product line is Adult/GCC/KID only - never require Fixed class there.
+ */
 async function ensureCashAchievementReady(page) {
   const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
   frames.push({ frame: page.mainFrame(), url: page.url() });
-  let fixedOk = false;
   let cashOk = false;
   let salesOk = false;
   let lastTab = null;
-  let lastFixed = null;
   let lastVerify = null;
+  let productLine = null;
+  let productLineAction = null;
 
-  for (let pass = 1; pass <= 3 && !(fixedOk && cashOk); pass++) {
+  for (let pass = 1; pass <= 3 && !(cashOk && salesOk); pass++) {
     for (const t of frames) {
       try {
-        const fixed = await clickFixedClassIfPresent(page, t.frame);
-        lastFixed = { ...fixed, frame: (t.url || '').slice(0, 100), pass };
-        console.log('[lens-header] pre-expand fixed-class', JSON.stringify(lastFixed));
-        if (fixed.ok) {
-          fixedOk = true;
-          await sleep(1500);
-          const q = await clickQueryIfPresent(t.frame);
-          if (q && q.clicked) {
-            console.log('[lens-header] pre-expand Query after Fixed class');
-            await sleep(3500);
-          } else {
-            await sleep(2000);
-          }
-        }
+        try {
+          productLine = await readProductLineValue(t.frame);
+          productLineAction = await ensureProductLineNeutral(page, t.frame);
+          console.log(
+            '[lens-header] product-line',
+            JSON.stringify({
+              value: productLine,
+              action: productLineAction,
+              frame: (t.url || '').slice(0, 100),
+              pass,
+            })
+          );
+        } catch (_) {}
+
         const tab = await clickAchievementTabInFrame(page, t.frame);
         console.log(
           '[lens-header] pre-expand tab',
@@ -760,43 +573,46 @@ async function ensureCashAchievementReady(page) {
           cashOk = true;
           lastTab = tab;
           await sleep(4000);
+          const q = await clickQueryIfPresent(t.frame);
+          if (q && q.clicked) {
+            console.log('[lens-header] Query after CASH tab');
+            await sleep(3000);
+          }
         }
-        if (fixed.ok || cashOk) {
+
+        if (cashOk) {
           const v = await verifySalesLedgerReady(t.frame);
           lastVerify = v;
           console.log('[lens-header] sales-ledger-verify', JSON.stringify(v));
           if (v.hasTeacherBoard) {
             console.log(
-              '[lens-header] REFUSE Teachers board UI (VALID/FIXED/UNFIXED/% PARTICIPATING) — not Sales Ledger'
+              '[lens-header] REFUSE Teachers board UI (VALID/FIXED/UNFIXED/% PARTICIPATING) - not Sales Ledger'
             );
-            fixedOk = false;
             salesOk = false;
           } else if (v.ok) {
             salesOk = true;
           }
         }
-        if (fixedOk && cashOk && salesOk) break;
+        if (cashOk && salesOk) break;
       } catch (_) {}
     }
   }
 
   const teacherBlocked = !!(lastVerify && lastVerify.hasTeacherBoard);
   return {
-    ok: cashOk && fixedOk && salesOk && !teacherBlocked,
-    fixedOk: fixedOk && !teacherBlocked,
+    ok: cashOk && salesOk && !teacherBlocked,
     cashOk,
     salesOk: salesOk && !teacherBlocked,
+    productLine,
+    productLineAction,
     reason: teacherBlocked
       ? 'teachers-board-ui'
-      : !fixedOk
-        ? 'fixed-class-not-ready'
-        : !cashOk
-          ? 'cash-tab-not-ready'
-          : !salesOk
-            ? 'sales-ledger-not-ready'
-            : 'ready',
+      : !cashOk
+        ? 'cash-tab-not-ready'
+        : !salesOk
+          ? 'sales-ledger-not-ready'
+          : 'ready',
     tab: lastTab,
-    fixed: lastFixed,
     verify: lastVerify,
   };
 }
@@ -1253,7 +1069,7 @@ async function run() {
     console.log('[lens-header] Usage: --live [--publish] | --probe-only');
     console.log('[lens-header] Note: proven CRM student APIs do not expose Lens REVENUE CASH yet.');
     console.log(
-      '[lens-header] Path: Fixed class → CASH tab → Expand-all → DOM scrape → hierarchy ⋯ Export if ss=0.'
+      '[lens-header] Path: CASH & ACHIEVEMENT -> Expand-all -> DOM scrape -> hierarchy Export if ss=0.'
     );
     process.exit(0);
   }
@@ -1342,7 +1158,7 @@ async function run() {
       );
     }
 
-    // Real match path: Fixed class -> CASH & ACHIEVEMENT -> Expand-all -> scrape/Export
+    // Real match path: CASH & ACHIEVEMENT (Sales) -> Expand-all -> scrape/Export
     const ready = await ensureCashAchievementReady(page);
     console.log('[lens-header] cash-ready', JSON.stringify(ready));
     if (!ready.cashOk) {
@@ -1353,30 +1169,29 @@ async function run() {
           ' in the log.'
       );
     }
-    if (!ready.fixedOk || ready.reason === 'teachers-board-ui' || !ready.salesOk) {
+    if (!ready.ok || ready.reason === 'teachers-board-ui') {
       const ask =
         ready.reason === 'teachers-board-ui'
-          ? 'WRONG BOARD: Area table with VALID/FIXED/UNFIXED/% PARTICIPATING is Teachers, not Sales. Need CASH & ACHIEVEMENT tab + Product line = Fixed class, then screenshot the Product line option list.'
-          : (ready.fixed && ready.fixed.askUser) ||
-            'Please reply with exact Product line Multiple choices option labels (or where Fixed class appears).';
-      const cand = (ready.fixed && ready.fixed.candidates) || [];
+          ? 'WRONG BOARD: VALID/FIXED/UNFIXED/% PARTICIPATING is Teachers. Switch to CASH & ACHIEVEMENT (REVENUE CASH).'
+          : 'Need CASH & ACHIEVEMENT with REVENUE CASH visible (not Teachers).';
       fs.writeFileSync(
-        path.join(args.outDir, 'lens_fixed_class_candidates.json'),
+        path.join(args.outDir, 'lens_sales_ledger_ready.json'),
         JSON.stringify(
-          { at: new Date().toISOString(), ready, ask, negativeExample: 'VALID/FIXED/UNFIXED/% PARTICIPATING' },
+          {
+            at: new Date().toISOString(),
+            ready,
+            ask,
+            uxNote:
+              'Product line options are Adult/GCC/KID only. Sales board = CASH & ACHIEVEMENT tab.',
+            negativeExample: 'VALID/FIXED/UNFIXED/% PARTICIPATING',
+          },
           null,
           2
         ),
         'utf8'
       );
       throw new Error(
-        'Sales Ledger not ready (reason=' +
-          ready.reason +
-          '). ' +
-          ask +
-          (cand.length ? ' candidates=' + JSON.stringify(cand.slice(0, 20)) : '') +
-          ' build=' +
-          BUILD_STAMP
+        'Sales Ledger not ready (reason=' + ready.reason + '). ' + ask + ' build=' + BUILD_STAMP
       );
     }
     const expand = await expandAllAcrossFrames(page);
@@ -1435,17 +1250,16 @@ async function run() {
 
     if (!scraped.matched) {
       // Hussein: DOM can't read SS rows after Expand-all - use hierarchy card Export.
-      // Re-assert Fixed class + CASH so Export is Sales Ledger, not Fixed Teachers.
       console.log(
         '[lens-header] DOM scrape ss=' +
           scraped.rows.length +
-          ' - re-assert Fixed class then hierarchy Export'
+          ' - re-assert CASH tab then hierarchy Export'
       );
       const ready2 = await ensureCashAchievementReady(page);
       console.log('[lens-header] pre-export cash-ready', JSON.stringify(ready2));
-      if (!ready2.fixedOk) {
+      if (!ready2.ok || (ready2.verify && ready2.verify.hasTeacherBoard)) {
         throw new Error(
-          'Refusing hierarchy Export without Fixed class (would capture Fixed Teachers). build=' +
+          'Refusing hierarchy Export without Sales ledger UI (Teachers board or missing REVENUE CASH). build=' +
             BUILD_STAMP
         );
       }

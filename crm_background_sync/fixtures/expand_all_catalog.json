@@ -36,8 +36,8 @@
         {
           "id": "cash_achievement",
           "uiLabels": ["CASH & ACHIEVEMENT(hourly update)", "ACHIEVEMENT(hourly update)", "业绩大盘"],
-          "preSelect": ["Fixed class", "Fixed Class", "固定班"],
-          "preSelectNote": "On first load select Fixed class, then CASH & ACHIEVEMENT, then Expand-all on Area/Big Team/Small Team/SS. Skipping Fixed class → EXPAND_MISS / scrape ss=0.",
+          "preSelect": [],
+          "preSelectNote": "Product line options are Adult/GCC/KID only (no Fixed class). Select CASH & ACHIEVEMENT tab (Sales = REVENUE CASH), leave Product line Multiple or KID, Expand-all Area/Big Team/Small Team/SS. Teachers board = VALID/UNFIXED/% PARTICIPATING — refuse.",
           "expandAllRequired": true,
           "hierarchyTable": "Area/Big Team/Small Team/SS",
           "primaryMetrics": ["REVENUE CASH", "Refund", "Cash-Refund", "CONTRACTS", "Unit Price", "Basic Cash Target", "CASH ACHIEVEMENT"],
