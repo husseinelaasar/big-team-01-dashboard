@@ -44,7 +44,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'network-merge-ss-v1r-20261205';
+const BUILD_STAMP = 'olap-expand-ss-v1s-20261205';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
 const RUN_LOCK_NAME = 'lens_cash_header_sync.lock';
@@ -861,15 +861,31 @@ async function ensureCashAchievementReady(page) {
 function findHierarchyCardInFrame(frame) {
   return frame.evaluate(() => {
     const allEls = Array.from(document.querySelectorAll('*'));
-    const titleEl = allEls.find((el) => {
-      const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
-      if (!t || t.length > 80) return false;
-      return t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team');
-    });
-    if (!titleEl) return { ok: false, reason: 'no-hierarchy-title' };
+    // Prefer exact chart title; also accept short Area/Big Team labels (QuickBI may wrap icons).
+    const titleEl =
+      allEls.find((el) => {
+        const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+        if (!t || t.length > 100) return false;
+        return (
+          t === 'Area/Big Team/Small Team/SS' ||
+          t === 'Area/Big Team/Small Team/SS ' ||
+          /^Area\s*\/\s*Big Team/i.test(t)
+        );
+      }) ||
+      allEls.find((el) => {
+        const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        return t === 'Area/Big Team/Small Team/SS';
+      });
+    if (!titleEl) {
+      const hints = allEls
+        .map((el) => (el.innerText || '').replace(/\s+/g, ' ').trim())
+        .filter((t) => t && t.length < 60 && /Area|Big Team|Small Team|SS/i.test(t))
+        .slice(0, 8);
+      return { ok: false, reason: 'no-hierarchy-title', hints };
+    }
     const card =
       titleEl.closest(
-        '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+        '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"], [class*="component"]'
       ) || titleEl.parentElement;
     if (!card) return { ok: false, reason: 'no-hierarchy-card' };
     card.scrollIntoView({ behavior: 'instant', block: 'center' });
@@ -903,26 +919,58 @@ async function pollHierarchyReady(page, waitSec) {
 async function locateExpandOp(frame) {
   return frame.evaluate(() => {
     const allEls = Array.from(document.querySelectorAll('*'));
-    const titleEl = allEls.find((el) => {
-      const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
-      if (!t || t.length > 80) return false;
-      return t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team');
-    });
+    const titleEl =
+      allEls.find((el) => {
+        const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+        if (!t || t.length > 100) return false;
+        return t === 'Area/Big Team/Small Team/SS' || /^Area\s*\/\s*Big Team/i.test(t);
+      }) || null;
     const card = titleEl
       ? titleEl.closest(
-          '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+          '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"], [class*="component"]'
         ) || document
       : document;
-    const sels =
-      '.cross-table-expand-operator, [class*="expand-operator"], .crossTable-expand-icon, th .anticon, [class*="expand-icon"], [class*="Expand"], .anticon-down, .anticon-caret-down';
+    const sels = [
+      '.cross-table-expand-operator',
+      '[class*="expand-operator"]',
+      '.crossTable-expand-icon',
+      '[class*="cross-table"] [class*="expand"]',
+      'th .anticon',
+      '[class*="expand-icon"]',
+      '[class*="Expand"]',
+      '.anticon-down',
+      '.anticon-caret-down',
+      '.anticon-plus',
+      '.anticon-plus-square',
+      '[aria-label*="expand" i]',
+      '[title*="expand" i]',
+      'svg[class*="expand"]',
+    ].join(', ');
     let ops = Array.from(card.querySelectorAll(sels));
     if (!ops.length) ops = Array.from(document.querySelectorAll(sels));
-    // Also try header cells that look like dimension expanders near Area/
-    if (!ops.length && titleEl) {
-      const ths = Array.from(card.querySelectorAll('th, [role="columnheader"]'));
-      ops = ths.filter((th) => /area|big team|small team|ss/i.test(th.innerText || ''));
+    // Header cells that look like dimension expanders near Area/
+    if (!ops.length) {
+      const ths = Array.from(card.querySelectorAll('th, [role="columnheader"], [class*="header"]'));
+      ops = ths.filter((th) => /area|big team|small team|\bss\b/i.test(th.innerText || ''));
     }
-    if (!ops.length) return { ok: false, reason: 'no-expand-op', scoped: !!titleEl, opCount: 0 };
+    // Plus / caret icons inside the hierarchy card
+    if (!ops.length) {
+      ops = Array.from(
+        card.querySelectorAll('.anticon, [class*="icon"], i, span, div')
+      ).filter((el) => {
+        const cls = String(el.className || '');
+        return /plus|caret|expand|unfold/i.test(cls);
+      });
+    }
+    if (!ops.length) {
+      return {
+        ok: false,
+        reason: 'no-expand-op',
+        scoped: !!titleEl,
+        opCount: 0,
+        title: titleEl ? (titleEl.innerText || '').slice(0, 80) : null,
+      };
+    }
     const op = ops[0];
     op.scrollIntoView({ behavior: 'instant', block: 'center' });
     const r = op.getBoundingClientRect();
@@ -966,9 +1014,17 @@ async function clickExpandAllInFrame(page, frame) {
       )
     );
     const labels = items.map((i) => (i.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const expandWords = [
+      'expand all',
+      '全部展开',
+      '展开全部',
+      'توسيع الكل',
+      'توسيع الجميع',
+      'توسيع',
+    ];
     const exp = items.find((i) => {
       const s = (i.innerText || '').replace(/\s+/g, ' ').trim().toLowerCase();
-      return s.includes('expand all') || (i.innerText || '').includes('全部展开');
+      return expandWords.some((w) => s.includes(w.toLowerCase()) || (i.innerText || '').includes(w));
     });
     if (!exp) return { ok: false, reason: 'expand-all-label-not-found', menu: labels.slice(0, 8) };
     const r = exp.getBoundingClientRect();
@@ -1035,10 +1091,14 @@ async function scrollHierarchyForVirtualRows(frame) {
 }
 
 async function expandAllAcrossFrames(page) {
-  const hier = await pollHierarchyReady(page, 30);
+  const hier = await pollHierarchyReady(page, 55);
   console.log('[lens-header] hierarchy-ready', JSON.stringify(hier));
   if (!hier.ok) {
-    return { ok: false, reason: 'hierarchy-not-ready-after-cash-tab' };
+    return {
+      ok: false,
+      reason: 'hierarchy-not-ready-after-cash-tab',
+      detail: hier,
+    };
   }
 
   const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
@@ -1596,7 +1656,10 @@ async function run() {
   try {
     let page = (await browser.pages())[0] || (await browser.newPage());
     // Capture QuickBI XHR bodies (not URLs only) for SS cash matching.
-    netCapture = attachNetworkCapture(page);
+    // Persist raw OLAP when many EGSS names appear (offline structure fixes).
+    netCapture = attachNetworkCapture(page, {
+      rawDir: path.join(args.outDir, 'lens_cash_olap_raw'),
+    });
 
     console.log('[lens-header] build=' + BUILD_STAMP + ' (pre-goto)');
     console.log('[lens-header] opening ' + LENS_URL);
@@ -1616,7 +1679,7 @@ async function run() {
           candidateApiUrls: (netCapture.hits || []).slice(0, 120),
           bodiesWithEgss: (netCapture.bodies || []).filter((b) => b.ssCount > 0).length,
           note:
-            'v1q: response bodies with EGSS are parsed for SS cash. Gate remains sum(SS)===header.',
+            'v1s: OLAP bodies scrub sql/meta; raw olap saved under state/lens_cash_olap_raw when EGSS>=3. Gate sum(SS)===header.',
         },
         null,
         2

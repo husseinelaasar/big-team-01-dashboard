@@ -2,10 +2,11 @@
 
 /**
  * Capture QuickBI / Lens XHR JSON after Expand-all and extract EGSS-* SS cash rows.
- * Prefer this over hierarchy Export xlsx when downloads fail.
  *
- * Live fail (v1q ~10:49 Cairo): bodiesWithEgss>0 but best=null because each XHR had
- * <3 SS rows. v1r merges rows across bodies and unwraps QuickBI cell / parallel arrays.
+ * Live debug (uploads ~11:46 Cairo): Expand-all failed (no-expand-op). OLAP bodies
+ * false-matched EGSS-hussienmo from SQL text to query duration fields. queryByPollKey
+ * had candidateHits=40 but 0 usable cash rows. v1s: skip sql/meta association, zip
+ * QuickBI table shapes, persist raw OLAP when many EGSS names present.
  *
  * No invented totals: caller must still gate sum(SS) === Lens header REVENUE CASH.
  */
@@ -15,6 +16,9 @@ const path = require('path');
 
 const EGSS_RE = /\bEGSS-([A-Za-z0-9_]+)\b/i;
 const EGSS_GLOBAL = /\bEGSS-[A-Za-z0-9_]+/gi;
+const META_KEY_RE =
+  /^(sql|initialsql|logview|queryid|dsid|cubeid|pollkey|success|resultcount|totalduration|connectdbduration|queryduration|duration|traceid|requestid|msg|message|code|httpStatus)$/i;
+const META_TRAIL_RE = /(?:^|\.)(sql|initialSql|logView|queryId|duration|pollKey)(?:\.|$)/i;
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -31,6 +35,14 @@ function looksLikeCash(n) {
 
 function looksLikeContracts(n) {
   return Number.isFinite(n) && n >= 0 && n <= 200 && Number.isInteger(n);
+}
+
+function isMetaKey(k) {
+  return META_KEY_RE.test(String(k || ''));
+}
+
+function trailIsMeta(trail) {
+  return META_TRAIL_RE.test((trail || []).join('.'));
 }
 
 /** QuickBI often wraps cells as { v }, { value }, { n }, { data }. */
@@ -79,8 +91,67 @@ function flattenNumsFromNode(node, out, depth = 0) {
   }
   if (typeof node === 'object') {
     for (const k of Object.keys(node)) {
-      if (/cash|revenue|contract|measure|value|data|amount|订单|现金/i.test(k) || depth < 2) {
+      if (isMetaKey(k)) continue;
+      if (/cash|revenue|contract|measure|value|data|amount|订单|现金|v\b/i.test(k) || depth < 2) {
         flattenNumsFromNode(node[k], out, depth + 1);
+      }
+    }
+  }
+}
+
+function collectEgssNameList(node, out, depth = 0) {
+  if (depth > 12 || node == null) return;
+  if (typeof node === 'string') {
+    const n = normName(node);
+    if (n) out.push(n);
+    return;
+  }
+  const u = unwrapCell(node);
+  if (u !== node) {
+    collectEgssNameList(u, out, depth + 1);
+    return;
+  }
+  if (Array.isArray(node)) {
+    for (const x of node) collectEgssNameList(x, out, depth + 1);
+    return;
+  }
+  if (typeof node === 'object') {
+    for (const k of Object.keys(node)) {
+      if (isMetaKey(k)) continue;
+      collectEgssNameList(node[k], out, depth + 1);
+    }
+  }
+}
+
+function collectMeasureRows(node, out, depth = 0) {
+  if (depth > 10 || node == null) return;
+  if (Array.isArray(node)) {
+    if (!node.length) return;
+    // Row of numbers (or wrapped cells)
+    const nums = node.map(asNumber);
+    if (nums.every((n) => n != null) && nums.some((n) => looksLikeCash(n))) {
+      out.push(nums);
+      return;
+    }
+    // List of measure rows
+    if (node.every((x) => Array.isArray(x) || (x && typeof x === 'object'))) {
+      for (const x of node) {
+        if (Array.isArray(x)) {
+          const rowNums = x.map(asNumber).filter((n) => n != null);
+          if (rowNums.some((n) => looksLikeCash(n))) out.push(rowNums);
+          else collectMeasureRows(x, out, depth + 1);
+        } else collectMeasureRows(x, out, depth + 1);
+      }
+      return;
+    }
+    for (const x of node) collectMeasureRows(x, out, depth + 1);
+    return;
+  }
+  if (typeof node === 'object') {
+    for (const k of Object.keys(node)) {
+      if (isMetaKey(k)) continue;
+      if (/value|measure|data|cell|yAxis|origin/i.test(k) || depth < 3) {
+        collectMeasureRows(node[k], out, depth + 1);
       }
     }
   }
@@ -88,18 +159,44 @@ function flattenNumsFromNode(node, out, depth = 0) {
 
 /**
  * Zip parallel dim/measure arrays (common QuickBI / pivot shape).
- * headers[i] contains EGSS, values[i] contains measures.
  */
 function zipParallelArrays(node, out, trail = []) {
-  if (!node || typeof node !== 'object' || trail.length > 10) return;
+  if (!node || typeof node !== 'object' || trail.length > 12) return;
   if (Array.isArray(node)) {
     for (let i = 0; i < node.length; i++) zipParallelArrays(node[i], out, trail.concat(String(i)));
     return;
   }
   const keys = Object.keys(node);
   const lower = Object.fromEntries(keys.map((k) => [k.toLowerCase(), k]));
-  const dimKeys = ['headers', 'header', 'dimensions', 'dimensionvalues', 'rows', 'rowheaders', 'xaxis', 'categories', 'fields'];
-  const measKeys = ['values', 'value', 'measures', 'measurevalues', 'data', 'datas', 'yaxis', 'cells', 'originvalues'];
+  const dimKeys = [
+    'headers',
+    'header',
+    'dimensions',
+    'dimensionvalues',
+    'rows',
+    'row',
+    'rowlist',
+    'rowheaders',
+    'rowvalues',
+    'xaxis',
+    'categories',
+    'fields',
+    'columnlist',
+    'members',
+  ];
+  const measKeys = [
+    'values',
+    'value',
+    'measures',
+    'measurevalues',
+    'data',
+    'datas',
+    'yaxis',
+    'cells',
+    'originvalues',
+    'cellmodels',
+    'cellset',
+  ];
   let dimArr = null;
   let measArr = null;
   for (const dk of dimKeys) {
@@ -119,26 +216,60 @@ function zipParallelArrays(node, out, trail = []) {
     for (let i = 0; i < n; i++) {
       const name =
         asEgss(dimArr[i]) ||
-        (Array.isArray(dimArr[i])
-          ? dimArr[i].map(asEgss).find(Boolean)
-          : null) ||
+        (Array.isArray(dimArr[i]) ? dimArr[i].map(asEgss).find(Boolean) : null) ||
         normName(JSON.stringify(dimArr[i]));
       if (!name) continue;
       const nums = [];
       flattenNumsFromNode(measArr[i], nums);
-      if (nums.length) out.push({ name, trail: trail.concat('zip', String(i)).slice(-6), nums, rawRow: [name, ...nums.slice(0, 4)] });
+      if (nums.length) {
+        out.push({
+          name,
+          trail: trail.concat('zip', String(i)).slice(-6),
+          nums,
+          rawRow: [name, ...nums.slice(0, 4)],
+        });
+      }
     }
   }
+
+  // Same-parent: list of EGSS names + list of measure rows (possibly different key names)
+  const nameList = [];
+  collectEgssNameList(node, nameList);
+  const uniqueNames = [...new Set(nameList)];
+  if (uniqueNames.length >= 3) {
+    const measureRows = [];
+    for (const k of keys) {
+      if (isMetaKey(k)) continue;
+      if (/value|measure|data|cell|origin|y/i.test(k)) collectMeasureRows(node[k], measureRows);
+    }
+    if (measureRows.length >= 3) {
+      const n = Math.min(uniqueNames.length, measureRows.length);
+      // Only zip when counts are close (avoid cross-wiring unrelated arrays)
+      if (Math.abs(uniqueNames.length - measureRows.length) <= 2 || uniqueNames.length === measureRows.length) {
+        for (let i = 0; i < n; i++) {
+          out.push({
+            name: uniqueNames[i],
+            trail: trail.concat('name-measure-zip', String(i)).slice(-6),
+            nums: measureRows[i],
+            rawRow: [uniqueNames[i], ...measureRows[i].slice(0, 4)],
+          });
+        }
+      }
+    }
+  }
+
   for (const k of keys) {
+    if (isMetaKey(k)) continue;
     zipParallelArrays(node[k], out, trail.concat(k));
   }
 }
 
 /**
  * Recursively walk JSON; collect EGSS leaf candidates with nearby numbers.
+ * Skips sql/logView/duration metadata (live false-positive EGSS-hussienmo).
  */
 function walkForEgss(node, out, trail = []) {
-  if (node == null) return;
+  if (node == null || trailIsMeta(trail)) return;
   const unwrapped = unwrapCell(node);
   if (unwrapped !== node && (typeof unwrapped === 'string' || typeof unwrapped === 'number')) {
     if (typeof unwrapped === 'string') {
@@ -148,10 +279,14 @@ function walkForEgss(node, out, trail = []) {
     return;
   }
   if (typeof node === 'string') {
+    // Do not mine SQL blobs for SS cash (EGSS appears in WHERE clauses).
+    if (trailIsMeta(trail) || /select\s|from\s|where\s/i.test(node)) {
+      return;
+    }
     const name = normName(node);
-    if (name) out.push({ name, trail: trail.slice(-6), nums: [], raw: node });
-    // Also pull EGSS + trailing numbers from long text blobs
-    const re = /EGSS-([A-Za-z0-9_]+)[^\d]{0,24}((\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[^\dEGSS]{1,12}(\d{1,3}(?:,\d{3})+|\d+))?)/gi;
+    if (name && node.length < 120) out.push({ name, trail: trail.slice(-6), nums: [], raw: node });
+    const re =
+      /EGSS-([A-Za-z0-9_]+)[^\d]{0,24}((\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[^\dEGSS]{1,12}(\d{1,3}(?:,\d{3})+|\d+))?)/gi;
     let m;
     while ((m = re.exec(node)) !== null) {
       const nm = 'EGSS-' + m[1];
@@ -164,7 +299,6 @@ function walkForEgss(node, out, trail = []) {
   }
   if (typeof node === 'number') return;
   if (Array.isArray(node)) {
-    // Row-like: ["EGSS-foo", 1160, 2, ...] or [{v:"EGSS-foo"},{v:1160},...]
     const flat = node.map(unwrapCell);
     const strIdx = flat.findIndex((x) => typeof x === 'string' && EGSS_RE.test(x));
     if (strIdx >= 0) {
@@ -173,7 +307,6 @@ function walkForEgss(node, out, trail = []) {
         .slice(strIdx + 1)
         .map(asNumber)
         .filter((n) => n != null);
-      // Also scan nested measure cells in the same row
       if (!nums.length) {
         for (let i = strIdx + 1; i < node.length; i++) flattenNumsFromNode(node[i], nums);
       }
@@ -183,7 +316,6 @@ function walkForEgss(node, out, trail = []) {
         out.push({ name, trail: trail.slice(-4), nums: [], raw: flat[strIdx] });
       }
     }
-    // Cell-set row of objects
     if (node.length && node.every((x) => x && typeof x === 'object' && !Array.isArray(x))) {
       const nameCell = node.map(asEgss).find(Boolean);
       if (nameCell) {
@@ -204,14 +336,16 @@ function walkForEgss(node, out, trail = []) {
     const keys = Object.keys(node);
     let name = null;
     for (const k of keys) {
+      if (isMetaKey(k)) continue;
       const v = unwrapCell(node[k]);
-      if (typeof v === 'string' && EGSS_RE.test(v)) {
+      if (typeof v === 'string' && EGSS_RE.test(v) && String(v).length < 120) {
         name = normName(v);
         break;
       }
     }
     if (!name) {
       for (const k of keys) {
+        if (isMetaKey(k)) continue;
         if (/name|caption|label|member|dimension|ss/i.test(k)) {
           name = asEgss(node[k]);
           if (name) break;
@@ -221,9 +355,14 @@ function walkForEgss(node, out, trail = []) {
     if (name) {
       const nums = [];
       for (const k of keys) {
+        if (isMetaKey(k)) continue;
+        // Never take duration/count metadata as cash when name came from same object
+        if (/duration|count|id$/i.test(k) && !/cash|revenue|contract|measure|amount/i.test(k)) {
+          continue;
+        }
         const n = asNumber(node[k]);
         if (n != null) nums.push(n);
-        else if (/cash|revenue|contract|measure|value|amount|订单|现金/i.test(k)) {
+        else if (/cash|revenue|contract|measure|value|amount|订单|现金|data|values/i.test(k)) {
           flattenNumsFromNode(node[k], nums);
         }
       }
@@ -231,6 +370,7 @@ function walkForEgss(node, out, trail = []) {
       else out.push({ name, trail: trail.slice(-4), nums: [], keys: keys.slice(0, 12) });
     }
     for (const k of keys) {
+      if (isMetaKey(k)) continue;
       if (trail.length > 16) continue;
       walkForEgss(node[k], out, trail.concat(k));
     }
@@ -238,7 +378,6 @@ function walkForEgss(node, out, trail = []) {
 }
 
 function pickCashAndContracts(nums, headerCash) {
-  // Prefer leaf cash: not equal to area header; with small contracts nearby.
   const scored = [];
   for (let i = 0; i < nums.length; i++) {
     const n = nums[i];
@@ -253,10 +392,12 @@ function pickCashAndContracts(nums, headerCash) {
       }
     }
     let score = 0;
-    if (headerCash != null && Number(n) === Number(headerCash)) score -= 50; // aggregate
+    if (headerCash != null && Number(n) === Number(headerCash)) score -= 50;
     if (contractHit && contracts > 0 && contracts <= 40) score += 20;
-    if (n >= 50 && n <= 20000) score += 10; // typical SS cash band
+    if (n >= 50 && n <= 20000) score += 10;
     if (n > 20000) score -= 5;
+    // Durations often look like 1237/2674 with "contracts" 51–85 — penalize high contract counts
+    if (contracts > 40) score -= 30;
     scored.push({ revenueCash: n, contracts, score, idx: i });
   }
   if (!scored.length) return null;
@@ -268,12 +409,21 @@ function candidatesToRows(candidates, headerCash) {
   const byName = new Map();
   for (const c of candidates) {
     if (!c.name || !c.nums || !c.nums.length) continue;
+    if (trailIsMeta(c.trail || [])) continue;
+    // Reject OLAP envelope false positives (keys are queryId/sql/duration…)
+    if (
+      Array.isArray(c.keys) &&
+      c.keys.some((k) => /sql|duration|queryId|pollKey|logView/i.test(k)) &&
+      !c.keys.some((k) => /cash|revenue|contract|measure|value|data/i.test(k))
+    ) {
+      continue;
+    }
     const picked = pickCashAndContracts(c.nums, headerCash);
     if (!picked) continue;
+    if (picked.contracts > 40) continue; // duration false-positive band from live debug
     const { revenueCash, contracts } = picked;
     const key = c.name.toLowerCase();
     const prev = byName.get(key);
-    // Prefer leaf-sized (smaller) when both look like cash; keep higher score.
     const next = {
       name: c.name,
       revenueCash,
@@ -299,9 +449,7 @@ function parseSsRowsFromJson(payload, headerCash) {
   const rows = candidatesToRows(candidates, headerCash);
   const sumCash = rows.reduce((a, r) => a + r.revenueCash, 0);
   const sumContracts = rows.reduce((a, r) => a + r.contracts, 0);
-  const namesOnly = [
-    ...new Set(candidates.map((c) => c.name).filter(Boolean)),
-  ];
+  const namesOnly = [...new Set(candidates.map((c) => c.name).filter(Boolean))];
   return {
     rows,
     sumCash,
@@ -319,7 +467,6 @@ function mergeBodyRows(bodies, headerCash) {
       const k = String(r.name || '').toLowerCase();
       if (!k) continue;
       const prev = byName.get(k);
-      // Prefer leaf over aggregate duplicate of same SS
       if (!prev) {
         byName.set(k, { ...r });
         continue;
@@ -340,20 +487,32 @@ function mergeBodyRows(bodies, headerCash) {
   };
 }
 
+function uniqueEgssInText(text) {
+  const m = text.match(EGSS_GLOBAL) || [];
+  return [...new Set(m.map((s) => s.toLowerCase()))];
+}
+
 function attachNetworkCapture(page, opts = {}) {
-  const maxBodies = opts.maxBodies != null ? opts.maxBodies : 60;
-  const maxBodyBytes = opts.maxBodyBytes != null ? opts.maxBodyBytes : 4_000_000;
+  const maxBodies = opts.maxBodies != null ? opts.maxBodies : 80;
+  const maxBodyBytes = opts.maxBodyBytes != null ? opts.maxBodyBytes : 6_000_000;
+  const rawDir = opts.rawDir || null;
   const hits = [];
   const bodies = [];
   const rawSnippets = [];
+  let rawSaved = 0;
 
   const onResponse = async (res) => {
     try {
       const url = res.url();
-      if (!/quickbi|aliyuncs|bi\.|51talk|igateway|dataset|query|data|measure|cube|dashboard|report|chart|cross/i.test(url)) {
+      if (
+        !/quickbi|aliyuncs|bi\.|51talk|igateway|dataset|query|data|measure|cube|dashboard|report|chart|cross|olap|poll/i.test(
+          url
+        )
+      ) {
         return;
       }
       if (/\.(js|css|png|jpg|svg|woff2?|map)(\?|$)/i.test(url)) return;
+      if (/^data:/i.test(url)) return;
       const status = res.status();
       hits.push({ status, url: url.slice(0, 500), at: new Date().toISOString() });
       if (status < 200 || status >= 300) return;
@@ -365,7 +524,6 @@ function attachNetworkCapture(page, opts = {}) {
       try {
         text = await res.text();
       } catch (_) {
-        // Some CDP responses cannot be re-read; try buffer once
         try {
           const buf = await res.buffer();
           text = buf && buf.toString('utf8');
@@ -374,20 +532,19 @@ function attachNetworkCapture(page, opts = {}) {
         }
       }
       if (!text || text.length < 20 || text.length > maxBodyBytes) return;
-      const hasEgss = /EGSS-/i.test(text);
+      const egssUniq = uniqueEgssInText(text);
+      const hasEgss = egssUniq.length > 0;
       if (!hasEgss && !/"values"\s*:/i.test(text) && !/"measure/i.test(text)) return;
 
       let json = null;
       try {
         json = JSON.parse(text);
       } catch (_) {
-        // JSONP / nested JSON string
         const m = text.match(/\{[\s\S]*\}/);
         if (m) {
           try {
             json = JSON.parse(m[0]);
           } catch (_) {
-            // double-encoded string payload
             try {
               const inner = JSON.parse(text);
               if (typeof inner === 'string') json = JSON.parse(inner);
@@ -398,25 +555,67 @@ function attachNetworkCapture(page, opts = {}) {
           }
         } else return;
       }
-      // Sometimes data is a stringified JSON field
       if (json && typeof json.data === 'string' && /EGSS-|"values"/i.test(json.data)) {
         try {
           json = { ...json, data: JSON.parse(json.data) };
         } catch (_) {}
       }
 
-      const parsed = parseSsRowsFromJson(json);
+      // Strip sql fields before parse to avoid EGSS-in-SQL false positives
+      const scrubbed = scrubMetaStrings(json);
+
+      const parsed = parseSsRowsFromJson(scrubbed);
       if (hasEgss) {
-        const egssNames = text.match(EGSS_GLOBAL) || [];
         rawSnippets.push({
           url: url.slice(0, 300),
-          egssNameCount: new Set(egssNames.map((s) => s.toLowerCase())).size,
-          egssNamesSample: [...new Set(egssNames)].slice(0, 16),
+          egssNameCount: egssUniq.length,
+          egssNamesSample: egssUniq.slice(0, 16),
           textHead: text.slice(0, 400).replace(/\s+/g, ' '),
-          // Structure hint without dumping full PII-ish payload
-          topKeys: json && typeof json === 'object' && !Array.isArray(json) ? Object.keys(json).slice(0, 20) : [],
+          topKeys:
+            scrubbed && typeof scrubbed === 'object' && !Array.isArray(scrubbed)
+              ? Object.keys(scrubbed).slice(0, 20)
+              : [],
+          dataKeys:
+            scrubbed && scrubbed.data && typeof scrubbed.data === 'object'
+              ? Object.keys(scrubbed.data).slice(0, 20)
+              : [],
         });
       }
+
+      // Persist raw OLAP when many EGSS names — needed for offline v1s+/structure fixes
+      if (
+        rawDir &&
+        rawSaved < 8 &&
+        /olap\/(query|queryByPollKey)/i.test(url) &&
+        egssUniq.length >= 3
+      ) {
+        try {
+          fs.mkdirSync(rawDir, { recursive: true });
+          const fname =
+            'olap_' +
+            String(rawSaved).padStart(2, '0') +
+            '_' +
+            egssUniq.length +
+            'egss.json';
+          fs.writeFileSync(
+            path.join(rawDir, fname),
+            JSON.stringify(
+              {
+                at: new Date().toISOString(),
+                url: url.slice(0, 500),
+                egssNameCount: egssUniq.length,
+                egssNamesSample: egssUniq.slice(0, 40),
+                body: scrubbed,
+              },
+              null,
+              2
+            ),
+            'utf8'
+          );
+          rawSaved += 1;
+        } catch (_) {}
+      }
+
       bodies.push({
         url: url.slice(0, 400),
         at: new Date().toISOString(),
@@ -443,7 +642,6 @@ function attachNetworkCapture(page, opts = {}) {
       } catch (_) {}
     },
     bestMatchingHeader(headerCash, headerContracts) {
-      // 1) Prefer merged rows across ALL bodies (Expand-all often shards SS across XHRs).
       const merged = mergeBodyRows(bodies, headerCash);
       const mergedCashMatch = Number(merged.sumCash) === Number(headerCash);
       const mergedContractMatch =
@@ -462,7 +660,6 @@ function attachNetworkCapture(page, opts = {}) {
         };
       }
 
-      // 2) Per-body match (min 1 row — v1q required >=3 and got best=null).
       const scored = bodies
         .filter((b) => b.rows && b.rows.length >= 1)
         .map((b) => {
@@ -552,6 +749,7 @@ function attachNetworkCapture(page, opts = {}) {
               rowsSample: (b.rows || []).slice(0, 8),
             })),
             rawSnippets: rawSnippets.slice(0, 12),
+            rawOlapSaved: rawSaved,
           },
           null,
           2
@@ -562,9 +760,21 @@ function attachNetworkCapture(page, opts = {}) {
   };
 }
 
-/**
- * After Expand-all, wait briefly for BI XHRs that contain EGSS rows matching header.
- */
+function scrubMetaStrings(node, depth = 0) {
+  if (node == null || depth > 20) return node;
+  if (Array.isArray(node)) return node.map((x) => scrubMetaStrings(x, depth + 1));
+  if (typeof node !== 'object') return node;
+  const out = {};
+  for (const k of Object.keys(node)) {
+    if (isMetaKey(k) && typeof node[k] === 'string') {
+      out[k] = '[scrubbed]';
+      continue;
+    }
+    out[k] = scrubMetaStrings(node[k], depth + 1);
+  }
+  return out;
+}
+
 async function waitForNetworkSsMatch(capture, headerCash, headerContracts, waitSec) {
   const deadline = Date.now() + (waitSec || 45) * 1000;
   let last = capture.bestMatchingHeader(headerCash, headerContracts);
@@ -584,4 +794,5 @@ module.exports = {
   mergeBodyRows,
   zipParallelArrays,
   unwrapCell,
+  scrubMetaStrings,
 };
