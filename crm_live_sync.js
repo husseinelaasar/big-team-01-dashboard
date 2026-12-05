@@ -20,33 +20,33 @@ const SNAPSHOT_JSON = path.join(DASH_DIR, 'live_crm_snapshot.json');
 const SNAPSHOT_JS = path.join(DASH_DIR, 'live_crm_data.js');
 
 // December 2026 roster (18 reps) — per the official December distribution list. EGSS-khaledgonam is no longer on the roster.
-// Cash targets are 0 until the company issues the December cash targets (set `target` per rep + CASH_TARGETS_PENDING=false then).
-const CASH_TARGETS_PENDING = true;
+// Cash targets loaded 5 Dec 2026 from the company target sheet (USD). ROSTER.target is authoritative over empty Lens.
+const CASH_TARGETS_PENDING = false;
 // December 2026 Student Service Targets (from the company target sheet)
 const SERVICE_TARGETS = { classConsumptionKSA: 65, classConsumptionGCC: 60, englishClub: 40, fixedRate: 80, sop: 100, upgrade: 20 };
 const ROSTER = [
-  { name: 'EGSS-ashraqatal', crmKey: 'egss-ashraqatal', opName: 'EGSS-ashraqatal', team: 'EGSS01', teamFull: 'ME-EGSS01', leader: 'Ashraqatal', target: 0, empId: '4120263' },
-  { name: 'EGSS-abdelrahmannasef', crmKey: 'egss-abdelrahmannasef', opName: 'EGSS-AbdelrahmanNASEF', team: 'EGSS01', teamFull: 'ME-EGSS01', leader: 'Ashraqatal', target: 0, empId: '4122490' },
-  { name: 'EGSS-titooooo', crmKey: 'egss-titooooo', opName: 'EGSS-titooooo', team: 'EGSS01', teamFull: 'ME-EGSS01', leader: 'Ashraqatal', target: 0, empId: '4126472' },
+  { name: 'EGSS-ashraqatal', crmKey: 'egss-ashraqatal', opName: 'EGSS-ashraqatal', team: 'EGSS01', teamFull: 'ME-EGSS01', leader: 'Ashraqatal', target: 10455.51, empId: '4120263' },
+  { name: 'EGSS-abdelrahmannasef', crmKey: 'egss-abdelrahmannasef', opName: 'EGSS-AbdelrahmanNASEF', team: 'EGSS01', teamFull: 'ME-EGSS01', leader: 'Ashraqatal', target: 9372.16, empId: '4122490' },
+  { name: 'EGSS-titooooo', crmKey: 'egss-titooooo', opName: 'EGSS-titooooo', team: 'EGSS01', teamFull: 'ME-EGSS01', leader: 'Ashraqatal', target: 9658.73, empId: '4126472' },
 
-  { name: 'EGSS-juliamonir01', crmKey: 'egss-juliamonir01', opName: 'EGSS-juliamonir01', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 0, empId: '4124045' },
-  { name: 'EGSS-samira01', crmKey: 'egss-samira01', opName: 'EGSS-samira01', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 0, empId: '4121641' },
-  { name: 'EGSS-ibrahimismaiel', crmKey: 'egss-ibrahimismaiel', opName: 'EGSS-Ibrahimismaiel', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 0, empId: '4123099' },
-  { name: 'EGSS-omarmoneb', crmKey: 'egss-omarmoneb', opName: 'EGSS-OmarMoneb', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 0, empId: '4124043' },
-  { name: 'EGSS-mahmoudkhamis', crmKey: 'egss-mahmoudkhamis', opName: 'EGSS-Mahmoudkhamis', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 0, empId: '4122478' },
+  { name: 'EGSS-juliamonir01', crmKey: 'egss-juliamonir01', opName: 'EGSS-juliamonir01', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 11887.32, empId: '4124045' },
+  { name: 'EGSS-samira01', crmKey: 'egss-samira01', opName: 'EGSS-samira01', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 12170.74, empId: '4121641' },
+  { name: 'EGSS-ibrahimismaiel', crmKey: 'egss-ibrahimismaiel', opName: 'EGSS-Ibrahimismaiel', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 11900.00, empId: '4123099' },
+  { name: 'EGSS-omarmoneb', crmKey: 'egss-omarmoneb', opName: 'EGSS-OmarMoneb', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 10337.16, empId: '4124043' },
+  { name: 'EGSS-mahmoudkhamis', crmKey: 'egss-mahmoudkhamis', opName: 'EGSS-Mahmoudkhamis', team: 'EGSS05', teamFull: 'ME-EGSS05', leader: 'Ibrahim Abd El Shakour', target: 13413.74, empId: '4122478' },
 
-  { name: 'EGSS-ehabzaky01', crmKey: 'egss-ehabzaky01', opName: 'EGSS-ehabzaky01', team: 'EGSS10', teamFull: 'ME-EGSS10', leader: 'Abdelrhman Shehata', target: 0, empId: '4122764' },
-  { name: 'EGSS-abdelrhmanshehata', crmKey: 'egss-abdelrhmanshehata', opName: 'EGSS-abdelrhmanshehata', team: 'EGSS10', teamFull: 'ME-EGSS10', leader: 'Abdelrhman Shehata', target: 0, empId: '4124204' },
-  { name: 'EGSS-amrsafwat', crmKey: 'egss-amrsafwat', opName: 'EGSS-Amrsafwat', team: 'EGSS10', teamFull: 'ME-EGSS10', leader: 'Abdelrhman Shehata', target: 0, empId: '4122006' },
+  { name: 'EGSS-ehabzaky01', crmKey: 'egss-ehabzaky01', opName: 'EGSS-ehabzaky01', team: 'EGSS10', teamFull: 'ME-EGSS10', leader: 'Abdelrhman Shehata', target: 8389.73, empId: '4122764' },
+  { name: 'EGSS-abdelrhmanshehata', crmKey: 'egss-abdelrhmanshehata', opName: 'EGSS-abdelrhmanshehata', team: 'EGSS10', teamFull: 'ME-EGSS10', leader: 'Abdelrhman Shehata', target: 6270.63, empId: '4124204' },
+  { name: 'EGSS-amrsafwat', crmKey: 'egss-amrsafwat', opName: 'EGSS-Amrsafwat', team: 'EGSS10', teamFull: 'ME-EGSS10', leader: 'Abdelrhman Shehata', target: 9069.36, empId: '4122006' },
 
-  { name: 'EGSS-nohayoussry', crmKey: 'egss-nohayoussry', opName: 'EGSS-nohayoussry', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 0, empId: '4124162' },
-  { name: 'EGSS-alihesham01', crmKey: 'egss-alihesham01', opName: 'EGSS-alihesham01', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 0, empId: '4126450' },
-  { name: 'EGSS-hayamhassan', crmKey: 'egss-hayamhassan', opName: 'EGSS-hayamhassan', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 0, empId: '4126023' },
-  { name: 'EGSS-marwaahmed', crmKey: 'egss-marwaahmed', opName: 'EGSS-marwaahmed', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 0, empId: '4120555' },
-  { name: 'EGSS-mohamedha', crmKey: 'egss-mohamedha', opName: 'EGSS-mohamedha', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 0, empId: '4126013' },
+  { name: 'EGSS-nohayoussry', crmKey: 'egss-nohayoussry', opName: 'EGSS-nohayoussry', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 9911.65, empId: '4124162' },
+  { name: 'EGSS-alihesham01', crmKey: 'egss-alihesham01', opName: 'EGSS-alihesham01', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 8639.96, empId: '4126450' },
+  { name: 'EGSS-hayamhassan', crmKey: 'egss-hayamhassan', opName: 'EGSS-hayamhassan', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 8651.22, empId: '4126023' },
+  { name: 'EGSS-marwaahmed', crmKey: 'egss-marwaahmed', opName: 'EGSS-marwaahmed', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 8639.96, empId: '4120555' },
+  { name: 'EGSS-mohamedha', crmKey: 'egss-mohamedha', opName: 'EGSS-mohamedha', team: 'EGSS13', teamFull: 'ME-EGSS13', leader: 'Mohamedha', target: 12596.24, empId: '4126013' },
 
-  { name: 'EGSS-mahmoud04', crmKey: 'egss-mahmoud04', opName: 'EGSS-mahmoud04', team: 'EGSS30', teamFull: 'ME-EGSS30', leader: "Hussein El A'sar", target: 0, empId: '4122315' },
-  { name: 'EGSS-ahmedshoukry', crmKey: 'egss-ahmedshoukry', opName: 'EGSS-AhmedShoukry', team: 'EGSS30', teamFull: 'ME-EGSS30', leader: "Hussein El A'sar", target: 0, empId: '4121742' }
+  { name: 'EGSS-mahmoud04', crmKey: 'egss-mahmoud04', opName: 'EGSS-mahmoud04', team: 'EGSS30', teamFull: 'ME-EGSS30', leader: "Hussein El A'sar", target: 11996.63, empId: '4122315' },
+  { name: 'EGSS-ahmedshoukry', crmKey: 'egss-ahmedshoukry', opName: 'EGSS-AhmedShoukry', team: 'EGSS30', teamFull: 'ME-EGSS30', leader: "Hussein El A'sar", target: 8808.93, empId: '4121742' }
 ];
 
 const EMP_IDS = ['4119820', ...ROSTER.map(r => r.empId)];
@@ -1229,8 +1229,15 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     const yst = yestRepMap[meta.name] || { buyers: 0, renewalCash: 0 };
     const upgEx = excelUpgByName[meta.name.toLowerCase()] || { upgradeM2: 0, upgradeBase: 0, poolUpgRenew: 0 };
     const lensT = excelLensTargets[meta.opName] || excelLensTargets[meta.name] || {};
-    const target = CASH_TARGETS_PENDING ? 0 : ((lensT.cashTarget && lensT.cashTarget > 0) ? Math.round(lensT.cashTarget * 100) / 100 : meta.target);
-    const contractsTarget = CASH_TARGETS_PENDING ? 0 : ((lensT.contractsTarget && lensT.contractsTarget > 0) ? lensT.contractsTarget : Math.max(1, Math.round(target / 850)));
+    // Prefer ROSTER sheet targets; fall back to Lens only when roster target is unset.
+    const target = CASH_TARGETS_PENDING
+      ? 0
+      : (meta.target > 0
+        ? meta.target
+        : ((lensT.cashTarget && lensT.cashTarget > 0) ? Math.round(lensT.cashTarget * 100) / 100 : 0));
+    const contractsTarget = CASH_TARGETS_PENDING
+      ? 0
+      : ((lensT.contractsTarget && lensT.contractsTarget > 0) ? lensT.contractsTarget : Math.max(1, Math.round(target / 850)));
 
     const cash = Math.round(mtd.renewalCash);
     const contracts = mtd.buyers;
