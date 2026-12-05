@@ -1,11 +1,8 @@
-# Near-realtime Lens cash MATCH sync.
-# CASH tab -> Expand-all -> DOM scrape -> Area Sales hierarchy Export/Download if ss=0 -> gate -> publish.
-# CDP Page.downloadWillBegin/Progress; Export dialog + post-Export Download link; phased wait.
-# Single-instance lock refuses overlapping runs. Fail-fast + one fresh-browser retry.
-# After hard-reset wiped live: -ReapplyLastFixture restores state/lens_cash_expand_all_last_good.json.
-# No Master exporter fallback by default. Never kill Chrome mid-download wait.
-# REFUSES to start unless REQUIRED_BUILD_STAMP matches lens_cash_header_sync.js BUILD_STAMP.
-# Keep 51Talk_Dashboard_Hourly_Update DISABLED.
+# Near-realtime Lens cash MATCH sync (v1q).
+# Path: CASH tab -> Expand-all -> BI XHR JSON -> DOM scrape (Export only with -TryExport).
+# Gate: sum(SS) === Lens header. No Master exporter fallback by default.
+# -Prep: one-shot stop schedules + kill automation chrome/node + clear lock (fewer manual steps).
+# REFUSES unless REQUIRED_BUILD_STAMP matches lens_cash_header_sync.js BUILD_STAMP.
 # ASCII-only file: PowerShell 5.1 breaks on Unicode arrows/dashes in double-quoted strings.
 param(
   [string]$NodeExe = "C:\Program Files\nodejs\node.exe",
@@ -16,7 +13,11 @@ param(
   # After git reset wiped committed live: re-apply last Area Sales fixture from state/ (no Chrome).
   [switch]$ReapplyLastFixture,
   # Force clear stale/hung run lock (only when sure no other sync is running).
-  [switch]$ForceClearRunLock
+  [switch]$ForceClearRunLock,
+  # Soft prep: disable schedules, kill automation chrome + header-sync node, clear lock.
+  [switch]$Prep,
+  # Last-resort hierarchy Export/xlsx (OFF by default; network+DOM preferred).
+  [switch]$TryExport
 )
 
 $ErrorActionPreference = "Stop"
@@ -77,8 +78,7 @@ try {
 if ($stamp -eq "MISSING" -or $required -eq "MISSING" -or $stamp -ne $required) {
   Write-Log ("REFUSE: BUILD_STAMP gate failed (js='" + $stamp + "' required='" + $required + "').")
   Write-Log "This WorkDir is an OLD or partial checkout, or Task Scheduler points elsewhere."
-  Write-Log "Fix: cd to the real Dashboard repo, then: git fetch, git reset --hard origin/cursor/fix-headline-cash-display-9c84"
-  Write-Log "Also check Scheduled Task Actions WorkingDirectory for 51Talk_LensCash_Header_Sync."
+  Write-Log "Fix: cd Dashboard repo, git fetch, git checkout cursor/fix-export-download-timeout-cb6a, git pull"
   if (-not $AllowStampMismatch) {
     Write-Log "===== Lens Cash Header Sync END exit=97 ====="
     exit 97
@@ -87,12 +87,36 @@ if ($stamp -eq "MISSING" -or $required -eq "MISSING" -or $stamp -ne $required) {
 }
 
 $lockPath = Join-Path $logDir "lens_cash_header_sync.lock"
+
+if ($Prep) {
+  Write-Log "Prep: disable schedules + kill automation chrome/node + clear lock"
+  try {
+    Disable-ScheduledTask -TaskName "51Talk_LensCash_Header_Sync" -ErrorAction SilentlyContinue | Out-Null
+    Disable-ScheduledTask -TaskName "51Talk_Dashboard_Hourly_Update" -ErrorAction SilentlyContinue | Out-Null
+  } catch {}
+  try {
+    Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
+      Where-Object {
+        ($_.Name -eq 'chrome.exe' -and $_.CommandLine -like '*automation_chrome_profile*') -or
+        ($_.Name -match 'node' -and $_.CommandLine -like '*lens_cash_header_sync*')
+      } |
+      ForEach-Object {
+        Write-Log ("Prep: stop pid=" + $_.ProcessId + " name=" + $_.Name)
+        Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+      }
+  } catch {
+    Write-Log ("Prep kill soft-fail: " + $_.Exception.Message)
+  }
+  $ForceClearRunLock = $true
+  Start-Sleep -Seconds 2
+}
+
 if ($ForceClearRunLock -and (Test-Path $lockPath)) {
   Write-Log ("ForceClearRunLock: removing " + $lockPath)
   Remove-Item -Force -ErrorAction SilentlyContinue $lockPath
 }
 
-# Wrapper pre-check: refuse if another Node sync still holds the lock (overlap 20:02+20:12).
+# Auto-clear very old locks (hung Export waits) even without -ForceClearRunLock.
 if ((Test-Path $lockPath) -and -not $ReapplyLastFixture) {
   try {
     $lockObj = Get-Content -Raw -Path $lockPath | ConvertFrom-Json
@@ -101,13 +125,22 @@ if ((Test-Path $lockPath) -and -not $ReapplyLastFixture) {
     if ($lockPid -gt 0) {
       $alive = $null -ne (Get-Process -Id $lockPid -ErrorAction SilentlyContinue)
     }
-    if ($alive) {
-      Write-Log ("REFUSE overlapping run: lock pid=" + $lockPid + " still alive. Stop 51Talk_LensCash_Header_Sync / hung node, or -ForceClearRunLock if sure.")
+    $ageSec = 0
+    if ($lockObj.startedAtMs) {
+      $ageSec = [int](([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - [int64]$lockObj.startedAtMs) / 1000)
+    }
+    if ($alive -and $ageSec -gt 1200) {
+      Write-Log ("stale lock ageSec=" + $ageSec + " > 20m - clearing hung lock pid=" + $lockPid)
+      try { Stop-Process -Id $lockPid -Force -ErrorAction SilentlyContinue } catch {}
+      Remove-Item -Force -ErrorAction SilentlyContinue $lockPath
+    } elseif ($alive) {
+      Write-Log ("REFUSE overlapping run: lock pid=" + $lockPid + " still alive ageSec=" + $ageSec + ". Use -Prep or -ForceClearRunLock if sure.")
       Write-Log "===== Lens Cash Header Sync END exit=98 ====="
       exit 98
+    } else {
+      Write-Log ("stale lock pid dead - clearing " + $lockPath)
+      Remove-Item -Force -ErrorAction SilentlyContinue $lockPath
     }
-    Write-Log ("stale lock pid dead - clearing " + $lockPath)
-    Remove-Item -Force -ErrorAction SilentlyContinue $lockPath
   } catch {
     Write-Log ("lock pre-check soft-fail: " + $_.Exception.Message)
   }
@@ -122,6 +155,7 @@ if ($ReapplyLastFixture) {
 } else {
   $argsList += "--live"
   if (-not $SkipPublish) { $argsList += "--publish" }
+  if ($TryExport) { $argsList += "--try-export" }
 }
 
 Write-Log ("Running lens_cash_header_sync.js " + ($argsList -join " "))

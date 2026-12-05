@@ -12,10 +12,10 @@ Unattended (no interactive Chrome) client for **proven** 51Talk mid-platform gat
 | Per-student orders / lifecycle / asset counts (sanitized, no mobile/name) | **CRM API** (watchlist) |
 | QuickBI embed ticket **readiness** for known `works_id`s | **API** (`hasTicket` only — raw ticket never written) |
 | Team KPIs, `REPS_DATA`, MTD, SOP matrix, Lens/EC Excel sheets, leads CSVs | **Still Excel / Master pipeline** (`51Talk_2Hourly_Master_Pipeline`) |
-| **Near-realtime cash match** (`kpis.totalCash` **and** per-SS `reps`) | **Lens Expand-all DOM sync** (no Excel) via `npm run cash-header:live` every ~5 min — Expand-all → scrape SS → apply → `cash-consistency` gate → `Publish-LiveCrmHeadline.ps1`. Headline-only split publishes are **rejected**. |
+| **Near-realtime cash match** (`kpis.totalCash` **and** per-SS `reps`) | **Lens Expand-all → BI XHR JSON → DOM scrape** via `npm run cash-header:live` (Export xlsx opt-in `--try-export` only) → `cash-consistency` gate → publish. Headline-only split publishes are **rejected**. |
 | Full QuickBI workbook row export | **Still Puppeteer exporter or IT AccessKey** |
 
-**API truth check (2026-12-02):** proven igateway student endpoints do **not** return ME Lens `REVENUE CASH`. Near-realtime path reads the Lens header in Chrome (no download). `--probe-only` captures candidate API URLs under `state/lens_cash_api_probe.json` for a future pure-API upgrade.
+**API truth check (2026-12-02):** proven igateway student endpoints do **not** return ME Lens `REVENUE CASH`. Near-realtime path reads the Lens header + Expand-all BI XHR JSON / DOM SS rows in Chrome (Export off by default). `--probe-only` writes `state/lens_cash_api_probe.json` + `state/lens_cash_network_ss_debug.json`.
 
 Leave **`51Talk_Dashboard_Hourly_Update` disabled** while Master is the active KPI producer.
 
@@ -38,8 +38,8 @@ npm run cash-consistency       # hard gate: sum(reps) must equal kpis.totalCash 
 npm run cash-headline:patch -- --cash=20280 --dry-run   # blocked unless --allow-split (diag only)
 # On Master Windows only (logged-in automation profile):
 # npm run expand-master:live
-# npm run cash-header:live      # Expand-all + SS scrape + match gate + publish (no Excel)
-# npm run cash-header:probe     # capture candidate API URLs only
+# npm run cash-header:live      # Expand-all + network JSON / DOM SS + gate + publish
+# npm run cash-header:probe     # capture BI URLs + EGSS body parse debug
 ```
 
 Expand-all catalog + fixtures: `fixtures/`. Report: `state/expand_all_simulation_report.json`.
@@ -66,7 +66,7 @@ Windows:
 - `windows\Enable-AlwaysOnPublish.ps1`
 - `windows\Run-ExpandAllMasterPublish.ps1`
 - `windows\Register-ExpandAllMasterTask.ps1` (default every hour at :05)
-- `windows\Run-LensCashHeaderSync.ps1` / `.cmd` (near-realtime headline cash, no Excel)
+- `windows\Run-LensCashHeaderSync.ps1` / `.cmd` (`-Prep` soft start; network+DOM; `-TryExport` optional)
 - `windows\Register-LensCashHeaderSyncTask.ps1` (default every **5** minutes)
 
 PowerShell env syntax (quotes required):

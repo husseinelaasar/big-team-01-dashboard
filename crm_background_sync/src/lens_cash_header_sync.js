@@ -3,9 +3,11 @@
 /**
  * Near-realtime Lens cash sync with real Expand-all matching.
  *
- * Opens ME Lens CASH & ACHIEVEMENT, Expand-alls the hierarchy, scrapes SS rows
- * (or hierarchy ⋯ Export xlsx if DOM ss=0), applies so sum(reps.cash) === header
- * REVENUE CASH, gates, publishes.
+ * Opens ME Lens CASH & ACHIEVEMENT, Expand-alls the hierarchy, then prefers:
+ *   1) QuickBI XHR JSON intercept (EGSS rows, sum === header)
+ *   2) Accumulating DOM scrape of expanded Area→SS rows
+ *   3) Optional hierarchy Export xlsx (--try-export only; exhausted by default)
+ * Applies so sum(reps.cash) === header REVENUE CASH, gates, publishes.
  *
  * Headline-only patch (kpis without SS rows) is NOT used for publish — that created
  * the $21,940 vs $18,240 split. Pass --headline-only-unsafe only for diagnostics.
@@ -31,6 +33,10 @@ const {
   DOWNLOADS_DIR,
   DEFAULT_DOWNLOAD_TIMEOUT_SEC,
 } = require('./export_hierarchy_cash');
+const {
+  attachNetworkCapture,
+  waitForNetworkSsMatch,
+} = require('./lens_ss_network_capture');
 
 const DEFAULT_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const DEFAULT_PROFILE = 'D:\\Lens\\automation_chrome_profile';
@@ -38,7 +44,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'hierarchy-export-v1p-20261203';
+const BUILD_STAMP = 'network-dom-ss-v1q-20261205';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
 const RUN_LOCK_NAME = 'lens_cash_header_sync.lock';
@@ -64,11 +70,14 @@ function parseArgs(argv) {
     // when hierarchy Export timed out / scrape ss=0 (Hussein 2026-12-03 ~18:42).
     // Opt-in only: --allow-master-fallback (still gated on live totals === header).
     fallbackMaster: argv.includes('--allow-master-fallback'),
+    // Export/xlsx exhausted (Hussein): OFF by default. Opt-in last resort only.
+    tryExport: argv.includes('--try-export'),
     // After git reset wiped committed live: re-apply last Area Sales fixture from state/ (gitignored).
     reapplyLastFixture: argv.includes('--reapply-last-fixture'),
     outDir: get('--out', path.join(rootDir, 'state')),
     waitSec: Number(get('--wait-sec', '90')) || 90,
-    scrapeWaitSec: Number(get('--scrape-wait-sec', '45')) || 45,
+    scrapeWaitSec: Number(get('--scrape-wait-sec', '60')) || 60,
+    networkWaitSec: Number(get('--network-wait-sec', '50')) || 50,
     exportTimeoutSec:
       Number(get('--export-timeout-sec', String(DEFAULT_DOWNLOAD_TIMEOUT_SEC))) ||
       DEFAULT_DOWNLOAD_TIMEOUT_SEC,
@@ -1007,14 +1016,15 @@ async function scrollHierarchyForVirtualRows(frame) {
         )
       : null;
     const roots = card ? [card, document.body] : [document.body];
+    const ys = [0, 200, 450, 700, 1000, 1400, 1800, 2300, 2800, 3500, 4500];
     for (const root of roots) {
       const scrollers = Array.from(root.querySelectorAll('*')).filter(
-        (el) => el.scrollHeight > el.clientHeight + 80
+        (el) => el.scrollHeight > el.clientHeight + 40
       );
-      for (const el of scrollers.slice(0, 12)) {
-        for (const y of [0, 400, 900, 1400, 2000, 2800]) {
-          el.scrollTop = y;
-          await new Promise((r) => setTimeout(r, 200));
+      for (const el of scrollers.slice(0, 16)) {
+        for (const y of ys) {
+          el.scrollTop = Math.min(y, Math.max(0, el.scrollHeight - el.clientHeight));
+          await new Promise((r) => setTimeout(r, 120));
         }
         el.scrollTop = 0;
       }
@@ -1072,6 +1082,7 @@ async function expandAllAcrossFrames(page) {
 /**
  * Scrape EGSS-* leaf rows from the hierarchy table after Expand-all.
  * Prefer rows inside Area/Big Team/Small Team/SS card; require cash-like values.
+ * Also scans div/span cells used by virtualized QuickBI cross-tables.
  */
 async function scrapeExpandedSs(frame) {
   return frame.evaluate(() => {
@@ -1092,20 +1103,41 @@ async function scrapeExpandedSs(frame) {
     const scope = card || document;
     const rows = [];
     const seen = new Set();
-    const candidates = Array.from(scope.querySelectorAll('tr, [role="row"]'));
+    const candidates = Array.from(
+      scope.querySelectorAll(
+        'tr, [role="row"], .bi-table-row, [class*="table-row"], [class*="cross-table"] [class*="row"]'
+      )
+    );
+    // Fallback: any element whose own text (not deep aggregate) contains EGSS-
+    if (candidates.length < 3) {
+      for (const el of Array.from(scope.querySelectorAll('td, [role="cell"], div, span')).slice(
+        0,
+        4000
+      )) {
+        const own = normalize(el.childNodes.length ? Array.from(el.childNodes)
+          .filter((n) => n.nodeType === 3)
+          .map((n) => n.textContent)
+          .join(' ') : el.textContent);
+        if (/\bEGSS-[A-Za-z0-9_]+/i.test(own) || /\bEGSS-[A-Za-z0-9_]+/i.test(normalize(el.innerText).slice(0, 80))) {
+          const rowish =
+            el.closest('tr, [role="row"], [class*="table-row"]') || el.parentElement || el;
+          if (!candidates.includes(rowish)) candidates.push(rowish);
+        }
+      }
+    }
     for (const el of candidates) {
-      // Prefer leaf-ish rows: short text, contains EGSS-*, not team/area aggregates alone
       const t = normalize(el.innerText);
-      if (!t || t.length < 8 || t.length > 300) continue;
+      if (!t || t.length < 8 || t.length > 400) continue;
       if (/Area\/Big Team|REVENUE CASH|CONTRACTS/i.test(t) && !/EGSS-/i.test(t)) continue;
-      const m = t.match(/\bEGSS-([A-Za-z0-9_]+)\b/i);
+      // Skip area / big-team aggregate lines that mention many SS names
+      const egssHits = t.match(/\bEGSS-[A-Za-z0-9_]+/gi) || [];
+      if (egssHits.length !== 1) continue;
+      const m = egssHits[0].match(/\bEGSS-([A-Za-z0-9_]+)\b/i);
       if (!m) continue;
-      // Skip pure team headers like ME-EGSS01 without specialist suffix handled above
       const name = 'EGSS-' + m[1];
       const key = name.toLowerCase();
       if (seen.has(key)) continue;
 
-      // Prefer td cells after the name cell for metrics
       const cells = Array.from(el.querySelectorAll('td, [role="cell"], .bi-table-cell')).map((c) =>
         normalize(c.innerText)
       );
@@ -1126,13 +1158,13 @@ async function scrapeExpandedSs(frame) {
       }
       if (!nums.length) continue;
 
-      // REVENUE CASH is usually the first large metric; ignore tiny leading dims.
-      let cashIdx = nums.findIndex((n) => n >= 100);
-      if (cashIdx < 0) continue; // do not invent cash from tiny numbers like 49/day markers
+      // REVENUE CASH is usually the first cash-like metric (>=50); ignore day markers.
+      let cashIdx = nums.findIndex((n) => n >= 50);
+      if (cashIdx < 0) continue;
       const revenueCash = nums[cashIdx];
       let contracts = 0;
       for (let i = cashIdx + 1; i < Math.min(cashIdx + 4, nums.length); i++) {
-        if (nums[i] >= 0 && nums[i] <= 80) {
+        if (nums[i] >= 0 && nums[i] <= 120 && Number.isInteger(nums[i])) {
           contracts = nums[i];
           break;
         }
@@ -1144,15 +1176,65 @@ async function scrapeExpandedSs(frame) {
   });
 }
 
+/**
+ * Scroll virtualized hierarchy while merging unique EGSS rows (DOM often shows a window).
+ */
+async function scrapeExpandedSsAccumulating(frame) {
+  const byName = new Map();
+  let lastMeta = { scoped: false, candidateRows: 0 };
+  const ys = [0, 250, 500, 850, 1200, 1600, 2100, 2700, 3400, 4200, 5200];
+  for (const y of ys) {
+    try {
+      await frame.evaluate((scrollY) => {
+        const allEls = Array.from(document.querySelectorAll('*'));
+        const titleEl = allEls.find((el) => {
+          const t = (el.innerText || '').trim();
+          return (
+            (t === 'Area/Big Team/Small Team/SS' || t.startsWith('Area/Big Team')) &&
+            el.children.length === 0
+          );
+        });
+        const card = titleEl
+          ? titleEl.closest(
+              '.component-card-wrapper, .bi-layout-tile, .react-grid-item, [class*="card-wrapper"], [class*="tile"]'
+            )
+          : null;
+        const roots = card ? [card, document.body] : [document.body];
+        for (const root of roots) {
+          for (const el of Array.from(root.querySelectorAll('*'))) {
+            if (el.scrollHeight > el.clientHeight + 40) {
+              el.scrollTop = Math.min(scrollY, Math.max(0, el.scrollHeight - el.clientHeight));
+            }
+          }
+        }
+      }, y);
+      await sleep(180);
+      const scraped = await scrapeExpandedSs(frame);
+      lastMeta = scraped;
+      for (const r of scraped.rows || []) {
+        const k = String(r.name || '').toLowerCase();
+        if (!k) continue;
+        const prev = byName.get(k);
+        if (!prev || r.revenueCash >= prev.revenueCash) byName.set(k, r);
+      }
+    } catch (_) {}
+  }
+  return {
+    rows: Array.from(byName.values()),
+    scoped: !!lastMeta.scoped,
+    candidateRows: lastMeta.candidateRows || 0,
+    accumulatedFromScrolls: ys.length,
+  };
+}
+
 async function scrapeSsAcrossFrames(page) {
   const frames = (await findBiFrames(page)).map((f) => ({ frame: f.frame, url: f.url }));
   frames.push({ frame: page.mainFrame(), url: page.url() });
   let best = { rows: [], frameUrl: '', meta: null };
   for (const t of frames) {
     try {
-      await scrollHierarchyForVirtualRows(t.frame);
-      const scraped = await scrapeExpandedSs(t.frame);
-      const rows = scraped.rows || scraped;
+      const scraped = await scrapeExpandedSsAccumulating(t.frame);
+      const rows = scraped.rows || [];
       if (rows.length > best.rows.length) {
         best = { rows, frameUrl: t.url || '', meta: scraped };
       }
@@ -1165,28 +1247,41 @@ async function pollScrapeUntilMatch(page, headerCash, headerContracts, waitSec) 
   const deadline = Date.now() + waitSec * 1000;
   let best = { rows: [], frameUrl: '', sumCash: 0, sumContracts: 0 };
   let attempt = 0;
+  const merged = new Map();
   while (Date.now() < deadline) {
     attempt += 1;
-    await scrollHierarchyForVirtualRows((await findBiFrames(page))[0]?.frame || page.mainFrame());
     const scraped = await scrapeSsAcrossFrames(page);
-    const sumCash = scraped.rows.reduce((a, r) => a + r.revenueCash, 0);
-    const sumContracts = scraped.rows.reduce((a, r) => a + r.contracts, 0);
-    best = { ...scraped, sumCash, sumContracts, attempt };
+    for (const r of scraped.rows || []) {
+      const k = String(r.name || '').toLowerCase();
+      if (!k) continue;
+      const prev = merged.get(k);
+      if (!prev || r.revenueCash >= prev.revenueCash) merged.set(k, r);
+    }
+    const rows = Array.from(merged.values());
+    const sumCash = rows.reduce((a, r) => a + r.revenueCash, 0);
+    const sumContracts = rows.reduce((a, r) => a + r.contracts, 0);
+    best = {
+      rows,
+      frameUrl: scraped.frameUrl || '',
+      meta: scraped.meta,
+      sumCash,
+      sumContracts,
+      attempt,
+    };
     console.log(
-      `[lens-header] scrape attempt=${attempt} ss=${scraped.rows.length} sumCash=${sumCash} sumContracts=${sumContracts}`
+      `[lens-header] scrape attempt=${attempt} ss=${rows.length} sumCash=${sumCash} sumContracts=${sumContracts}`
     );
     if (
-      scraped.rows.length >= 5 &&
+      rows.length >= 5 &&
       sumCash === headerCash &&
       (headerContracts == null || sumContracts === headerContracts)
     ) {
       return { ...best, matched: true };
     }
-    // Re-click Expand all periodically in case first click was partial
-    if (attempt === 2 || attempt === 5) {
+    if (attempt === 2 || attempt === 5 || attempt === 8) {
       await expandAllAcrossFrames(page);
     }
-    await sleep(2500);
+    await sleep(2000);
   }
   return { ...best, matched: false };
 }
@@ -1206,7 +1301,7 @@ function teamCodeFromRep(live, ssName) {
   return 'UNKNOWN';
 }
 
-function buildFixtureFromScrape(header, ssRows, live) {
+function buildFixtureFromScrape(header, ssRows, live, sourceLabel) {
   const byTeam = new Map();
   for (const row of ssRows) {
     const code = teamCodeFromRep(live, row.name);
@@ -1235,6 +1330,7 @@ function buildFixtureFromScrape(header, ssRows, live) {
     header.contracts != null && Number.isFinite(header.contracts)
       ? header.contracts
       : sumContracts;
+  const source = sourceLabel || 'lens_expand_all_dom_live';
 
   return {
     fixture: {
@@ -1242,7 +1338,7 @@ function buildFixtureFromScrape(header, ssRows, live) {
       tabId: 'cash_achievement',
       capturedAt: new Date().toISOString(),
       timezoneNote: 'Master PC local (Africa/Cairo when TZ set)',
-      source: 'lens_expand_all_dom_live',
+      source,
       header: {
         revenueCash: header.cash,
         refund: 0,
@@ -1259,7 +1355,9 @@ function buildFixtureFromScrape(header, ssRows, live) {
         teams: Array.from(byTeam.values()),
       },
       notes: [
-        'Live Expand-all DOM scrape — header must equal sum(SS) before publish.',
+        source === 'lens_expand_all_network_json'
+          ? 'Live Expand-all QuickBI XHR JSON — header must equal sum(SS) before publish.'
+          : 'Live Expand-all DOM scrape — header must equal sum(SS) before publish.',
       ],
     },
     sumCash,
@@ -1284,7 +1382,7 @@ function assertBuildStampOrExit() {
         required +
         ' js=' +
         BUILD_STAMP +
-        '. Wrong checkout / partial pull. Hard-reset to origin/cursor/fix-headline-cash-display-9c84.'
+        '. Wrong checkout / partial pull. Hard-reset to origin/cursor/fix-export-download-timeout-cb6a.'
     );
     process.exit(97);
   }
@@ -1454,7 +1552,7 @@ async function run() {
     );
     console.log('[lens-header] Note: proven CRM student APIs do not expose Lens REVENUE CASH yet.');
     console.log(
-      '[lens-header] Path: CASH & ACHIEVEMENT -> Expand-all -> DOM scrape -> Area Sales hierarchy Export if ss=0.'
+      '[lens-header] Path: CASH & ACHIEVEMENT -> Expand-all -> BI XHR JSON -> DOM scrape; Export only with --try-export.'
     );
     console.log(
       '[lens-header] Refuses Master expand_all_master_publish fallback unless --allow-master-fallback.'
@@ -1478,9 +1576,9 @@ async function run() {
   acquireRunLock(args.outDir);
 
   const puppeteer = require(args.puppeteerPath);
-  const apiHits = [];
   sanitizeChromeProfile(args.profileDir, 'pre-launch');
   let browser;
+  let netCapture = null;
   try {
     browser = await launchAutomationBrowser(puppeteer, args);
   } catch (e) {
@@ -1497,18 +1595,8 @@ async function run() {
 
   try {
     let page = (await browser.pages())[0] || (await browser.newPage());
-    page.on('response', async (res) => {
-      try {
-        const url = res.url();
-        if (!/igateway|quickbi|51talk|ams\.|crm\./i.test(url)) return;
-        if (!/cash|revenue|achieve|order|sales|ssdata|dataset|query|measure|data/i.test(url)) return;
-        apiHits.push({
-          status: res.status(),
-          url: url.slice(0, 500),
-          at: new Date().toISOString(),
-        });
-      } catch (_) {}
-    });
+    // Capture QuickBI XHR bodies (not URLs only) for SS cash matching.
+    netCapture = attachNetworkCapture(page);
 
     console.log('[lens-header] build=' + BUILD_STAMP + ' (pre-goto)');
     console.log('[lens-header] opening ' + LENS_URL);
@@ -1525,17 +1613,29 @@ async function run() {
         {
           capturedAt: new Date().toISOString(),
           header,
-          candidateApiUrls: apiHits.slice(0, 120),
-          note: 'Candidates for a future pure-API cash sync. Validate against Lens REVENUE CASH before wiring.',
+          candidateApiUrls: (netCapture.hits || []).slice(0, 120),
+          bodiesWithEgss: (netCapture.bodies || []).filter((b) => b.ssCount > 0).length,
+          note:
+            'v1q: response bodies with EGSS are parsed for SS cash. Gate remains sum(SS)===header.',
         },
         null,
         2
       ),
       'utf8'
     );
-    console.log('[lens-header] wrote probe ' + probePath + ' hits=' + apiHits.length);
+    console.log(
+      '[lens-header] wrote probe ' +
+        probePath +
+        ' hits=' +
+        (netCapture.hits || []).length +
+        ' egssBodies=' +
+        (netCapture.bodies || []).filter((b) => b.ssCount > 0).length
+    );
 
-    if (args.probeOnly) return;
+    if (args.probeOnly) {
+      if (netCapture) netCapture.writeDebug(path.join(args.outDir, 'lens_cash_network_ss_debug.json'));
+      return;
+    }
 
     if (!header.ok) {
       throw new Error(
@@ -1549,7 +1649,7 @@ async function run() {
       );
     }
 
-    // Real match path: CASH & ACHIEVEMENT (Sales) -> Expand-all -> scrape/Export
+    // Real match path: CASH & ACHIEVEMENT -> Expand-all -> network JSON -> DOM scrape (-> optional Export)
     const ready = await ensureCashAchievementReady(page);
     console.log('[lens-header] cash-ready', JSON.stringify(ready));
     if (!ready.cashOk) {
@@ -1590,26 +1690,87 @@ async function run() {
       console.log(
         '[lens-header] Expand-all DOM click failed: ' +
           (expand.reason || 'unknown') +
-          ' — will try scrape poll / hierarchy Sales Export (no Master fallback by default)'
+          ' — will try network JSON / DOM scrape (Export only with --try-export)'
       );
     }
 
-    let scraped = await pollScrapeUntilMatch(
-      page,
+    // Primary: BI XHR JSON after Expand-all (no xlsx).
+    console.log(
+      '[lens-header] waiting network SS match header=' +
+        header.cash +
+        ' sec=' +
+        args.networkWaitSec
+    );
+    let networkHit = await waitForNetworkSsMatch(
+      netCapture,
       header.cash,
       header.contracts,
-      args.scrapeWaitSec
+      args.networkWaitSec
     );
+    const networkDebugPath = path.join(args.outDir, 'lens_cash_network_ss_debug.json');
+    if (netCapture) netCapture.writeDebug(networkDebugPath);
     console.log(
-      '[lens-header] scraped SS rows=' +
-        scraped.rows.length +
-        ' sumCash=' +
-        scraped.sumCash +
-        ' matched=' +
-        !!scraped.matched +
-        ' frame=' +
-        JSON.stringify((scraped.frameUrl || '').slice(0, 120))
+      '[lens-header] network SS matched=' +
+        !!networkHit.matched +
+        ' bodiesWithEgss=' +
+        (networkHit.bodiesWithEgss != null
+          ? networkHit.bodiesWithEgss
+          : (netCapture.bodies || []).filter((b) => b.ssCount > 0).length) +
+        ' best=' +
+        JSON.stringify(networkHit.best || null)
     );
+
+    let scraped = {
+      matched: false,
+      rows: [],
+      sumCash: 0,
+      sumContracts: 0,
+      frameUrl: '',
+    };
+    let rowSource = 'dom_scrape';
+    let ssRows = [];
+    let built = null;
+
+    if (networkHit && networkHit.matched && networkHit.rows && networkHit.rows.length) {
+      scraped = {
+        matched: true,
+        rows: networkHit.rows,
+        sumCash: networkHit.sumCash,
+        sumContracts: networkHit.sumContracts,
+        frameUrl: networkHit.sourceUrl || 'network-json',
+      };
+      ssRows = networkHit.rows;
+      rowSource = 'network_json';
+      console.log(
+        '[lens-header] NETWORK JSON MATCH header cash=' +
+          header.cash +
+          ' ss=' +
+          ssRows.length +
+          ' sumCash=' +
+          networkHit.sumCash
+      );
+    } else {
+      scraped = await pollScrapeUntilMatch(
+        page,
+        header.cash,
+        header.contracts,
+        args.scrapeWaitSec
+      );
+      console.log(
+        '[lens-header] scraped SS rows=' +
+          scraped.rows.length +
+          ' sumCash=' +
+          scraped.sumCash +
+          ' matched=' +
+          !!scraped.matched +
+          ' frame=' +
+          JSON.stringify((scraped.frameUrl || '').slice(0, 120))
+      );
+      if (scraped.matched) {
+        ssRows = scraped.rows;
+        rowSource = 'dom_scrape';
+      }
+    }
 
     const debugPath = path.join(args.outDir, 'lens_cash_expand_scrape_debug.json');
     fs.writeFileSync(
@@ -1619,6 +1780,12 @@ async function run() {
           at: new Date().toISOString(),
           header,
           expand,
+          network: {
+            matched: !!(networkHit && networkHit.matched),
+            reason: networkHit && networkHit.reason,
+            best: networkHit && networkHit.best,
+            sourceUrl: networkHit && networkHit.sourceUrl,
+          },
           scraped: {
             rowCount: scraped.rows.length,
             sumCash: scraped.sumCash,
@@ -1628,6 +1795,8 @@ async function run() {
             frameUrl: scraped.frameUrl,
             meta: scraped.meta || null,
           },
+          rowSource,
+          tryExport: !!args.tryExport,
         },
         null,
         2
@@ -1635,125 +1804,131 @@ async function run() {
       'utf8'
     );
 
-    let rowSource = 'dom_scrape';
-    let ssRows = scraped.rows;
-    let built = null;
-
     if (!scraped.matched) {
-      // Hussein: DOM can't read SS rows after Expand-all - use hierarchy card Export.
-      // Never publish ss=0 or Master exporter fallback when cash does not match header.
-      console.log(
-        '[lens-header] DOM scrape ss=' +
-          scraped.rows.length +
-          ' - re-assert CASH tab then Area hierarchy Sales Ledger Export'
-      );
-      let appliedExport = await attemptHierarchySalesExport(page, browser, args, header);
-
-      // One fresh-browser retry on crash OR no-download-begin (Export confirm without CDP download).
-      const retryable =
-        appliedExport &&
-        !appliedExport.ok &&
-        (appliedExport.crashed ||
-          /chrome-crashed|no-download-begin|download-timeout-after-confirm|cdp-completed-file-missing/i.test(
-            String(appliedExport.reason || '')
-          ));
-      if (retryable) {
+      if (!args.tryExport) {
         console.log(
-          '[lens-header] Export incomplete (' +
-            (appliedExport.reason || 'unknown') +
-            ') — soft-close, sanitize, ONE fresh-browser Export retry'
+          '[lens-header] network+DOM missed header ' +
+            header.cash +
+            ' — Export skipped (pass --try-export for last-resort xlsx). ' +
+            'debug=' +
+            debugPath +
+            ' network=' +
+            networkDebugPath
         );
-        await softCloseBrowser(browser);
-        browser = null;
-        sanitizeChromeProfile(args.profileDir, 'post-export-fail-before-retry');
-        await sleep(2000);
-        browser = await launchAutomationBrowser(puppeteer, args);
-        page = (await browser.pages())[0] || (await browser.newPage());
-        console.log('[lens-header] retry browser launched; re-open Lens for Export retry');
-        await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
-        await prepareLensView(page);
-        const headerRetry = await pollCashAcrossFrames(page, Math.min(args.waitSec, 60));
-        console.log('[lens-header] retry header', JSON.stringify(headerRetry));
-        if (!headerRetry.ok || Number(headerRetry.cash) !== Number(header.cash)) {
-          throw new Error(
-            'After Export retry relaunch, Lens header cash ' +
-              (headerRetry.cash != null ? headerRetry.cash : '?') +
-              ' ≠ prior header ' +
-              header.cash +
-              '. ' +
-              reapplyHint(args.outDir) +
-              ' build=' +
-              BUILD_STAMP
-          );
-        }
-        appliedExport = await attemptHierarchySalesExport(page, browser, args, header);
-        if (
+      } else {
+        // Opt-in last resort: hierarchy Export (exhausted; not default).
+        console.log(
+          '[lens-header] --try-export: DOM/network miss ss=' +
+            scraped.rows.length +
+            ' - Area hierarchy Sales Ledger Export'
+        );
+        let appliedExport = await attemptHierarchySalesExport(page, browser, args, header);
+
+        const retryable =
           appliedExport &&
           !appliedExport.ok &&
           (appliedExport.crashed ||
-            /chrome-crashed|no-download-begin|download-timeout/i.test(
+            /chrome-crashed|no-download-begin|download-timeout-after-confirm|cdp-completed-file-missing/i.test(
               String(appliedExport.reason || '')
-            ))
-        ) {
-          throw new Error(
-            'Hierarchy Export failed twice (' +
+            ));
+        if (retryable) {
+          console.log(
+            '[lens-header] Export incomplete (' +
               (appliedExport.reason || 'unknown') +
-              '). Prefer fixing Export/Download so CDP Page.downloadWillBegin fires for header ' +
-              header.cash +
-              '. ' +
-              reapplyHint(args.outDir) +
-              ' build=' +
+              ') — soft-close, sanitize, ONE fresh-browser Export retry'
+          );
+          await softCloseBrowser(browser);
+          browser = null;
+          sanitizeChromeProfile(args.profileDir, 'post-export-fail-before-retry');
+          await sleep(2000);
+          browser = await launchAutomationBrowser(puppeteer, args);
+          page = (await browser.pages())[0] || (await browser.newPage());
+          console.log('[lens-header] retry browser launched; re-open Lens for Export retry');
+          await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
+          await prepareLensView(page);
+          const headerRetry = await pollCashAcrossFrames(page, Math.min(args.waitSec, 60));
+          console.log('[lens-header] retry header', JSON.stringify(headerRetry));
+          if (!headerRetry.ok || Number(headerRetry.cash) !== Number(header.cash)) {
+            throw new Error(
+              'After Export retry relaunch, Lens header cash ' +
+                (headerRetry.cash != null ? headerRetry.cash : '?') +
+                ' ≠ prior header ' +
+                header.cash +
+                '. ' +
+                reapplyHint(args.outDir) +
+                ' build=' +
+                BUILD_STAMP
+            );
+          }
+          appliedExport = await attemptHierarchySalesExport(page, browser, args, header);
+          if (
+            appliedExport &&
+            !appliedExport.ok &&
+            (appliedExport.crashed ||
+              /chrome-crashed|no-download-begin|download-timeout/i.test(
+                String(appliedExport.reason || '')
+              ))
+          ) {
+            throw new Error(
+              'Hierarchy Export failed twice (' +
+                (appliedExport.reason || 'unknown') +
+                '). Prefer network/DOM path for header ' +
+                header.cash +
+                '. ' +
+                reapplyHint(args.outDir) +
+                ' build=' +
+                BUILD_STAMP
+            );
+          }
+        }
+
+        if (appliedExport && appliedExport.reason === 'sales-ledger-not-ready') {
+          throw new Error(
+            'Refusing hierarchy Export without Sales ledger UI (Teachers-only board or missing REVENUE CASH). build=' +
               BUILD_STAMP
           );
         }
-      }
 
-      if (appliedExport && appliedExport.reason === 'sales-ledger-not-ready') {
-        throw new Error(
-          'Refusing hierarchy Export without Sales ledger UI (Teachers-only board or missing REVENUE CASH). build=' +
-            BUILD_STAMP
-        );
-      }
-
-      if (
-        appliedExport.ok &&
-        Array.isArray(appliedExport.rows) &&
-        appliedExport.rows.length > 0 &&
-        Number(appliedExport.sumCash) === Number(header.cash)
-      ) {
-        console.log(
-          '[lens-header] hierarchy export MATCH header cash=' +
-            header.cash +
-            ' ss=' +
-            appliedExport.rows.length
-        );
-        ssRows = appliedExport.rows;
-        rowSource = 'hierarchy_export_xlsx';
-        scraped = {
-          matched: true,
-          rows: appliedExport.rows,
-          sumCash: appliedExport.sumCash,
-          sumContracts: appliedExport.sumContracts,
-          frameUrl: 'hierarchy-export',
-        };
-      } else if (appliedExport.ok && (!appliedExport.rows || !appliedExport.rows.length)) {
-        console.log(
-          '[lens-header] hierarchy export ss=0 — refusing publish (need SS rows matching header ' +
-            header.cash +
-            ')'
-        );
-      } else if (appliedExport.ok) {
-        console.log(
-          '[lens-header] hierarchy export sumCash=' +
-            appliedExport.sumCash +
-            ' != header ' +
-            header.cash +
-            ' - refusing to apply mismatched export'
-        );
-      } else {
-        console.log(
-          '[lens-header] hierarchy export failed: ' + (appliedExport.reason || 'unknown')
-        );
+        if (
+          appliedExport.ok &&
+          Array.isArray(appliedExport.rows) &&
+          appliedExport.rows.length > 0 &&
+          Number(appliedExport.sumCash) === Number(header.cash)
+        ) {
+          console.log(
+            '[lens-header] hierarchy export MATCH header cash=' +
+              header.cash +
+              ' ss=' +
+              appliedExport.rows.length
+          );
+          ssRows = appliedExport.rows;
+          rowSource = 'hierarchy_export_xlsx';
+          scraped = {
+            matched: true,
+            rows: appliedExport.rows,
+            sumCash: appliedExport.sumCash,
+            sumContracts: appliedExport.sumContracts,
+            frameUrl: 'hierarchy-export',
+          };
+        } else if (appliedExport.ok && (!appliedExport.rows || !appliedExport.rows.length)) {
+          console.log(
+            '[lens-header] hierarchy export ss=0 — refusing publish (need SS rows matching header ' +
+              header.cash +
+              ')'
+          );
+        } else if (appliedExport.ok) {
+          console.log(
+            '[lens-header] hierarchy export sumCash=' +
+              appliedExport.sumCash +
+              ' != header ' +
+              header.cash +
+              ' - refusing to apply mismatched export'
+          );
+        } else {
+          console.log(
+            '[lens-header] hierarchy export failed: ' + (appliedExport.reason || 'unknown')
+          );
+        }
       }
     }
 
@@ -1762,7 +1937,7 @@ async function run() {
       if (args.fallbackMaster && args.publish) {
         console.log(
           '[lens-header] WARN: --allow-master-fallback set, but Master Expand-all/crm_auto_exporter ' +
-            'must still leave live totalCash === header. Prefer fixing hierarchy Export download.'
+            'must still leave live totalCash === header. Prefer network/DOM SS capture.'
         );
         await softCloseBrowser(browser);
         browser = null;
@@ -1806,9 +1981,10 @@ async function run() {
       }
       throw new Error(
         `Refusing publish: SS cash did not match Lens header REVENUE CASH $${header.cash} ` +
-          `(DOM scrape ss=${(scraped.rows && scraped.rows.length) || 0}; hierarchy Export required). ` +
-          `Master expand_all_master_publish/crm_auto_exporter fallback is DISABLED by default. ` +
-          `Check download dir ${exporterTargetDir()} and Downloads. See ${debugPath}. ` +
+          `(network+DOM ss=${(scraped.rows && scraped.rows.length) || 0}` +
+          (args.tryExport ? '; Export also missed' : '; Export skipped — pass --try-export') +
+          `). Master expand_all_master_publish/crm_auto_exporter fallback is DISABLED by default. ` +
+          `See ${debugPath} and network debug. ` +
           reapplyHint(args.outDir) +
           ` build=${BUILD_STAMP}`
       );
@@ -1829,7 +2005,12 @@ async function run() {
         );
       }
     } else {
-      built = buildFixtureFromScrape(header, ssRows, liveObj);
+      built = buildFixtureFromScrape(
+        header,
+        ssRows,
+        liveObj,
+        rowSource === 'network_json' ? 'lens_expand_all_network_json' : 'lens_expand_all_dom_live'
+      );
     }
     const sumCash = built.sumCash;
 
@@ -1871,6 +2052,7 @@ async function run() {
         {
           ok: true,
           mode: 'expand_all_match',
+          rowSource,
           at: new Date().toISOString(),
           cash: header.cash,
           contracts: header.contracts,
@@ -1880,6 +2062,7 @@ async function run() {
           fixturePath,
           lastGoodFixture: lastGoodFixturePath(args.outDir),
           frameUrl: header.frameUrl || null,
+          build: BUILD_STAMP,
         },
         null,
         2
@@ -1913,6 +2096,9 @@ async function run() {
       console.log('[lens-header] skipped publish (pass --publish to push site)');
     }
   } finally {
+    try {
+      if (netCapture) netCapture.detach();
+    } catch (_) {}
     await softCloseBrowser(browser);
     releaseRunLock(args.outDir);
   }
