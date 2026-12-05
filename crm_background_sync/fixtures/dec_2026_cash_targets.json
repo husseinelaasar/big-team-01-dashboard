@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "source": "PR16/694876bd",
+  "month": "2026-12",
+  "totalTarget": 182170,
+  "reps": [
+    {
+      "name": "EGSS-ashraqatal",
+      "target": 10456,
+      "exactTarget": 10455.51
+    },
+    {
+      "name": "EGSS-abdelrahmannasef",
+      "target": 9372,
+      "exactTarget": 9372.16
+    },
+    {
+      "name": "EGSS-titooooo",
+      "target": 9659,
+      "exactTarget": 9658.73
+    },
+    {
+      "name": "EGSS-juliamonir01",
+      "target": 11887,
+      "exactTarget": 11887.32
+    },
+    {
+      "name": "EGSS-samira01",
+      "target": 12171,
+      "exactTarget": 12170.74
+    },
+    {
+      "name": "EGSS-ibrahimismaiel",
+      "target": 11900,
+      "exactTarget": 11900
+    },
+    {
+      "name": "EGSS-omarmoneb",
+      "target": 10337,
+      "exactTarget": 10337.16
+    },
+    {
+      "name": "EGSS-mahmoudkhamis",
+      "target": 13414,
+      "exactTarget": 13413.74
+    },
+    {
+      "name": "EGSS-ehabzaky01",
+      "target": 8390,
+      "exactTarget": 8389.73
+    },
+    {
+      "name": "EGSS-abdelrhmanshehata",
+      "target": 6271,
+      "exactTarget": 6270.63
+    },
+    {
+      "name": "EGSS-amrsafwat",
+      "target": 9069,
+      "exactTarget": 9069.36
+    },
+    {
+      "name": "EGSS-nohayoussry",
+      "target": 9912,
+      "exactTarget": 9911.65
+    },
+    {
+      "name": "EGSS-alihesham01",
+      "target": 8640,
+      "exactTarget": 8639.96
+    },
+    {
+      "name": "EGSS-hayamhassan",
+      "target": 8651,
+      "exactTarget": 8651.22
+    },
+    {
+      "name": "EGSS-marwaahmed",
+      "target": 8640,
+      "exactTarget": 8639.96
+    },
+    {
+      "name": "EGSS-mohamedha",
+      "target": 12596,
+      "exactTarget": 12596.24
+    },
+    {
+      "name": "EGSS-mahmoud04",
+      "target": 11997,
+      "exactTarget": 11996.63
+    },
+    {
+      "name": "EGSS-ahmedshoukry",
+      "target": 8809,
+      "exactTarget": 8808.93
+    }
+  ],
+  "officialTeamsData": {
+    "EGSS01": {
+      "target": 29486
+    },
+    "EGSS05": {
+      "target": 59709
+    },
+    "EGSS10": {
+      "target": 23730
+    },
+    "EGSS13": {
+      "target": 48439
+    },
+    "EGSS30": {
+      "target": 20806
+    }
+  },
+  "teamLeaderboard": [
+    {
+      "team": "EGSS30",
+      "target": 20806
+    },
+    {
+      "team": "EGSS13",
+      "target": 48439
+    },
+    {
+      "team": "EGSS05",
+      "target": 59709
+    },
+    {
+      "team": "EGSS01",
+      "target": 29486
+    },
+    {
+      "team": "EGSS10",
+      "target": 23730
+    }
+  ]
+}
