@@ -44,7 +44,7 @@ const DEFAULT_PUPPETEER = 'D:\\Lens\\node_modules\\puppeteer-core';
 const LENS_URL = 'https://lp.51talkjr.com/#/data-center/business/SA-SSdata';
 const WORKS_HINT = '9255940d';
 /** Printed every run (first line) so Master logs prove the pulled commit is active. */
-const BUILD_STAMP = 'network-dom-ss-v1q-20261205';
+const BUILD_STAMP = 'network-merge-ss-v1r-20261205';
 const REQUIRED_STAMP_FILE = path.join(__dirname, '..', 'REQUIRED_BUILD_STAMP');
 const LAST_GOOD_FIXTURE = 'lens_cash_expand_all_last_good.json';
 const RUN_LOCK_NAME = 'lens_cash_header_sync.lock';
@@ -1712,10 +1712,14 @@ async function run() {
     console.log(
       '[lens-header] network SS matched=' +
         !!networkHit.matched +
+        ' reason=' +
+        (networkHit.reason || '') +
         ' bodiesWithEgss=' +
         (networkHit.bodiesWithEgss != null
           ? networkHit.bodiesWithEgss
           : (netCapture.bodies || []).filter((b) => b.ssCount > 0).length) +
+        ' merged=' +
+        JSON.stringify(networkHit.merged || null) +
         ' best=' +
         JSON.stringify(networkHit.best || null)
     );
