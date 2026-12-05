@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { rootDir } = require('./config');
 const { loadLiveCrm, writeLiveCrm } = require('./live_crm_io');
+const { ensureDecCashTargets } = require('./restore_dec_cash_targets');
 
 const repoRoot = path.join(rootDir, '..');
 
@@ -158,12 +159,19 @@ function applyFixtureToLive(live, fixture, opts = {}) {
     throw new Error(`Checksum fail sumCash=${sumCash} sumContracts=${sumContracts}`);
   }
 
+  // Expand-all must never leave ACH% at 0 because targets were wiped (seen after PR #16).
+  const targetsGuard = ensureDecCashTargets(live);
+  if (targetsGuard.applied) {
+    live.meta.decCashTargetsReappliedAfterExpandAll = true;
+  }
+
   return {
     revenueCash: hdr.revenueCash,
     contracts: hdr.contracts,
     ssPatched: ssMap.size,
     sumCash,
     sumContracts,
+    targetsGuard,
   };
 }
 
