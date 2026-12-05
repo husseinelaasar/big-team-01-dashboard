@@ -3,7 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script src="security_shield.min.js"></script>
+  <!-- Loader failsafe MUST schedule before any obfuscated/anti-debug scripts.
+       security_shield.min.js was removed from <head>: its DevTools/anti-debug
+       path freezes the main thread and leaves #loader up forever for staff. -->
+  <script>
+    (function () {
+      function dismissLoader() {
+        var l = document.getElementById('loader');
+        if (!l || l.getAttribute('data-dismissed') === '1') return;
+        l.setAttribute('data-dismissed', '1');
+        l.classList.add('fade-out');
+        setTimeout(function () {
+          if (l && l.parentNode) l.parentNode.removeChild(l);
+        }, 500);
+      }
+      window.__dismissDashboardLoader = dismissLoader;
+      setTimeout(dismissLoader, 1200);
+      setTimeout(dismissLoader, 5000);
+      window.addEventListener('load', function () { setTimeout(dismissLoader, 0); });
+    })();
+  </script>
   <title>Big Team 01 — Executive Performance Dashboard</title>
   <meta name="description" content="Official Executive Performance Dashboard for 51Talk Big Team 01. Live sales analytics, renewal & upgrade breakdown, team pacing, and SOP compliance.">
   <meta property="og:type" content="website">
@@ -185,14 +204,11 @@
     </div>
   </div>
   <script>
-    // Bulletproof Failsafe: Dismiss loader after 1.2s under all circumstances
-    setTimeout(function() {
-      var l = document.getElementById('loader');
-      if (l) {
-        l.classList.add('fade-out');
-        setTimeout(function() { if (l && l.parentNode) l.parentNode.removeChild(l); }, 500);
-      }
-    }, 1200);
+    // Body echo of head failsafe (idempotent via data-dismissed).
+    if (typeof window.__dismissDashboardLoader === 'function') {
+      setTimeout(window.__dismissDashboardLoader, 1200);
+      setTimeout(window.__dismissDashboardLoader, 5000);
+    }
   </script>
 
   <!-- Main Application Container -->
@@ -2798,13 +2814,16 @@
   <script src="crm_live_status.js?v=20261202_crm"></script>
   <script src="crm_live_overlay.js?v=20261202_crm"></script>
   <script src="crm_live_bridge.js?v=20261202_dl3"></script>
-  <script src="leads/uncovered_leads_data.js?v=20261205_120500" defer></script>
+  <!-- Boot order: cash + dashboard first. Uncovered (~3.4MB) last so it cannot
+       starve the loader failsafe or delay Overview paint. -->
   <script src="live_crm_data.js?v=20261205_120500" defer></script>
   <script src="dashboard.js?v=20261205_133241" defer></script>
   <script src="dashboard_integrity_guard.js?v=20261202_dl3d" defer></script>
   <script src="dashboard_ai_command_suite.js?v=20261201_live" defer></script>
   <script src="dashboard_i18n.js?v=20261122_235500" defer></script>
   <script src="dashboard_voice_assistant.js?v=20261205_120500" defer></script>
+  <script src="leads/uncovered_leads_data.js?v=20261205_120500" defer></script>
+  <!-- Optional light shield only — do NOT restore head-sync anti-debug shield. -->
 
   <script>
     // Copy Official Public Dashboard Link

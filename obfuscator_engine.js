@@ -21,15 +21,18 @@ console.log(`  [OBFUSCATOR] Compiling and obfuscating (${(code.length / 1024).to
 const start = Date.now();
 
 try {
+    // debugProtection/selfDefending MUST stay false: they freeze the main thread
+    // (infinite loader on GH Pages) when DevTools or integrity checks trip.
+    // Staff reliability > anti-tamper for this public dashboard.
     const obfuscationResult = JavaScriptObfuscator.obfuscate(code, {
         compact: true,
         controlFlowFlattening: false,
         deadCodeInjection: false,
-        debugProtection: true,
-        debugProtectionInterval: 2500,
-        disableConsoleOutput: true,
+        debugProtection: false,
+        debugProtectionInterval: 0,
+        disableConsoleOutput: false,
         identifierNamesGenerator: 'hexadecimal',
-        selfDefending: true,
+        selfDefending: false,
         stringArray: true,
         stringArrayEncoding: ['base64'],
         stringArrayThreshold: 0.75,
