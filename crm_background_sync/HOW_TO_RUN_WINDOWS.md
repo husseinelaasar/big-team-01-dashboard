@@ -115,12 +115,14 @@ Start-ScheduledTask -TaskName "51Talk_ExpandAll_Master_Publish"
 
 بعد النشر: افتح الموقع وعمل hard refresh، أو `npm.cmd run expand-sim:strict` للتأكد إن الكاش متوافق مع Lens.
 
-## 3b) مطابقة الكاش الحية مع Lens (Expand-all بدون Excel)
+## 3b) مطابقة الكاش الحية مع Lens (Expand-all → network/DOM)
+
+المسار الافتراضي: Expand-all ثم JSON من شبكة QuickBI، وبعدها scrape للـ DOM. Export/xlsx اختياري بـ `-TryExport` فقط.
 
 ```powershell
 cd D:\Lens\Dashboard\crm_background_sync
-powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Run-LensCashHeaderSync.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\Run-LensCashHeaderSync.ps1 -Prep
 npm.cmd run cash-consistency
 ```
 
-لازم يطلع `OK`. أي فرق بين مجموع الـ SS ورقم الـ CRM = النشر مرفوض.
+لازم يطلع `OK`. أي فرق بين مجموع الـ SS ورقم الـ header = النشر مرفوض.
