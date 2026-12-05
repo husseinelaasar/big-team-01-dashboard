@@ -4,7 +4,7 @@ import csv
 import os
 import re
 import glob
-from datetime import datetime
+from datetime import datetime, timedelta
 from allocation_call_gate import evaluate_call_gate
 
 print("=========================================================================")
@@ -17,7 +17,7 @@ leads_dir = os.path.join(dash_dir, "leads")
 uncovered_sub_dir = os.path.join(leads_dir, "uncovered_leads")
 os.makedirs(uncovered_sub_dir, exist_ok=True)
 
-# 19 Active Reps Mapping
+# 18 Active Reps Mapping (December 2026)
 active_reps_map = {
     # December 2026 roster (18 reps)
     "egss-ashraqatal": "ME-EGSS01",
@@ -60,9 +60,14 @@ if os.path.exists(alloc_path):
         print("  Notice loading allocation_rules_data.js:", e)
 
 # -------------------------------------------------------------------------
-# STEP 1: Harvest ALL November 2026 Call Connections across all sources
+# STEP 1: Harvest ALL Current-Month Call Connections across all sources
 # -------------------------------------------------------------------------
-nov_call_connected_students = {}
+now_dt = datetime.now()
+cur_ym_compact = now_dt.strftime("%Y%m")
+cur_ym_dash = now_dt.strftime("%Y-%m")
+cur_ym_slash = now_dt.strftime("%Y/%m")
+cur_month_label = now_dt.strftime("%b %Y")
+cur_month_call_connected_students = {}
 
 # 1A. Telephony Call Report files
 cr_files = glob.glob(r"D:\Lens\**\*Call Report*.xlsx", recursive=True)
@@ -81,11 +86,11 @@ for crf in cr_files:
                     dur = row[9] if row[9] else 0
                     try: dur_val = float(dur)
                     except: dur_val = 0
-                    if add_t.startswith("202611") or add_t.startswith("2026-11"):
+                    if add_t.startswith(cur_ym_compact) or add_t.startswith(cur_ym_dash) or add_t.startswith(cur_ym_slash):
                         if dur_val > 0 or status == "双方接听" or "接听" in status:
                             if "未接通" not in status and "取消" not in status:
-                                if sid and sid not in nov_call_connected_students:
-                                    nov_call_connected_students[sid] = {
+                                if sid and sid not in cur_month_call_connected_students:
+                                    cur_month_call_connected_students[sid] = {
                                         'source': 'Telephony Call Report (Connected)',
                                         'time': add_t
                                     }
@@ -109,25 +114,26 @@ if os.path.exists(crm_json_path):
             for c in calls:
                 t = (c.get('time') or '')
                 dur = (c.get('duration') or '')
-                if t.startswith('2026/11') or t.startswith('2026-11'):
+                if t.startswith(cur_ym_slash) or t.startswith(cur_ym_dash) or t.startswith(cur_ym_compact):
                     parts = dur.split('/')
                     connected = True
                     if len(parts) == 2 and parts[1].strip() in ["00:00", "0:00"]:
                         connected = False
                     if connected:
-                        if sid_str not in nov_call_connected_students:
-                            nov_call_connected_students[sid_str] = {
+                        if sid_str not in cur_month_call_connected_students:
+                            cur_month_call_connected_students[sid_str] = {
                                 'source': 'CRM Live Calls (Connected)',
                                 'time': t
                             }
     except Exception as e:
         print("  Notice reading CRM calls JSON:", e)
 
-# 1C. SOP Completed Touchpoints in November (Recent files only)
-recent_sop_dirs = [
-    os.path.join(dash_dir, "Dashboard_Input_Files"),
-    os.path.join(dash_dir, "Data Center", f"{datetime.now().day}Nov"),
-    os.path.join(dash_dir, "Data Center", f"{max(1, datetime.now().day - 1)}Nov"),
+# 1C. SOP Completed Touchpoints in Current Month (Recent files only)
+recent_data_center_dirs = [
+    os.path.join(dash_dir, "Data Center", f"{(now_dt - timedelta(days=d)).day}{(now_dt - timedelta(days=d)).strftime('%b')}")
+    for d in range(14)
+]
+recent_sop_dirs = [os.path.join(dash_dir, "Dashboard_Input_Files")] + recent_data_center_dirs + [
     os.path.join(dash_dir, "Data Center")
 ]
 seen_sop_files = set()
@@ -148,25 +154,22 @@ for sdir in recent_sop_dirs:
                             status = str(row[5]) if row[5] else ""
                             done_t = str(row[8]) if row[8] else ""
                             if "完成" in status or "completed" in status.lower():
-                                if done_t.startswith("202611") or done_t.startswith("2026-11"):
-                                    if sid and sid not in nov_call_connected_students:
-                                        nov_call_connected_students[sid] = {
+                                if done_t.startswith(cur_ym_compact) or done_t.startswith(cur_ym_dash) or done_t.startswith(cur_ym_slash):
+                                    if sid and sid not in cur_month_call_connected_students:
+                                        cur_month_call_connected_students[sid] = {
                                             'source': 'SOP Touchpoint Completed',
                                             'time': done_t
                                         }
             except Exception:
                 pass
 
-print(f"[STEP 1] Harvested {len(nov_call_connected_students)} students with verified Nov 2026 call connections / completed touches.")
+print(f"[STEP 1] Harvested {len(cur_month_call_connected_students)} students with verified {cur_month_label} call connections / completed touches.")
 
 # -------------------------------------------------------------------------
 # STEP 2: Find and Read the Effective Coverage Sheet (Sheet 19)
 # -------------------------------------------------------------------------
 candidate_files = []
-search_dirs = [
-    os.path.join(dash_dir, "Dashboard_Input_Files"),
-    os.path.join(dash_dir, "Data Center", f"{datetime.now().day}Nov"),
-    os.path.join(dash_dir, "Data Center", f"{max(1, datetime.now().day - 1)}Nov"),
+search_dirs = [os.path.join(dash_dir, "Dashboard_Input_Files")] + recent_data_center_dirs + [
     os.path.join(dash_dir, "Data Center"),
     dash_dir,
     r"D:\Lens"
@@ -243,8 +246,8 @@ for i, row in enumerate(target_ws.iter_rows(values_only=True)):
         
     total_lens_uncovered += 1
     
-    # Check if student had a verified call connection / completed touch in November
-    if sid in nov_call_connected_students:
+    # Check if student had a verified call connection / completed touch in current month
+    if sid in cur_month_call_connected_students:
         purged_count += 1
         continue
         
@@ -330,7 +333,7 @@ for i, row in enumerate(target_ws.iter_rows(values_only=True)):
     })
 
 print(f"[STEP 2 DONE] Total Lens Uncovered: {total_lens_uncovered}")
-print(f"  Purged due to having a verified Nov call connection: {purged_count}")
+print(f"  Purged due to having a verified {cur_month_label} call connection: {purged_count}")
 print(f"  FINAL TRUE UNCOVERED LEADS: {len(uncovered_leads)}")
 
 # -------------------------------------------------------------------------
@@ -342,7 +345,7 @@ for idx, item in enumerate(uncovered_leads):
     item['PriorityRank'] = idx + 1
 
 # -------------------------------------------------------------------------
-# STEP 4: Export CSVs (Master, 5 Teams, 19 Reps)
+# STEP 4: Export CSVs (Master, 5 Teams, 18 Reps)
 # -------------------------------------------------------------------------
 fieldnames = [
     "PriorityRank", "StudentId", "Rep", "Team", "BigTeam", "Pool", "PoolDetail",

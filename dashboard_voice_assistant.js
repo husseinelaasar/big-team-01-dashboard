@@ -235,48 +235,8 @@
     { classes: 300, durationEn: '2 Full Years', durationAr: 'سنتين كاملين', durationZh: '2整年', sar: 6000, usd: 1600, popular: false }
   ];
 
-  // 4. REPS DICTIONARY & COMPREHENSIVE ALIASES (19 Full Reps)
+  // 4. REPS DICTIONARY & COMPREHENSIVE ALIASES (December 2026 Roster - 18 Full Reps)
   const REPS_CATALOG = [
-    {
-      id: 'EGSS-ehabzaky01',
-      key: 'ehab',
-      nameEn: 'Ehab Zaky',
-      nameAr: 'إيهاب زكي',
-      team: 'ME-EGSS05',
-      teamCode: 'EGSS05',
-      isTL: false,
-      aliases: ['ehab', 'ehabzaky', 'ehab zaky', 'zaky', 'إيهاب', 'ايهاب', 'زكي', 'إيهاب زكي', 'ايهاب زكي', 'الموظف ايهاب', 'الموظف إيهاب']
-    },
-    {
-      id: 'EGSS-juliamonir01',
-      key: 'julia',
-      nameEn: 'Julia Monir',
-      nameAr: 'جوليا منير',
-      team: 'ME-EGSS01',
-      teamCode: 'EGSS01',
-      isTL: false,
-      aliases: ['julia', 'juliamonir', 'monir', 'جوليا', 'جوليا منير', 'منير', 'scs julia', 'ss julia', 'الموظفة جوليا']
-    },
-    {
-      id: 'EGSS-mohamedha',
-      key: 'mohamed',
-      nameEn: 'Mohamed Hamed',
-      nameAr: 'محمد حامد',
-      team: 'ME-EGSS13',
-      teamCode: 'EGSS13',
-      isTL: false,
-      aliases: ['mohamed', 'hamed', 'mohamedha', 'mohamedhamed', 'محمد', 'حامد', 'محمد حامد', 'الموظف محمد حامد']
-    },
-    {
-      id: 'EGSS-mahmoud04',
-      key: 'tito',
-      nameEn: 'Mahmoud Tito',
-      nameAr: 'محمود تيتو',
-      team: 'ME-EGSS01',
-      teamCode: 'EGSS01',
-      isTL: false,
-      aliases: ['mahmoud04', 'tito', 'mahmoud tito', 'تيتو', 'محمود تيتو', 'titooooo', 'الموظف تيتو']
-    },
     {
       id: 'EGSS-ashraqatal',
       key: 'ashraqat',
@@ -288,34 +248,24 @@
       aliases: ['ashraqat', 'ashraqatal', 'إشراقت', 'اشراقت', 'إشراقة', 'اشراقة', 'ashra', 'إشراقت آل']
     },
     {
-      id: 'EGSS-nohayoussry',
-      key: 'noha',
-      nameEn: 'Noha Youssry',
-      nameAr: 'نهى يسري',
-      team: 'ME-EGSS01',
-      teamCode: 'EGSS01',
-      isTL: false,
-      aliases: ['noha', 'youssry', 'nohayoussry', 'نهى', 'نهي', 'يسري', 'يسرى', 'نهى يسري', 'الموظفة نهى']
-    },
-    {
-      id: 'EGSS-samira01',
-      key: 'samira',
-      nameEn: 'Samira',
-      nameAr: 'سميرة',
-      team: 'ME-EGSS05',
-      teamCode: 'EGSS05',
-      isTL: false,
-      aliases: ['samira', 'samira01', 'سميرة', 'سميره', 'الموظفة سميرة']
-    },
-    {
       id: 'EGSS-abdelrahmannasef',
       key: 'nasef',
       nameEn: 'Abdelrahman Nasef',
       nameAr: 'عبدالرحمن ناصف',
-      team: 'ME-EGSS05',
-      teamCode: 'EGSS05',
+      team: 'ME-EGSS01',
+      teamCode: 'EGSS01',
       isTL: false,
       aliases: ['nasef', 'abdelrahmannasef', 'ناصف', 'عبدالرحمن ناصف', 'عبد الرحمن ناصف', 'الموظف ناصف']
+    },
+    {
+      id: 'EGSS-titooooo',
+      key: 'tito01',
+      nameEn: 'Tito',
+      nameAr: 'تيتو',
+      team: 'ME-EGSS01',
+      teamCode: 'EGSS01',
+      isTL: false,
+      aliases: ['titooooo', 'تيتو 01', 'تيتو 1']
     },
     {
       id: 'EGSS-ibrahimismaiel',
@@ -328,14 +278,14 @@
       aliases: ['ibrahim', 'ismaiel', 'ibrahimismaiel', 'إبراهيم', 'ابراهيم', 'إسماعيل', 'اسماعيل', 'إبراهيم إسماعيل', 'الموظف ابراهيم']
     },
     {
-      id: 'EGSS-khaledgonam',
-      key: 'gonam',
-      nameEn: 'Khaled Gonam',
-      nameAr: 'خالد غنيم',
+      id: 'EGSS-samira01',
+      key: 'samira',
+      nameEn: 'Samira',
+      nameAr: 'سميرة',
       team: 'ME-EGSS05',
       teamCode: 'EGSS05',
       isTL: false,
-      aliases: ['khaled', 'gonam', 'khaledgonam', 'خالد', 'غنيم', 'خالد غنيم', 'الموظف خالد غنيم']
+      aliases: ['samira', 'samira01', 'سميرة', 'سميره', 'الموظفة سميرة']
     },
     {
       id: 'EGSS-omarmoneb',
@@ -348,14 +298,24 @@
       aliases: ['omarmoneb', 'moneb', 'omar moneb', 'منيب', 'عمر منيب', 'الموظف عمر منيب']
     },
     {
-      id: 'EGSS-alihesham01',
-      key: 'alihesham',
-      nameEn: 'Ali Hesham',
-      nameAr: 'علي هشام',
+      id: 'EGSS-juliamonir01',
+      key: 'julia',
+      nameEn: 'Julia Monir',
+      nameAr: 'جوليا منير',
       team: 'ME-EGSS05',
       teamCode: 'EGSS05',
       isTL: false,
-      aliases: ['alihesham', 'hesham', 'ali hesham', 'علي هشام', 'على هشام', 'هشام', 'الموظف علي هشام']
+      aliases: ['julia', 'juliamonir', 'monir', 'جوليا', 'جوليا منير', 'منير', 'scs julia', 'ss julia', 'الموظفة جوليا']
+    },
+    {
+      id: 'EGSS-mahmoudkhamis',
+      key: 'khamis',
+      nameEn: 'Mahmoud Khamis',
+      nameAr: 'محمود خميس',
+      team: 'ME-EGSS05',
+      teamCode: 'EGSS05',
+      isTL: false,
+      aliases: ['khamis', 'mahmoudkhamis', 'mahmoud khamis', 'خميس', 'محمود خميس', 'الموظف محمود خميس']
     },
     {
       id: 'EGSS-abdelrhmanshehata',
@@ -368,24 +328,34 @@
       aliases: ['shehata', 'abdelrahman', 'abdelrahmanshehata', 'شحاتة', 'شحاته', 'عبدالرحمن', 'عبد الرحمن', 'عبدالرحمن شحاتة', 'شحاته']
     },
     {
-      id: 'EGSS-hayamhassan',
-      key: 'hayam',
-      nameEn: 'Hayam Hassan',
-      nameAr: 'هيام حسن',
+      id: 'EGSS-ehabzaky01',
+      key: 'ehab',
+      nameEn: 'Ehab Zaky',
+      nameAr: 'إيهاب زكي',
       team: 'ME-EGSS10',
       teamCode: 'EGSS10',
       isTL: false,
-      aliases: ['hayam', 'hayamhassan', 'hayam hassan', 'هيام', 'هيام حسن', 'الموظفة هيام']
+      aliases: ['ehab', 'ehabzaky', 'ehab zaky', 'zaky', 'إيهاب', 'ايهاب', 'زكي', 'إيهاب زكي', 'ايهاب زكي', 'الموظف ايهاب', 'الموظف إيهاب']
     },
     {
-      id: 'EGSS-titooooo',
-      key: 'tito10',
-      nameEn: 'Tito',
-      nameAr: 'تيتو',
+      id: 'EGSS-amrsafwat',
+      key: 'amr',
+      nameEn: 'Amr Safwat',
+      nameAr: 'عمرو صفوت',
       team: 'ME-EGSS10',
       teamCode: 'EGSS10',
       isTL: false,
-      aliases: ['titooooo', 'تيتو 10']
+      aliases: ['amr', 'safwat', 'amrsafwat', 'عمرو', 'صفوت', 'عمرو صفوت', 'الموظف عمرو صفوت']
+    },
+    {
+      id: 'EGSS-mohamedha',
+      key: 'mohamed',
+      nameEn: 'Mohamed Hamed',
+      nameAr: 'محمد حامد',
+      team: 'ME-EGSS13',
+      teamCode: 'EGSS13',
+      isTL: true,
+      aliases: ['mohamed', 'hamed', 'mohamedha', 'mohamedhamed', 'محمد', 'حامد', 'محمد حامد', 'الموظف محمد حامد']
     },
     {
       id: 'EGSS-marwaahmed',
@@ -398,14 +368,34 @@
       aliases: ['marwa', 'marwaahmed', 'marwa ahmed', 'مروة', 'مروه', 'مروة أحمد', 'مروه احمد', 'الموظفة مروة']
     },
     {
-      id: 'EGSS-amrsafwat',
-      key: 'amr',
-      nameEn: 'Amr Safwat',
-      nameAr: 'عمرو صفوت',
+      id: 'EGSS-nohayoussry',
+      key: 'noha',
+      nameEn: 'Noha Youssry',
+      nameAr: 'نهى يسري',
       team: 'ME-EGSS13',
       teamCode: 'EGSS13',
-      isTL: true,
-      aliases: ['amr', 'safwat', 'amrsafwat', 'عمرو', 'صفوت', 'عمرو صفوت', 'الموظف عمرو صفوت']
+      isTL: false,
+      aliases: ['noha', 'youssry', 'nohayoussry', 'نهى', 'نهي', 'يسري', 'يسرى', 'نهى يسري', 'الموظفة نهى']
+    },
+    {
+      id: 'EGSS-hayamhassan',
+      key: 'hayam',
+      nameEn: 'Hayam Hassan',
+      nameAr: 'هيام حسن',
+      team: 'ME-EGSS13',
+      teamCode: 'EGSS13',
+      isTL: false,
+      aliases: ['hayam', 'hayamhassan', 'hayam hassan', 'هيام', 'هيام حسن', 'الموظفة هيام']
+    },
+    {
+      id: 'EGSS-alihesham01',
+      key: 'alihesham',
+      nameEn: 'Ali Hesham',
+      nameAr: 'علي هشام',
+      team: 'ME-EGSS13',
+      teamCode: 'EGSS13',
+      isTL: false,
+      aliases: ['alihesham', 'hesham', 'ali hesham', 'علي هشام', 'على هشام', 'هشام', 'الموظف علي هشام']
     },
     {
       id: 'EGSS-ahmedshoukry',
@@ -418,14 +408,14 @@
       aliases: ['shoukry', 'ahmedshoukry', 'ahmed shoukry', 'شكري', 'احمد شكري', 'أحمد شكري', 'الموظف احمد شكري']
     },
     {
-      id: 'EGSS-mahmoudkhamis',
-      key: 'khamis',
-      nameEn: 'Mahmoud Khamis',
-      nameAr: 'محمود خميس',
+      id: 'EGSS-mahmoud04',
+      key: 'tito',
+      nameEn: 'Mahmoud Tito',
+      nameAr: 'محمود تيتو',
       team: 'ME-EGSS30',
       teamCode: 'EGSS30',
       isTL: false,
-      aliases: ['khamis', 'mahmoudkhamis', 'mahmoud khamis', 'خميس', 'محمود خميس', 'الموظف محمود خميس']
+      aliases: ['mahmoud04', 'tito', 'mahmoud tito', 'تيتو', 'محمود تيتو', 'الموظف تيتو']
     }
   ];
 
@@ -434,63 +424,55 @@
     { code: 'EGSS01', label: 'ME-EGSS01', tlNameEn: 'Ashraqat Al', tlNameAr: 'إشراقت آل', aliases: ['egss01', 'team 1', 'team 01', 'pod 1', 'ashraqat team', 'فريق 1', 'فريق 01', 'فريق إشراقت', 'فريق اشراقت', '1组', '01组', '一组', '大一组1队'] },
     { code: 'EGSS05', label: 'ME-EGSS05', tlNameEn: 'Ibrahim Ismaiel', tlNameAr: 'إبراهيم إسماعيل', aliases: ['egss05', 'team 5', 'team 05', 'pod 5', 'ibrahim team', 'فريق 5', 'فريق 05', 'فريق إبراهيم', 'فريق ابراهيم', '5组', '05组', '五组'] },
     { code: 'EGSS10', label: 'ME-EGSS10', tlNameEn: 'Abdelrahman Shehata', tlNameAr: 'عبدالرحمن شحاتة', aliases: ['egss10', 'team 10', 'pod 10', 'shehata team', 'فريق 10', 'فريق شحاتة', 'فريق شحاته', '10组', '十组'] },
-    { code: 'EGSS13', label: 'ME-EGSS13', tlNameEn: 'Amr Safwat & Mohamed Hamed', tlNameAr: 'عمرو صفوت ومحمد حامد', aliases: ['egss13', 'team 13', 'pod 13', 'amr team', 'safwat team', 'فريق 13', 'فريق عمرو', 'فريق صفوت', 'فريق حامد', '13组', '十三组'] },
+    { code: 'EGSS13', label: 'ME-EGSS13', tlNameEn: 'Mohamed Hamed', tlNameAr: 'محمد حامد', aliases: ['egss13', 'team 13', 'pod 13', 'hamed team', 'mohamed team', 'فريق 13', 'فريق حامد', 'فريق محمد حامد', '13组', '十三组'] },
     { code: 'EGSS30', label: 'ME-EGSS30', tlNameEn: 'Hussein El Aasar', tlNameAr: 'حسين الأعصر', aliases: ['egss30', 'team 30', 'pod 30', 'hussein team', 'aasar team', 'فريق 30', 'فريق حسين', 'فريق الأعصر', 'فريق الاعصر', '30组', '三十组'] }
   ];
 
-  // 6. ROBUST LIVE BASELINE MODEL (100% Mirror of Official Lens CRM Sheet for Big Team 01)
+  // 6. ROBUST LIVE BASELINE MODEL (December 2026 Roster Fallback - 18 Active Reps across 5 Teams)
   const BASELINE_DATA = {
     summary: {
-      totalCash: 98572,
-      totalTarget: 173538,
-      achievement: 56.8,
-      totalGap: 74966,
-      dailyNeeded: 9371,
-      totalContracts: 101,
-      totalBase: 438,
-      totalRenewals: 20,
-      renewalRate: 4.6
+      totalCash: 29340,
+      totalTarget: 0,
+      achievement: 0.0,
+      totalGap: 0,
+      dailyNeeded: 0,
+      totalContracts: 30,
+      totalBase: 343,
+      totalRenewals: 5,
+      renewalRate: 1.5
     },
     teams: [
-      { code: 'EGSS01', name: 'ME-EGSS01', lead: 'Ashraqat Al', cash: 12537, target: 38456, gap: 25919, achievement: 32.6, orders: 13, avgDeal: 964, reps: ['Julia Monir', 'Noha Youssry', 'Mahmoud Tito', 'Ashraqat Al'] },
-      { code: 'EGSS05', name: 'ME-EGSS05', lead: 'Ibrahim Ismaiel', cash: 22257, target: 60263, gap: 38006, achievement: 36.9, orders: 28, avgDeal: 795, reps: ['Ibrahim Ismaiel', 'Samira', 'Abdelrahman Nasef', 'Ali Hesham', 'Omar Moneb', 'Khaled Gonam', 'Ehab Zaky'] },
-      { code: 'EGSS10', name: 'ME-EGSS10', lead: 'Abdelrahman Shehata', cash: 10698, target: 22284, gap: 11586, achievement: 48.0, orders: 13, avgDeal: 823, reps: ['Abdelrahman Shehata', 'Hayam Hassan', 'Tito'] },
-      { code: 'EGSS13', name: 'ME-EGSS13', lead: 'Amr Safwat', cash: 16790, target: 31515, gap: 14725, achievement: 53.3, orders: 12, avgDeal: 1399, reps: ['Mohamed Hamed', 'Marwa Ahmed', 'Amr Safwat'] },
-      { code: 'EGSS30', name: 'ME-EGSS30', lead: 'Hussein El Aasar', cash: 12871, target: 21037, gap: 8166, achievement: 61.2, orders: 11, avgDeal: 1170, reps: ['Mahmoud Khamis', 'Ahmed Shoukry'] }
+      { code: 'EGSS01', name: 'ME-EGSS01', lead: 'Ashraqat Al', cash: 3640, target: 0, gap: 0, achievement: 0.0, orders: 5, avgDeal: 728, reps: ['Ashraqat Al', 'Abdelrahman Nasef', 'Tito'] },
+      { code: 'EGSS05', name: 'ME-EGSS05', lead: 'Ibrahim Ismaiel', cash: 7760, target: 0, gap: 0, achievement: 0.0, orders: 8, avgDeal: 970, reps: ['Ibrahim Ismaiel', 'Samira', 'Omar Moneb', 'Julia Monir', 'Mahmoud Khamis'] },
+      { code: 'EGSS10', name: 'ME-EGSS10', lead: 'Abdelrahman Shehata', cash: 2560, target: 0, gap: 0, achievement: 0.0, orders: 3, avgDeal: 853, reps: ['Abdelrahman Shehata', 'Ehab Zaky', 'Amr Safwat'] },
+      { code: 'EGSS13', name: 'ME-EGSS13', lead: 'Mohamed Hamed', cash: 8060, target: 0, gap: 0, achievement: 0.0, orders: 8, avgDeal: 1008, reps: ['Mohamed Hamed', 'Marwa Ahmed', 'Noha Youssry', 'Hayam Hassan', 'Ali Hesham'] },
+      { code: 'EGSS30', name: 'ME-EGSS30', lead: 'Hussein El Aasar', cash: 7320, target: 0, gap: 0, achievement: 0.0, orders: 6, avgDeal: 1220, reps: ['Ahmed Shoukry', 'Mahmoud Tito'] }
     ],
     individuals: [
-      { id: 'EGSS-ashraqatal', name: 'Ashraqat Al', team: 'ME-EGSS01', cash: 2040, target: 10998, achievement: 18.5, contracts: 2, m2Renewals: 0, renewalBase: 31, coverage: 92.5, refund: 0 , lastDealDays: 6, lastDealDate: '2026-11-11'},
-      { id: 'EGSS-juliamonir01', name: 'Julia Monir', team: 'ME-EGSS01', cash: 2480, target: 8486, achievement: 29.2, contracts: 3, m2Renewals: 0, renewalBase: 16, coverage: 80.0, refund: 0 , lastDealDays: 6, lastDealDate: '2026-11-11'},
-      { id: 'EGSS-nohayoussry', name: 'Noha Youssry', team: 'ME-EGSS01', cash: 1157, target: 8486, achievement: 13.6, contracts: 3, m2Renewals: 0, renewalBase: 26, coverage: 88.0, refund: 1383 , lastDealDays: 7, lastDealDate: '2026-11-10'},
-      { id: 'EGSS-mahmoud04', name: 'Mahmoud Tito', team: 'ME-EGSS01', cash: 6860, target: 10486, achievement: 65.4, contracts: 5, m2Renewals: 1, renewalBase: 20, coverage: 75.0, refund: 0 , lastDealDays: 6, lastDealDate: '2026-11-11'},
-      { id: 'EGSS-samira01', name: 'Samira', team: 'ME-EGSS05', cash: 5260, target: 8486, achievement: 62.0, contracts: 6, m2Renewals: 1, renewalBase: 16, coverage: 84.6, refund: 0 , lastDealDays: 2, lastDealDate: '2026-11-15'},
-      { id: 'EGSS-abdelrahmannasef', name: 'Abdelrahman Nasef', team: 'ME-EGSS05', cash: 4747, target: 8486, achievement: 55.9, contracts: 5, m2Renewals: 1, renewalBase: 18, coverage: 35.7, refund: 0 , lastDealDays: 5, lastDealDate: '2026-11-12'},
-      { id: 'EGSS-ibrahimismaiel', name: 'Ibrahim Ismaiel', team: 'ME-EGSS05', cash: 6656, target: 10996, achievement: 60.5, contracts: 8, m2Renewals: 3, renewalBase: 23, coverage: 38.5, refund: 0 , lastDealDays: 5, lastDealDate: '2026-11-12'},
-      { id: 'EGSS-khaledgonam', name: 'Khaled Gonam', team: 'ME-EGSS05', cash: 800, target: 8486, achievement: 9.4, contracts: 2, m2Renewals: 0, renewalBase: 14, coverage: 88.9, refund: 1020 , lastDealDays: 1, lastDealDate: '2026-11-16'},
-      { id: 'EGSS-omarmoneb', name: 'Omar Moneb', team: 'ME-EGSS05', cash: 2140, target: 8843, achievement: 24.2, contracts: 3, m2Renewals: 1, renewalBase: 19, coverage: 78.6, refund: 0 , lastDealDays: 12, lastDealDate: '2026-11-05'},
-      { id: 'EGSS-alihesham01', name: 'Ali Hesham', team: 'ME-EGSS05', cash: 2664, target: 5965, achievement: 44.7, contracts: 4, m2Renewals: 0, renewalBase: 18, coverage: 80.0, refund: 0 , lastDealDays: 5, lastDealDate: '2026-11-12'},
-      { id: 'EGSS-ehabzaky01', name: 'Ehab Zaky', team: 'ME-EGSS05', cash: 0, target: 8986, achievement: 0.0, contracts: 0, m2Renewals: 0, renewalBase: 107, coverage: 76.5, refund: 0 , lastDealDays: 1, lastDealDate: '2026-11-16'},
-      { id: 'EGSS-abdelrhmanshehata', name: 'Abdelrahman Shehata', team: 'ME-EGSS10', cash: 3772, target: 6686, achievement: 56.4, contracts: 5, m2Renewals: 3, renewalBase: 28, coverage: 90.0, refund: 0 , lastDealDays: 6, lastDealDate: '2026-11-11'},
-      { id: 'EGSS-hayamhassan', name: 'Hayam Hassan', team: 'ME-EGSS10', cash: 2734, target: 6111, achievement: 44.7, contracts: 3, m2Renewals: 2, renewalBase: 37, coverage: 85.0, refund: 0 , lastDealDays: 3, lastDealDate: '2026-11-14'},
-      { id: 'EGSS-titooooo', name: 'Tito', team: 'ME-EGSS10', cash: 4192, target: 9486, achievement: 44.2, contracts: 5, m2Renewals: 1, renewalBase: 31, coverage: 88.0, refund: 0 , lastDealDays: 8, lastDealDate: '2026-11-09'},
-      { id: 'EGSS-marwaahmed', name: 'Marwa Ahmed', team: 'ME-EGSS13', cash: 3570, target: 6271, achievement: 56.9, contracts: 4, m2Renewals: 0, renewalBase: 25, coverage: 86.0, refund: 0 , lastDealDays: 3, lastDealDate: '2026-11-14'},
-      { id: 'EGSS-amrsafwat', name: 'Amr Safwat', team: 'ME-EGSS13', cash: 3100, target: 12500, achievement: 24.8, contracts: 2, m2Renewals: 1, renewalBase: 18, coverage: 89.0, refund: 0 , lastDealDays: 12, lastDealDate: '2026-11-05'},
-      { id: 'EGSS-mohamedha', name: 'Mohamed Hamed', team: 'ME-EGSS13', cash: 10120, target: 12744, achievement: 79.4, contracts: 6, m2Renewals: 0, renewalBase: 20, coverage: 87.0, refund: 0 , lastDealDays: 3, lastDealDate: '2026-11-14'},
-      { id: 'EGSS-ahmedshoukry', name: 'Ahmed Shoukry', team: 'ME-EGSS30', cash: 5320, target: 8486, achievement: 62.7, contracts: 4, m2Renewals: 0, renewalBase: 26, coverage: 93.0, refund: 0 , lastDealDays: 2, lastDealDate: '2026-11-15'},
-      { id: 'EGSS-mahmoudkhamis', name: 'Mahmoud Khamis', team: 'ME-EGSS30', cash: 7551, target: 12550, achievement: 60.2, contracts: 7, m2Renewals: 1, renewalBase: 25, coverage: 88.0, refund: 0 , lastDealDays: 7, lastDealDate: '2026-11-10'}
+      { id: 'EGSS-ashraqatal', name: 'Ashraqat Al', team: 'ME-EGSS01', cash: 1160, target: 0, achievement: 0.0, contracts: 2, m2Renewals: 0, renewalBase: 17, coverage: 4.6, refund: 0 },
+      { id: 'EGSS-abdelrahmannasef', name: 'Abdelrahman Nasef', team: 'ME-EGSS01', cash: 880, target: 0, achievement: 0.0, contracts: 1, m2Renewals: 1, renewalBase: 18, coverage: 11.3, refund: 0 },
+      { id: 'EGSS-titooooo', name: 'Tito', team: 'ME-EGSS01', cash: 1600, target: 0, achievement: 0.0, contracts: 2, m2Renewals: 0, renewalBase: 17, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-ibrahimismaiel', name: 'Ibrahim Ismaiel', team: 'ME-EGSS05', cash: 1020, target: 0, achievement: 0.0, contracts: 1, m2Renewals: 0, renewalBase: 16, coverage: 3.0, refund: 0 },
+      { id: 'EGSS-samira01', name: 'Samira', team: 'ME-EGSS05', cash: 1820, target: 0, achievement: 0.0, contracts: 1, m2Renewals: 0, renewalBase: 20, coverage: 4.0, refund: 0 },
+      { id: 'EGSS-omarmoneb', name: 'Omar Moneb', team: 'ME-EGSS05', cash: 3160, target: 0, achievement: 0.0, contracts: 4, m2Renewals: 0, renewalBase: 15, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-juliamonir01', name: 'Julia Monir', team: 'ME-EGSS05', cash: 880, target: 0, achievement: 0.0, contracts: 1, m2Renewals: 0, renewalBase: 26, coverage: 4.0, refund: 0 },
+      { id: 'EGSS-mahmoudkhamis', name: 'Mahmoud Khamis', team: 'ME-EGSS05', cash: 880, target: 0, achievement: 0.0, contracts: 1, m2Renewals: 0, renewalBase: 21, coverage: 3.0, refund: 0 },
+      { id: 'EGSS-abdelrhmanshehata', name: 'Abdelrahman Shehata', team: 'ME-EGSS10', cash: 0, target: 0, achievement: 0.0, contracts: 0, m2Renewals: 0, renewalBase: 18, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-ehabzaky01', name: 'Ehab Zaky', team: 'ME-EGSS10', cash: 880, target: 0, achievement: 0.0, contracts: 1, m2Renewals: 0, renewalBase: 30, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-amrsafwat', name: 'Amr Safwat', team: 'ME-EGSS10', cash: 1680, target: 0, achievement: 0.0, contracts: 2, m2Renewals: 0, renewalBase: 16, coverage: 4.0, refund: 0 },
+      { id: 'EGSS-mohamedha', name: 'Mohamed Hamed', team: 'ME-EGSS13', cash: 2760, target: 0, achievement: 0.0, contracts: 3, m2Renewals: 0, renewalBase: 17, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-marwaahmed', name: 'Marwa Ahmed', team: 'ME-EGSS13', cash: 1900, target: 0, achievement: 0.0, contracts: 2, m2Renewals: 1, renewalBase: 14, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-nohayoussry', name: 'Noha Youssry', team: 'ME-EGSS13', cash: 0, target: 0, achievement: 0.0, contracts: 0, m2Renewals: 0, renewalBase: 18, coverage: 4.0, refund: 0 },
+      { id: 'EGSS-hayamhassan', name: 'Hayam Hassan', team: 'ME-EGSS13', cash: 720, target: 0, achievement: 0.0, contracts: 1, m2Renewals: 0, renewalBase: 21, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-alihesham01', name: 'Ali Hesham', team: 'ME-EGSS13', cash: 2680, target: 0, achievement: 0.0, contracts: 2, m2Renewals: 0, renewalBase: 24, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-ahmedshoukry', name: 'Ahmed Shoukry', team: 'ME-EGSS30', cash: 880, target: 0, achievement: 0.0, contracts: 1, m2Renewals: 1, renewalBase: 16, coverage: 5.0, refund: 0 },
+      { id: 'EGSS-mahmoud04', name: 'Mahmoud Tito', team: 'ME-EGSS30', cash: 6440, target: 0, achievement: 0.0, contracts: 5, m2Renewals: 2, renewalBase: 19, coverage: 5.0, refund: 0 }
     ],
     repsAch100: [],
-    repsBehind: [
-      { name: "Ehab Zaky", team: "EGSS05", cash: 0, target: 8986, ach: 0.0, gap: 8986 },
-      { name: "Khaled Gonam", team: "EGSS05", cash: 800, target: 8486, ach: 9.4, gap: 7686 },
-      { name: "Noha Youssry", team: "EGSS01", cash: 1157, target: 8486, ach: 13.6, gap: 7329 },
-      { name: "Ashraqat Al", team: "EGSS01", cash: 2040, target: 10998, ach: 18.5, gap: 8958 },
-      { name: "Omar Moneb", team: "EGSS05", cash: 2140, target: 8843, ach: 24.2, gap: 6703 },
-      { name: "Amr Safwat", team: "EGSS13", cash: 3100, target: 12500, ach: 24.8, gap: 9400 },
-      { name: "Julia Monir", team: "EGSS01", cash: 2480, target: 8486, ach: 29.2, gap: 6006 }
-    ],
+    repsBehind: [],
     zeroCashReps: [
-      { name: "Ehab Zaky", nameAr: "إيهاب زكي", team: "ME-EGSS05", cash: 0, target: 8986, ach: 0.0 }
+      { name: "Abdelrahman Shehata", nameAr: "عبدالرحمن شحاتة", team: "ME-EGSS10", cash: 0, target: 0, ach: 0.0 },
+      { name: "Noha Youssry", nameAr: "نهى يسري", team: "ME-EGSS13", cash: 0, target: 0, ach: 0.0 }
     ],
     consumption: {
       c0: 242,
@@ -511,11 +493,8 @@
       ecTarget: 45.0
     },
     refunds: {
-      total: 2403,
-      cases: [
-        { rep: "Noha Youssry", repAr: "نهى يسري", amount: 1383, team: "EGSS01" },
-        { rep: "Khaled Gonam", repAr: "خالد غنيم", amount: 1020, team: "EGSS05" }
-      ]
+      total: 0,
+      cases: []
     }
   };
 
@@ -893,7 +872,6 @@
         'Abdelrahman Nasef': 'عبدالرحمن ناصف',
         'Ali Hesham': 'علي هشام',
         'Omar Moneb': 'عمر منيب',
-        'Khaled Gonam': 'خالد غنيم',
         'Ehab Zaky': 'إيهاب زكي',
         'Abdelrahman Shehata': 'عبدالرحمن شحاتة',
         'Hayam Hassan': 'هيام حسن',
@@ -1163,43 +1141,29 @@
     const asksLastDeal = /(?:last\s*deal|deal\s*drought|stagnat|inactive|days\s*since|days\s*without|drought|اخر\s*عقد|آخر\s*عقد|اخر\s*ديل|آخر\s*ديل|ركود|مريح|مريحة|مريحين|نايم|نايمين|مش\s*بيبيع|مش\s*بيقفل|ما\s*بيبيعش|ما\s*بيقفلش|مفيش\s*ديل|مفيش\s*ديلات|مفيش\s*بيع|بقالهم|بقاله|بقالها|كم\s*يوم|كام\s*يوم|ايام\s*الركود|أيام\s*الركود|عقود\s*موقفة|عقود\s*متوقفة|مستوى\s*الخطورة|خطر|خطورة|最久|没出单|没成单|没有成单|没有成交|未出单|未成单|断单|停单|停单天数|最近成单|最后成单|最后出单)/i.test(norm);
 
     if (asksLastDeal) {
+      const sortedDeal = [...m.individuals].sort((a, b) => (b.lastDealDays ?? 999) - (a.lastDealDays ?? 999));
+      const noDealsYet = sortedDeal.filter(r => !r.contracts || (r.lastDealDays ?? 999) >= 999);
+      const staleDeals = sortedDeal.filter(r => r.contracts > 0 && r.lastDealDays >= 4 && r.lastDealDays < 999);
+      const freshDeals = sortedDeal.filter(r => r.contracts > 0 && r.lastDealDays < 4);
       if (promptLang === 'ar') {
-        return {
-          text: 'بص يا باشا، دي خريطة الديلات ومين اللي مريح في التيم ومين اللي شغال بيقفل أول بأول:\n' +
-            '🚨 الناس اللي مريحة ومقفلتش بقالها أكتر من أسبوع (محتاجين زقة فورية):\n' +
-            '• عمرو صفوت وعمر منيب: بقالهم 12 يوم كاملين مقفلوش ولا ديل (آخر بيعة كانت يوم 5 نوفمبر)!\n' +
-            '• تيتو (ME-EGSS10): بقاله 8 أيام مفيش ديلات (آخر بيعة يوم 9 نوفمبر).\n\n' +
-            '⚠️ مرحلة التحذير والمتابعة (بقالهم من 4 لـ 7 أيام):\n' +
-            '• نهى يسري ومحمود خميس (7 أيام)، جوليا وإشراقت ومحمود تيتو وشحاتة (6 أيام)، وناصف وعلي هشام وإبراهيم (5 أيام).\n\n' +
-            '🟢 الوحوش اللي إيدهم شغالة وفريش (بقالهم من يوم لـ 3 أيام بس):\n' +
-            '• محمد حامد ومروة أحمد وهيام حسن (3 أيام)، شكري وسميرة (يومين)، وخالد غنيم وإيهاب زكي لسه قافلين إمبارح (منذ يوم واحد)! عاش يا أبطال!',
-          lang: 'ar'
-        };
+        const lines = [];
+        if (noDealsYet.length) lines.push('🚨 لم يغلق عقوداً هذا الشهر حتى الآن: ' + noDealsYet.map(r => r.name).join('، '));
+        if (staleDeals.length) lines.push('⚠️ متابعة مطلوبة (≥4 أيام بدون عقد): ' + staleDeals.map(r => `${r.name} (${r.lastDealDays}ي)`).join('، '));
+        if (freshDeals.length) lines.push('🟢 إغلاق حديث (<4 أيام): ' + freshDeals.map(r => `${r.name} (${r.lastDealDays}ي - ${r.lastDealDate})`).join('، '));
+        return { text: `تحديث نشاط العقود للـ ${m.individuals.length} موظفاً:\n` + lines.join('\n'), lang: 'ar' };
       }
       if (promptLang === 'zh') {
-        return {
-          text: '大一组19位销售顾问最近成单时间与停单风险分级：\n' +
-            '🚨 严重停单预警 (>7天未成单，需紧急介入)：\n' +
-            '• Amr Safwat & Omar Moneb: 已连续 12 天未出单 (最后成单: 11月5日)！\n' +
-            '• Tito (EGSS10): 已连续 8 天未出单 (最后成单: 11月9日)。\n\n' +
-            '⚠️ 跟进预警阶段 (4-7天)：\n' +
-            '• Noha Youssry & Mahmoud Khamis (7天)，Julia、Ashraqat、Mahmoud 04、Shehata (6天)，Nasef、Ali Hesham、Ibrahim (5天)。\n\n' +
-            '🟢 近期活跃正常 (1-3天出单)：\n' +
-            '• Mohamed Hamed、Marwa、Hayam (3天)，Ahmed Shoukry、Samira (2天)，Ehab Zaky、Khaled Gonam (昨日刚出单，1天前)！',
-          lang: 'zh'
-        };
+        const lines = [];
+        if (noDealsYet.length) lines.push('🚨 本月尚无成单: ' + noDealsYet.map(r => r.name).join('、'));
+        if (staleDeals.length) lines.push('⚠️ 跟进预警 (≥4天未成单): ' + staleDeals.map(r => `${r.name} (${r.lastDealDays}天)`).join('、'));
+        if (freshDeals.length) lines.push('🟢 近期成单 (<4天): ' + freshDeals.map(r => `${r.name} (${r.lastDealDays}天)`).join('、'));
+        return { text: `大一组${m.individuals.length}位顾问最近成单动态：\n` + lines.join('\n'), lang: 'zh' };
       }
-      return {
-        text: 'Big Team 01 Days Since Last Deal & Contract Velocity Audit (19 Specialists):\n' +
-          '🚨 Critical Drought (>7 days without closed contracts — Urgent intervention needed):\n' +
-          '• Amr Safwat & Omar Moneb: 12 days elapsed (last deal: Nov 5)!\n' +
-          '• Tito (ME-EGSS10): 8 days elapsed (last deal: Nov 9).\n\n' +
-          '⚠️ Warning Tier (4 to 7 days elapsed):\n' +
-          '• Noha Youssry & Mahmoud Khamis (7d), Julia Monir, Ashraqat Al, Mahmoud Tito, Abdelrahman Shehata (6d), Abdelrahman Nasef, Ali Hesham, Ibrahim Ismaiel (5d).\n\n' +
-          '🟢 Active & Fresh Tier (1 to 3 days elapsed):\n' +
-          '• Mohamed Hamed, Marwa Ahmed, Hayam Hassan (3d), Ahmed Shoukry, Samira (2d), Khaled Gonam & Ehab Zaky (1d ago on Nov 16)!',
-        lang: 'en'
-      };
+      const linesEn = [];
+      if (noDealsYet.length) linesEn.push('🚨 Zero contracts MTD: ' + noDealsYet.map(r => r.name).join(', '));
+      if (staleDeals.length) linesEn.push('⚠️ >=4d since last deal: ' + staleDeals.map(r => `${r.name} (${r.lastDealDays}d)`).join(', '));
+      if (freshDeals.length) linesEn.push('🟢 Fresh closes (<4d): ' + freshDeals.map(r => `${r.name} (${r.lastDealDays}d on ${r.lastDealDate})`).join(', '));
+      return { text: `Big Team 01 Contract Velocity Audit (${m.individuals.length} Specialists):\n` + linesEn.join('\n'), lang: 'en' };
     }
 
     // =========================================================================
