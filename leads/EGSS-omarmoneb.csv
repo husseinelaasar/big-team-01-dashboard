@@ -1,7 +1,7 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-omarmoneb | Generated: 2026-12-05 12:01
+# Representative: EGSS-omarmoneb | Generated: 2026-12-05 13:23
 
-=== 1. SOP PENDING TASKS (55) ===
+=== 1. SOP PENDING TASKS (53) ===
 Student_ID,Task_Name,Expiration_Time
 59019680,"English Club Booking",20261206 18:55:00
 63169657,"English Club Booking",20261206 18:55:00
@@ -30,10 +30,8 @@ Student_ID,Task_Name,Expiration_Time
 63888130,"English Club Booking",20261207 18:55:00
 58726073,"Round 6 Premium Service(Outside Renewal Pool)",20261208 18:55:00
 59409320,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261208 18:55:00
-59442652,"Round 6 Premium Service(Duration Renewal Insidepool)",20261208 18:55:00
 59476463,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261208 18:55:00
 60620865,"English Club Booking",20261208 18:55:00
-60635885,"Round 6 Premium Service(Duration Renewal Insidepool)",20261208 18:55:00
 60660336,"English Club Booking",20261208 18:55:00
 61115605,"English Club Booking",20261208 18:55:00
 61750847,"English Club Booking",20261208 18:55:00
@@ -359,46 +357,46 @@ Student_ID,Pool_Cohort,Classes,Action
 
 === 4. ENGLISH CLUB LEADS (104) ===
 Student_ID,Level,Completed,Status
-63080264,"0",0,"Booking Required"
 63078556,"0",0,"Booking Required"
-63050503,"3",0,"Booking Required"
+63080264,"0",0,"Booking Required"
 59841842,"0",0,"Booking Required"
+63050503,"3",0,"Booking Required"
 63126398,"2",0,"Booking Required"
 63134462,"2",0,"Booking Required"
 63169657,"1",0,"Booking Required"
+58355751,"1",0,"Booking Required"
 58236949,"1",0,"Booking Required"
 63195069,"3",0,"Booking Required"
 63193429,"0",0,"Booking Required"
-58355751,"1",0,"Booking Required"
 63177979,"2",0,"Booking Required"
 63136157,"1",0,"Booking Required"
 63094744,"1",0,"Booking Required"
 57940143,"3",0,"Booking Required"
-63335001,"0",0,"Booking Required"
 63325811,"2",0,"Booking Required"
+63335001,"0",0,"Booking Required"
 63386291,"0",0,"Booking Required"
 63394549,"2",0,"Booking Required"
 58732233,"0",0,"Booking Required"
 63423360,"1",0,"Booking Required"
-60653624,"0",0,"Booking Required"
 59481806,"2",0,"Booking Required"
+60653624,"0",0,"Booking Required"
 63487290,"1",0,"Booking Required"
 59019680,"3",0,"Booking Required"
 63508248,"1",0,"Booking Required"
 59468858,"2",0,"Booking Required"
-63400008,"0",0,"Booking Required"
 63522319,"2",0,"Booking Required"
+63400008,"0",0,"Booking Required"
 63537565,"3",0,"Booking Required"
 62928953,"0",0,"Booking Required"
-59409320,"1",0,"Booking Required"
 63570142,"0",0,"Booking Required"
 60620865,"1",0,"Booking Required"
+59409320,"1",0,"Booking Required"
 63583806,"3",0,"Booking Required"
-63584121,"3",0,"Booking Required"
 63546067,"1",0,"Booking Required"
+63584121,"3",0,"Booking Required"
 63596120,"1",0,"Booking Required"
-63603792,"1",0,"Booking Required"
 63603950,"1",0,"Booking Required"
+63603792,"1",0,"Booking Required"
 63604147,"1",0,"Booking Required"
 63620744,"1",0,"Booking Required"
 63639042,"3",0,"Booking Required"
@@ -411,8 +409,8 @@ Student_ID,Level,Completed,Status
 62417102,"3",0,"Booking Required"
 63742785,"2",0,"Booking Required"
 63732442,"1",0,"Booking Required"
-59442652,"0",0,"Booking Required"
 58033801,"1",0,"Booking Required"
+59442652,"0",0,"Booking Required"
 63844917,"3",0,"Booking Required"
 63848499,"0",0,"Booking Required"
 63857926,"0",0,"Booking Required"
@@ -422,32 +420,32 @@ Student_ID,Level,Completed,Status
 62683370,"3",0,"Booking Required"
 60249983,"0",0,"Booking Required"
 61750847,"1",0,"Booking Required"
+64134737,"2",0,"Booking Required"
 62522812,"0",0,"Booking Required"
 64123333,"1",0,"Booking Required"
-64134737,"2",0,"Booking Required"
 61017228,"1",0,"Booking Required"
 64133977,"2",0,"Booking Required"
 60824154,"0",0,"Booking Required"
 64152118,"2",0,"Booking Required"
 63466885,"1",0,"Booking Required"
-58765879,"1",0,"Booking Required"
 58694392,"1",0,"Booking Required"
 63975949,"2",0,"Booking Required"
+58765879,"1",0,"Booking Required"
 62873261,"1",0,"Booking Required"
 58963811,"3",0,"Booking Required"
-64255032,"0",0,"Booking Required"
 64254797,"0",0,"Booking Required"
+64255032,"0",0,"Booking Required"
 64289556,"1",0,"Booking Required"
 64289180,"2",0,"Booking Required"
-64280947,"3",0,"Booking Required"
 60535581,"3",0,"Booking Required"
+64280947,"3",0,"Booking Required"
 64346595,"3",0,"Booking Required"
 64292019,"2",0,"Booking Required"
 64342964,"0",0,"Booking Required"
 57963294,"2",0,"Booking Required"
 64316107,"0",0,"Booking Required"
-64454588,"2",0,"Booking Required"
 64457029,"1",0,"Booking Required"
+64454588,"2",0,"Booking Required"
 58660089,"1",0,"Booking Required"
 58905392,"2",0,"Booking Required"
 64579419,"0",0,"Booking Required"
@@ -457,9 +455,9 @@ Student_ID,Level,Completed,Status
 64636811,"3",0,"Booking Required"
 64710768,"1",0,"Booking Required"
 60799472,"0",0,"Booking Required"
-61115605,"0",0,"Booking Required"
 64751053,"0",0,"Booking Required"
 62785966,"3",0,"Booking Required"
+61115605,"0",0,"Booking Required"
 58456271,"2",0,"Booking Required"
 59823625,"2",0,"Booking Required"
 64784397,"0",0,"Booking Required"
