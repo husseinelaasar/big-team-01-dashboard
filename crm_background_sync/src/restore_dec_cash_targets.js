@@ -73,6 +73,13 @@ function applyDecCashTargets(live, targets) {
     const t = Number(row.target) || 0;
     row.officialAch = t ? Math.round((Number(row.cash || 0) / t) * 1000) / 10 : 0;
   }
+  if (Array.isArray(live.teamLeaderboard)) {
+    live.teamLeaderboard.sort(
+      (a, b) =>
+        (Number(b.officialAch || 0) - Number(a.officialAch || 0)) ||
+        (Number(b.cash || 0) - Number(a.cash || 0))
+    );
+  }
 
   const totalTarget = Number(
     targets.totalTarget != null
@@ -84,10 +91,105 @@ function applyDecCashTargets(live, targets) {
   live.kpis.sectorAchPct = totalTarget
     ? Math.round((cash / totalTarget) * 1000) / 10
     : 0;
-  const bm = Number(live.kpis.expectedPctByToday || 0);
+  const dayNum = Number(live.kpis.dayOfMonth || (live.meta && live.meta.dayOfMonth) || 0);
+  const daysInMonth = Number(live.kpis.daysInMonth || (live.meta && live.meta.daysInMonth) || 31);
+  const daysRemaining = Math.max(1, Number(live.kpis.daysRemaining || (daysInMonth - dayNum + 1) || 1));
+  const curveVal = dayNum && live.pacingCurve
+    ? Number(live.pacingCurve[dayNum] ?? live.pacingCurve[String(dayNum)] ?? 0)
+    : 0;
+  const bm = curveVal > 0 ? curveVal : Number(live.kpis.expectedPctByToday || 0);
+  live.kpis.expectedPctByToday = bm;
   live.kpis.paceDeltaPct = Math.round((live.kpis.sectorAchPct - bm) * 10) / 10;
   live.kpis.cashRemaining = Math.max(0, Math.round(totalTarget - cash));
+  live.kpis.dailyPaceNeeded = live.kpis.cashRemaining > 0
+    ? Math.round(live.kpis.cashRemaining / daysRemaining)
+    : 0;
   live.kpis.cashTargetsPending = false;
+
+  const reps = live.reps || [];
+  if (Array.isArray(live.recommendations)) {
+    const stamp = String((live.meta && live.meta.generatedAt) || '').replace(/[-: ]/g, '').slice(0, 14) || undefined;
+    const prevTime = live.recommendations[0] && live.recommendations[0].time;
+    const timeVal = stamp || prevTime || '';
+    const diffPp = Number(live.kpis.paceDeltaPct || 0);
+    const recs = [];
+    if (diffPp >= 0) {
+      recs.push({
+        type: 'success',
+        icon: '🟢',
+        title: `Sector AHEAD of Pace (+${diffPp}pp)`,
+        detail: `MTD Cash $${Math.round(cash).toLocaleString()} (${live.kpis.sectorAchPct.toFixed(1)}%) beats Day ${dayNum} benchmark ${bm.toFixed(1)}%. Keep closing!`,
+        time: timeVal,
+      });
+    } else {
+      recs.push({
+        type: 'danger',
+        icon: '🔴',
+        title: `Pacing Gap (${diffPp}pp vs Day ${dayNum})`,
+        detail: `MTD Cash $${Math.round(cash).toLocaleString()} (${live.kpis.sectorAchPct.toFixed(1)}%) vs Day ${dayNum} expected ${bm.toFixed(1)}%. Need $${Math.round(live.kpis.dailyPaceNeeded).toLocaleString()}/day across ${daysRemaining} days left.`,
+        time: timeVal,
+      });
+    }
+    const bottomReps = [...reps]
+      .sort((a, b) => Number(a.officialAch || 0) - Number(b.officialAch || 0))
+      .slice(0, 5)
+      .map(r => `${r.name} (${Number(r.officialAch || 0).toFixed(1)}%)`)
+      .join(', ');
+    if (bottomReps) {
+      recs.push({
+        type: 'action',
+        icon: '📋',
+        title: 'Priority Coaching Focus (Lowest Ach%)',
+        detail: `${bottomReps}. Review pending deals, uncovered leads, and daily call efficiency.`,
+        time: timeVal,
+      });
+    }
+    const topStars = [...reps]
+      .sort((a, b) => (Number(b.cash || 0) - Number(a.cash || 0)) || (Number(b.officialAch || 0) - Number(a.officialAch || 0)))
+      .slice(0, 3)
+      .filter(r => Number(r.cash || 0) > 0);
+    if (topStars.length > 0) {
+      recs.push({
+        type: 'success',
+        icon: '⭐',
+        title: `Top ${topStars.length} Revenue Leaders MTD`,
+        detail: topStars.map(r => `${r.name} ($${Math.round(Number(r.cash || 0)).toLocaleString()} | ${Number(r.officialAch || 0).toFixed(1)}%)`).join(', ') + '.',
+        time: timeVal,
+      });
+    }
+    const upgradeTotal = Number(live.kpis.upgradeM2Total || 0);
+    const upgradeBase = Number(live.kpis.upgradeBaseTotal || 0);
+    if (upgradeBase > 0) {
+      const upgGoal20 = Math.ceil(upgradeBase * 0.2);
+      const upgGap = Math.max(0, upgGoal20 - upgradeTotal);
+      const upgRate = ((upgradeTotal / upgradeBase) * 100).toFixed(1);
+      recs.push({
+        type: upgGap === 0 ? 'success' : 'action',
+        icon: '🎯',
+        title: upgGap === 0 ? 'Upgrade M2 20% Goal Achieved!' : `Upgrade M2: Need ${upgGap} more renewals (20% Goal)`,
+        detail: `Current M-2 Cumulative: ${upgradeTotal}/${upgradeBase} (${upgRate}%). 20% target = ${upgGoal20} (18% floor = ${Math.ceil(upgradeBase * 0.18)}).`,
+        time: timeVal,
+      });
+    } else {
+      recs.push({
+        type: 'action',
+        icon: '🎯',
+        title: `Upgrade M2 Tracking: ${upgradeTotal} Renewals MTD`,
+        detail: `M-2 upgrade renewals logged MTD: ${upgradeTotal}. Sync full upgrade base to compute 20% target.`,
+        time: timeVal,
+      });
+    }
+    if (Number(live.kpis.unprocessedCount || 0) > 0) {
+      recs.push({
+        type: 'action',
+        icon: '⏳',
+        title: `${live.kpis.unprocessedCount} Unprocessed Orders ($${Math.round(Number(live.kpis.unprocessedUsd || 0)).toLocaleString()})`,
+        detail: 'Active orders in CRM deal_order_new awaiting processing/confirmation. Clear immediately to lock revenue!',
+        time: timeVal,
+      });
+    }
+    live.recommendations = recs;
+  }
 
   live.meta.CASH_TARGETS_PENDING = false;
   live.meta.cashTargetsPending = false;
@@ -117,7 +219,10 @@ function ensureDecCashTargets(live, opts = {}) {
   const pending =
     !!(live.kpis && live.kpis.cashTargetsPending) ||
     !!(live.meta && (live.meta.cashTargetsPending || live.meta.CASH_TARGETS_PENDING));
-  if (tt > 0 && !pending && !opts.force) {
+  const needsPaceFix =
+    Number(live.kpis && live.kpis.cashRemaining) > 0 &&
+    Number(live.kpis && live.kpis.dailyPaceNeeded) <= 0;
+  if (tt > 0 && !pending && !needsPaceFix && !opts.force) {
     return { applied: false, reason: 'targets-already-present', totalTarget: tt };
   }
   const fixturePath =
