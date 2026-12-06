@@ -1,0 +1,24 @@
+{
+  "name": "dashboard",
+  "version": "1.0.0",
+  "description": "> **Official Senior Management Operations Portal**  \r > **Sector**: Big Team 01  \r > **Senior Manager**: Saber Hussien  \r > **Scope**: 5 Small Teams | 21 Sales Specialists (SS) | 5,050 Student Accounts  \r > **Cycle**: October 2026 (MTD Day 4/31)  \r > **Live Production Dashboard**: [https://husseinelaasar.github.io/big-team-01-dashboard/](https://husseinelaasar.github.io/big-team-01-dashboard/)",
+  "main": "allocation_rules_data.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/husseinelaasar/big-team-01-dashboard.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/husseinelaasar/big-team-01-dashboard/issues"
+  },
+  "homepage": "https://github.com/husseinelaasar/big-team-01-dashboard#readme",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

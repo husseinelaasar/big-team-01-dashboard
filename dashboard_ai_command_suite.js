@@ -917,6 +917,8 @@ Let's maintain focus, accelerate momentum, and smash our targets!`;
     updateCurrencyHeaders(activeCurrency);
     renderAiVoiceSimulatorCard();
     createFloatingAiWidget();
+    // Hydrate Day -- placeholder from live meta / calendar day
+    try { resetDateSlider(); } catch (e) { console.warn('resetDateSlider init failed', e); }
 
     // Hook tab switches
     const planTabBtn = document.querySelector('.tab[data-tab="dailyplan"]');
