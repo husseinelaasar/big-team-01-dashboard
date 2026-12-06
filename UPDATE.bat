@@ -23,7 +23,7 @@ echo        - Auto-Deploying to GitHub Pages (Live)
 echo.
 echo  ---------------------------------------------------------------------------------
 
-powershell -ExecutionPolicy Bypass -File "%~dp0update_dashboard.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0antigravity_dashboard_orchestrator.ps1" -Mode QuickRebuild
 
 set BUILD_STATUS=%ERRORLEVEL%
 echo.

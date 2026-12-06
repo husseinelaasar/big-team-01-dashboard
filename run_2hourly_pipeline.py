@@ -66,9 +66,10 @@ def run_pipeline():
             for line in proc1.stdout.strip().splitlines()[-15:]:
                 log(f"   [CRM] {line}")
         if proc1.returncode != 0:
-            log(f"   ⚠️ [CRM ERROR] Downloader returned exit code {proc1.returncode}")
+            log(f"   ⛔ [PIPELINE HALTED AT STEP 1] Downloader returned exit code {proc1.returncode}. Execution stopped to protect Master & Dashboard from incomplete files.")
             if proc1.stderr:
                 log(f"   [CRM STDERR] {proc1.stderr[:300]}")
+            return
         else:
             log("   ✅ [STEP 1 COMPLETE] 5 Raw CRM Reference Files captured & cleaned successfully.")
     except Exception as e:
@@ -88,22 +89,23 @@ def run_pipeline():
             for line in proc2.stdout.strip().splitlines()[-15:]:
                 log(f"   [MASTER] {line}")
         if proc2.returncode != 0:
-            log(f"   ⚠️ [MASTER ERROR] Builder returned exit code {proc2.returncode}")
+            log(f"   ⛔ [PIPELINE HALTED AT STEP 2] Master builder returned exit code {proc2.returncode}. Execution stopped to prevent publishing stale/broken dashboard.")
             if proc2.stderr:
                 log(f"   [MASTER STDERR] {proc2.stderr[:300]}")
+            return
         else:
             log("   ✅ [STEP 2 COMPLETE] All in One Master & Sub-Reports rebuilt successfully.")
     except Exception as e:
         log(f"   ❌ [STEP 2 FAILED] Exception during Master rebuild: {e}")
 
     # -------------------------------------------------------------------------
-    # STEP 3: Update Executive Web Dashboard & Ingest Leads
+    # STEP 3: Update Executive Web Dashboard & Ingest Leads (via Antigravity Orchestrator)
     # -------------------------------------------------------------------------
     log("\n[STEP 3/4] Updating Executive Web Dashboard & Ingesting Leads...")
-    dash_script = Path(r"D:\Lens\Dashboard\update_dashboard.ps1")
-    if dash_script.exists():
+    orch_script = Path(r"D:\Lens\Dashboard\antigravity_dashboard_orchestrator.ps1")
+    if orch_script.exists():
         try:
-            proc3 = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(dash_script)], capture_output=True, text=True, encoding='utf-8')
+            proc3 = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(orch_script), "-Mode", "QuickRebuild"], capture_output=True, text=True, encoding='utf-8')
             if proc3.stdout:
                 for line in proc3.stdout.strip().splitlines()[-10:]:
                     log(f"   [DASH] {line}")
@@ -114,7 +116,7 @@ def run_pipeline():
         except Exception as e:
             log(f"   ❌ [STEP 3 FAILED] Exception during Dashboard update: {e}")
     else:
-        log(f"   ⚠️ [STEP 3 SKIPPED] Script not found: {dash_script}")
+        log(f"   ⚠️ [STEP 3 SKIPPED] Script not found: {orch_script}")
 
     # -------------------------------------------------------------------------
     # STEP 4: Dispatch Refreshed Performance Card to DingTalk Mega Group

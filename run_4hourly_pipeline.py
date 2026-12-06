@@ -99,13 +99,13 @@ def run_pipeline():
         log(f"   ❌ [STEP 2 FAILED] Exception during Master rebuild: {e}")
 
     # -------------------------------------------------------------------------
-    # STEP 3: Update Executive Web Dashboard & Ingest Leads
+    # STEP 3: Update Executive Web Dashboard & Ingest Leads (via Antigravity Orchestrator)
     # -------------------------------------------------------------------------
     log("\n[STEP 3/4] Updating Executive Web Dashboard & Ingesting Leads...")
-    dash_script = Path(r"D:\Lens\Dashboard\update_dashboard.ps1")
-    if dash_script.exists():
+    orch_script = Path(r"D:\Lens\Dashboard\antigravity_dashboard_orchestrator.ps1")
+    if orch_script.exists():
         try:
-            proc3 = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(dash_script)], capture_output=True, text=True, encoding='utf-8')
+            proc3 = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(orch_script), "-Mode", "QuickRebuild"], capture_output=True, text=True, encoding='utf-8')
             if proc3.stdout:
                 for line in proc3.stdout.strip().splitlines()[-10:]:
                     log(f"   [DASH] {line}")
@@ -116,7 +116,7 @@ def run_pipeline():
         except Exception as e:
             log(f"   ❌ [STEP 3 FAILED] Exception during Dashboard update: {e}")
     else:
-        log(f"   ⚠️ [STEP 3 SKIPPED] Script not found: {dash_script}")
+        log(f"   ⚠️ [STEP 3 SKIPPED] Script not found: {orch_script}")
 
     # -------------------------------------------------------------------------
     # STEP 4: Dispatch Refreshed Performance Card to DingTalk Mega Group

@@ -87,6 +87,32 @@ if ($stamp -eq "MISSING" -or $required -eq "MISSING" -or $stamp -ne $required) {
 }
 
 $lockPath = Join-Path $logDir "lens_cash_header_sync.lock"
+$dashRoot = Split-Path -Parent $WorkDir
+$dashScratch = Join-Path $dashRoot "scratch"
+$dashUpdateLock = Join-Path $dashScratch "dashboard_update.lock"
+$chromeAutoLock = Join-Path $dashScratch "chrome_automation.lock"
+
+# Yield cleanly if hourly full dashboard update or Expand-all Chrome session is active (prevents profile & git collision).
+if (-not $Prep -and -not $ProbeOnly -and -not $ReapplyLastFixture) {
+  foreach ($extLock in @($dashUpdateLock, $chromeAutoLock)) {
+    if (Test-Path $extLock) {
+      try {
+        $extObj = Get-Content -Raw -Path $extLock | ConvertFrom-Json
+        $extPid = [int]$extObj.pid
+        $extAlive = ($extPid -gt 0 -and $null -ne (Get-Process -Id $extPid -ErrorAction SilentlyContinue))
+        $extAge = 0
+        if ($extObj.startedAtUtc) {
+          $extAge = [int](([DateTimeOffset]::UtcNow - [DateTimeOffset]::Parse($extObj.startedAtUtc)).TotalSeconds)
+        }
+        if ($extAlive -and $extAge -lt 1500) {
+          Write-Log ("YIELD: active lock " + (Split-Path -Leaf $extLock) + " pid=" + $extPid + " ageSec=" + $extAge + " - skipping cycle to avoid Chrome/git collision")
+          Write-Log "===== Lens Cash Header Sync END exit=0 (yielded) ====="
+          exit 0
+        }
+      } catch {}
+    }
+  }
+}
 
 if ($Prep) {
   Write-Log "Prep: disable schedules + kill automation chrome/node + clear lock"

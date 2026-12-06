@@ -14,6 +14,19 @@ if (-not $Message) {
 }
 
 Set-Location $RepoRoot
+$dashLock = Join-Path $RepoRoot "scratch\dashboard_update.lock"
+$waitStart = Get-Date
+while ((Test-Path $dashLock) -and (((Get-Date) - $waitStart).TotalSeconds -lt 120)) {
+  $alive = $false
+  try {
+    $lObj = Get-Content -Raw -Path $dashLock | ConvertFrom-Json
+    if ($lObj.pid -and (Get-Process -Id ([int]$lObj.pid) -ErrorAction SilentlyContinue)) { $alive = $true }
+  } catch {}
+  if (-not $alive) { break }
+  Write-Host "[sync-coord] Waiting for dashboard_update.lock before git publish..."
+  Start-Sleep -Seconds 3
+}
+
 $files = @("live_crm_data.js")
 if (Test-Path "live_crm_snapshot.json") { $files += "live_crm_snapshot.json" }
 if (Test-Path "index.html") { $files += "index.html" }
