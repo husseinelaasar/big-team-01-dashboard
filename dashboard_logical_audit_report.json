@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-06 13:29:42",
+  "timestamp": "2026-12-06 15:24:56",
   "calendar_day": 6,
   "days_left": 25,
   "audit_passed": false,
   "total_anomalies_detected": 2,
   "anomalies": [
-    "Contracts breakdown mismatch: Normal (0) + Upgrade (7) != Total (34)",
-    "dashboard.src.js missing live wiring functions: ['hydrateGlobalsFromLiveSnapshot', 'renderCrmLiveHubTab', 'applyLiveCrmSnapshot', 'startLiveCrmPolling', 'triggerManualLiveSync']"
+    "Contracts breakdown mismatch: Normal (0) + Upgrade (7) != Total (3)",
+    "dashboard.src.js missing live wiring functions: ['hydrateGlobalsFromLiveSnapshot', 'renderCrmLiveHubTab', 'applyLiveCrmSnapshot', 'startLiveCrmPolling']"
   ],
   "total_heals_applied": 0,
   "healed_fixes": []
