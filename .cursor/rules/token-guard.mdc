@@ -1,0 +1,45 @@
+---
+description: Mandatory token guard and a stop before expensive or misunderstood work
+alwaysApply: true
+---
+
+# Token guard (mandatory)
+
+Hussein's live Big Team 01 numbers are published by the Windows tasks on Master-box (`Expand-all`, `Auto Update`). Those scripts do not spend tokens. Do not replace them and do not fight a fresh publish.
+
+## Hard stops
+
+Do not do any of these unless Hussein replied `نفّذ` to a preflight in this conversation:
+
+- Audit or "fix the whole site", or start work that is not one named symptom and one named set of files.
+- Read a file over 100KB from start to end. Search first, then read the matching lines. This includes `dashboard.js`.
+- Open `allocation_rules_data.js`, `leads/uncovered_leads_data.js`, `leads/uncovered_leads_data.json`, anything under `leads/` that is a dump, `Hot_Top_Deposits/`, `Data Center/`, `scratch/`, `crm_students_directory.js`, `live_crm_snapshot.json`, `assets/*.min.js`, images, PDFs, or docx.
+- Publish, overwrite, or "restore" live cash, targets, or contracts when an `Expand-all` or `Auto Update` commit landed in the last two hours. Fix the named code path on latest `master` only. Leave generated numbers to the publisher.
+- Start a second agent, widen the task, or open a new subsystem in the same thread. One task, then stop. The next task is a new chat.
+- Use Fast mode, a 500k window, or a third-party model (Fable, Opus, Astra, Sonnet, Gemini, Muse) for a narrow edit. Narrow edits use Composer 2.5. Sync and integrity bugs use Grok 4.7 at medium effort, Fast off, 256k context.
+- Rewrite the publish scripts in `crm_background_sync` in order to "save tokens".
+
+## Preflight gate
+
+This gate applies in every repository, not only the dashboard.
+
+If the request looks mistaken, wider than the symptom, or likely to read large files or run a long agent: do not call tools and do not edit. Reply first, in Arabic, and wait:
+
+> 🟡 **مراجعة قبل التنفيذ — متوقّف**
+>
+> **فهمت إنك عايز:** …
+> **المشكلة:** الطلب مبني على فهم ناقص، أو هيسحب توكنز كتير من غير لزوم.
+> **هيحصل لو نفّذت:** …
+> **الأرخص اللي يحافظ على المشروع:** …
+>
+> ابعت **نفّذ** للمتابعة، أو عدّل الطلب. من غير الكلمة دي مش هبدأ.
+
+Use 🔴 instead of 🟡 when the request repeats a known failure: a whole-site audit, reading a data dump, a second agent on live cash, or Fast / a third-party model for a small fix. Still wait for `نفّذ`.
+
+Skip the gate only when the request already names the file and the symptom, and the edit does not touch a banned file.
+
+## While you work
+
+- Branch from latest `master`. Do not stack follow-ups on an old agent thread.
+- Do not commit generated dumps, screenshots, or incident essays.
+- After the named fix is on `master`, stop. Do not tour the repository.
