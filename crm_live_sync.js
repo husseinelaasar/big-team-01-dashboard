@@ -168,10 +168,33 @@ function loadSessionAuth() {
   return { token, cookies, crmCookieHeader };
 }
 
+/** Parse JSON that may contain Python-style NaN/Infinity literals. */
+function safeParseJson(text, fallback = null) {
+  if (text == null) return fallback;
+  const cleaned = String(text)
+    .replace(/\bNaN\b/g, 'null')
+    .replace(/\bInfinity\b/g, 'null')
+    .replace(/\b-Infinity\b/g, 'null');
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    return fallback;
+  }
+}
+
+function readJsonFileSafe(filePath, fallback = null) {
+  try {
+    if (!fs.existsSync(filePath)) return fallback;
+    return safeParseJson(fs.readFileSync(filePath, 'utf8'), fallback);
+  } catch {
+    return fallback;
+  }
+}
+
 async function fetchJson(url, options = {}) {
   const res = await fetch(url, { ...options, signal: AbortSignal.timeout(25000) });
   const text = await res.text();
-  try { return { ok: res.ok, status: res.status, json: JSON.parse(text), text }; }
+  try { return { ok: res.ok, status: res.status, json: safeParseJson(text, null), text }; }
   catch { return { ok: res.ok, status: res.status, json: null, text }; }
 }
 
@@ -1059,14 +1082,15 @@ async function runExcelExtractorIfNeeded(forceExcel) {
     }
   }
   if (fs.existsSync(EXCEL_PARSED_FILE)) {
-    return JSON.parse(fs.readFileSync(EXCEL_PARSED_FILE, 'utf8'));
+    return readJsonFileSafe(EXCEL_PARSED_FILE, {}) || {};
   }
   return {};
 }
 
 function buildRecommendations({ kpis, reps, upgradeTotal, upgradeBase, daysRemaining, snapshotStamp }) {
   const recs = [];
-  const diffPp = Number((kpis.sectorAchPct - kpis.expectedPctByToday).toFixed(1));
+  const diffRaw = Number(kpis.sectorAchPct) - Number(kpis.expectedPctByToday);
+  const diffPp = Number.isFinite(diffRaw) ? Number(diffRaw.toFixed(1)) : 0;
   if (diffPp >= 0) {
     recs.push({
       type: 'success',
@@ -1392,7 +1416,9 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     cashRemaining,
     dailyPaceNeeded,
     expectedPctByToday,
-    paceDeltaPct: Number((sectorAchPct - expectedPctByToday).toFixed(1)),
+    paceDeltaPct: Number.isFinite(sectorAchPct - expectedPctByToday)
+      ? Number((sectorAchPct - expectedPctByToday).toFixed(1))
+      : 0,
     dayOfMonth: dateInfo.day,
     daysInMonth: dateInfo.daysInMonth,
     daysRemaining,
@@ -1567,8 +1593,23 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     }
   };
 
-  fs.writeFileSync(SNAPSHOT_JSON, JSON.stringify(snapshot, null, 2));
-  fs.writeFileSync(SNAPSHOT_JS, `window.__LIVE_CRM_DATA__ = ${JSON.stringify(snapshot)};\n`);
+  // HARD GUARD: never publish a zero/near-zero cash wipe over a known-good snapshot.
+  // Do not invent cash — only refuse destructive overwrite when prior cash was real.
+  const prevSnap = readJsonFileSafe(SNAPSHOT_JSON, null);
+  const prevCash = Number(prevSnap && prevSnap.kpis && prevSnap.kpis.totalCash) || 0;
+  const nextCash = Number(snapshot.kpis && snapshot.kpis.totalCash) || 0;
+  if (prevCash >= 1000 && nextCash < Math.max(100, prevCash * 0.05)) {
+    const msg = `[CRM SYNC GUARD] Refusing publish: nextCash=$${nextCash} would wipe priorCash=$${prevCash}. Keeping previous snapshot.`;
+    console.error(msg);
+    const err = new Error(msg);
+    err.code = 'CASH_WIPE_GUARD';
+    err.previous = prevSnap;
+    throw err;
+  }
+
+  const jsonBody = JSON.stringify(snapshot, (_k, v) => (typeof v === 'number' && !Number.isFinite(v) ? null : v), 2);
+  fs.writeFileSync(SNAPSHOT_JSON, jsonBody);
+  fs.writeFileSync(SNAPSHOT_JS, `window.__LIVE_CRM_DATA__ = ${JSON.stringify(snapshot, (_k, v) => (typeof v === 'number' && !Number.isFinite(v) ? null : v))};\n`);
   return snapshot;
 }
 

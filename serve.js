@@ -55,6 +55,15 @@ async function triggerLiveSync(mode = 'fast', forceExcel = false) {
 }
 
 const PORT = 8080;
+
+/** JSON.stringify converts NaN→null, but some sync payloads were previously
+ *  hand-printed with literal NaN and broke fetch().json() on the dashboard. */
+function safeJsonStringify(value) {
+  return JSON.stringify(value, (_key, v) => {
+    if (typeof v === 'number' && !Number.isFinite(v)) return null;
+    return v;
+  });
+}
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -111,7 +120,7 @@ const server = http.createServer((req, res) => {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store, no-cache, must-revalidate'
     });
-    res.end(JSON.stringify({
+    res.end(safeJsonStringify({
       success: !!snap,
       syncState: liveSyncState,
       data: snap
@@ -136,17 +145,23 @@ const server = http.createServer((req, res) => {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'no-store'
         });
-        res.end(JSON.stringify({
+        res.end(safeJsonStringify({
           success: true,
           syncState: liveSyncState,
           data: snap
         }));
       } catch (err) {
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({
+        // If wipe-guard fired, still return prior good snapshot so UI can soft-reload.
+        const prior = err && err.previous ? err.previous : null;
+        res.writeHead(err && err.code === 'CASH_WIPE_GUARD' ? 409 : 500, {
+          'Content-Type': 'application/json; charset=utf-8'
+        });
+        res.end(safeJsonStringify({
           success: false,
           error: err.message || String(err),
-          syncState: liveSyncState
+          code: err && err.code ? err.code : undefined,
+          syncState: liveSyncState,
+          data: prior
         }));
       }
     });
