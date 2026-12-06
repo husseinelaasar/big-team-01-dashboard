@@ -1225,6 +1225,24 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
 
   const excelUpgByName = {};
   (excelData.upgrade || []).forEach(u => { excelUpgByName[u.name.toLowerCase()] = u; });
+  // Official MENA M2 Base file overrides Lens-derived upgradeBase when present.
+  // Source: leads/upgrade_base/official_upgrade_base_map.json (DingTalk MENA M2 Base *.xlsx).
+  try {
+    const mapPath = path.join(DASH_DIR, 'leads', 'upgrade_base', 'official_upgrade_base_map.json');
+    if (fs.existsSync(mapPath)) {
+      const rawMap = JSON.parse(fs.readFileSync(mapPath, 'utf8'));
+      const counts = rawMap.counts || rawMap;
+      for (const [k, v] of Object.entries(counts)) {
+        const key = String(k).toLowerCase();
+        const base = Number(v);
+        if (!Number.isFinite(base) || base < 0) continue;
+        if (!excelUpgByName[key]) excelUpgByName[key] = { name: k, upgradeM2: 0, upgradeBase: base };
+        else excelUpgByName[key].upgradeBase = base;
+      }
+    }
+  } catch (e) {
+    console.warn('[Sync] official upgrade base map overlay skipped:', e.message);
+  }
   const excelLensTargets = excelData.repTargetsFromLens || {};
 
   // Build order-based metadata per rep (last deal, MTD upgrades from package names, daily timeline)

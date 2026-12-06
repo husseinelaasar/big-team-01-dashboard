@@ -1,0 +1,26 @@
+{
+  "generatedFrom": "D:\\Lens\\Dashboard\\scratch\\m2_base_inbox\\MENA M2 Base 0612.xlsx",
+  "sumActive": 359,
+  "counts": {
+    "egss-abdelrahmannasef": 19,
+    "egss-abdelrhmanshehata": 18,
+    "egss-ahmedshoukry": 17,
+    "egss-alihesham01": 25,
+    "egss-amrsafwat": 17,
+    "egss-ashraqatal": 19,
+    "egss-ehabzaky01": 30,
+    "egss-hayamhassan": 22,
+    "egss-ibrahimismaiel": 16,
+    "egss-juliamonir01": 26,
+    "egss-mahmoud04": 21,
+    "egss-mahmoudkhamis": 21,
+    "egss-marwaahmed": 16,
+    "egss-mohamedha": 17,
+    "egss-nohayoussry": 19,
+    "egss-omarmoneb": 15,
+    "egss-samira01": 23,
+    "egss-titooooo": 18
+  },
+  "formula": "conversionRate = upgradeM2 / upgradeBase * 100",
+  "targetPct": 20
+}
