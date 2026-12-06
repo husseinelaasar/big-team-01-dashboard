@@ -1,0 +1,41 @@
+# Token guard. These stay in git for the site and the publisher.
+# Agents must not load them into context. Narrow source edits stay visible:
+# dashboard.js, live_crm_data.js, crm_background_sync/src, and the operating manuals.
+
+# Generated lead dumps
+leads/**/*.csv
+leads/uncovered_leads_data.js
+leads/uncovered_leads_data.json
+leads/claim_back_qualified.json
+
+# Generated directories and scans
+allocation_rules_data.js
+crm_students_directory.js
+live_crm_snapshot.json
+Hot_Top_Deposits/
+Data Center/
+scratch/
+
+# Vendored libraries and binary assets
+assets/*.min.js
+assets/*.jpg
+assets/*.jpeg
+assets/*.png
+*.png
+*.pdf
+*.docx
+*.xlsx
+*.xls
+*.lnk
+
+# Historical incident writeups. Operating manuals stay visible.
+DAY_*.md
+*_REPORT.md
+CALL_INTELLIGENCE_DAILY_INGESTION_AND_RACE_CONDITION_FIX_30OCT.md
+EGSS-ehabzaky01_Audit_Report.md
+FUTURISTIC_EXECUTIVE_UI_UPGRADE_REPORT.md
+PERFORMANCE_COMPARISON_FIX_AND_INSIGHTS.md
+MASTER_UPDATE_DOCUMENTATION_20261114.md
+STUDENT_OWNERSHIP_AND_EXCLUSION_INCIDENT_FIX_20261109.md
+UNFIXED_DATA_INCIDENT_FIX_20261011.md
+TARGETS_95PCT_AND_LUMINOUS_GOLD_BORDER_REPORT.md
