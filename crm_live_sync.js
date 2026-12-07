@@ -1611,13 +1611,18 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     }
   };
 
-  // HARD GUARD: never publish a zero/near-zero cash wipe over a known-good snapshot.
-  // Do not invent cash — only refuse destructive overwrite when prior cash was real.
+  // HARD GUARD: never publish a destructive cash wipe over a known-good snapshot.
+  // Do not invent cash — only refuse overwrite when the next scrape collapses MTD cash.
+  // History: 5% floor allowed 42222 → 3860 (~9%) through; require staying ≥50% of prior
+  // once prior MTD cash is real (>= $5k), or refuse near-zero scrapes always.
   const prevSnap = readJsonFileSafe(SNAPSHOT_JSON, null);
   const prevCash = Number(prevSnap && prevSnap.kpis && prevSnap.kpis.totalCash) || 0;
   const nextCash = Number(snapshot.kpis && snapshot.kpis.totalCash) || 0;
-  if (prevCash >= 1000 && nextCash < Math.max(100, prevCash * 0.05)) {
-    const msg = `[CRM SYNC GUARD] Refusing publish: nextCash=$${nextCash} would wipe priorCash=$${prevCash}. Keeping previous snapshot.`;
+  const wipeFloor = prevCash >= 5000
+    ? Math.max(1000, prevCash * 0.50)
+    : Math.max(100, prevCash * 0.05);
+  if (prevCash >= 1000 && nextCash < wipeFloor) {
+    const msg = `[CRM SYNC GUARD] Refusing publish: nextCash=$${nextCash} would wipe priorCash=$${prevCash} (floor=$${Math.round(wipeFloor)}). Keeping previous snapshot.`;
     console.error(msg);
     const err = new Error(msg);
     err.code = 'CASH_WIPE_GUARD';
