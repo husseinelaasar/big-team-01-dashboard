@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261207_142404">
+  <link rel="stylesheet" href="styles.css?v=20261207_162521">
   <style>
     /* Golden Active Filter & Interactive Sort Styling */
     .filter-active-gold {
@@ -523,7 +523,7 @@
 
         <div class="sprint-velocity-metric">
           <div class="velocity-label">DAILY RUN RATE NEEDED</div>
-          <div class="velocity-value" id="hudDailyNeeded">$5,955 <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span></div>
+          <div class="velocity-value" id="hudDailyNeeded">$5,868 <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span></div>
           <div class="velocity-badge" id="hudVelocityBadge">LIVE SYNC ⚡</div>
         </div>
       </div>
@@ -569,9 +569,9 @@
           </div>
           <div class="kpi-label">Total Cash Revenue (MTD)</div>
           <div class="kpi-value" id="totalCash">$2,100</div>
-          <div class="kpi-sub" id="cashTarget">Target: $182,171 | Projected: $173,786</div>
+          <div class="kpi-sub" id="cashTarget">Target: $182,171 | Projected: $183,086</div>
           <div class="kpi-progress"><div class="kpi-bar" id="cashBar" style="width: 7.3%;"></div></div>
-          <div class="kpi-pct" id="cashPct">21.54% Achieved</div>
+          <div class="kpi-pct" id="cashPct">22.69% Achieved</div>
         </div>
 
         <!-- 2. Total Contracts & Breakdown -->
@@ -592,7 +592,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
           <div class="kpi-label" id="achKpiLabel">MTD Target Benchmark</div>
-          <div class="kpi-value" id="achPct" style="font-family: var(--font-mono); color: #fff;">21.54%</div>
+          <div class="kpi-value" id="achPct" style="font-family: var(--font-mono); color: #fff;">22.69%</div>
           <div class="kpi-sub" id="achSub">Day 7 Benchmark: 23% | Target: $182,171</div>
           <div class="kpi-progress"><div class="kpi-bar" id="achBar" style="width: 0%; background: linear-gradient(90deg, #6366f1, #38bdf8);"></div></div>
           <div class="kpi-pct" id="achDays" style="color: #38bdf8; font-weight: 600;">Syncing live CRM pacing...</div>
@@ -2814,8 +2814,8 @@
   <!-- Boot order: cash + dashboard first. Uncovered (~3.4MB) last so it cannot
        starve the loader failsafe or delay Overview paint. -->
   <script src="live_crm_data.js?v=20261206_142500_m2base" defer></script>
-  <script src="dashboard.js?v=20261207_150520" defer></script>
-  <!-- DL-19: override Mega Group capture after obfuscated dashboard.js?v=20261207_144144"dashboard_mega_snap_fix.js?v=20261206105534_dec" defer></script>
+  <script src="dashboard.js?v=20261207_162521" defer></script>
+  <!-- DL-19: override Mega Group capture after obfuscated dashboard.js?v=20261207_162521"dashboard_mega_snap_fix.js?v=20261206105534_dec" defer></script>
   <script src="dashboard_integrity_guard.js?v=20261202_dl3d" defer></script>
   <script src="dashboard_ai_command_suite.js?v=20261206_134500_audit" defer></script>
   <script src="dashboard_i18n.js?v=20261122_235500" defer></script>
@@ -2919,6 +2919,7 @@
   </script>
 </body>
 </html>
+
 
 
 
