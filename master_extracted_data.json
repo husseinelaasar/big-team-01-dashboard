@@ -589,7 +589,7 @@
                     {
                         "name":  "EGSS-abdelrahmannasef",
                         "team":  "ME-EGSS01",
-                        "upgradeM2":  1,
+                        "upgradeM2":  2,
                         "upgradeBase":  19
                     },
                     {
@@ -649,7 +649,7 @@
                     {
                         "name":  "EGSS-mohamedha",
                         "team":  "ME-EGSS13",
-                        "upgradeM2":  0,
+                        "upgradeM2":  3,
                         "upgradeBase":  17
                     },
                     {
