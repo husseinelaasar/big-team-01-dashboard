@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261208_172309">
+  <link rel="stylesheet" href="styles.css?v=20261208_182720">
   <style>
     /* Golden Active Filter & Interactive Sort Styling */
     .filter-active-gold {
@@ -523,7 +523,7 @@
 
         <div class="sprint-velocity-metric">
           <div class="velocity-label">DAILY RUN RATE NEEDED</div>
-          <div class="velocity-value" id="hudDailyNeeded">$6,002 <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span></div>
+          <div class="velocity-value" id="hudDailyNeeded">$5,794 <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span> <span>/day</span></div>
           <div class="velocity-badge" id="hudVelocityBadge">LIVE SYNC ⚡</div>
         </div>
       </div>
@@ -568,10 +568,10 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </div>
           <div class="kpi-label">Total Cash Revenue (MTD)</div>
-          <div class="kpi-value" id="totalCash">$44,122</div>
-          <div class="kpi-sub" id="cashTarget">Target: $182,171 | Projected: $170,973</div>
+          <div class="kpi-value" id="totalCash">$45,142</div>
+          <div class="kpi-sub" id="cashTarget">Target: $182,171 | Projected: $189,495</div>
           <div class="kpi-progress"><div class="kpi-bar" id="cashBar" style="width: 7.3%;"></div></div>
-          <div class="kpi-pct" id="cashPct">24.22% Achieved</div>
+          <div class="kpi-pct" id="cashPct">26.84% Achieved</div>
         </div>
 
         <!-- 2. Total Contracts & Breakdown -->
@@ -580,7 +580,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           </div>
           <div class="kpi-label">Total Contracts (Orders)</div>
-          <div class="kpi-value" id="totalContracts">47</div>
+          <div class="kpi-value" id="totalContracts">48</div>
           <div class="kpi-sub" id="contractsSub">Target: -- Contracts | Normal: -- | Upgrade: --</div>
           <div class="kpi-progress"><div class="kpi-bar" id="contractsBar" style="width: 5.9%;"></div></div>
           <div class="kpi-pct" id="contractsPct">5.9% Achieved | Avg: $1,058 / contract</div>
@@ -592,7 +592,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
           <div class="kpi-label" id="achKpiLabel">MTD Target Benchmark</div>
-          <div class="kpi-value" id="achPct" style="font-family: var(--font-mono); color: #fff;">24.22%</div>
+          <div class="kpi-value" id="achPct" style="font-family: var(--font-mono); color: #fff;">26.84%</div>
           <div class="kpi-sub" id="achSub">Day 8 Benchmark: 24% | Target: $182,171</div>
           <div class="kpi-progress"><div class="kpi-bar" id="achBar" style="width: 0%; background: linear-gradient(90deg, #6366f1, #38bdf8);"></div></div>
           <div class="kpi-pct" id="achDays" style="color: #38bdf8; font-weight: 600;">Syncing live CRM pacing...</div>
@@ -2819,8 +2819,8 @@
   <!-- Boot order: cash + dashboard first. Uncovered (~3.4MB) last so it cannot
        starve the loader failsafe or delay Overview paint. -->
   <script src="live_crm_data.js?v=20261208_162000_bm_sched" defer></script>
-  <script src="dashboard.js?v=20261208_172309" defer></script>
-  <!-- DL-19: override Mega Group capture after obfuscated dashboard.js?v=20261208_172309"dashboard_mega_snap_fix.js?v=20261206105534_dec" defer></script>
+  <script src="dashboard.js?v=20261208_182720" defer></script>
+  <!-- DL-19: override Mega Group capture after obfuscated dashboard.js?v=20261208_182720"dashboard_mega_snap_fix.js?v=20261206105534_dec" defer></script>
   <script src="dashboard_integrity_guard.js?v=20261202_dl3d" defer></script>
   <script src="dashboard_ai_command_suite.js?v=20261206_134500_audit" defer></script>
   <script src="dashboard_i18n.js?v=20261122_235500" defer></script>
@@ -2924,6 +2924,7 @@
   </script>
 </body>
 </html>
+
 
 
 
