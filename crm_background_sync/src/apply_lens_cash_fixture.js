@@ -38,6 +38,72 @@ function loadLive(filePath) {
   return loadLiveCrm(filePath).live;
 }
 
+/** Africa/Cairo calendar stamp so today/tomorrow BM labels stay on the real day. */
+function getEgyptDateParts(dateObj = new Date()) {
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+  const parts = Object.fromEntries(fmt.formatToParts(dateObj).map((p) => [p.type, p.value]));
+  const year = parseInt(parts.year, 10);
+  const month = parseInt(parts.month, 10);
+  const day = parseInt(parts.day, 10);
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const ymd = `${parts.year}-${parts.month}-${parts.day}`;
+  const yestObj = new Date(dateObj.getTime() - 86400000);
+  const yParts = Object.fromEntries(fmt.formatToParts(yestObj).map((p) => [p.type, p.value]));
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+  const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return {
+    year,
+    month,
+    day,
+    daysInMonth,
+    ymd,
+    yesterdayYmd: `${yParts.year}-${yParts.month}-${yParts.day}`,
+    monthStart: `${parts.year}-${parts.month}-01`,
+    monthLabel: `${monthNames[month - 1]} ${year}`,
+    monthShort: shortMonths[month - 1],
+    timestamp: `${ymd} ${parts.hour}:${parts.minute}:${parts.second}`,
+  };
+}
+
+function stampEgyptCalendar(live, dateObj = new Date()) {
+  const d = getEgyptDateParts(dateObj);
+  if (!live.meta) live.meta = {};
+  if (!live.kpis) live.kpis = {};
+  live.meta.ymd = d.ymd;
+  live.meta.yesterdayYmd = d.yesterdayYmd;
+  live.meta.monthStart = d.monthStart;
+  live.meta.dayOfMonth = d.day;
+  live.meta.daysInMonth = d.daysInMonth;
+  live.meta.year = d.year;
+  live.meta.monthNum = d.month;
+  live.meta.monthLabel = d.monthLabel;
+  live.meta.monthShort = d.monthShort;
+  live.meta.generatedAt = d.timestamp;
+  live.kpis.dayOfMonth = d.day;
+  live.kpis.daysInMonth = d.daysInMonth;
+  const curve = live.pacingCurve || {};
+  const bm = Number(curve[String(d.day)] ?? curve[d.day] ?? live.kpis.expectedPctByToday ?? 0);
+  if (Number.isFinite(bm) && bm > 0) {
+    live.kpis.expectedPctByToday = bm;
+    if (live.kpis.sectorAchPct != null) {
+      live.kpis.paceDeltaPct = Math.round((Number(live.kpis.sectorAchPct) - bm) * 10) / 10;
+    }
+  }
+  return d;
+}
+
 /**
  * Mutates `live` in place from an Expand-all fixture. Throws on checksum fail.
  * @param {object} live
@@ -47,6 +113,8 @@ function loadLive(filePath) {
 function applyFixtureToLive(live, fixture, opts = {}) {
   if (!live.kpis) live.kpis = {};
   if (!live.meta) live.meta = {};
+  // Refresh calendar BEFORE BM math so day N / N+1 use Cairo today, not a stale CRM stamp.
+  stampEgyptCalendar(live);
   const hdr = fixture.header;
   if (!hdr || hdr.revenueCash == null) {
     throw new Error('Fixture missing header.revenueCash');
@@ -205,6 +273,8 @@ function main() {
 
 module.exports = {
   applyFixtureToLive,
+  stampEgyptCalendar,
+  getEgyptDateParts,
   loadLive,
   writeLive,
   normName,

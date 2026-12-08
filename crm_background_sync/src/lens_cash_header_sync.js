@@ -2088,21 +2088,8 @@ async function run() {
     const summary = applyFixtureToLive(liveObj, built.fixture, {
       sourceLabel: rowSource,
     });
-    // Stamp generation time in Cairo-ish local wall on Master
-    const now = new Date();
-    const p = (n) => String(n).padStart(2, '0');
-    liveObj.meta.generatedAt =
-      now.getFullYear() +
-      '-' +
-      p(now.getMonth() + 1) +
-      '-' +
-      p(now.getDate()) +
-      ' ' +
-      p(now.getHours()) +
-      ':' +
-      p(now.getMinutes()) +
-      ':' +
-      p(now.getSeconds());
+    // Calendar + generatedAt already stamped Africa/Cairo inside applyFixtureToLive.
+    // Do not overwrite with machine-local wall clock (can lag/lead Cairo near midnight).
 
     // Disk rewrite BEFORE assert / obfuscator / publish so hard-reset cannot leave
     // the gate reading stale committed 21940/18240 while memory had the Area Sales match.
