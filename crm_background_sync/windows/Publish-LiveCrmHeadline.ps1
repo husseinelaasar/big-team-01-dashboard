@@ -39,5 +39,11 @@ if (-not $status) {
 }
 
 git commit -m $Message
-git push origin master
-Write-Host "Published headline files to origin/master."
+# Always publish the commit we just made (current HEAD), even if the working
+# branch is not named master. `git push origin master` only updates from the
+# local master ref and silently leaves Pages stale when HEAD is a feature branch.
+git push origin HEAD:master
+if ($LASTEXITCODE -ne 0) {
+  throw "git push origin HEAD:master failed with exit $LASTEXITCODE"
+}
+Write-Host "Published headline files to origin/master (from HEAD)."
