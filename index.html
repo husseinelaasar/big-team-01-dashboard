@@ -611,6 +611,11 @@
         </div>
       </div>
 
+      <!-- Today + Tomorrow BM vs live ACH (sector) -->
+      <div id="bmTodayTomorrowStrip" class="bm-vs-ach-strip" style="margin: 18px 0 8px 0; padding: 14px 16px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.28);">
+        <div style="font-size:0.78rem; color:#94a3b8; font-weight:700;">Loading Today &amp; Tomorrow BM vs ACH…</div>
+      </div>
+
       <!-- Small Teams Pacing & Target Comparison -->
       <div class="section-header">
         <div>
@@ -2814,7 +2819,7 @@
   <!-- Boot order: cash + dashboard first. Uncovered (~3.4MB) last so it cannot
        starve the loader failsafe or delay Overview paint. -->
   <script src="live_crm_data.js?v=20261208_134000_day8" defer></script>
-  <script src="dashboard.js?v=20261208_152855" defer></script>
+  <script src="dashboard.js?v=20261208_154500_bm2" defer></script>
   <!-- DL-19: override Mega Group capture after obfuscated dashboard.js?v=20261208_152855"dashboard_mega_snap_fix.js?v=20261206105534_dec" defer></script>
   <script src="dashboard_integrity_guard.js?v=20261202_dl3d" defer></script>
   <script src="dashboard_ai_command_suite.js?v=20261206_134500_audit" defer></script>
