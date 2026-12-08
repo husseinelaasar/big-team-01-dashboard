@@ -552,12 +552,12 @@
           <span class="slider-bound" id="sliderMaxLabel">Day 31</span>
         </div>
         <div class="slider-ticks-row" id="sliderTicksRow">
-          <span>D1 (3%)</span>
-          <span>D7 (23%)</span>
-          <span>D14 (45%)</span>
-          <span>D21 (68%)</span>
-          <span>D28 (90%)</span>
-          <span>D31 (100%)</span>
+          <span>D1 (6%)</span>
+          <span>D7 (22%)</span>
+          <span>D14 (39%)</span>
+          <span>D21 (54%)</span>
+          <span>D28 (85%)</span>
+          <span>D31 (107%)</span>
         </div>
       </div>
 
@@ -621,7 +621,7 @@
         <div>
           <h2>Small Teams & Big Team 01 — Cash Achievement vs Target</h2>
           <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">
-            Comparison of revenue velocity across all teams and Big Team 01 against the official pacing curve (5% to 103%)
+            Comparison of revenue velocity across all teams and Big Team 01 against the official Dec BM schedule (6% to 107%)
           </p>
         </div>
         <span class="source-tag">Source: Live CRM + SCRM + 8 QuickBI Auto-Sync</span>
@@ -2818,8 +2818,8 @@
   <script src="crm_live_bridge.js?v=20261202_dl3"></script>
   <!-- Boot order: cash + dashboard first. Uncovered (~3.4MB) last so it cannot
        starve the loader failsafe or delay Overview paint. -->
-  <script src="live_crm_data.js?v=20261208_134000_day8" defer></script>
-  <script src="dashboard.js?v=20261208_155500_bm_tm" defer></script>
+  <script src="live_crm_data.js?v=20261208_162000_bm_sched" defer></script>
+  <script src="dashboard.js?v=20261208_162000_bm_sched" defer></script>
   <!-- DL-19: override Mega Group capture after obfuscated dashboard.js?v=20261208_152855"dashboard_mega_snap_fix.js?v=20261206105534_dec" defer></script>
   <script src="dashboard_integrity_guard.js?v=20261202_dl3d" defer></script>
   <script src="dashboard_ai_command_suite.js?v=20261206_134500_audit" defer></script>
