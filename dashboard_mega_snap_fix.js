@@ -15,7 +15,11 @@
   var HOST_ID = 'dashMegaSnapHost';
   var MIN_WIDTH = 640;
   var MIN_HEIGHT = 120;
-  var CONTENT_PAD = 12;
+  var CONTENT_PAD = 14;
+  var EXPORT_FONT =
+    '"Outfit","Cairo","Inter","Segoe UI",Tahoma,Arial,sans-serif';
+  var EXPORT_MONO = '"JetBrains Mono","Consolas","Courier New",monospace';
+  var EXPORT_SCALE = 2;
 
   function showSnapToast(msg, opts) {
     var holdMs = (opts && opts.holdMs) || 5200;
@@ -187,7 +191,22 @@
   }
 
   function bgColor() {
-    return isLightTheme() ? '#ffffff' : '#0a0e1a';
+    // Snapshots always use dark export surface for DingTalk contrast.
+    return '#0a0e1a';
+  }
+
+  function forceExportDarkTheme(root) {
+    if (!root) return;
+    var doc = root.ownerDocument || document;
+    if (doc.documentElement) doc.documentElement.setAttribute('data-theme', 'dark');
+    if (doc.body) {
+      doc.body.classList.remove('light-theme');
+      doc.body.setAttribute('data-theme', 'dark');
+    }
+    root.classList.remove('light-theme');
+    root.setAttribute('data-theme', 'dark');
+    root.style.background = '#0a0e1a';
+    root.style.color = '#e2e8f0';
   }
 
   function waitFrames(n) {
@@ -327,9 +346,9 @@
   function applyLandscapeCardRow(host, clone, meta) {
     var cards = clone.querySelectorAll('.calc-card');
     var n = Math.max(cards.length, meta.cardCount || 5, 5);
-    // Fixed card width keeps text readable; one row = true landscape like Hussein's screen.
-    var cardW = 380;
-    var gap = 14;
+    // Wider cards + overflow CSS keep text inside frames at DPR 2.
+    var cardW = 400;
+    var gap = 12;
     var rowW = n * cardW + Math.max(0, n - 1) * gap;
 
     host.style.display = 'block';
@@ -343,6 +362,7 @@
     host.style.padding = CONTENT_PAD + 'px';
     host.style.boxSizing = 'border-box';
     host.style.overflow = 'hidden';
+    host.style.fontFamily = EXPORT_FONT;
 
     clone.classList.remove('team-cards-grid');
     clone.style.display = 'flex';
@@ -359,6 +379,7 @@
     clone.style.gridTemplateColumns = 'none';
     clone.style.margin = '0';
     clone.style.overflow = 'visible';
+    clone.style.fontFamily = EXPORT_FONT;
 
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
@@ -371,6 +392,8 @@
       card.style.transform = 'none';
       card.style.animation = 'none';
       card.style.boxSizing = 'border-box';
+      card.style.overflow = 'hidden';
+      card.style.fontFamily = EXPORT_FONT;
     }
 
     meta.cardRowWidth = rowW + CONTENT_PAD * 2;
@@ -490,6 +513,222 @@
     return out;
   }
 
+  function waitForExportFonts() {
+    if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+    return withTimeout(
+      document.fonts.ready.then(function () {
+        try {
+          return Promise.all([
+            document.fonts.load('700 16px Outfit'),
+            document.fonts.load('700 16px Cairo'),
+            document.fonts.load('600 14px Inter'),
+            document.fonts.load('600 13px "JetBrains Mono"')
+          ]);
+        } catch (_e) {
+          return null;
+        }
+      }),
+      8000,
+      'font load'
+    ).catch(function () {
+      return null;
+    });
+  }
+
+  function snapExportCss() {
+    return (
+      '#' +
+      HOST_ID +
+      ',#' +
+      HOST_ID +
+      ' *{font-family:' +
+      EXPORT_FONT +
+      '!important;letter-spacing:normal!important;-webkit-font-smoothing:antialiased!important;}' +
+      '#' +
+      HOST_ID +
+      ' .snap-export-banner{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important;flex-wrap:nowrap!important;margin:0 0 12px!important;padding:0 2px 10px!important;border-bottom:1px solid rgba(148,163,184,0.28)!important;}' +
+      '#' +
+      HOST_ID +
+      ' .snap-export-banner-title{font-size:15px!important;font-weight:800!important;color:#f8fafc!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important;}' +
+      '#' +
+      HOST_ID +
+      ' .snap-export-banner-meta{font-size:12px!important;font-weight:700!important;color:#94a3b8!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;font-family:' +
+      EXPORT_MONO +
+      '!important;}' +
+      '#' +
+      HOST_ID +
+      ' .calc-card{overflow:hidden!important;box-sizing:border-box!important;padding:16px!important;border-radius:14px!important;transform:none!important;animation:none!important;filter:none!important;backdrop-filter:none!important;}' +
+      '#' +
+      HOST_ID +
+      ' .calc-card *{max-width:100%!important;box-sizing:border-box!important;}' +
+      '#' +
+      HOST_ID +
+      ' .calc-card h1,#' +
+      HOST_ID +
+      ' .calc-card h2,#' +
+      HOST_ID +
+      ' .calc-card h3,#' +
+      HOST_ID +
+      ' .calc-card h4,#' +
+      HOST_ID +
+      ' .calc-card .card-title,#' +
+      HOST_ID +
+      ' .calc-card .team-name{font-size:15px!important;font-weight:800!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0 0 8px!important;}' +
+      '#' +
+      HOST_ID +
+      ' .calc-card p,#' +
+      HOST_ID +
+      ' .calc-card span,#' +
+      HOST_ID +
+      ' .calc-card div,#' +
+      HOST_ID +
+      ' .calc-card label{overflow-wrap:anywhere!important;word-break:break-word!important;line-height:1.35!important;}' +
+      '#' +
+      HOST_ID +
+      ' .pill-badge,#' +
+      HOST_ID +
+      ' .status-badge,#' +
+      HOST_ID +
+      ' [class*="pill"],#' +
+      HOST_ID +
+      ' [class*="badge"]{display:inline-flex!important;align-items:center!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;padding:2px 8px!important;font-size:11px!important;font-weight:700!important;line-height:1.2!important;box-sizing:border-box!important;}' +
+      '#' +
+      HOST_ID +
+      ' table{border-collapse:collapse!important;table-layout:fixed!important;width:100%!important;font-size:12px!important;}' +
+      '#' +
+      HOST_ID +
+      ' th,#' +
+      HOST_ID +
+      ' td{padding:6px 8px!important;vertical-align:middle!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;line-height:1.25!important;}' +
+      '#' +
+      HOST_ID +
+      ' th{font-weight:800!important;font-size:11px!important;text-transform:uppercase!important;letter-spacing:0.02em!important;color:#94a3b8!important;}' +
+      '#' +
+      HOST_ID +
+      ' td{font-variant-numeric:tabular-nums!important;}' +
+      '#' +
+      HOST_ID +
+      ' td[dir="rtl"],#' +
+      HOST_ID +
+      ' [lang="ar"],#' +
+      HOST_ID +
+      ' .ar{font-family:"Cairo","Outfit","Segoe UI",Tahoma,sans-serif!important;direction:rtl!important;unicode-bidi:plaintext!important;}' +
+      '#' +
+      HOST_ID +
+      ' .kpi-value,#' +
+      HOST_ID +
+      ' .money,#' +
+      HOST_ID +
+      ' [class*="cash"],#' +
+      HOST_ID +
+      ' [class*="ach"],#' +
+      HOST_ID +
+      ' [class*="pct"]{font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1!important;font-family:' +
+      EXPORT_MONO +
+      '!important;}' +
+      '#' +
+      HOST_ID +
+      ' .calc-card{background:#0f172a!important;border:1px solid rgba(148,163,184,0.28)!important;color:#e2e8f0!important;}' +
+      '#' +
+      HOST_ID +
+      ' .calc-card,#' +
+      HOST_ID +
+      ' .calc-card *{color:#e2e8f0!important;}' +
+      '#' +
+      HOST_ID +
+      ' .calc-card .text-muted,#' +
+      HOST_ID +
+      ' .calc-card [style*="color: #94"],#' +
+      HOST_ID +
+      ' .calc-card [style*="color:#94"],#' +
+      HOST_ID +
+      ' .calc-card [style*="color: rgb(148"],#' +
+      HOST_ID +
+      ' .calc-card [style*="opacity"]{color:#cbd5e1!important;opacity:1!important;}' +
+      '#' +
+      HOST_ID +
+      ' .calc-card strong,#' +
+      HOST_ID +
+      ' .calc-card b,#' +
+      HOST_ID +
+      ' .calc-card h1,#' +
+      HOST_ID +
+      ' .calc-card h2,#' +
+      HOST_ID +
+      ' .calc-card h3,#' +
+      HOST_ID +
+      ' .calc-card h4{color:#f8fafc!important;}' +
+      '#' +
+      HOST_ID +
+      ' table th{color:#94a3b8!important;background:#1e293b!important;}' +
+      '#' +
+      HOST_ID +
+      ' table td{color:#e2e8f0!important;border-color:#1e293b!important;}'
+    );
+  }
+
+  function injectSnapExportStyles(root) {
+    if (!root) return;
+    var doc = root.ownerDocument || document;
+    var existing = root.querySelector('style[data-snap-export="1"]');
+    if (existing) existing.remove();
+    var style = doc.createElement('style');
+    style.setAttribute('data-snap-export', '1');
+    style.textContent = snapExportCss();
+    root.insertBefore(style, root.firstChild);
+  }
+
+  function polishExportClone(clone) {
+    if (!clone || !clone.querySelectorAll) return;
+    clone.style.fontFamily = EXPORT_FONT;
+    clone.querySelectorAll('*').forEach(function (el) {
+      if (!el || !el.style) return;
+      el.style.transform = 'none';
+      el.style.animation = 'none';
+      el.style.transition = 'none';
+      el.style.filter = 'none';
+      el.style.backdropFilter = 'none';
+      if (
+        el.classList &&
+        (el.classList.contains('calc-card') || el.tagName === 'TD' || el.tagName === 'TH')
+      ) {
+        el.style.overflow = 'hidden';
+      }
+    });
+    clone.querySelectorAll('span,p,div,td,th,h1,h2,h3,h4,label').forEach(function (el) {
+      var t = (el.textContent || '').trim();
+      if (/[\u0600-\u06FF]/.test(t)) {
+        el.style.fontFamily = '"Cairo","Outfit","Segoe UI",Tahoma,sans-serif';
+        el.setAttribute('dir', 'rtl');
+        el.style.unicodeBidi = 'plaintext';
+      }
+    });
+  }
+
+  function buildExportBanner(title) {
+    var day =
+      window.LIVE_CRM_META && window.LIVE_CRM_META.day
+        ? window.LIVE_CRM_META.day
+        : new Date().getDate();
+    var dateStr = new Date().toLocaleDateString('en-GB', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+    var banner = document.createElement('div');
+    banner.className = 'snap-export-banner';
+    var left = document.createElement('div');
+    left.className = 'snap-export-banner-title';
+    left.textContent = title || 'Performance Snapshot';
+    var right = document.createElement('div');
+    right.className = 'snap-export-banner-meta';
+    right.textContent = 'MTD Day ' + day + '  ·  ' + dateStr;
+    banner.appendChild(left);
+    banner.appendChild(right);
+    return banner;
+  }
+
   async function captureElementToCanvasFixed(elementId, title) {
     var source = document.getElementById(elementId);
     if (!source) return null;
@@ -536,32 +775,21 @@
       clone.style.height = 'auto';
     }
 
-    var banner = document.createElement('div');
-    banner.style.cssText =
-      'font:700 13px/1.4 Segoe UI,Tahoma,sans-serif;color:#64748b;margin:0 0 8px;white-space:nowrap;';
-    var day =
-      window.LIVE_CRM_META && window.LIVE_CRM_META.day
-        ? window.LIVE_CRM_META.day
-        : new Date().getDate();
-    banner.textContent =
-      (title || 'Performance Snapshot') +
-      '  ·  Day ' +
-      day +
-      '  ·  ' +
-      new Date().toLocaleDateString('en-GB', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
-      });
-    host.appendChild(banner);
+    forceExportDarkTheme(host);
+    clone.style.background = '#0a0e1a';
+    clone.style.color = '#e2e8f0';
+    injectSnapExportStyles(host);
+    polishExportClone(clone);
+    host.appendChild(buildExportBanner(title));
     host.appendChild(clone);
     stripNonVisual(host);
     neutralizeZeroCanvases(host);
     document.body.appendChild(host);
 
+    await waitForExportFonts();
     await waitFrames(2);
     await new Promise(function (r) {
-      setTimeout(r, 80);
+      setTimeout(r, 120);
     });
 
     // Fit host tightly to laid-out content (never reuse pre-layout wrapped height).
@@ -585,8 +813,8 @@
     }
 
     try {
-      // Card-row landscape at scale 1.35 keeps text readable without the old hang.
-      var scale = meta.isCardRow ? 1.35 : meta.table && paintW > 1600 ? 1.5 : 2;
+      // DPR 2 for crisp Mega/Copy/Download on all surfaces.
+      var scale = EXPORT_SCALE;
       var bg = bgColor();
       var canvas = await withTimeout(
         html2canvas(host, {
@@ -617,18 +845,17 @@
           return isZeroPaintSurface(el);
         },
         onclone: function (doc) {
-          if (isLightTheme()) {
-            doc.body.classList.add('light-theme');
-            doc.documentElement.setAttribute('data-theme', 'light');
-          } else {
-            doc.body.classList.remove('light-theme');
-            doc.documentElement.setAttribute('data-theme', 'dark');
-          }
+          doc.body.classList.remove('light-theme');
+          doc.documentElement.setAttribute('data-theme', 'dark');
+          doc.body.setAttribute('data-theme', 'dark');
           var clonedHost = doc.getElementById(HOST_ID);
           if (clonedHost) {
             clonedHost.style.opacity = '1';
             clonedHost.style.display = 'block';
             clonedHost.style.visibility = 'visible';
+            forceExportDarkTheme(clonedHost);
+            injectSnapExportStyles(clonedHost);
+            polishExportClone(clonedHost);
             neutralizeZeroCanvases(clonedHost);
             stripNonVisual(clonedHost);
           }
