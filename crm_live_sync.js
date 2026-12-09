@@ -1345,8 +1345,11 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
       .filter(o => o.orderDay && o.orderDay <= dateInfo.ymd)
       .sort((a, b) => (b.orderDay || '').localeCompare(a.orderDay || '') || (b.orderTime || '').localeCompare(a.orderTime || ''));
     const crmUpgOrdersCount = repOrders.filter(o => o.isUpgrade).length;
-    const upgradeM2 = Math.max(upgEx.upgradeM2 || 0, upgEx.poolUpgRenew || 0);
-    const normalRenewals = Math.max(0, contracts - crmUpgOrdersCount);
+    // Universal rule: count = max(Excel/SCRM, CRM-verified paid upgrade orders). No invented numbers.
+    // Applies to upgradeM2 and its mirrors (poolRenewals, upgradeM2Total, upgRate).
+    // normalRenewals follows Achieved Upgrades = upgradeM2 after the same max().
+    const upgradeM2 = Math.max(upgEx.upgradeM2 || 0, upgEx.poolUpgRenew || 0, crmUpgOrdersCount);
+    const normalRenewals = Math.max(0, contracts - upgradeM2);
     const upgradeBase = upgEx.upgradeBase || 0;
 
     let lastDealDate = '-';
