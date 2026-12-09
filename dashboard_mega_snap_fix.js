@@ -15,6 +15,7 @@
   var HOST_ID = 'dashMegaSnapHost';
   var MIN_WIDTH = 640;
   var MIN_HEIGHT = 120;
+  var CONTENT_PAD = 12;
 
   function showSnapToast(msg, opts) {
     var holdMs = (opts && opts.holdMs) || 5200;
@@ -329,18 +330,19 @@
     // Fixed card width keeps text readable; one row = true landscape like Hussein's screen.
     var cardW = 380;
     var gap = 14;
-    var sidePad = 24;
     var rowW = n * cardW + Math.max(0, n - 1) * gap;
-    var totalW = rowW + sidePad * 2;
 
     host.style.display = 'block';
-    host.style.width = totalW + 'px';
-    host.style.minWidth = totalW + 'px';
+    host.style.width = 'auto';
+    host.style.minWidth = '0';
     host.style.maxWidth = 'none';
+    host.style.minHeight = '0';
+    host.style.height = 'auto';
     host.style.gridTemplateColumns = 'none';
     host.style.gap = '0';
-    host.style.padding = '16px ' + sidePad + 'px';
+    host.style.padding = CONTENT_PAD + 'px';
     host.style.boxSizing = 'border-box';
+    host.style.overflow = 'hidden';
 
     clone.classList.remove('team-cards-grid');
     clone.style.display = 'flex';
@@ -351,9 +353,12 @@
     clone.style.gap = gap + 'px';
     clone.style.width = rowW + 'px';
     clone.style.minWidth = rowW + 'px';
-    clone.style.maxWidth = 'none';
+    clone.style.maxWidth = rowW + 'px';
+    clone.style.height = 'auto';
+    clone.style.minHeight = '0';
     clone.style.gridTemplateColumns = 'none';
     clone.style.margin = '0';
+    clone.style.overflow = 'visible';
 
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
@@ -361,15 +366,18 @@
       card.style.width = cardW + 'px';
       card.style.minWidth = cardW + 'px';
       card.style.maxWidth = cardW + 'px';
+      card.style.height = 'auto';
       card.style.margin = '0';
       card.style.transform = 'none';
       card.style.animation = 'none';
       card.style.boxSizing = 'border-box';
     }
 
-    meta.width = totalW;
-    meta.cardRowWidth = totalW;
+    meta.cardRowWidth = rowW + CONTENT_PAD * 2;
     meta.cardCount = n;
+    // Drop stale on-screen wrapped height so paint uses post-layout measure only.
+    meta.height = 0;
+    meta.width = meta.cardRowWidth;
   }
 
   function buildHost(meta) {
@@ -384,15 +392,102 @@
       'z-index:-1',
       'opacity:1',
       'pointer-events:none',
-      'overflow:visible',
+      'overflow:hidden',
       'background:' + bgColor(),
-      'width:' + (meta.width + 48) + 'px',
-      'min-width:' + (meta.width + 48) + 'px',
-      'min-height:' + (meta.height + 48) + 'px',
-      'padding:16px',
+      'width:auto',
+      'min-width:0',
+      'min-height:0',
+      'height:auto',
+      'padding:' + CONTENT_PAD + 'px',
       'box-sizing:border-box'
     ].join(';');
     return host;
+  }
+
+  function measureTightContent(host) {
+    var hostRect = host.getBoundingClientRect();
+    var maxR = 0;
+    var maxB = 0;
+    var kids = host.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (!el || el.nodeType !== 1) continue;
+      if (el.style && el.style.display === 'none') continue;
+      var r = el.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      maxR = Math.max(maxR, r.right - hostRect.left);
+      maxB = Math.max(maxB, r.bottom - hostRect.top);
+    }
+    // Prefer scroll metrics when larger (tables).
+    maxR = Math.max(maxR, host.scrollWidth || 0);
+    maxB = Math.max(maxB, host.scrollHeight || 0);
+    return {
+      width: Math.max(MIN_WIDTH, Math.ceil(maxR)),
+      height: Math.max(MIN_HEIGHT, Math.ceil(maxB))
+    };
+  }
+
+  function parseCssColor(css) {
+    var c = document.createElement('canvas');
+    c.width = 1;
+    c.height = 1;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = css;
+    ctx.fillRect(0, 0, 1, 1);
+    var d = ctx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2] };
+  }
+
+  function cropCanvasToContent(canvas, bgCss, padPx) {
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width;
+    var h = canvas.height;
+    if (w < 2 || h < 2) return canvas;
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var bg = parseCssColor(bgCss || '#000000');
+    var tol = 18;
+    function isBlank(i) {
+      var o = i * 4;
+      var a = data[o + 3];
+      if (a < 8) return true;
+      return (
+        Math.abs(data[o] - bg.r) <= tol &&
+        Math.abs(data[o + 1] - bg.g) <= tol &&
+        Math.abs(data[o + 2] - bg.b) <= tol
+      );
+    }
+    var minX = w;
+    var minY = h;
+    var maxX = -1;
+    var maxY = -1;
+    var i = 0;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++, i++) {
+        if (!isBlank(i)) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0 || maxY < 0) return canvas;
+    var pad = Math.max(0, padPx | 0);
+    minX = Math.max(0, minX - pad);
+    minY = Math.max(0, minY - pad);
+    maxX = Math.min(w - 1, maxX + pad);
+    maxY = Math.min(h - 1, maxY + pad);
+    var cw = maxX - minX + 1;
+    var ch = maxY - minY + 1;
+    if (cw >= w - 2 && ch >= h - 2) return canvas;
+    var out = document.createElement('canvas');
+    out.width = cw;
+    out.height = ch;
+    var octx = out.getContext('2d');
+    octx.fillStyle = bgCss;
+    octx.fillRect(0, 0, cw, ch);
+    octx.drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+    return out;
   }
 
   async function captureElementToCanvasFixed(elementId, title) {
@@ -428,15 +523,22 @@
       // Keep wide tables landscape: never shrink below measured scroll width.
       var tableMin = Math.max(meta.width, 1200);
       meta.width = tableMin;
-      host.style.width = tableMin + 48 + 'px';
-      host.style.minWidth = tableMin + 48 + 'px';
+      meta.height = 0;
+      host.style.width = 'auto';
+      host.style.minWidth = '0';
+      host.style.padding = CONTENT_PAD + 'px';
       clone.style.width = tableMin + 'px';
       clone.style.minWidth = tableMin + 'px';
+      clone.style.height = 'auto';
+      clone.style.overflow = 'visible';
+    } else {
+      meta.height = 0;
+      clone.style.height = 'auto';
     }
 
     var banner = document.createElement('div');
     banner.style.cssText =
-      'font:700 13px/1.4 Segoe UI,Tahoma,sans-serif;color:#64748b;margin:0 0 10px;';
+      'font:700 13px/1.4 Segoe UI,Tahoma,sans-serif;color:#64748b;margin:0 0 8px;white-space:nowrap;';
     var day =
       window.LIVE_CRM_META && window.LIVE_CRM_META.day
         ? window.LIVE_CRM_META.day
@@ -462,25 +564,20 @@
       setTimeout(r, 80);
     });
 
-    var hostRect = host.getBoundingClientRect();
-    var paintW = Math.max(
-      MIN_WIDTH,
-      Math.ceil(hostRect.width) || meta.width + 48,
-      meta.width + 48,
-      meta.cardRowWidth || 0
-    );
-    var paintH = Math.max(
-      MIN_HEIGHT,
-      Math.ceil(host.scrollHeight) || meta.height + 48,
-      meta.height + 48
-    );
-    // Card rows must stay landscape (width > height). If wrap sneaks back, force width.
+    // Fit host tightly to laid-out content (never reuse pre-layout wrapped height).
+    var tight = measureTightContent(host);
+    var paintW = Math.max(tight.width, meta.cardRowWidth || 0, meta.isCardRow ? 0 : meta.width || 0);
+    var paintH = tight.height;
     if (meta.isCardRow && paintW <= paintH) {
-      paintW = Math.max(paintW, (meta.cardRowWidth || 1980), paintH + 200);
+      paintW = Math.max(paintW, meta.cardRowWidth || 1980);
     }
     host.style.width = paintW + 'px';
     host.style.minWidth = paintW + 'px';
+    host.style.maxWidth = paintW + 'px';
+    host.style.height = paintH + 'px';
     host.style.minHeight = paintH + 'px';
+    host.style.maxHeight = paintH + 'px';
+    host.style.overflow = 'hidden';
 
     if (paintW < 2 || paintH < 2) {
       host.remove();
@@ -490,16 +587,17 @@
     try {
       // Card-row landscape at scale 1.35 keeps text readable without the old hang.
       var scale = meta.isCardRow ? 1.35 : meta.table && paintW > 1600 ? 1.5 : 2;
+      var bg = bgColor();
       var canvas = await withTimeout(
         html2canvas(host, {
         scale: scale,
         useCORS: true,
         allowTaint: true,
-        backgroundColor: bgColor(),
+        backgroundColor: bg,
         width: paintW,
         height: paintH,
-        windowWidth: Math.max(paintW + 80, 1400),
-        windowHeight: Math.max(paintH + 80, 900),
+        windowWidth: Math.max(paintW + 40, 1200),
+        windowHeight: Math.max(paintH + 40, 700),
         scrollX: 0,
         scrollY: 0,
         x: 0,
@@ -553,6 +651,8 @@
             (canvas ? canvas.width + 'x' + canvas.height : 'null')
         );
       }
+      // Pixel auto-crop leftover blank margins (same path for Mega/Copy/Download).
+      canvas = cropCanvasToContent(canvas, bg, Math.round(CONTENT_PAD * scale));
       if (meta.isCardRow && canvas.width <= canvas.height) {
         throw new Error(
           'Card-row capture was not landscape (' +
