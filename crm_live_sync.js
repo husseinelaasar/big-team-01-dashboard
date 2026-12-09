@@ -493,6 +493,9 @@ async function fetchCrmPendingAndOrders(cookieHeader, monthStart, todayYmd) {
     const pkg = c[7] || '';
     const orderTime = c[8] || '';
     const mDate = orderTime.match(/(\d{4}-\d{2}-\d{2})/);
+    // CRM list pages can still return out-of-range rows; keep only the requested month window.
+    const orderDay = mDate ? mDate[1] : '';
+    if (!orderDay || orderDay < monthStart || orderDay > todayYmd) continue;
     mtdOrders.push({
       orderId: c[0],
       user: c[1],
@@ -505,7 +508,7 @@ async function fetchCrmPendingAndOrders(cookieHeader, monthStart, todayYmd) {
       packageContent: pkg,
       isUpgrade: /upgrade/i.test(pkg),
       orderTime,
-      orderDay: mDate ? mDate[1] : todayYmd,
+      orderDay,
       payMethod: c[9],
       currency: c[10]
     });
@@ -1342,7 +1345,7 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
 
     // Upgrade M2 count: cross-check Lens Student_detail cumulative + live CRM Upgrade orders in current month
     const repOrders = (ordersByRep[meta.name] || [])
-      .filter(o => o.orderDay && o.orderDay <= dateInfo.ymd)
+      .filter(o => o.orderDay && o.orderDay >= dateInfo.monthStart && o.orderDay <= dateInfo.ymd)
       .sort((a, b) => (b.orderDay || '').localeCompare(a.orderDay || '') || (b.orderTime || '').localeCompare(a.orderTime || ''));
     const crmUpgOrders = repOrders.filter(o => o.isUpgrade);
     const crmUpgOrdersRaw = crmUpgOrders.length;
@@ -1390,7 +1393,7 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
       yesterdayContracts: yst.buyers,
       upgradeM2,
       crmUpgradeOrders: crmUpgDistinctStudents,
-      crmUpgradeOrdersRaw,
+      crmUpgradeOrdersRaw: crmUpgOrdersRaw,
       excelUpgradeM2,
       normalRenewals,
       upgradeBase,
@@ -1731,23 +1734,45 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     console.error(msg);
     if (prevSnap && Array.isArray(prevSnap.reps) && Array.isArray(snapshot.reps)) {
       const nextByName = Object.fromEntries(snapshot.reps.map(r => [r.name, r]));
-      let patched = 0;
+      let patchedDeals = 0;
+      let patchedUpgrades = 0;
       for (const rep of prevSnap.reps) {
         const nxt = nextByName[rep.name];
-        if (!nxt || !nxt.lastDealDate || /no deal yet/i.test(String(nxt.lastDealDate))) continue;
-        rep.lastDealDate = nxt.lastDealDate;
-        rep.lastDealDays = nxt.lastDealDays;
-        rep.lastDealStudent = nxt.lastDealStudent;
-        patched++;
+        if (!nxt) continue;
+        // Keep cash/targets from prev; still apply upgrade classification from the fresh compute.
+        if (nxt.lastDealDate && !/no deal yet/i.test(String(nxt.lastDealDate))) {
+          rep.lastDealDate = nxt.lastDealDate;
+          rep.lastDealDays = nxt.lastDealDays;
+          rep.lastDealStudent = nxt.lastDealStudent;
+          patchedDeals++;
+        }
+        rep.upgradeM2 = nxt.upgradeM2;
+        rep.crmUpgradeOrders = nxt.crmUpgradeOrders;
+        rep.crmUpgradeOrdersRaw = nxt.crmUpgradeOrdersRaw;
+        rep.excelUpgradeM2 = nxt.excelUpgradeM2;
+        rep.normalRenewals = nxt.normalRenewals;
+        rep.poolRenewals = nxt.poolRenewals;
+        patchedUpgrades++;
       }
       if (snapshot.crm360 && Array.isArray(snapshot.crm360.recentOrders) && snapshot.crm360.recentOrders.length) {
         prevSnap.crm360 = prevSnap.crm360 || {};
         prevSnap.crm360.recentOrders = snapshot.crm360.recentOrders;
       }
+      prevSnap.kpis = prevSnap.kpis || {};
+      if (snapshot.kpis) {
+        prevSnap.kpis.upgradeM2Total = snapshot.kpis.upgradeM2Total;
+        prevSnap.kpis.upgradeBaseTotal = snapshot.kpis.upgradeBaseTotal;
+        prevSnap.kpis.mtdUpgradeOrders = snapshot.kpis.mtdUpgradeOrders;
+        prevSnap.kpis.mtdNormalOrders = snapshot.kpis.mtdNormalOrders;
+      }
+      prevSnap.meta = prevSnap.meta || {};
+      prevSnap.meta.generatedAt = (snapshot.meta && snapshot.meta.generatedAt) || prevSnap.meta.generatedAt;
+      prevSnap.meta.upgradeConsistencyWarnings = (snapshot.meta && snapshot.meta.upgradeConsistencyWarnings) || [];
+      prevSnap.meta.mtdUpgradeOrdersRaw = snapshot.meta && snapshot.meta.mtdUpgradeOrdersRaw;
       const kept = JSON.stringify(prevSnap, (_k, v) => (typeof v === 'number' && !Number.isFinite(v) ? null : v));
       fs.writeFileSync(SNAPSHOT_JSON, kept);
       fs.writeFileSync(SNAPSHOT_JS, `window.__LIVE_CRM_DATA__ = ${kept};\n`);
-      console.warn(`${msg} Kept cash. Updated last-deal dates for ${patched} reps.`);
+      console.warn(`${msg} Kept cash. Updated last-deal dates for ${patchedDeals} reps and upgrade fields for ${patchedUpgrades} reps.`);
       return prevSnap;
     }
     const err = new Error(msg);
