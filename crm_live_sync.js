@@ -1344,11 +1344,15 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     const repOrders = (ordersByRep[meta.name] || [])
       .filter(o => o.orderDay && o.orderDay <= dateInfo.ymd)
       .sort((a, b) => (b.orderDay || '').localeCompare(a.orderDay || '') || (b.orderTime || '').localeCompare(a.orderTime || ''));
-    const crmUpgOrdersCount = repOrders.filter(o => o.isUpgrade).length;
-    // Universal rule: count = max(Excel/SCRM, CRM-verified paid upgrade orders). No invented numbers.
-    // Applies to upgradeM2 and its mirrors (poolRenewals, upgradeM2Total, upgRate).
-    // normalRenewals follows Achieved Upgrades = upgradeM2 after the same max().
-    const upgradeM2 = Math.max(upgEx.upgradeM2 || 0, upgEx.poolUpgRenew || 0, crmUpgOrdersCount);
+    const crmUpgOrders = repOrders.filter(o => o.isUpgrade);
+    const crmUpgOrdersRaw = crmUpgOrders.length;
+    // Distinct studentId — same student with multiple upgrade orders counts once (e.g. 58575247).
+    const crmUpgDistinctStudents = new Set(
+      crmUpgOrders.map(o => String(o.studentId || '')).filter(Boolean)
+    ).size;
+    const excelUpgradeM2 = Math.max(upgEx.upgradeM2 || 0, upgEx.poolUpgRenew || 0);
+    // Universal rule: max(Excel/SCRM, CRM distinct paid upgrade students). No invented numbers.
+    const upgradeM2 = Math.max(excelUpgradeM2, crmUpgDistinctStudents);
     const normalRenewals = Math.max(0, contracts - upgradeM2);
     const upgradeBase = upgEx.upgradeBase || 0;
 
@@ -1385,7 +1389,9 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
       yesterdayCash: Math.round(yst.renewalCash),
       yesterdayContracts: yst.buyers,
       upgradeM2,
-      crmUpgradeOrders: crmUpgOrdersCount,
+      crmUpgradeOrders: crmUpgDistinctStudents,
+      crmUpgradeOrdersRaw,
+      excelUpgradeM2,
       normalRenewals,
       upgradeBase,
       upgradeGoal20: Math.ceil(upgradeBase * 0.20),
@@ -1479,7 +1485,46 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
   const upgradeTotal = reps.reduce((s, r) => s + r.upgradeM2, 0);
   const upgradeBaseTotal = reps.reduce((s, r) => s + r.upgradeBase, 0);
   const mtdUpgradeOrdersTotal = reps.reduce((s, r) => s + (r.crmUpgradeOrders || 0), 0);
+  const mtdUpgradeOrdersRawTotal = reps.reduce((s, r) => s + (r.crmUpgradeOrdersRaw || 0), 0);
   const mtdNormalOrdersTotal = Math.max(0, totalContracts - mtdUpgradeOrdersTotal);
+
+  // Permanent consistency check — warn only; never block publish or rewrite numbers.
+  const upgradeConsistencyWarnings = [];
+  for (const r of reps) {
+    const excel = Number(r.excelUpgradeM2) || 0;
+    const distinct = Number(r.crmUpgradeOrders) || 0;
+    const raw = Number(r.crmUpgradeOrdersRaw) || 0;
+    const m2 = Number(r.upgradeM2) || 0;
+    if (raw > distinct) {
+      upgradeConsistencyWarnings.push(
+        `[M2 CHECK] ${r.name}: duplicate CRM upgrade students — rawOrders=${raw} distinctStudents=${distinct}`
+      );
+    }
+    if (m2 < distinct) {
+      upgradeConsistencyWarnings.push(
+        `[M2 CHECK] ${r.name}: upgradeM2 (${m2}) < CRM distinct students (${distinct})`
+      );
+    }
+    if (excel > distinct) {
+      upgradeConsistencyWarnings.push(
+        `[M2 CHECK] ${r.name}: Excel/SCRM ahead of CRM — excel=${excel} crmDistinct=${distinct} upgradeM2=${m2}`
+      );
+    }
+  }
+  if (mtdUpgradeOrdersRawTotal > mtdUpgradeOrdersTotal) {
+    upgradeConsistencyWarnings.push(
+      `[M2 CHECK] GLOBAL: CRM upgrade rawOrders=${mtdUpgradeOrdersRawTotal} > distinctStudents=${mtdUpgradeOrdersTotal} (duplicates present)`
+    );
+  }
+  if (upgradeTotal !== mtdUpgradeOrdersTotal) {
+    upgradeConsistencyWarnings.push(
+      `[M2 CHECK] GLOBAL: upgradeM2Total=${upgradeTotal} vs mtdUpgradeOrders(distinct)=${mtdUpgradeOrdersTotal} (excelAhead or crmAhead gap=${upgradeTotal - mtdUpgradeOrdersTotal})`
+    );
+  }
+  for (const w of upgradeConsistencyWarnings) console.warn(w);
+  if (upgradeConsistencyWarnings.length) {
+    console.warn(`[M2 CHECK] ${upgradeConsistencyWarnings.length} upgrade consistency warning(s) — publish not blocked`);
+  }
 
   const kpis = {
     totalCash,
@@ -1618,7 +1663,9 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
         englishClubExcel: excelData.files?.englishClub?.mtime || 'N/A',
         sopExcel: excelData.files?.sop?.mtime || 'N/A'
       },
-      sourceFiles: excelData.files || {}
+      sourceFiles: excelData.files || {},
+      upgradeConsistencyWarnings,
+      mtdUpgradeOrdersRaw: mtdUpgradeOrdersRawTotal
     },
     kpis,
     pacingCurve: PACING_CURVE,
@@ -1725,6 +1772,7 @@ if (require.main === module) {
       console.log(`  Cash: $${snap.kpis.totalCash.toLocaleString()} / $${snap.kpis.totalTarget.toLocaleString()} (${snap.kpis.sectorAchPct}%) | Contracts: ${snap.kpis.totalContracts}`);
       console.log(`  Teams (by Ach%): ${snap.teamLeaderboard.map(t => `${t.team}:${t.officialAch}%($${t.cash})`).join(' | ')}`);
       console.log(`  Pending Deals: ${snap.kpis.unprocessedCount} ($${snap.kpis.unprocessedUsd}) | Calls Today: ${snap.crm360.calls.summary.totalCalls} | Pools Total: ${snap.kpis.totalPoolStudents} | On Duty: ${snap.kpis.onDutyTodayCount}/${ROSTER.length}`);
+      console.log(`  M2: upgradeM2Total=${snap.kpis.upgradeM2Total} | CRM distinct=${snap.kpis.mtdUpgradeOrders} | CRM raw=${snap.meta.mtdUpgradeOrdersRaw || 'n/a'} | warnings=${(snap.meta.upgradeConsistencyWarnings || []).length}`);
     })
     .catch(err => {
       console.error('[CRM SYNC FAILED]', err);
