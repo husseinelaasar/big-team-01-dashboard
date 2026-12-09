@@ -374,6 +374,40 @@ async function fetchCrmGroupFollowOrder(cookieHeader, startDate = null, endDate 
   return { teamTotals, repRows };
 }
 
+function matchRosterRep(ssRaw) {
+  const ssLower = String(ssRaw || '').trim().toLowerCase();
+  if (!ssLower) return null;
+  if (REP_BY_KEY[ssLower]) return REP_BY_KEY[ssLower];
+  let hit = null;
+  for (const rep of ROSTER) {
+    if (!ssLower.includes(rep.crmKey)) continue;
+    if (hit) return null;
+    hit = rep;
+  }
+  return hit;
+}
+
+function formatOrderDayLabel(orderDay) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(orderDay || '');
+  if (!m) return null;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthIdx = parseInt(m[2], 10) - 1;
+  if (monthIdx < 0 || monthIdx > 11) return null;
+  return `${months[monthIdx]} ${parseInt(m[3], 10)}, ${m[1]}`;
+}
+
+function daysSinceYmd(todayYmd, orderDay) {
+  const parse = (ymd) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd || '');
+    if (!m) return null;
+    return Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+  };
+  const todayUtc = parse(todayYmd);
+  const orderUtc = parse(orderDay);
+  if (todayUtc == null || orderUtc == null) return null;
+  return Math.max(0, Math.round((todayUtc - orderUtc) / 86400000));
+}
+
 async function fetchCrmPendingAndOrders(cookieHeader, monthStart, todayYmd) {
   // 1. deal_order_new.php (real-time unprocessed deals & split orders)
   const dealRes = await fetchText('https://crm.51talkjr.com/admin/order/deal_order_new.php', {
@@ -403,38 +437,58 @@ async function fetchCrmPendingAndOrders(cookieHeader, monthStart, todayYmd) {
     if (recentDealOrders.length < 30) recentDealOrders.push(item);
   }
 
-  // 2. new_order_list_new.php (MTD itemized closed orders; GET defaults to current month & avoids missing split/status rows)
-  const body = new URLSearchParams({
-    start: monthStart,
-    end: todayYmd,
-    submit: 'Query'
-  }).toString();
-  let listRes = await fetchText('https://crm.51talkjr.com/admin/order/new_order_list_new.php', {
-    method: 'POST',
-    headers: {
-      Cookie: cookieHeader,
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'User-Agent': 'Mozilla/5.0'
-    },
-    body
-  });
+  // 2. new_order_list_new.php — every page of the month, not the first screen only.
+  const listHeaders = { Cookie: cookieHeader, 'User-Agent': 'Mozilla/5.0' };
+  const listBase = `https://crm.51talkjr.com/admin/order/new_order_list_new.php?start=${encodeURIComponent(monthStart)}&end=${encodeURIComponent(todayYmd)}&filterCustomer=all&status=all&submit=Query`;
+  let listRes = await fetchText(`${listBase}&PageID=1`, { headers: listHeaders });
   let listRows = extractTableRowsFromHtml(listRes.text);
   if (listRows.filter(c => c.length >= 11 && /^\d+$/.test(c[0])).length === 0) {
+    const body = new URLSearchParams({
+      start: monthStart,
+      end: todayYmd,
+      filterCustomer: 'all',
+      status: 'all',
+      submit: 'Query'
+    }).toString();
     listRes = await fetchText('https://crm.51talkjr.com/admin/order/new_order_list_new.php', {
-      headers: { Cookie: cookieHeader, 'User-Agent': 'Mozilla/5.0' }
+      method: 'POST',
+      headers: { ...listHeaders, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body
     });
     listRows = extractTableRowsFromHtml(listRes.text);
+  }
+  const pageBanner = cleanHtmlText(listRes.text);
+  const pageMatch = pageBanner.match(/Total Pages\s*:\s*(\d+)/i) || pageBanner.match(/共\s*(\d+)\s*页/);
+  const totalPages = Math.min(40, Math.max(1, pageMatch ? parseInt(pageMatch[1], 10) : 1));
+  const seenOrderKeys = new Set();
+  for (const row of listRows) {
+    if (/^\d+$/.test(row[0] || '')) seenOrderKeys.add(`${row[0]}|${row[2]}`);
+  }
+  for (let pageNum = 2; pageNum <= totalPages; pageNum++) {
+    const pageRes = await fetchText(`${listBase}&PageID=${pageNum}`, { headers: listHeaders });
+    const pageRows = extractTableRowsFromHtml(pageRes.text);
+    let added = 0;
+    for (const row of pageRows) {
+      const key = `${row[0]}|${row[2]}`;
+      if (!/^\d+$/.test(row[0] || '') || seenOrderKeys.has(key)) continue;
+      seenOrderKeys.add(key);
+      listRows.push(row);
+      added++;
+    }
+    if (added === 0) break;
   }
   const cleanBanner = cleanHtmlText(listRes.text);
   const mtdMatch = cleanBanner.match(/Revenue of the month[：:]\s*([\d.,]+)\(USD\)\s*\|\s*Number of payments[：:]\s*(\d+)/i);
   const dayMatch = cleanBanner.match(/Revenue of the day[：:]\s*([\d.,]+)\(USD\)\s*\|\s*Number of payments[：:]\s*(\d+)/i);
 
   const mtdOrders = [];
+  const parsedOrderKeys = new Set();
   for (const c of listRows) {
     if (c.length < 11 || !/^\d+$/.test(c[0])) continue;
-    const ssRaw = (c[3] || '').trim();
-    const ssLower = ssRaw.toLowerCase();
-    const repMeta = REP_BY_KEY[ssLower];
+    const parsedKey = `${c[0]}|${c[2]}`;
+    if (parsedOrderKeys.has(parsedKey)) continue;
+    parsedOrderKeys.add(parsedKey);
+    const repMeta = matchRosterRep(c[3]);
     if (!repMeta) continue;
     const pkg = c[7] || '';
     const orderTime = c[8] || '';
@@ -1287,7 +1341,9 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     const officialAch = target > 0 ? Number(((cash / target) * 100).toFixed(1)) : 0;
 
     // Upgrade M2 count: cross-check Lens Student_detail cumulative + live CRM Upgrade orders in current month
-    const repOrders = (ordersByRep[meta.name] || []).sort((a, b) => b.orderTime.localeCompare(a.orderTime));
+    const repOrders = (ordersByRep[meta.name] || [])
+      .filter(o => o.orderDay && o.orderDay <= dateInfo.ymd)
+      .sort((a, b) => (b.orderDay || '').localeCompare(a.orderDay || '') || (b.orderTime || '').localeCompare(a.orderTime || ''));
     const crmUpgOrdersCount = repOrders.filter(o => o.isUpgrade).length;
     const upgradeM2 = Math.max(upgEx.upgradeM2 || 0, upgEx.poolUpgRenew || 0);
     const normalRenewals = Math.max(0, contracts - crmUpgOrdersCount);
@@ -1299,10 +1355,8 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     if (repOrders.length > 0) {
       const latest = repOrders[0];
       lastDealStudent = latest.studentId;
-      const dObj = new Date(latest.orderDay + 'T00:00:00');
-      const nowD = new Date(dateInfo.ymd + 'T00:00:00');
-      lastDealDays = Math.max(0, Math.round((nowD - dObj) / 86400000));
-      lastDealDate = `${dateInfo.shortMonth} ${parseInt(latest.orderDay.slice(8, 10), 10)}, ${dateInfo.year}`;
+      lastDealDays = daysSinceYmd(dateInfo.ymd, latest.orderDay);
+      lastDealDate = formatOrderDayLabel(latest.orderDay) || latest.orderDay;
     }
 
     const callStat = callRepMap[meta.name] || null;
@@ -1338,7 +1392,7 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
       refPaid: mtd.refPaid || 0,
       refCash: mtd.refCash || 0,
       perCapita: Math.round(mtd.perCapita || (contracts > 0 ? cash / contracts : 0)),
-      lastDealDays: lastDealDays === null ? 99 : lastDealDays,
+      lastDealDays: lastDealDays === null ? '—' : lastDealDays,
       lastDealDate: lastDealDate === '-' ? 'No Deal Yet MTD' : lastDealDate,
       lastDealStudent,
       onDutyToday: dutyStat.onDutyToday || (callStat && callStat.totalCalls > 0) || (hostStat && hostStat.onDuty > 0),
@@ -1623,8 +1677,29 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     ? Math.max(1000, prevCash * 0.50)
     : Math.max(100, prevCash * 0.05);
   if (prevCash >= 1000 && nextCash < wipeFloor) {
-    const msg = `[CRM SYNC GUARD] Refusing publish: nextCash=$${nextCash} would wipe priorCash=$${prevCash} (floor=$${Math.round(wipeFloor)}). Keeping previous snapshot.`;
+    const msg = `[CRM SYNC GUARD] Refusing cash publish: nextCash=$${nextCash} would wipe priorCash=$${prevCash} (floor=$${Math.round(wipeFloor)}).`;
     console.error(msg);
+    if (prevSnap && Array.isArray(prevSnap.reps) && Array.isArray(snapshot.reps)) {
+      const nextByName = Object.fromEntries(snapshot.reps.map(r => [r.name, r]));
+      let patched = 0;
+      for (const rep of prevSnap.reps) {
+        const nxt = nextByName[rep.name];
+        if (!nxt || !nxt.lastDealDate || /no deal yet/i.test(String(nxt.lastDealDate))) continue;
+        rep.lastDealDate = nxt.lastDealDate;
+        rep.lastDealDays = nxt.lastDealDays;
+        rep.lastDealStudent = nxt.lastDealStudent;
+        patched++;
+      }
+      if (snapshot.crm360 && Array.isArray(snapshot.crm360.recentOrders) && snapshot.crm360.recentOrders.length) {
+        prevSnap.crm360 = prevSnap.crm360 || {};
+        prevSnap.crm360.recentOrders = snapshot.crm360.recentOrders;
+      }
+      const kept = JSON.stringify(prevSnap, (_k, v) => (typeof v === 'number' && !Number.isFinite(v) ? null : v));
+      fs.writeFileSync(SNAPSHOT_JSON, kept);
+      fs.writeFileSync(SNAPSHOT_JS, `window.__LIVE_CRM_DATA__ = ${kept};\n`);
+      console.warn(`${msg} Kept cash. Updated last-deal dates for ${patched} reps.`);
+      return prevSnap;
+    }
     const err = new Error(msg);
     err.code = 'CASH_WIPE_GUARD';
     err.previous = prevSnap;
