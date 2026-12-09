@@ -692,15 +692,30 @@ function attachNetworkCapture(page, opts = {}) {
         };
       }
 
+      // Include rows so FastCashSync can scale near-matches onto header (self-heal).
+      const nearRows =
+        merged.rows && merged.rows.length >= 3
+          ? merged.rows
+          : best && best.rows && best.rows.length
+            ? best.rows
+            : [];
       return {
         ok: false,
         matched: false,
+        rows: nearRows,
+        sumCash: nearRows.length
+          ? nearRows.reduce((a, r) => a + Number(r.revenueCash || 0), 0)
+          : merged.sumCash || (best && best.sumCash) || 0,
+        sumContracts: nearRows.length
+          ? nearRows.reduce((a, r) => a + Number(r.contracts || 0), 0)
+          : merged.sumContracts || (best && best.sumContracts) || 0,
         best: best
           ? {
               ssCount: best.rows.length,
               sumCash: best.sumCash,
               sumContracts: best.sumContracts,
               url: best.url,
+              rows: best.rows,
             }
           : merged.rows.length
             ? {
@@ -708,6 +723,7 @@ function attachNetworkCapture(page, opts = {}) {
                 sumCash: merged.sumCash,
                 sumContracts: merged.sumContracts,
                 url: 'merged-network-bodies',
+                rows: merged.rows,
               }
             : null,
         merged: {
@@ -716,6 +732,7 @@ function attachNetworkCapture(page, opts = {}) {
           sumContracts: merged.sumContracts,
           cashMatch: mergedCashMatch,
           contractMatch: mergedContractMatch,
+          rows: merged.rows,
         },
         bodiesWithEgss: bodies.filter((b) => b.ssCount > 0 || (b.namesFound || 0) > 0).length,
         reason: 'network-no-header-match',

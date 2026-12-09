@@ -1,4 +1,4 @@
-# Near-realtime Lens cash MATCH sync (v1q).
+﻿# Near-realtime Lens cash MATCH sync (v1q).
 # Path: CASH tab -> Expand-all -> BI XHR JSON -> DOM scrape (Export only with -TryExport).
 # Gate: sum(SS) === Lens header. No Master exporter fallback by default.
 # -Prep: one-shot stop schedules + kill automation chrome/node + clear lock (fewer manual steps).
@@ -188,4 +188,27 @@ Write-Log ("Running lens_cash_header_sync.js " + ($argsList -join " "))
 & $NodeExe $jsPath @argsList
 $code = $LASTEXITCODE
 Write-Log ("===== Lens Cash Header Sync END exit=" + $code + " =====")
+
+# Self-heal without Disabled ExpandAll task: Area xlsx header-match + publish.
+if ($code -ne 0 -and -not $ProbeOnly -and -not $ReapplyLastFixture) {
+  $healJs = Join-Path $WorkDir "src\lens_cash_area_self_heal.js"
+  if (Test-Path $healJs) {
+    Write-Log "SELF-HEAL: Chrome/Expand-all missed — trying Area xlsx header-match publish"
+    $healArgs = @()
+    if (-not $SkipPublish) { $healArgs += "--publish" }
+    & $NodeExe $healJs @healArgs
+    $healCode = $LASTEXITCODE
+    Write-Log ("SELF-HEAL area exit=" + $healCode)
+    if ($healCode -eq 0) { $code = 0 }
+  }
+}
+
+# Watchdog: if Pages/live still stale vs Lens (~20m), leave stale marker / re-trigger heal note
+$watchJs = Join-Path $WorkDir "src\lens_pages_stale_watchdog.js"
+if ((Test-Path $watchJs) -and -not $ProbeOnly) {
+  Write-Log "WATCHDOG: checking Pages freshness vs Lens"
+  & $NodeExe $watchJs "--max-age-min=20"
+  Write-Log ("WATCHDOG exit=" + $LASTEXITCODE)
+}
+
 exit $code

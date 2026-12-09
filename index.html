@@ -308,6 +308,9 @@
     </div>
 
 
+    <!-- Lens cash stale-since banner (client-side age from live_crm_data.js meta) -->
+    <div id="lensCashStaleBanner" style="display:none; margin: 0 0 12px 0; padding: 10px 14px; border-radius: 10px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fbbf24; font-size: 0.82rem; font-weight: 700; align-items: center; gap: 8px; flex-wrap: wrap;"></div>
+
     <!-- Data Synchronization Verification Widget -->
     <div class="sheet-sync-container">
       <div class="sheet-sync-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -2818,8 +2821,8 @@
   <script src="crm_live_bridge.js?v=20261202_dl3"></script>
   <!-- Boot order: cash + dashboard first. Uncovered (~3.4MB) last so it cannot
        starve the loader failsafe or delay Overview paint. -->
-  <script src="live_crm_data.js?v=20261209_102500_lens50722" defer></script>
-  <script src="dashboard.js?v=20261209_093810" defer></script>
+  <script src="live_crm_data.js?v=20261209_103500_selfheal" defer></script>
+  <script src="dashboard.js?v=20261209_103500_selfheal" defer></script>
   <!-- DL-19: override Mega Group capture after obfuscated dashboard.js?v=20261209_093810"dashboard_mega_snap_fix.js?v=20261206105534_dec" defer></script>
   <script src="dashboard_integrity_guard.js?v=20261202_dl3d" defer></script>
   <script src="dashboard_ai_command_suite.js?v=20261206_134500_audit" defer></script>
