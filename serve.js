@@ -604,3 +604,13 @@ server.listen(PORT, () => {
     if (!liveSyncState.inProgress) triggerLiveSync('full').catch(() => {});
   }, FULL_SYNC_INTERVAL_MS);
 });
+
+const loopbackServer = http.createServer((req, res) => {
+  server.emit('request', req, res);
+});
+loopbackServer.on('clientError', (_err, socket) => {
+  if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
+});
+loopbackServer.listen(8765, '127.0.0.1', () => {
+  console.log('Loopback dashboard at http://127.0.0.1:8765/');
+});
