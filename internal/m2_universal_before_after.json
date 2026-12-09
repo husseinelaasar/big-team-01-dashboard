@@ -1,0 +1,413 @@
+{
+  "rule": "max(Excel/SCRM, CRM-verified paid upgrade orders)",
+  "changed_reps_only": [
+    {
+      "name": "EGSS-juliamonir01",
+      "crmUpgradeOrders": 1,
+      "changes": {
+        "upgradeM2": {
+          "from": 0,
+          "to": 1
+        },
+        "poolRenewals": {
+          "from": 0,
+          "to": 1
+        },
+        "convPct": {
+          "from": 0.0,
+          "to": 3.8
+        }
+      }
+    },
+    {
+      "name": "EGSS-nohayoussry",
+      "crmUpgradeOrders": 1,
+      "changes": {
+        "upgradeM2": {
+          "from": 0,
+          "to": 1
+        },
+        "poolRenewals": {
+          "from": 0,
+          "to": 1
+        },
+        "convPct": {
+          "from": 0.0,
+          "to": 5.3
+        }
+      }
+    },
+    {
+      "name": "EGSS-mohamedha",
+      "crmUpgradeOrders": 4,
+      "changes": {
+        "upgradeM2": {
+          "from": 3,
+          "to": 4
+        },
+        "poolRenewals": {
+          "from": 3,
+          "to": 4
+        },
+        "convPct": {
+          "from": 17.6,
+          "to": 23.5
+        }
+      }
+    },
+    {
+      "name": "EGSS-ahmedshoukry",
+      "crmUpgradeOrders": 0,
+      "changes": {
+        "normalRenewals": {
+          "from": 2,
+          "to": 1
+        },
+        "convPct": {
+          "from": 5.9,
+          "to": 5.9
+        }
+      }
+    }
+  ],
+  "totals": {
+    "upgradeM2Total_before": 15,
+    "upgradeM2Total_after": 18,
+    "mtdUpgradeOrders": 16,
+    "delta": 3,
+    "excel_ahead_after": [
+      "EGSS-abdelrhmanshehata",
+      "EGSS-ahmedshoukry"
+    ],
+    "reconcile": "upgradeM2Total after=18; mtdUpgradeOrders=16; gap=2 = Excel-ahead (abdelrhmanshehata, ahmedshoukry)"
+  },
+  "before_reps": [
+    {
+      "name": "EGSS-ashraqatal",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 3,
+      "upgradeBase": 19,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-abdelrahmannasef",
+      "upgradeM2": 2,
+      "poolRenewals": 2,
+      "crmUpgradeOrders": 2,
+      "normalRenewals": 1,
+      "upgradeBase": 19,
+      "convPct": 10.5
+    },
+    {
+      "name": "EGSS-titooooo",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 3,
+      "upgradeBase": 18,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-juliamonir01",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 1,
+      "normalRenewals": 0,
+      "upgradeBase": 26,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-samira01",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 1,
+      "upgradeBase": 23,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-ibrahimismaiel",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 3,
+      "upgradeBase": 16,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-omarmoneb",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 4,
+      "upgradeBase": 15,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-mahmoudkhamis",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 2,
+      "upgradeBase": 21,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-ehabzaky01",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 4,
+      "upgradeBase": 30,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-abdelrhmanshehata",
+      "upgradeM2": 2,
+      "poolRenewals": 2,
+      "crmUpgradeOrders": 1,
+      "normalRenewals": 0,
+      "upgradeBase": 18,
+      "convPct": 11.1
+    },
+    {
+      "name": "EGSS-amrsafwat",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 2,
+      "upgradeBase": 17,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-nohayoussry",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 1,
+      "normalRenewals": 2,
+      "upgradeBase": 19,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-alihesham01",
+      "upgradeM2": 2,
+      "poolRenewals": 2,
+      "crmUpgradeOrders": 2,
+      "normalRenewals": 1,
+      "upgradeBase": 25,
+      "convPct": 8.0
+    },
+    {
+      "name": "EGSS-hayamhassan",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 2,
+      "upgradeBase": 22,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-marwaahmed",
+      "upgradeM2": 1,
+      "poolRenewals": 1,
+      "crmUpgradeOrders": 1,
+      "normalRenewals": 1,
+      "upgradeBase": 16,
+      "convPct": 6.2
+    },
+    {
+      "name": "EGSS-mohamedha",
+      "upgradeM2": 3,
+      "poolRenewals": 3,
+      "crmUpgradeOrders": 4,
+      "normalRenewals": 2,
+      "upgradeBase": 17,
+      "convPct": 17.6
+    },
+    {
+      "name": "EGSS-mahmoud04",
+      "upgradeM2": 4,
+      "poolRenewals": 4,
+      "crmUpgradeOrders": 4,
+      "normalRenewals": 4,
+      "upgradeBase": 21,
+      "convPct": 19.0
+    },
+    {
+      "name": "EGSS-ahmedshoukry",
+      "upgradeM2": 1,
+      "poolRenewals": 1,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 2,
+      "upgradeBase": 17,
+      "convPct": 5.9
+    }
+  ],
+  "after_reps": [
+    {
+      "name": "EGSS-ashraqatal",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 3,
+      "upgradeBase": 19,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-abdelrahmannasef",
+      "upgradeM2": 2,
+      "poolRenewals": 2,
+      "crmUpgradeOrders": 2,
+      "normalRenewals": 1,
+      "upgradeBase": 19,
+      "convPct": 10.5
+    },
+    {
+      "name": "EGSS-titooooo",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 3,
+      "upgradeBase": 18,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-juliamonir01",
+      "upgradeM2": 1,
+      "poolRenewals": 1,
+      "crmUpgradeOrders": 1,
+      "normalRenewals": 0,
+      "upgradeBase": 26,
+      "convPct": 3.8
+    },
+    {
+      "name": "EGSS-samira01",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 1,
+      "upgradeBase": 23,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-ibrahimismaiel",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 3,
+      "upgradeBase": 16,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-omarmoneb",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 4,
+      "upgradeBase": 15,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-mahmoudkhamis",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 2,
+      "upgradeBase": 21,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-ehabzaky01",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 4,
+      "upgradeBase": 30,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-abdelrhmanshehata",
+      "upgradeM2": 2,
+      "poolRenewals": 2,
+      "crmUpgradeOrders": 1,
+      "normalRenewals": 0,
+      "upgradeBase": 18,
+      "convPct": 11.1
+    },
+    {
+      "name": "EGSS-amrsafwat",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 2,
+      "upgradeBase": 17,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-nohayoussry",
+      "upgradeM2": 1,
+      "poolRenewals": 1,
+      "crmUpgradeOrders": 1,
+      "normalRenewals": 2,
+      "upgradeBase": 19,
+      "convPct": 5.3
+    },
+    {
+      "name": "EGSS-alihesham01",
+      "upgradeM2": 2,
+      "poolRenewals": 2,
+      "crmUpgradeOrders": 2,
+      "normalRenewals": 1,
+      "upgradeBase": 25,
+      "convPct": 8.0
+    },
+    {
+      "name": "EGSS-hayamhassan",
+      "upgradeM2": 0,
+      "poolRenewals": 0,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 2,
+      "upgradeBase": 22,
+      "convPct": 0.0
+    },
+    {
+      "name": "EGSS-marwaahmed",
+      "upgradeM2": 1,
+      "poolRenewals": 1,
+      "crmUpgradeOrders": 1,
+      "normalRenewals": 1,
+      "upgradeBase": 16,
+      "convPct": 6.2
+    },
+    {
+      "name": "EGSS-mohamedha",
+      "upgradeM2": 4,
+      "poolRenewals": 4,
+      "crmUpgradeOrders": 4,
+      "normalRenewals": 2,
+      "upgradeBase": 17,
+      "convPct": 23.5
+    },
+    {
+      "name": "EGSS-mahmoud04",
+      "upgradeM2": 4,
+      "poolRenewals": 4,
+      "crmUpgradeOrders": 4,
+      "normalRenewals": 4,
+      "upgradeBase": 21,
+      "convPct": 19.0
+    },
+    {
+      "name": "EGSS-ahmedshoukry",
+      "upgradeM2": 1,
+      "poolRenewals": 1,
+      "crmUpgradeOrders": 0,
+      "normalRenewals": 1,
+      "upgradeBase": 17,
+      "convPct": 5.9
+    }
+  ],
+  "note": "Live cash wipe-guard currently blocks republish when CRM cash scrape returns 0; numbers below are formula-applied to current snapshot fields (no forced values)."
+}
