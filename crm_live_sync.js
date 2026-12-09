@@ -117,6 +117,40 @@ function getEgyptDateParts(dateObj = new Date()) {
   };
 }
 
+function getM2FirstPackageWindow(dateInfo) {
+  let targetMonth = Number(dateInfo.month) - 2;
+  let targetYear = Number(dateInfo.year);
+  if (targetMonth <= 0) {
+    targetMonth += 12;
+    targetYear -= 1;
+  }
+  const daysInTargetMonth = new Date(targetYear, targetMonth, 0).getDate();
+  const ymDash = `${targetYear}-${pad2(targetMonth)}`;
+  return {
+    year: targetYear,
+    month: targetMonth,
+    ymDash,
+    ymCompact: `${targetYear}${pad2(targetMonth)}`,
+    start: `${ymDash}-01`,
+    end: `${ymDash}-${pad2(daysInTargetMonth)}`
+  };
+}
+
+function normalizeFirstPurchaseYmd(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s || s === '-' || /^(null|none|undefined|nan)$/i.test(s)) return '';
+  let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:\b|T|\s|$)/);
+  if (!m) {
+    m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+  }
+  if (!m) return '';
+  const y = parseInt(m[1], 10);
+  const mo = parseInt(m[2], 10);
+  const d = parseInt(m[3], 10);
+  if (mo < 1 || mo > 12 || d < 1 || d > new Date(y, mo, 0).getDate()) return '';
+  return `${y}-${pad2(mo)}-${pad2(d)}`;
+}
+
 function cleanHtmlText(str) {
   return String(str || '')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -1302,6 +1336,95 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     console.warn('[Sync] official upgrade base map overlay skipped:', e.message);
   }
   const excelLensTargets = excelData.repTargetsFromLens || {};
+  const m2Window = getM2FirstPackageWindow(dateInfo);
+  const existingSnapshotForBase = (!Array.isArray(excelData.upgradeStudents) || excelData.upgradeStudents.length === 0)
+    ? readJsonFileSafe(SNAPSHOT_JSON, null)
+    : null;
+  const upgradeStudentsSource = (Array.isArray(excelData.upgradeStudents) && excelData.upgradeStudents.length > 0)
+    ? excelData.upgradeStudents
+    : ((existingSnapshotForBase && Array.isArray(existingSnapshotForBase.upgradeBaseStudents)) ? existingSnapshotForBase.upgradeBaseStudents : []);
+
+  const rosterRepByLower = Object.fromEntries(ROSTER.map(r => [r.name.toLowerCase(), r.name]));
+  const firstPurchaseByStudentId = new Map();
+  const excelUpgStudentsByRep = {};
+  const excelQualifiedByRep = {};
+  const m2ExclusionsMap = new Map();
+
+  function recordM2Exclusion({ rep, studentId, source, rawFirstPurchase, firstPkgYmd, reason }) {
+    const sid = String(studentId || '').trim() || '(missing)';
+    const key = `${rep}|${sid}`;
+    const existing = m2ExclusionsMap.get(key);
+    if (existing) {
+      if (!existing.sources.includes(source)) existing.sources.push(source);
+      if (!existing.firstPkgDisplay && (firstPkgYmd || rawFirstPurchase)) {
+        existing.firstPkgDisplay = firstPkgYmd || rawFirstPurchase;
+      }
+      return;
+    }
+    m2ExclusionsMap.set(key, {
+      rep,
+      studentId: sid,
+      sources: [source],
+      firstPkgDisplay: firstPkgYmd || rawFirstPurchase || 'MISSING',
+      reason
+    });
+  }
+
+  for (const stu of upgradeStudentsSource) {
+    const sid = String(stu.StudentID || '').trim();
+    const rawFirst = String(stu.FirstPurchaseDay || '').trim();
+    const firstPkgYmd = normalizeFirstPurchaseYmd(rawFirst);
+    const repRaw = String(stu.Representative || '').trim();
+    const canonicalRep = rosterRepByLower[repRaw.toLowerCase()] || repRaw;
+    if (sid) {
+      const prev = firstPurchaseByStudentId.get(sid);
+      if (!prev || (!prev.firstPkgYmd && firstPkgYmd)) {
+        firstPurchaseByStudentId.set(sid, {
+          studentId: sid,
+          rep: canonicalRep,
+          rawFirstPurchase: rawFirst,
+          firstPkgYmd
+        });
+      }
+    }
+    if (Number(stu.UpgradeM2) === 1 && canonicalRep) {
+      const repKey = canonicalRep.toLowerCase();
+      if (!excelUpgStudentsByRep[repKey]) excelUpgStudentsByRep[repKey] = [];
+      excelUpgStudentsByRep[repKey].push({ sid, rawFirst, firstPkgYmd });
+      if (!firstPkgYmd) {
+        recordM2Exclusion({
+          rep: canonicalRep,
+          studentId: sid,
+          source: 'Excel',
+          rawFirstPurchase: rawFirst,
+          firstPkgYmd: '',
+          reason: 'missing first-package date'
+        });
+      } else if (firstPkgYmd >= m2Window.start && firstPkgYmd <= m2Window.end) {
+        if (!excelQualifiedByRep[repKey]) excelQualifiedByRep[repKey] = new Set();
+        if (sid) excelQualifiedByRep[repKey].add(sid);
+        else {
+          recordM2Exclusion({
+            rep: canonicalRep,
+            studentId: sid,
+            source: 'Excel',
+            rawFirstPurchase: rawFirst,
+            firstPkgYmd,
+            reason: 'missing studentId for Excel UpgradeM2=1 row'
+          });
+        }
+      } else {
+        recordM2Exclusion({
+          rep: canonicalRep,
+          studentId: sid,
+          source: 'Excel',
+          rawFirstPurchase: rawFirst,
+          firstPkgYmd,
+          reason: `first-package date ${firstPkgYmd} outside M-2 window ${m2Window.start}..${m2Window.end}`
+        });
+      }
+    }
+  }
 
   // Build order-based metadata per rep (last deal, MTD upgrades from package names, daily timeline)
   const ordersByRep = {};
@@ -1343,18 +1466,63 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
     const contracts = mtd.buyers;
     const officialAch = target > 0 ? Number(((cash / target) * 100).toFixed(1)) : 0;
 
-    // Upgrade M2 count: cross-check Lens Student_detail cumulative + live CRM Upgrade orders in current month
+    // Upgrade M2 count: cross-check Lens Student_detail + live CRM Upgrade orders in current month,
+    // strictly qualified by M-2 calendar month first-package window (e.g. Dec 2026 -> 2026-10-01..2026-10-31).
     const repOrders = (ordersByRep[meta.name] || [])
       .filter(o => o.orderDay && o.orderDay >= dateInfo.monthStart && o.orderDay <= dateInfo.ymd)
       .sort((a, b) => (b.orderDay || '').localeCompare(a.orderDay || '') || (b.orderTime || '').localeCompare(a.orderTime || ''));
     const crmUpgOrders = repOrders.filter(o => o.isUpgrade);
     const crmUpgOrdersRaw = crmUpgOrders.length;
-    // Distinct studentId — same student with multiple upgrade orders counts once (e.g. 58575247).
-    const crmUpgDistinctStudents = new Set(
-      crmUpgOrders.map(o => String(o.studentId || '')).filter(Boolean)
-    ).size;
-    const excelUpgradeM2 = Math.max(upgEx.upgradeM2 || 0, upgEx.poolUpgRenew || 0);
-    // Universal rule: max(Excel/SCRM, CRM distinct paid upgrade students). No invented numbers.
+    const crmUpgAllDistinctIds = new Set();
+    const crmUpgQualifiedIds = new Set();
+    for (const o of crmUpgOrders) {
+      const sid = String(o.studentId || '').trim();
+      if (!sid) {
+        recordM2Exclusion({
+          rep: meta.name,
+          studentId: '',
+          source: 'CRM',
+          rawFirstPurchase: '',
+          firstPkgYmd: '',
+          reason: 'missing studentId and first-package date'
+        });
+        continue;
+      }
+      crmUpgAllDistinctIds.add(sid);
+      const stuInfo = firstPurchaseByStudentId.get(sid);
+      const firstPkgYmd = stuInfo ? stuInfo.firstPkgYmd : '';
+      const rawFirst = stuInfo ? stuInfo.rawFirstPurchase : '';
+      if (!firstPkgYmd) {
+        recordM2Exclusion({
+          rep: meta.name,
+          studentId: sid,
+          source: 'CRM',
+          rawFirstPurchase: rawFirst,
+          firstPkgYmd: '',
+          reason: 'missing first-package date'
+        });
+      } else if (firstPkgYmd >= m2Window.start && firstPkgYmd <= m2Window.end) {
+        crmUpgQualifiedIds.add(sid);
+      } else {
+        recordM2Exclusion({
+          rep: meta.name,
+          studentId: sid,
+          source: 'CRM',
+          rawFirstPurchase: rawFirst,
+          firstPkgYmd,
+          reason: `first-package date ${firstPkgYmd} outside M-2 window ${m2Window.start}..${m2Window.end}`
+        });
+      }
+    }
+    const crmUpgAllDistinctStudents = crmUpgAllDistinctIds.size;
+    const crmUpgDistinctStudents = crmUpgQualifiedIds.size;
+    const excelRawSheetCount = Math.max(upgEx.upgradeM2 || 0, upgEx.poolUpgRenew || 0);
+    const repKeyLower = meta.name.toLowerCase();
+    const excelIdentifiableRows = excelUpgStudentsByRep[repKeyLower] || [];
+    const excelQualifiedCount = excelQualifiedByRep[repKeyLower] ? excelQualifiedByRep[repKeyLower].size : 0;
+    const excelUnverifiableGap = Math.max(0, excelRawSheetCount - excelIdentifiableRows.length);
+    const excelUpgradeM2 = excelQualifiedCount;
+    // Universal rule: max(Excel/SCRM, CRM distinct paid upgrade students) AFTER both sides are first-package-filtered.
     const upgradeM2 = Math.max(excelUpgradeM2, crmUpgDistinctStudents);
     const normalRenewals = Math.max(0, contracts - upgradeM2);
     const upgradeBase = upgEx.upgradeBase || 0;
@@ -1394,7 +1562,11 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
       upgradeM2,
       crmUpgradeOrders: crmUpgDistinctStudents,
       crmUpgradeOrdersRaw: crmUpgOrdersRaw,
+      crmUpgradeAllDistinct: crmUpgAllDistinctStudents,
       excelUpgradeM2,
+      excelRawSheetCount,
+      excelIdentifiableUpgradeCount: excelIdentifiableRows.length,
+      excelUnverifiableGap,
       normalRenewals,
       upgradeBase,
       upgradeGoal20: Math.ceil(upgradeBase * 0.20),
@@ -1489,39 +1661,52 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
   const upgradeBaseTotal = reps.reduce((s, r) => s + r.upgradeBase, 0);
   const mtdUpgradeOrdersTotal = reps.reduce((s, r) => s + (r.crmUpgradeOrders || 0), 0);
   const mtdUpgradeOrdersRawTotal = reps.reduce((s, r) => s + (r.crmUpgradeOrdersRaw || 0), 0);
+  const mtdUpgradeAllDistinctTotal = reps.reduce((s, r) => s + (r.crmUpgradeAllDistinct || 0), 0);
   const mtdNormalOrdersTotal = Math.max(0, totalContracts - mtdUpgradeOrdersTotal);
 
   // Permanent consistency check — warn only; never block publish or rewrite numbers.
   const upgradeConsistencyWarnings = [];
+  for (const excl of m2ExclusionsMap.values()) {
+    upgradeConsistencyWarnings.push(
+      `[M2 EXCLUDED] studentId=${excl.studentId} rep=${excl.rep} source=${excl.sources.join('+')} firstPackage=${excl.firstPkgDisplay} reason=${excl.reason}`
+    );
+  }
   for (const r of reps) {
     const excel = Number(r.excelUpgradeM2) || 0;
     const distinct = Number(r.crmUpgradeOrders) || 0;
+    const allDistinct = Number(r.crmUpgradeAllDistinct) || 0;
     const raw = Number(r.crmUpgradeOrdersRaw) || 0;
     const m2 = Number(r.upgradeM2) || 0;
-    if (raw > distinct) {
+    const unverifiableGap = Number(r.excelUnverifiableGap) || 0;
+    if (unverifiableGap > 0) {
       upgradeConsistencyWarnings.push(
-        `[M2 CHECK] ${r.name}: duplicate CRM upgrade students — rawOrders=${raw} distinctStudents=${distinct}`
+        `[M2 CHECK] ${r.name}: unverifiable Excel ahead gap=${unverifiableGap} (sheetCount=${r.excelRawSheetCount} > identifiableUpgradeStudents=${r.excelIdentifiableUpgradeCount}; counted verified=${excel})`
+      );
+    }
+    if (raw > allDistinct) {
+      upgradeConsistencyWarnings.push(
+        `[M2 CHECK] ${r.name}: duplicate CRM upgrade students — rawOrders=${raw} distinctStudents=${allDistinct}`
       );
     }
     if (m2 < distinct) {
       upgradeConsistencyWarnings.push(
-        `[M2 CHECK] ${r.name}: upgradeM2 (${m2}) < CRM distinct students (${distinct})`
+        `[M2 CHECK] ${r.name}: upgradeM2 (${m2}) < CRM qualified distinct students (${distinct})`
       );
     }
     if (excel > distinct) {
       upgradeConsistencyWarnings.push(
-        `[M2 CHECK] ${r.name}: Excel/SCRM ahead of CRM — excel=${excel} crmDistinct=${distinct} upgradeM2=${m2}`
+        `[M2 CHECK] ${r.name}: Excel/SCRM ahead of CRM (M-2 qualified) — excel=${excel} crmDistinct=${distinct} upgradeM2=${m2}`
       );
     }
   }
-  if (mtdUpgradeOrdersRawTotal > mtdUpgradeOrdersTotal) {
+  if (mtdUpgradeOrdersRawTotal > mtdUpgradeAllDistinctTotal) {
     upgradeConsistencyWarnings.push(
-      `[M2 CHECK] GLOBAL: CRM upgrade rawOrders=${mtdUpgradeOrdersRawTotal} > distinctStudents=${mtdUpgradeOrdersTotal} (duplicates present)`
+      `[M2 CHECK] GLOBAL: CRM upgrade rawOrders=${mtdUpgradeOrdersRawTotal} > allDistinctStudents=${mtdUpgradeAllDistinctTotal} (duplicates present)`
     );
   }
   if (upgradeTotal !== mtdUpgradeOrdersTotal) {
     upgradeConsistencyWarnings.push(
-      `[M2 CHECK] GLOBAL: upgradeM2Total=${upgradeTotal} vs mtdUpgradeOrders(distinct)=${mtdUpgradeOrdersTotal} (excelAhead or crmAhead gap=${upgradeTotal - mtdUpgradeOrdersTotal})`
+      `[M2 CHECK] GLOBAL: upgradeM2Total=${upgradeTotal} vs mtdUpgradeOrders(qualified distinct)=${mtdUpgradeOrdersTotal} (excelAhead or crmAhead gap=${upgradeTotal - mtdUpgradeOrdersTotal})`
     );
   }
   for (const w of upgradeConsistencyWarnings) console.warn(w);
@@ -1750,9 +1935,21 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
         rep.crmUpgradeOrders = nxt.crmUpgradeOrders;
         rep.crmUpgradeOrdersRaw = nxt.crmUpgradeOrdersRaw;
         rep.excelUpgradeM2 = nxt.excelUpgradeM2;
-        rep.normalRenewals = nxt.normalRenewals;
+        rep.normalRenewals = Math.max(0, (Number(rep.contracts) || 0) - (Number(nxt.upgradeM2) || 0));
         rep.poolRenewals = nxt.poolRenewals;
         patchedUpgrades++;
+      }
+      if (Array.isArray(prevSnap.mtdTimeline)) {
+        for (const dayRow of prevSnap.mtdTimeline) {
+          if (!Array.isArray(dayRow.reps)) continue;
+          for (const tRep of dayRow.reps) {
+            const nxt = snapshot.reps.find(r => r.opName === tRep.name || r.name.toLowerCase() === String(tRep.name || '').toLowerCase());
+            if (!nxt) continue;
+            tRep.upgM2 = nxt.upgradeM2;
+            tRep.upgBase = nxt.upgradeBase;
+            tRep.upgRate = nxt.upgradeBase > 0 ? Number(((nxt.upgradeM2 / nxt.upgradeBase) * 100).toFixed(1)) : 0;
+          }
+        }
       }
       if (snapshot.crm360 && Array.isArray(snapshot.crm360.recentOrders) && snapshot.crm360.recentOrders.length) {
         prevSnap.crm360 = prevSnap.crm360 || {};
@@ -1763,7 +1960,12 @@ async function runLiveSync({ mode = 'fast', forceExcel = false } = {}) {
         prevSnap.kpis.upgradeM2Total = snapshot.kpis.upgradeM2Total;
         prevSnap.kpis.upgradeBaseTotal = snapshot.kpis.upgradeBaseTotal;
         prevSnap.kpis.mtdUpgradeOrders = snapshot.kpis.mtdUpgradeOrders;
-        prevSnap.kpis.mtdNormalOrders = snapshot.kpis.mtdNormalOrders;
+        prevSnap.kpis.mtdNormalOrders = Math.max(0, (Number(prevSnap.kpis.totalContracts) || 0) - (Number(snapshot.kpis.mtdUpgradeOrders) || 0));
+      }
+      if (Array.isArray(prevSnap.recommendations) && Array.isArray(snapshot.recommendations)) {
+        const nxtUpgRec = snapshot.recommendations.find(r => /Upgrade M2/i.test(String(r.title || '')));
+        const prevIdx = prevSnap.recommendations.findIndex(r => /Upgrade M2/i.test(String(r.title || '')));
+        if (nxtUpgRec && prevIdx >= 0) prevSnap.recommendations[prevIdx] = nxtUpgRec;
       }
       prevSnap.meta = prevSnap.meta || {};
       prevSnap.meta.generatedAt = (snapshot.meta && snapshot.meta.generatedAt) || prevSnap.meta.generatedAt;
