@@ -10,6 +10,8 @@
     '/api/send-table-to-mega',
     '/api/send-table-to-dingtalk'
   ];
+  var LOCAL_BRIDGE_ORIGIN = 'http://127.0.0.1:8080';
+  var LOCAL_BRIDGE_URL = LOCAL_BRIDGE_ORIGIN + '/mega_send_bridge.html';
   var HOST_ID = 'dashMegaSnapHost';
   var MIN_WIDTH = 640;
   var MIN_HEIGHT = 120;
@@ -74,7 +76,106 @@
   }
 
   function localServeHint() {
-    return 'Send-to-Mega يحتاج Master المحلي http://127.0.0.1:8080 (serve.js + DingTalk dws). على GitHub Pages مفيش /api/send-table-to-mega.';
+    return 'شغّل START_DASHBOARD_SERVER.bat على Master واتركه مفتوحًا — الإرسال يمر عبر http://127.0.0.1:8080 (serve.js + dws). GitHub Pages لوحدها مفيهاش API.';
+  }
+
+  function downloadBlobFallback(blob, name) {
+    try {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = String(name || 'mega_snapshot').replace(/[^a-zA-Z0-9_\u0600-\u06FF-]/g, '_') + '.png';
+      a.click();
+      setTimeout(function () {
+        try {
+          URL.revokeObjectURL(a.href);
+        } catch (_e) {}
+      }, 4000);
+      return true;
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function sendViaLocalBridge(title, dataUrl) {
+    return new Promise(function (resolve, reject) {
+      var popup = null;
+      var settled = false;
+      var readySent = false;
+
+      function cleanup() {
+        window.removeEventListener('message', onMsg);
+        clearTimeout(timer);
+        clearInterval(pollReady);
+      }
+
+      function finish(err, result) {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if (err) reject(err);
+        else resolve(result);
+      }
+
+      function onMsg(ev) {
+        if (!ev || ev.origin !== LOCAL_BRIDGE_ORIGIN) return;
+        var data = ev.data || {};
+        if (data.source !== 'lens-mega-bridge') return;
+        if (data.type === 'ready' && popup && !readySent) {
+          readySent = true;
+          try {
+            popup.postMessage(
+              {
+                source: 'lens-mega-pages',
+                type: 'send',
+                title: title,
+                imageData: dataUrl,
+                group: 'mega',
+                fileName: String(title || 'snapshot').replace(/[^a-zA-Z0-9_\u0600-\u06FF-]/g, '_')
+              },
+              LOCAL_BRIDGE_ORIGIN
+            );
+          } catch (postErr) {
+            finish(postErr);
+          }
+          return;
+        }
+        if (data.type === 'result') {
+          if (data.success) finish(null, data);
+          else finish(new Error(data.error || 'Mega bridge send failed'));
+        }
+      }
+
+      window.addEventListener('message', onMsg);
+      try {
+        popup = window.open(LOCAL_BRIDGE_URL, 'lensMegaBridge', 'width=460,height=280');
+      } catch (_openErr) {
+        popup = null;
+      }
+      if (!popup) {
+        finish(
+          new Error(
+            'المتصفح منع النافذة المحلية. اسمح بالـ popups أو افتح http://127.0.0.1:8080/#teams بعد تشغيل START_DASHBOARD_SERVER.bat'
+          )
+        );
+        return;
+      }
+
+      var timer = setTimeout(function () {
+        finish(
+          new Error(
+            'انتهت مهلة جسر Mega — تأكد أن START_DASHBOARD_SERVER.bat شغال على Master (منفذ 8080)'
+          )
+        );
+      }, 90000);
+
+      // Also poke ready if opener missed the first announce.
+      var pollReady = setInterval(function () {
+        if (settled || readySent || !popup) return;
+        try {
+          popup.postMessage({ source: 'lens-mega-pages', type: 'ping' }, LOCAL_BRIDGE_ORIGIN);
+        } catch (_e) {}
+      }, 700);
+    });
   }
 
   function isLightTheme() {
@@ -416,11 +517,12 @@
   }
 
   async function probeMegaApi() {
+    // Pages HTTPS cannot fetch http://127.0.0.1 (mixed content) — use postMessage bridge instead.
     if (isGitHubPages()) {
       return {
-        ok: false,
-        reason: 'pages',
-        message: localServeHint()
+        ok: true,
+        mode: 'bridge',
+        message: 'Pages → جسر محلي 127.0.0.1:8080'
       };
     }
     try {
@@ -440,7 +542,7 @@
           message: localServeHint()
         };
       }
-      return { ok: true, status: res.status };
+      return { ok: true, mode: 'local', status: res.status };
     } catch (err) {
       return {
         ok: false,
@@ -448,7 +550,7 @@
         message:
           'API غير متاح على ' +
           ((location && location.origin) || 'هذه الصفحة') +
-          '. شغّل Master: node serve.js ثم افتح http://127.0.0.1:8080 — ' +
+          '. شغّل START_DASHBOARD_SERVER.bat ثم افتح http://127.0.0.1:8080 — ' +
           (err && err.message ? err.message : err)
       };
     }
@@ -556,6 +658,7 @@
   window.sendElementToMegaGroup = async function (elementId, title) {
     var label = title || 'Executive Performance Snapshot';
     var canvas = null;
+    var blob = null;
     showSnapToast('Capturing & sending [' + label + '] to Mega Group...', { holdMs: 90000 });
     try {
       var probe = await probeMegaApi();
@@ -564,6 +667,11 @@
           holdMs: 12000,
           error: true
         });
+      } else if (probe.mode === 'bridge') {
+        showSnapToast(
+          'تصوير ثم إرسال عبر الجسر المحلي 127.0.0.1:8080 — لازم START_DASHBOARD_SERVER.bat شغال…',
+          { holdMs: 90000 }
+        );
       } else {
         showSnapToast('Capturing [' + label + ']...', { holdMs: 90000 });
       }
@@ -574,14 +682,17 @@
         return;
       }
 
-      var blob = await canvasToBlob(canvas);
+      blob = await canvasToBlob(canvas);
       if (!probe.ok) {
         var copiedOffline = await copyBlobToClipboard(blob);
+        var dlOffline = downloadBlobFallback(blob, label);
         showSnapToast(
           (copiedOffline
             ? 'الصورة اتنسخت — الصق في Mega بـ Ctrl+V. '
-            : 'التصوير نجح لكن الإرسال غير متاح. ') + probe.message,
-          { holdMs: 14000, error: true }
+            : dlOffline
+              ? 'تم تنزيل PNG — ارفعه في Mega. '
+              : 'التصوير نجح لكن النسخ/التنزيل فشل. ') + probe.message,
+          { holdMs: 16000, error: true }
         );
         return;
       }
@@ -593,22 +704,31 @@
       } catch (_e) {}
 
       var dataUrl = canvas.toDataURL('image/png');
-      var result = await postToMega(label, dataUrl);
+      var result;
+      if (probe.mode === 'bridge') {
+        result = await sendViaLocalBridge(label, dataUrl);
+      } else {
+        result = await postToMega(label, dataUrl);
+      }
       showSnapToast('✓ تم الإرسال إلى Mega Group: [' + label + ']', { holdMs: 7000 });
       return result;
     } catch (err) {
       console.warn('[mega-snap] send failed', err);
       try {
-        if (canvas) {
+        if (blob) {
+          var copied = await copyBlobToClipboard(blob);
+          if (!copied) downloadBlobFallback(blob, label);
+        } else if (canvas) {
           var failBlob = await canvasToBlob(canvas);
-          await copyBlobToClipboard(failBlob);
+          var copied2 = await copyBlobToClipboard(failBlob);
+          if (!copied2) downloadBlobFallback(failBlob, label);
         }
       } catch (_clipErr) {}
       showSnapToast(
         '✗ فشل الإرسال: ' +
           (err && err.message ? err.message : 'unknown') +
-          ' — الصورة منسوخة إن أمكن (Ctrl+V في DingTalk).',
-        { holdMs: 16000, error: true }
+          ' — الصورة منسوخة/منزّلة إن أمكن (Ctrl+V في DingTalk).',
+        { holdMs: 18000, error: true }
       );
     }
   };

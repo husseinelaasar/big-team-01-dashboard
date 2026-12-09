@@ -220,13 +220,33 @@ const server = http.createServer((req, res) => {
         }
         args.push('-y');
 
+        const megaLogPath = path.join(__dirname, 'scratch', 'mega_send.log');
+        const logLine = (obj) => {
+          try {
+            fs.appendFileSync(
+              megaLogPath,
+              JSON.stringify(Object.assign({ at: new Date().toISOString() }, obj)) + '\n',
+              'utf8'
+            );
+          } catch (_e) {}
+        };
+
         console.log(`[DingTalk Broadcast] Sending "${title}" to group [${groupKey}] (${targetChatId})...`);
+        logLine({
+          event: 'send_start',
+          title,
+          group: groupKey,
+          filename,
+          bytes: Buffer.byteLength(base64Clean, 'base64'),
+          dryRun: !!payload.dryRun
+        });
         const dwsOutput = execFileSync(nodeExe, args, {
           cwd: __dirname,
           encoding: 'utf8',
           timeout: 45000
         });
         console.log(`[DingTalk Broadcast SUCCESS]:\n`, dwsOutput);
+        logLine({ event: 'send_ok', title, group: groupKey, filename });
 
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({
@@ -239,6 +259,17 @@ const server = http.createServer((req, res) => {
         }));
       } catch (err) {
         console.error('[DingTalk Broadcast ERROR]:', err);
+        try {
+          fs.appendFileSync(
+            path.join(__dirname, 'scratch', 'mega_send.log'),
+            JSON.stringify({
+              at: new Date().toISOString(),
+              event: 'send_error',
+              error: err && err.message ? err.message : String(err)
+            }) + '\n',
+            'utf8'
+          );
+        } catch (_e) {}
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({
           success: false,

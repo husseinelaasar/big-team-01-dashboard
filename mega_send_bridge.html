@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lens Mega Send Bridge</title>
+  <style>
+    body {
+      font: 700 15px/1.5 Segoe UI, Tahoma, sans-serif;
+      background: #0a0e1a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 28px 22px;
+    }
+    .box {
+      max-width: 420px;
+      margin: 0 auto;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px 16px;
+      background: #0f172a;
+    }
+    .ok { color: #34d399; }
+    .err { color: #fb7185; }
+    .muted { color: #94a3b8; font-weight: 600; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="status">بانتظار أمر الإرسال من صفحة الـ Dashboard…</div>
+    <p class="muted" id="hint">خلّي النافذة دي مفتوحة لحظات. لازم serve.js شغال على المنفذ 8080.</p>
+  </div>
+  <script>
+    (function () {
+      var ALLOWED = /^(https:\/\/husseinelaasar\.github\.io|http:\/\/127\.0\.0\.1:8080|http:\/\/localhost:8080)$/;
+      var statusEl = document.getElementById('status');
+      var hintEl = document.getElementById('hint');
+
+      function setStatus(text, cls) {
+        statusEl.className = cls || '';
+        statusEl.textContent = text;
+      }
+
+      function reply(targetOrigin, payload) {
+        if (!window.opener) return;
+        try {
+          window.opener.postMessage(
+            Object.assign({ source: 'lens-mega-bridge' }, payload),
+            targetOrigin || '*'
+          );
+        } catch (_e) {}
+      }
+
+      window.addEventListener('message', function (ev) {
+        if (!ALLOWED.test(ev.origin)) return;
+        var data = ev.data || {};
+        if (data.source !== 'lens-mega-pages' || data.type !== 'send') return;
+
+        setStatus('جاري الإرسال إلى Mega Group…');
+        hintEl.textContent = data.title || 'snapshot';
+
+        fetch('/api/send-table-to-mega', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: data.title || 'Executive Performance Snapshot',
+            imageData: data.imageData,
+            group: data.group || 'mega',
+            fileName: data.fileName || 'pages_bridge_snap'
+          })
+        })
+          .then(function (res) {
+            return res.text().then(function (raw) {
+              var json = {};
+              try {
+                json = raw ? JSON.parse(raw) : {};
+              } catch (_e) {}
+              return { ok: res.ok, status: res.status, json: json, raw: raw };
+            });
+          })
+          .then(function (out) {
+            if (out.ok && out.json && out.json.success) {
+              setStatus('✓ تم الإرسال إلى Mega Group', 'ok');
+              hintEl.textContent = out.json.filename || 'sent';
+              reply(ev.origin, {
+                type: 'result',
+                success: true,
+                filename: out.json.filename || null,
+                message: out.json.message || 'sent'
+              });
+              setTimeout(function () {
+                try {
+                  window.close();
+                } catch (_e) {}
+              }, 1200);
+              return;
+            }
+            var err =
+              (out.json && (out.json.error || out.json.message)) ||
+              out.raw.slice(0, 180) ||
+              'HTTP ' + out.status;
+            setStatus('✗ فشل الإرسال', 'err');
+            hintEl.textContent = err;
+            reply(ev.origin, { type: 'result', success: false, error: err });
+          })
+          .catch(function (err) {
+            var msg = err && err.message ? err.message : String(err);
+            setStatus('✗ فشل الاتصال بالـ API المحلي', 'err');
+            hintEl.textContent = msg;
+            reply(ev.origin, { type: 'result', success: false, error: msg });
+          });
+      });
+
+      // Announce ready to opener (Pages or local dashboard).
+      if (window.opener) {
+        try {
+          window.opener.postMessage(
+            { source: 'lens-mega-bridge', type: 'ready' },
+            '*'
+          );
+        } catch (_e) {}
+      } else {
+        setStatus('افتح الزر من صفحة الـ Dashboard (Pages أو المحلي).', 'err');
+      }
+    })();
+  </script>
+</body>
+</html>
