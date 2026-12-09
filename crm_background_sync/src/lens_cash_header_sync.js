@@ -1422,145 +1422,74 @@ function readLastGoodCash(outDir) {
   }
 }
 
-/** Scale SS cash/contracts so sums === Lens header (rounding fixed on largest SS). */
-function scaleSsRowsToHeader(rows, headerCash, headerContracts) {
-  const list = (rows || [])
-    .map((r) => ({
-      name: r.name,
-      revenueCash: Number(r.revenueCash || r.cash || 0),
-      contracts: Number(r.contracts || 0),
-      teamCode: r.teamCode,
-    }))
-    .filter((r) => r.name && r.revenueCash >= 0);
-  if (!list.length) return null;
-  const sumCash = list.reduce((a, r) => a + r.revenueCash, 0);
-  const sumContracts = list.reduce((a, r) => a + r.contracts, 0);
-  if (!(sumCash > 0)) return null;
-  const cashFactor = Number(headerCash) / sumCash;
-  const scaled = list.map((r) => ({
-    name: r.name,
-    revenueCash: Math.max(0, Math.round(r.revenueCash * cashFactor)),
-    contracts: r.contracts,
-    teamCode: r.teamCode,
-  }));
-  let cashNow = scaled.reduce((a, r) => a + r.revenueCash, 0);
-  let cashDiff = Number(headerCash) - cashNow;
-  if (cashDiff !== 0) {
-    let bi = 0;
-    for (let i = 1; i < scaled.length; i++) {
-      if (scaled[i].revenueCash > scaled[bi].revenueCash) bi = i;
-    }
-    scaled[bi].revenueCash = Math.max(0, scaled[bi].revenueCash + cashDiff);
+/**
+ * When Expand-all/network miss: recover ONLY a real Area Expand-all xlsx whose
+ * sum(SS) === live Lens header. Never scale/invent per-SS cash.
+ */
+function tryRecoverHeaderMatchedRows(args, header, _networkHit) {
+  const lastGoodCash = readLastGoodCash(args.outDir);
+  const hdrCash = Number(header.cash);
+  if (!(hdrCash > 0)) return null;
+  if (lastGoodCash >= 5000 && hdrCash < Math.max(1000, lastGoodCash * 0.5)) {
+    console.log('[lens-header] recover blocked by wipe guard header=' + hdrCash + ' lastGood=' + lastGoodCash);
+    return null;
   }
-  if (headerContracts != null && Number.isFinite(Number(headerContracts)) && sumContracts > 0) {
-    const cFactor = Number(headerContracts) / sumContracts;
-    for (const r of scaled) r.contracts = Math.max(0, Math.round(r.contracts * cFactor));
-    let cNow = scaled.reduce((a, r) => a + r.contracts, 0);
-    let cDiff = Number(headerContracts) - cNow;
-    if (cDiff !== 0) {
-      let bi = 0;
-      for (let i = 1; i < scaled.length; i++) {
-        if (scaled[i].contracts > scaled[bi].contracts) bi = i;
-      }
-      scaled[bi].contracts = Math.max(0, scaled[bi].contracts + cDiff);
-    }
+  const dataCenter = path.join(rootDir, '..', 'Data Center');
+  const scanDirs = [dataCenter, path.join(args.outDir, 'hierarchy_exports'), DOWNLOADS_DIR, exporterTargetDir()].concat(downloadWatchDirs(exporterTargetDir()));
+  const matched = findFreshMatchingSalesExport(scanDirs, hdrCash, { maxAgeMs: 6 * 60 * 60 * 1000 });
+  if (matched && matched.ok && Array.isArray(matched.rows) && matched.rows.length) {
+    return { rows: matched.rows, rowSource: 'area_xlsx_header_match', sumCash: matched.sumCash, sumContracts: matched.sumContracts, note: 'fresh Area xlsx sum===header ' + matched.filePath, filePath: matched.filePath };
   }
-  return scaled;
+  console.log('[lens-header] no Area xlsx with sum(SS)===' + hdrCash + ' — scale fallback DISABLED (never invent per-SS)');
+  return null;
 }
 
 /**
- * When Expand-all/network miss: recover Area xlsx that matches header (Data Center, up to 6h),
- * or scale near-match network SS onto header when not a wipe.
+ * Publish verified Lens header total only; keep last real per-SS unchanged (unverified). Never scale.
  */
-function tryRecoverHeaderMatchedRows(args, header, networkHit) {
+function publishHeaderKeepLastRealSs(args, header) {
   const lastGoodCash = readLastGoodCash(args.outDir);
   const hdrCash = Number(header.cash);
   const hdrContracts = header.contracts != null ? Number(header.contracts) : null;
-  if (!(hdrCash > 0)) return null;
-
-  // Wipe guard: never recover a header collapse vs last_good
+  if (!(hdrCash > 0)) return false;
   if (lastGoodCash >= 5000 && hdrCash < Math.max(1000, lastGoodCash * 0.5)) {
-    console.log(
-      '[lens-header] recover blocked by wipe guard header=' +
-        hdrCash +
-        ' lastGood=' +
-        lastGoodCash
-    );
-    return null;
+    console.log('[lens-header] header-only publish blocked by wipe guard header=' + hdrCash + ' lastGood=' + lastGoodCash);
+    return false;
   }
-  if (lastGoodCash > 0 && hdrCash + 1 < lastGoodCash * 0.98) {
-    // Allow small dips but not publishing a clearly older/lower header than last_good without Expand match
-    console.log(
-      '[lens-header] recover: header ' +
-        hdrCash +
-        ' below last_good ' +
-        lastGoodCash +
-        ' by >2% — Area match still allowed; scale path requires header >= last_good'
-    );
+  if (!(hdrCash >= lastGoodCash || lastGoodCash < 1000)) {
+    console.log('[lens-header] header-only publish refused: header ' + hdrCash + ' < last_good ' + lastGoodCash);
+    return false;
   }
-
-  const dataCenter = path.join(rootDir, '..', 'Data Center');
-  const scanDirs = [
-    dataCenter,
-    path.join(args.outDir, 'hierarchy_exports'),
-    DOWNLOADS_DIR,
-    exporterTargetDir(),
-  ].concat(downloadWatchDirs(exporterTargetDir()));
-  const matched = findFreshMatchingSalesExport(scanDirs, hdrCash, {
-    maxAgeMs: 6 * 60 * 60 * 1000,
-  });
-  if (matched && matched.ok && Array.isArray(matched.rows) && matched.rows.length) {
-    return {
-      rows: matched.rows,
-      rowSource: 'area_xlsx_header_match',
-      sumCash: matched.sumCash,
-      sumContracts: matched.sumContracts,
-      note: 'fresh Area xlsx sum===header ' + matched.filePath,
-      filePath: matched.filePath,
-    };
+  const { stampEgyptCalendar } = require('./apply_lens_cash_fixture');
+  const liveObj = loadLive(args.livePath).live;
+  if (!liveObj.kpis) liveObj.kpis = {};
+  if (!liveObj.meta) liveObj.meta = {};
+  const sumSsCash = (liveObj.reps || []).reduce((a, r) => a + Number(r.cash || 0), 0);
+  const sumSsContracts = (liveObj.reps || []).reduce((a, r) => a + Number(r.contracts || 0), 0);
+  liveObj.kpis.totalCash = hdrCash;
+  if (hdrContracts != null) liveObj.kpis.totalContracts = hdrContracts;
+  liveObj.kpis.sectorAchPct = liveObj.kpis.totalTarget ? Math.round((hdrCash / liveObj.kpis.totalTarget) * 1000) / 10 : liveObj.kpis.sectorAchPct;
+  stampEgyptCalendar(liveObj);
+  liveObj.meta.lensHeaderCash = hdrCash;
+  liveObj.meta.lensHeaderContracts = hdrContracts;
+  liveObj.meta.lensExpandAllCash = sumSsCash;
+  liveObj.meta.lensExpandAllContracts = sumSsContracts;
+  liveObj.meta.cashHeadlineSource = 'lens_header_only_keep_last_ss';
+  liveObj.meta.cashConsistent = false;
+  liveObj.meta.ssBreakdownUnverified = true;
+  liveObj.meta.ssScaledToHeader = false;
+  liveObj.meta.ssHeaderConsistency = 'Lens header total verified; per-SS kept from last real Expand-all/Area (unverified vs current header — NOT scaled)';
+  liveObj.meta.cashHeadlineNote = 'Header $' + hdrCash + ' from live Lens; sum(SS)=$' + sumSsCash + ' last-real (unverified)';
+  writeLive(args.livePath, liveObj);
+  const gate = assertLiveCashConsistency(liveObj);
+  if (!gate.ok) {
+    console.error('[lens-header] header-only gate failed', JSON.stringify(gate.issues));
+    return false;
   }
-
-  const best =
-    (networkHit && networkHit.best) ||
-    (networkHit && networkHit.merged) ||
-    null;
-  const netRows =
-    (networkHit && networkHit.rows) ||
-    (best && best.rows) ||
-    null;
-  const netSum = Number(
-    (networkHit && networkHit.sumCash) ||
-      (best && best.sumCash) ||
-      0
-  );
-  if (!netRows || !netRows.length || !(netSum > 0)) return null;
-
-  const deltaPct = Math.abs(netSum - hdrCash) / hdrCash;
-  const headerNotWipe = hdrCash >= lastGoodCash || lastGoodCash < 1000;
-  // Sane delta: within 8% and header not below last_good (wipe)
-  if (deltaPct <= 0.08 && headerNotWipe && hdrCash >= lastGoodCash) {
-    const scaled = scaleSsRowsToHeader(netRows, hdrCash, hdrContracts);
-    if (!scaled) return null;
-    console.log(
-      '[lens-header] scaling network SS sum=' +
-        netSum +
-        ' -> header=' +
-        hdrCash +
-        ' deltaPct=' +
-        (deltaPct * 100).toFixed(2) +
-        '%'
-    );
-    return {
-      rows: scaled,
-      rowSource: 'network_ss_scaled_to_header',
-      sumCash: hdrCash,
-      sumContracts: hdrContracts,
-      note: 'SS sum!=' + netSum + ' scaled to header; meta will flag ssScaledToHeader',
-      networkSum: netSum,
-      deltaPct,
-    };
-  }
-  return null;
+  clearStaleMarker(args.outDir);
+  console.log('[lens-header] published header-only $' + hdrCash + ' keeping last-real SS sum=$' + sumSsCash + ' (unverified)');
+  if (args.publish) lightweightPublish(args, hdrCash, hdrContracts);
+  return true;
 }
 
 function buildFixtureFromScrape(header, ssRows, live, sourceLabel) {
@@ -2286,7 +2215,7 @@ async function run() {
         `Refusing publish: SS cash did not match Lens header REVENUE CASH $${header.cash} ` +
           `(network+DOM ss=${(scraped.rows && scraped.rows.length) || 0}` +
           (args.tryExport ? '; Export also missed' : '; Export skipped — pass --try-export') +
-          `; self-heal Area/scale also missed). ` +
+          `; self-heal Area match + header-only keep-last-SS also missed). ` +
           `See ${debugPath} and network debug. ` +
           reapplyHint(args.outDir) +
           ` build=${BUILD_STAMP}`
