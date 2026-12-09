@@ -1,11 +1,10 @@
 {
-  "timestamp": "2026-12-09 17:24:08",
+  "timestamp": "2026-12-09 19:27:05",
   "calendar_day": 9,
   "days_left": 22,
   "audit_passed": false,
-  "total_anomalies_detected": 3,
+  "total_anomalies_detected": 2,
   "anomalies": [
-    "Contracts breakdown mismatch: Normal (0) + Upgrade (16) != Total (53)",
     "Small Teams ranking invalid or not strictly sorted descending by Achievement %: [('EGSS13', 31), ('EGSS30', 49.1), ('EGSS01', 29.1), ('EGSS05', 17.3), ('EGSS10', 27.9)]",
     "dashboard.src.js missing live wiring functions: ['hydrateGlobalsFromLiveSnapshot', 'renderCrmLiveHubTab', 'applyLiveCrmSnapshot', 'startLiveCrmPolling']"
   ],
