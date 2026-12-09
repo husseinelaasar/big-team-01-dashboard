@@ -14,11 +14,10 @@
   var MIN_WIDTH = 640;
   var MIN_HEIGHT = 120;
 
-  function showSnapToast(msg) {
-    if (typeof window.showToast === 'function') {
-      window.showToast(msg);
-      return;
-    }
+  function showSnapToast(msg, opts) {
+    var holdMs = (opts && opts.holdMs) || 5200;
+    var isError = !!(opts && opts.error);
+    // Always use dedicated toast so dashboard showToast cannot swallow / stick forever.
     var toast = document.getElementById('dashSnapToast');
     if (!toast) {
       toast = document.createElement('div');
@@ -28,9 +27,10 @@
         'background:#0f172a;color:#fff;padding:14px 28px;border-radius:12px;' +
         'font-weight:800;font-size:0.90rem;z-index:999999;' +
         'box-shadow:0 12px 35px rgba(0,0,0,0.55);border:2px solid #6366f1;' +
-        'transition:all 0.3s ease;text-align:center;max-width:90vw;pointer-events:none;';
+        'transition:all 0.3s ease;text-align:center;max-width:92vw;pointer-events:none;';
       document.body.appendChild(toast);
     }
+    toast.style.borderColor = isError ? '#f43f5e' : '#6366f1';
     toast.textContent = msg;
     toast.style.opacity = '1';
     toast.style.display = 'block';
@@ -40,7 +40,41 @@
       setTimeout(function () {
         toast.style.display = 'none';
       }, 300);
-    }, 5200);
+    }, holdMs);
+  }
+
+  function withTimeout(promise, ms, label) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        reject(new Error((label || 'Operation') + ' timed out after ' + ms + 'ms'));
+      }, ms);
+      Promise.resolve(promise).then(
+        function (v) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(v);
+        },
+        function (err) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          reject(err);
+        }
+      );
+    });
+  }
+
+  function isGitHubPages() {
+    var h = (location && location.hostname) || '';
+    return /github\.io$/i.test(h) || /pages\.github/i.test(h);
+  }
+
+  function localServeHint() {
+    return 'Send-to-Mega يحتاج Master المحلي http://127.0.0.1:8080 (serve.js + DingTalk dws). على GitHub Pages مفيش /api/send-table-to-mega.';
   }
 
   function isLightTheme() {
@@ -229,13 +263,15 @@
 
     if (meta.isSmallTeams) {
       host.style.display = 'grid';
-      host.style.gridTemplateColumns = 'repeat(auto-fit, minmax(320px, 1fr))';
-      host.style.gap = '14px';
-      host.style.width = '1860px';
+      host.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
+      host.style.gap = '12px';
+      // Cap width so html2canvas does not hang on 1860px @ scale 2
+      host.style.width = '1280px';
+      clone.style.width = '100%';
       clone.querySelectorAll('.calc-card').forEach(function (card) {
         card.style.width = '100%';
-        card.style.minWidth = '320px';
-        card.style.maxWidth = '420px';
+        card.style.minWidth = '280px';
+        card.style.maxWidth = '400px';
         card.style.margin = '0';
         card.style.transform = 'none';
         card.style.animation = 'none';
@@ -290,22 +326,24 @@
     }
 
     try {
-      var canvas = await html2canvas(host, {
-        scale: 2,
+      var scale = meta.isSmallTeams ? 1.25 : 2;
+      var canvas = await withTimeout(
+        html2canvas(host, {
+        scale: scale,
         useCORS: true,
         allowTaint: true,
         backgroundColor: bgColor(),
         width: paintW,
         height: paintH,
-        windowWidth: Math.max(1920, paintW),
-        windowHeight: Math.max(1080, paintH),
+        windowWidth: Math.max(1280, paintW),
+        windowHeight: Math.max(900, paintH),
         scrollX: 0,
         scrollY: 0,
         x: 0,
         y: 0,
         logging: false,
         foreignObjectRendering: false,
-        imageTimeout: 15000,
+        imageTimeout: 12000,
         ignoreElements: function (el) {
           if (!el || el === host) return false;
           if (el.getAttribute && el.getAttribute('data-snap-skipped') === '1') return true;
@@ -341,7 +379,10 @@
             }
           });
         }
-      });
+      }),
+        45000,
+        'html2canvas capture'
+      );
 
       if (!canvas || canvas.width < 2 || canvas.height < 2) {
         throw new Error(
@@ -374,26 +415,90 @@
     }
   }
 
+  async function probeMegaApi() {
+    if (isGitHubPages()) {
+      return {
+        ok: false,
+        reason: 'pages',
+        message: localServeHint()
+      };
+    }
+    try {
+      var res = await withTimeout(
+        fetch('/api/send-table-to-mega', {
+          method: 'OPTIONS'
+        }),
+        4000,
+        'Mega API probe'
+      );
+      // Any response (incl. 405/404) proves a server answered; Pages usually soft-404s HTML.
+      var ct = (res.headers && res.headers.get('content-type')) || '';
+      if (res.status === 404 && /text\/html/i.test(ct)) {
+        return {
+          ok: false,
+          reason: 'missing',
+          message: localServeHint()
+        };
+      }
+      return { ok: true, status: res.status };
+    } catch (err) {
+      return {
+        ok: false,
+        reason: 'unreachable',
+        message:
+          'API غير متاح على ' +
+          ((location && location.origin) || 'هذه الصفحة') +
+          '. شغّل Master: node serve.js ثم افتح http://127.0.0.1:8080 — ' +
+          (err && err.message ? err.message : err)
+      };
+    }
+  }
+
   async function postToMega(title, dataUrl) {
     var lastErr = null;
+    var payload = JSON.stringify({
+      title: title,
+      imageData: dataUrl,
+      group: 'mega',
+      fileName: String(title || 'snapshot').replace(/[^a-zA-Z0-9_\u0600-\u06FF-]/g, '_')
+    });
+    // ~1.5MB base64 is typical; warn loudly if huge (proxy/body limits).
+    if (payload.length > 6 * 1024 * 1024) {
+      throw new Error(
+        'صورة كبيرة جدًا للإرسال (' +
+          Math.round(payload.length / 1024 / 1024) +
+          'MB). قلّل الحجم أو استخدم Copy/Download.'
+      );
+    }
     for (var i = 0; i < MEGA_ENDPOINTS.length; i++) {
       var endpoint = MEGA_ENDPOINTS[i];
       try {
-        var res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title: title,
-            imageData: dataUrl,
-            group: 'mega',
-            fileName: String(title || 'snapshot').replace(/[^a-zA-Z0-9_\u0600-\u06FF-]/g, '_')
-          })
-        });
-        var json = await res.json().catch(function () {
-          return {};
-        });
+        var res = await withTimeout(
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          }),
+          60000,
+          'POST ' + endpoint
+        );
+        var rawText = await res.text();
+        var json = {};
+        try {
+          json = rawText ? JSON.parse(rawText) : {};
+        } catch (_parseErr) {
+          json = {};
+        }
         if (res.ok && json && json.success) return json;
-        lastErr = new Error((json && json.error) || 'DingTalk send failed via ' + endpoint);
+        var detail =
+          (json && (json.error || json.message)) ||
+          (rawText && rawText.slice(0, 180)) ||
+          'HTTP ' + res.status;
+        if (res.status === 404 || res.status === 405) {
+          lastErr = new Error(localServeHint() + ' (' + endpoint + ' → ' + res.status + ')');
+        } else {
+          lastErr = new Error(detail + ' via ' + endpoint);
+        }
       } catch (err) {
         lastErr = err;
       }
@@ -450,29 +555,60 @@
 
   window.sendElementToMegaGroup = async function (elementId, title) {
     var label = title || 'Executive Performance Snapshot';
-    showSnapToast('Capturing & sending [' + label + '] to Mega Group...');
+    var canvas = null;
+    showSnapToast('Capturing & sending [' + label + '] to Mega Group...', { holdMs: 90000 });
     try {
-      var canvas = await captureElementToCanvasFixed(elementId, label);
+      var probe = await probeMegaApi();
+      if (!probe.ok) {
+        showSnapToast('جارٍ التصوير للنسخ الاحتياطي — ' + probe.message, {
+          holdMs: 12000,
+          error: true
+        });
+      } else {
+        showSnapToast('Capturing [' + label + ']...', { holdMs: 90000 });
+      }
+
+      canvas = await captureElementToCanvasFixed(elementId, label);
       if (!canvas) {
-        showSnapToast('Element not found for snapshot.');
+        showSnapToast('Element not found for snapshot.', { holdMs: 8000, error: true });
         return;
       }
 
+      var blob = await canvasToBlob(canvas);
+      if (!probe.ok) {
+        var copiedOffline = await copyBlobToClipboard(blob);
+        showSnapToast(
+          (copiedOffline
+            ? 'الصورة اتنسخت — الصق في Mega بـ Ctrl+V. '
+            : 'التصوير نجح لكن الإرسال غير متاح. ') + probe.message,
+          { holdMs: 14000, error: true }
+        );
+        return;
+      }
+
+      showSnapToast('Uploading [' + label + '] to Mega Group...', { holdMs: 90000 });
+
       try {
-        var blob = await canvasToBlob(canvas);
         await copyBlobToClipboard(blob);
       } catch (_e) {}
 
       var dataUrl = canvas.toDataURL('image/png');
       var result = await postToMega(label, dataUrl);
-      showSnapToast('Sent [' + label + '] to Mega Group successfully!');
+      showSnapToast('✓ تم الإرسال إلى Mega Group: [' + label + ']', { holdMs: 7000 });
       return result;
     } catch (err) {
       console.warn('[mega-snap] send failed', err);
+      try {
+        if (canvas) {
+          var failBlob = await canvasToBlob(canvas);
+          await copyBlobToClipboard(failBlob);
+        }
+      } catch (_clipErr) {}
       showSnapToast(
-        'تعذر إرسال الملف (' +
+        '✗ فشل الإرسال: ' +
           (err && err.message ? err.message : 'unknown') +
-          '). تم نسخ الصورة للحافظة إن أمكن — الصق بـ Ctrl+V في DingTalk.'
+          ' — الصورة منسوخة إن أمكن (Ctrl+V في DingTalk).',
+        { holdMs: 16000, error: true }
       );
     }
   };
