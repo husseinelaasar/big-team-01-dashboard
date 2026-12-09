@@ -1,13 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-ashraqatal | Generated: 2026-12-09 16:24
+# Representative: EGSS-ashraqatal | Generated: 2026-12-09 17:22
 
-=== 1. SOP PENDING TASKS (84) ===
+=== 1. SOP PENDING TASKS (77) ===
 Student_ID,Task_Name,Expiration_Time
-62839868,"SS:Service warning - absence",20261209 18:55:00
-63702549,"SS:Service warning - absence",20261209 18:55:00
-64031624,"English Club Booking",20261209 18:55:00
-65097566,"Round 1  Awareness building (First call)",20261209 18:55:00
-65097566,"Round 2  Trust Enhancement (First Class Follow-up)",20261209 18:55:00
 59088179,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261210 18:55:00
 59973328,"SS:Service warning - absence",20261210 18:55:00
 61351685,"Round 1  Awareness building (First call)",20261210 18:55:00
@@ -67,8 +62,6 @@ Student_ID,Task_Name,Expiration_Time
 61853716,"SS：Service warning - class interruption",20261231 23:59:59
 62034784,"SS：Service warning - class interruption",20261231 23:59:59
 62596738,"SS：Service warning - class interruption",20261231 23:59:59
-62839868,"SS：Service warning - class interruption",20261231 23:59:59
-62850073,"SS：Service warning - class interruption",20261231 23:59:59
 63001390,"SS：Service warning - class interruption",20261231 23:59:59
 63111555,"SS：Service warning - class interruption",20261231 23:59:59
 63216617,"SS：Service warning - class interruption",20261231 23:59:59
@@ -522,9 +515,9 @@ Student_ID,Level,Completed,Status
 57946830,"2",0,"Booking Required"
 63914231,"1",0,"Booking Required"
 64046700,"2",0,"Booking Required"
-62969723,"2",0,"Booking Required"
 63551578,"1",0,"Booking Required"
 63556914,"1",0,"Booking Required"
+62969723,"2",0,"Booking Required"
 64113072,"2",0,"Booking Required"
 64125852,"1",0,"Booking Required"
 60854816,"2",0,"Booking Required"

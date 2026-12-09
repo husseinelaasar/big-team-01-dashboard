@@ -1,16 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-ahmedshoukry | Generated: 2026-12-09 16:24
+# Representative: EGSS-ahmedshoukry | Generated: 2026-12-09 17:22
 
-=== 1. SOP PENDING TASKS (82) ===
+=== 1. SOP PENDING TASKS (76) ===
 Student_ID,Task_Name,Expiration_Time
-60205923,"SS:Service warning - absence",20261209 18:55:00
-60401029,"Round 6 Premium Service(Duration Renewal Insidepool)",20261209 18:55:00
-61683082,"SS:Service warning - absence",20261209 18:55:00
-63059931,"SS:Service warning - absence",20261209 18:55:00
-63802832,"SS:Service warning - absence",20261209 18:55:00
-64370563,"SS:Service warning - absence",20261209 18:55:00
-64797462,"Round 2  Trust Enhancement (First Class Follow-up)",20261209 18:55:00
-64797462,"SS:Service warning - absence",20261209 18:55:00
 60534277,"Round 6 Premium Service(Outside Renewal Pool)",20261210 18:55:00
 60717792,"Round 6 Premium Service(Outside Renewal Pool)",20261210 18:55:00
 61875874,"SS:Service warning - absence",20261210 18:55:00
@@ -30,6 +22,8 @@ Student_ID,Task_Name,Expiration_Time
 63571611,"English Club Booking",20261212 18:55:00
 64661305,"English Club Booking",20261212 18:55:00
 64787286,"English Club Booking",20261212 18:55:00
+65006984,"Round 2  Trust Enhancement (First Class Follow-up)",20261212 18:55:00
+65038965,"Round 2  Trust Enhancement (First Class Follow-up)",20261212 18:55:00
 57940321,"English Club Booking",20261213 18:55:00
 62940978,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 63165923,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
@@ -386,8 +380,8 @@ Student_ID,Level,Completed,Status
 63416230,"0",0,"Booking Required"
 58968975,"1",0,"Booking Required"
 63453483,"2",0,"Booked"
-59192323,"2",0,"Booking Required"
 63490270,"1",0,"Booking Required"
+59192323,"2",0,"Booking Required"
 63509483,"1",0,"Booking Required"
 63497650,"1",0,"Booking Required"
 61837241,"1",0,"Booking Required"
@@ -397,9 +391,9 @@ Student_ID,Level,Completed,Status
 59889537,"0",1,"Attended"
 63448882,"1",0,"Booking Required"
 63453500,"3",0,"Booking Required"
-60534277,"1",0,"Booking Required"
 63453561,"2",0,"Booked"
 63574954,"0",0,"Booking Required"
+60534277,"1",0,"Booking Required"
 61953557,"1",0,"Booking Required"
 63582317,"0",0,"Booking Required"
 63583069,"0",0,"Booking Required"

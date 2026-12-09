@@ -1,13 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-omarmoneb | Generated: 2026-12-09 16:24
+# Representative: EGSS-omarmoneb | Generated: 2026-12-09 17:22
 
-=== 1. SOP PENDING TASKS (65) ===
+=== 1. SOP PENDING TASKS (58) ===
 Student_ID,Task_Name,Expiration_Time
-59468858,"English Club Booking",20261209 18:55:00
-62527872,"SS:Service warning - absence",20261209 18:55:00
-62771606,"SS:Service warning - absence",20261209 18:55:00
-63583806,"English Club Booking",20261209 18:55:00
-63596120,"English Club Booking",20261209 18:55:00
 60535581,"English Club Booking",20261210 18:55:00
 60705129,"Round 6 Premium Service(Duration Renewal Insidepool)",20261210 18:55:00
 61017228,"English Club Booking",20261210 18:55:00
@@ -48,7 +43,6 @@ Student_ID,Task_Name,Expiration_Time
 62202285,"SS：Service warning - class interruption",20261231 23:59:59
 62213638,"SS：Service warning - class interruption",20261231 23:59:59
 62400935,"SS：Service warning - class interruption",20261231 23:59:59
-62521571,"SS：Service warning - class interruption",20261231 23:59:59
 62544267,"SS：Service warning - class interruption",20261231 23:59:59
 62626985,"SS：Service warning - class interruption",20261231 23:59:59
 62627418,"SS：Service warning - class interruption",20261231 23:59:59
@@ -66,7 +60,6 @@ Student_ID,Task_Name,Expiration_Time
 63510728,"SS：Service warning - class interruption",20261231 23:59:59
 63546067,"SS：Service warning - class interruption",20261231 23:59:59
 64007552,"SS：Service warning - class interruption",20261231 23:59:59
-64123333,"SS：Service warning - class interruption",20261231 23:59:59
 64316107,"SS：Service warning - class interruption",20261231 23:59:59
 
 === 2. UNFIXED TEACHER BINDING (59) ===
@@ -403,8 +396,8 @@ Student_ID,Level,Completed,Status
 63522319,"2",0,"Booked"
 63537565,"3",0,"Booking Required"
 62928953,"0",0,"Booking Required"
-59409320,"1",0,"Booking Required"
 63570142,"0",0,"Booking Required"
+59409320,"1",0,"Booking Required"
 60620865,"1",0,"Booked"
 63583806,"3",0,"Booking Required"
 63584121,"3",0,"Booking Required"
@@ -470,8 +463,8 @@ Student_ID,Level,Completed,Status
 64636811,"3",0,"Booking Required"
 64710768,"1",0,"Booking Required"
 60799472,"0",0,"Booking Required"
-61115605,"0",0,"Booking Required"
 64751053,"0",0,"Booking Required"
+61115605,"0",0,"Booking Required"
 58456271,"2",1,"Attended"
 59823625,"2",0,"Booking Required"
 64784397,"0",0,"Booking Required"
