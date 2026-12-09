@@ -304,12 +304,72 @@
     el.style.pointerEvents = prev.pointerEvents;
     el.style.zIndex = prev.zIndex;
 
+    var isCardRow =
+      el.id === 'smallTeamCards' ||
+      el.id === 'uncoveredSmallTeamCards' ||
+      el.id === 'upgradeSmallTeamsCards' ||
+      (el.classList && el.classList.contains('team-cards-grid'));
+    var cardCount = isCardRow
+      ? Math.max(el.querySelectorAll('.calc-card').length, 1)
+      : 0;
+
     return {
       width: width,
       height: height,
       table: !!table,
-      isSmallTeams: el.id === 'smallTeamCards'
+      isSmallTeams: el.id === 'smallTeamCards',
+      isCardRow: isCardRow,
+      cardCount: cardCount
     };
+  }
+
+  function applyLandscapeCardRow(host, clone, meta) {
+    var cards = clone.querySelectorAll('.calc-card');
+    var n = Math.max(cards.length, meta.cardCount || 5, 5);
+    // Fixed card width keeps text readable; one row = true landscape like Hussein's screen.
+    var cardW = 380;
+    var gap = 14;
+    var sidePad = 24;
+    var rowW = n * cardW + Math.max(0, n - 1) * gap;
+    var totalW = rowW + sidePad * 2;
+
+    host.style.display = 'block';
+    host.style.width = totalW + 'px';
+    host.style.minWidth = totalW + 'px';
+    host.style.maxWidth = 'none';
+    host.style.gridTemplateColumns = 'none';
+    host.style.gap = '0';
+    host.style.padding = '16px ' + sidePad + 'px';
+    host.style.boxSizing = 'border-box';
+
+    clone.classList.remove('team-cards-grid');
+    clone.style.display = 'flex';
+    clone.style.flexDirection = 'row';
+    clone.style.flexWrap = 'nowrap';
+    clone.style.alignItems = 'stretch';
+    clone.style.justifyContent = 'flex-start';
+    clone.style.gap = gap + 'px';
+    clone.style.width = rowW + 'px';
+    clone.style.minWidth = rowW + 'px';
+    clone.style.maxWidth = 'none';
+    clone.style.gridTemplateColumns = 'none';
+    clone.style.margin = '0';
+
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      card.style.flex = '0 0 ' + cardW + 'px';
+      card.style.width = cardW + 'px';
+      card.style.minWidth = cardW + 'px';
+      card.style.maxWidth = cardW + 'px';
+      card.style.margin = '0';
+      card.style.transform = 'none';
+      card.style.animation = 'none';
+      card.style.boxSizing = 'border-box';
+    }
+
+    meta.width = totalW;
+    meta.cardRowWidth = totalW;
+    meta.cardCount = n;
   }
 
   function buildHost(meta) {
@@ -362,21 +422,16 @@
       }
     }
 
-    if (meta.isSmallTeams) {
-      host.style.display = 'grid';
-      host.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
-      host.style.gap = '12px';
-      // Cap width so html2canvas does not hang on 1860px @ scale 2
-      host.style.width = '1280px';
-      clone.style.width = '100%';
-      clone.querySelectorAll('.calc-card').forEach(function (card) {
-        card.style.width = '100%';
-        card.style.minWidth = '280px';
-        card.style.maxWidth = '400px';
-        card.style.margin = '0';
-        card.style.transform = 'none';
-        card.style.animation = 'none';
-      });
+    if (meta.isCardRow) {
+      applyLandscapeCardRow(host, clone, meta);
+    } else if (meta.table) {
+      // Keep wide tables landscape: never shrink below measured scroll width.
+      var tableMin = Math.max(meta.width, 1200);
+      meta.width = tableMin;
+      host.style.width = tableMin + 48 + 'px';
+      host.style.minWidth = tableMin + 48 + 'px';
+      clone.style.width = tableMin + 'px';
+      clone.style.minWidth = tableMin + 'px';
     }
 
     var banner = document.createElement('div');
@@ -411,14 +466,20 @@
     var paintW = Math.max(
       MIN_WIDTH,
       Math.ceil(hostRect.width) || meta.width + 48,
-      meta.width + 48
+      meta.width + 48,
+      meta.cardRowWidth || 0
     );
     var paintH = Math.max(
       MIN_HEIGHT,
       Math.ceil(host.scrollHeight) || meta.height + 48,
       meta.height + 48
     );
+    // Card rows must stay landscape (width > height). If wrap sneaks back, force width.
+    if (meta.isCardRow && paintW <= paintH) {
+      paintW = Math.max(paintW, (meta.cardRowWidth || 1980), paintH + 200);
+    }
     host.style.width = paintW + 'px';
+    host.style.minWidth = paintW + 'px';
     host.style.minHeight = paintH + 'px';
 
     if (paintW < 2 || paintH < 2) {
@@ -427,7 +488,8 @@
     }
 
     try {
-      var scale = meta.isSmallTeams ? 1.25 : 2;
+      // Card-row landscape at scale 1.35 keeps text readable without the old hang.
+      var scale = meta.isCardRow ? 1.35 : meta.table && paintW > 1600 ? 1.5 : 2;
       var canvas = await withTimeout(
         html2canvas(host, {
         scale: scale,
@@ -436,8 +498,8 @@
         backgroundColor: bgColor(),
         width: paintW,
         height: paintH,
-        windowWidth: Math.max(1280, paintW),
-        windowHeight: Math.max(900, paintH),
+        windowWidth: Math.max(paintW + 80, 1400),
+        windowHeight: Math.max(paintH + 80, 900),
         scrollX: 0,
         scrollY: 0,
         x: 0,
@@ -489,6 +551,15 @@
         throw new Error(
           'Captured canvas has invalid size: ' +
             (canvas ? canvas.width + 'x' + canvas.height : 'null')
+        );
+      }
+      if (meta.isCardRow && canvas.width <= canvas.height) {
+        throw new Error(
+          'Card-row capture was not landscape (' +
+            canvas.width +
+            'x' +
+            canvas.height +
+            '). Expected 5 cards in one wide row.'
         );
       }
       return canvas;
