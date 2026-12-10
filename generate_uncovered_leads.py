@@ -449,6 +449,8 @@ summary_stats = {
     "freshness": "fresh",
     "freshnessMaxAgeHours": _freshness_max_hours,
     "staleWarning": None,
+    "pagesConsistency": "pending_publish",
+    "pagesMismatchWarning": None,
     "source": {
         "engine": "generate_uncovered_leads.py",
         "definition": "Lens Student_Detail Col H == 0 (uncovered), purged if verified current-month CRM/SOP call connection",

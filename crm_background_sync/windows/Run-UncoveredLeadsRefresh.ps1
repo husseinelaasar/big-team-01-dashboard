@@ -81,6 +81,17 @@ if ($LASTEXITCODE -ne 0) {
   Write-Log "ERROR: git push origin HEAD:master failed exit=$LASTEXITCODE"
   exit $LASTEXITCODE
 }
-Write-Log "Published uncovered leads to origin/master"
+Write-Log "Published uncovered leads to origin/master (local + master same step)"
+
+# Poll Pages until generatedAt matches local (warn if >10 min)
+$confirm = Join-Path $DashDir "crm_background_sync\windows\Confirm-PagesMatchesLocal.ps1"
+if (Test-Path $confirm) {
+  Write-Log "Pages consistency check (uncovered, max 10 min)..."
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $confirm -DashDir $DashDir -Kind uncovered -MaxWaitMin 10
+  Write-Log "Pages consistency exit=$LASTEXITCODE"
+} else {
+  Write-Log "WARN: Confirm-PagesMatchesLocal.ps1 missing — skip Pages poll"
+}
+
 Write-Log "===== Uncovered Leads Refresh END exit=0 ====="
 exit 0

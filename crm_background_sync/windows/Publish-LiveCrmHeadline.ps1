@@ -1,4 +1,4 @@
-# Lightweight publish: push live_crm_data.js (+ snapshot/index cache bump) only.
+﻿# Lightweight publish: push live_crm_data.js (+ snapshot/index cache bump) only.
 # Avoids full update_dashboard.ps1 Excel rebuild that can confuse audits and take ~1min.
 param(
   [string]$RepoRoot = "",
@@ -46,4 +46,14 @@ git push origin HEAD:master
 if ($LASTEXITCODE -ne 0) {
   throw "git push origin HEAD:master failed with exit $LASTEXITCODE"
 }
-Write-Host "Published headline files to origin/master (from HEAD)."
+Write-Host "Published headline files to origin/master (from HEAD) — local + master same step."
+
+# Poll Pages until live_crm generatedAt matches local (warn if >10 min)
+$confirm = Join-Path $RepoRoot "crm_background_sync\windows\Confirm-PagesMatchesLocal.ps1"
+if (Test-Path $confirm) {
+  Write-Host "Pages consistency check (live_crm, max 10 min)..."
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $confirm -DashDir $RepoRoot -Kind live_crm -MaxWaitMin 10
+  Write-Host "Pages consistency exit=$LASTEXITCODE"
+} else {
+  Write-Host "WARN: Confirm-PagesMatchesLocal.ps1 missing — skip Pages poll"
+}
