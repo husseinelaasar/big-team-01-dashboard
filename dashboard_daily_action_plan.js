@@ -6,8 +6,9 @@
 (function () {
   'use strict';
 
-  var STYLE_ID = 'daily-action-plan-styles-v5';
-  var exportCache = { callsRows: [], overviewRows: [], rep: '', ymd: '' };
+  var STYLE_ID = 'daily-action-plan-styles-v6';
+  var exportCache = { callsRows: [], overviewRows: [], teamRows: {}, rep: '', ymd: '' };
+  var TEAM_ORDER = ['EGSS01', 'EGSS05', 'EGSS10', 'EGSS13', 'EGSS30'];
 
   // Keep in sync with dashboard.src.js OFFICIAL_PACING_CURVE (Dec 2026 BM).
   var OFFICIAL_PACING_CURVE = {
@@ -21,7 +22,7 @@
   };
 
   var DEFAULT_ASSUMPTIONS = {
-    cashCloseRate: 0.15,
+    cashCloseRate: 0.31, // overwritten each day from BM unless user overrides
     scheduleFixRate: 0.40,
     ecBookRate: 0.45,
     m2CloseRate: 0.20
@@ -31,8 +32,23 @@
     selectedRep: '',
     view: 'overview',
     assumptions: Object.assign({}, DEFAULT_ASSUMPTIONS),
-    showAdvanced: false
+    showAdvanced: false,
+    bmRateUserOverride: false
   };
+
+  function teamKeyOf(p) {
+    var raw = String((p && (p.team || p.teamFull)) || '').trim();
+    var t = raw.replace(/^ME-/i, '').toUpperCase();
+    if (TEAM_ORDER.indexOf(t) >= 0) return t;
+    var m = t.match(/EGSS\d+/);
+    return m ? m[0] : (t || 'OTHER');
+  }
+
+  function teamTitle(tk) {
+    var map = (typeof window !== 'undefined' && window.TL_MAPPING) ? window.TL_MAPPING : null;
+    if (map && map[tk] && map[tk].fullName) return map[tk].fullName;
+    return 'ME-' + tk;
+  }
 
   function $(id) { return document.getElementById(id); }
   function escapeHtml(s) {
@@ -553,36 +569,89 @@
     });
   }
 
-  function overview(plans) {
-    exportCache.overviewRows = overviewExportRows(plans);
-    var rows = plans.map(function (p) {
-      var g = p.goals;
-      function st(goal) { return escapeHtml(statusLabel(goal.status)); }
-      function n(goal) { return escapeHtml(cellVal(goal.todayCalls)); }
-      return '<tr>' +
-        '<td><button type="button" class="dap-link" data-rep="' + escapeHtml(p.name) + '">' + escapeHtml(p.name) + '</button></td>' +
-        '<td>' + escapeHtml(p.team || '') + '</td>' +
-        '<td>' + st(g.cash) + '</td>' +
-        '<td class="dap-num">' + n(g.cash) + '</td>' +
-        '<td class="dap-num">' + escapeHtml(cellVal(g.cash.gapToBm == null ? null : Math.round(g.cash.gapToBm))) + '</td>' +
-        '<td>' + st(g.classAttend) + '</td>' +
-        '<td class="dap-num">' + n(g.classAttend) + '</td>' +
-        '<td>' + st(g.schedule) + '</td>' +
-        '<td class="dap-num">' + n(g.schedule) + '</td>' +
-        '<td>' + st(g.englishClub) + '</td>' +
-        '<td class="dap-num">' + n(g.englishClub) + '</td>' +
-        '<td>' + st(g.m2) + '</td>' +
-        '<td class="dap-num">' + n(g.m2) + '</td>' +
-        '</tr>';
-    }).join('');
-    return '<div class="dap-card"><div class="dap-toolbar">' +
-      '<h3 style="margin:0;font-size:.95rem;color:#f8fafc;flex:1">All reps overview</h3>' +
-      '<button type="button" class="dap-btn" id="dapDlOverviewCsv">Download overview CSV</button>' +
-      '</div><div class="dap-scroll"><table class="dap-table" id="dapOverviewTable"><thead><tr>' +
+  function overviewHeaders() {
+    return '<tr>' +
       '<th>Rep</th><th>Team</th><th>Cash status</th><th>Cash today calls</th><th>Cash gap to BM</th>' +
       '<th>Class status</th><th>Class today calls</th><th>Schedule status</th><th>Schedule today calls</th>' +
       '<th>EC status</th><th>EC today calls</th><th>M2 status</th><th>M2 today calls</th>' +
-      '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+      '</tr>';
+  }
+
+  function overviewRepRow(p) {
+    var g = p.goals;
+    function st(goal) { return escapeHtml(statusLabel(goal.status)); }
+    function n(goal) { return escapeHtml(cellVal(goal.todayCalls)); }
+    return '<tr>' +
+      '<td><button type="button" class="dap-link" data-rep="' + escapeHtml(p.name) + '">' + escapeHtml(p.name) + '</button></td>' +
+      '<td>' + escapeHtml(teamKeyOf(p)) + '</td>' +
+      '<td>' + st(g.cash) + '</td>' +
+      '<td class="dap-num">' + n(g.cash) + '</td>' +
+      '<td class="dap-num">' + escapeHtml(cellVal(g.cash.gapToBm == null ? null : Math.round(g.cash.gapToBm))) + '</td>' +
+      '<td>' + st(g.classAttend) + '</td>' +
+      '<td class="dap-num">' + n(g.classAttend) + '</td>' +
+      '<td>' + st(g.schedule) + '</td>' +
+      '<td class="dap-num">' + n(g.schedule) + '</td>' +
+      '<td>' + st(g.englishClub) + '</td>' +
+      '<td class="dap-num">' + n(g.englishClub) + '</td>' +
+      '<td>' + st(g.m2) + '</td>' +
+      '<td class="dap-num">' + n(g.m2) + '</td>' +
+      '</tr>';
+  }
+
+  function sumCalls(plans, key) {
+    return plans.reduce(function (s, p) {
+      var v = p.goals[key] && p.goals[key].todayCalls;
+      return s + (isFinite(Number(v)) ? Number(v) : 0);
+    }, 0);
+  }
+
+  function overviewSubtotalRow(tk, plans) {
+    var gap = plans.reduce(function (s, p) {
+      var v = p.goals.cash.gapToBm;
+      return s + (isFinite(Number(v)) ? Number(v) : 0);
+    }, 0);
+    return '<tr style="font-weight:800;background:rgba(56,189,248,.08)">' +
+      '<td>Team subtotal</td><td>' + escapeHtml(tk) + '</td>' +
+      '<td>—</td>' +
+      '<td class="dap-num">' + sumCalls(plans, 'cash') + '</td>' +
+      '<td class="dap-num">' + Math.round(gap) + '</td>' +
+      '<td>—</td><td class="dap-num">' + sumCalls(plans, 'classAttend') + '</td>' +
+      '<td>—</td><td class="dap-num">' + sumCalls(plans, 'schedule') + '</td>' +
+      '<td>—</td><td class="dap-num">' + sumCalls(plans, 'englishClub') + '</td>' +
+      '<td>—</td><td class="dap-num">' + sumCalls(plans, 'm2') + '</td>' +
+      '</tr>';
+  }
+
+  function overview(plans) {
+    exportCache.overviewRows = overviewExportRows(plans);
+    exportCache.teamRows = {};
+    var byTeam = {};
+    plans.forEach(function (p) {
+      var tk = teamKeyOf(p);
+      if (!byTeam[tk]) byTeam[tk] = [];
+      byTeam[tk].push(p);
+    });
+    var order = TEAM_ORDER.slice();
+    Object.keys(byTeam).forEach(function (tk) {
+      if (order.indexOf(tk) < 0) order.push(tk);
+    });
+
+    var blocks = order.filter(function (tk) { return byTeam[tk] && byTeam[tk].length; }).map(function (tk) {
+      var group = byTeam[tk];
+      exportCache.teamRows[tk] = overviewExportRows(group);
+      var body = group.map(overviewRepRow).join('') + overviewSubtotalRow(tk, group);
+      return '<div class="dap-card dap-team-block" data-team="' + escapeHtml(tk) + '">' +
+        '<div class="dap-toolbar">' +
+        '<h3 style="margin:0;font-size:.95rem;color:#f8fafc;flex:1">' + escapeHtml(teamTitle(tk)) + ' <span class="dap-sub">(' + group.length + ' reps)</span></h3>' +
+        '<button type="button" class="dap-btn dap-dl-team" data-team="' + escapeHtml(tk) + '">Download ' + escapeHtml(tk) + ' CSV</button>' +
+        '</div><div class="dap-scroll"><table class="dap-table dap-overview-team"><thead>' + overviewHeaders() +
+        '</thead><tbody>' + body + '</tbody></table></div></div>';
+    }).join('');
+
+    return '<div class="dap-toolbar" style="margin-bottom:12px">' +
+      '<h3 style="margin:0;font-size:1rem;color:#f8fafc;flex:1">All reps by Small Team</h3>' +
+      '<button type="button" class="dap-btn" id="dapDlOverviewCsv">Download all teams CSV</button>' +
+      '</div>' + blocks;
   }
 
   function csvEscape(v) {
@@ -622,16 +691,24 @@
     return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
   }
 
-  function advancedBox() {
+  function advancedBox(di) {
     var a = state.assumptions;
+    // Always display whole-number percents (31 not 0.31). BM today follows curve unless user overrode.
+    var bmShow = state.bmRateUserOverride
+      ? pctLabel(a.cashCloseRate)
+      : Math.round(Number(di.bmPct));
+    var schedShow = pctLabel(a.scheduleFixRate);
+    var ecShow = pctLabel(a.ecBookRate);
+    var m2Show = pctLabel(a.m2CloseRate);
     return '<details class="dap-adv"' + (state.showAdvanced ? ' open' : '') + '>' +
-      '<summary>Advanced — conversion assumptions (percent, not historical rates)</summary>' +
+      '<summary>Advanced — conversion assumptions (percent)</summary>' +
       '<div class="body">' +
-      '<label>Cash close <input id="dapACash" type="number" min="1" max="100" step="1" value="' + pctLabel(a.cashCloseRate) + '"> %</label>' +
-      '<label>Schedule <input id="dapASched" type="number" min="1" max="100" step="1" value="' + pctLabel(a.scheduleFixRate) + '"> %</label>' +
-      '<label>English Club <input id="dapAEc" type="number" min="1" max="100" step="1" value="' + pctLabel(a.ecBookRate) + '"> %</label>' +
-      '<label>M2 <input id="dapAM2" type="number" min="1" max="100" step="1" value="' + pctLabel(a.m2CloseRate) + '"> %</label>' +
+      '<label>BM today <input id="dapACash" type="number" min="1" max="120" step="1" value="' + bmShow + '"> %</label>' +
+      '<label>Schedule <input id="dapASched" type="number" min="1" max="100" step="1" value="' + schedShow + '"> %</label>' +
+      '<label>English Club <input id="dapAEc" type="number" min="1" max="100" step="1" value="' + ecShow + '"> %</label>' +
+      '<label>M2 <input id="dapAM2" type="number" min="1" max="100" step="1" value="' + m2Show + '"> %</label>' +
       '<button type="button" class="dap-btn" id="dapApplyAssumptions">Apply</button>' +
+      '<span class="dap-sub">BM today defaults to official Day ' + di.day + ' BM (' + Math.round(Number(di.bmPct)) + '%).</span>' +
       '</div></details>';
   }
 
@@ -644,8 +721,12 @@
       box.innerHTML = '<div class="dap-wrap"><div class="dap-card">' + chip('Waiting for live_crm_data.js', 'warn') + '</div></div>';
       return;
     }
-    var plans = buildPlans(L);
     var di = dayInfo(L);
+    // Sync BM today rate from OFFICIAL_PACING_CURVE unless user overrode.
+    if (!state.bmRateUserOverride && isFinite(di.bmPct)) {
+      state.assumptions.cashCloseRate = Number(di.bmPct) / 100;
+    }
+    var plans = buildPlans(L);
     var opts = ['<option value="">All reps (18)</option>'].concat(plans.map(function (p) {
       return '<option value="' + escapeHtml(p.name) + '"' + (p.name === state.selectedRep ? ' selected' : '') + '>' + escapeHtml(p.name) + '</option>';
     }));
@@ -676,7 +757,7 @@
       '<select id="dapRepSelect">' + opts.join('') + '</select>' +
       '<button type="button" class="dap-btn" id="dapRefresh">Refresh</button>' +
       '</div></div>' +
-      advancedBox() +
+      advancedBox(di) +
       body +
       '</div>';
 
@@ -715,14 +796,20 @@
         var el = $(id);
         var n = el ? Number(el.value) : pctLabel(defFrac);
         if (!isFinite(n) || n <= 0) return defFrac;
-        // Accept either percent (15) or legacy fraction (0.15)
+        // UI is percent (31). Reject accidental 0.31 typed as fraction by requiring > 1 for BM-scale.
         if (n > 0 && n <= 1) return n;
-        return Math.min(100, n) / 100;
+        return Math.min(120, n) / 100;
       }
-      state.assumptions.cashCloseRate = pctToRate('dapACash', DEFAULT_ASSUMPTIONS.cashCloseRate);
+      var bmEl = $('dapACash');
+      var bmPctTyped = bmEl ? Number(bmEl.value) : null;
+      state.assumptions.cashCloseRate = pctToRate('dapACash', state.assumptions.cashCloseRate);
       state.assumptions.scheduleFixRate = pctToRate('dapASched', DEFAULT_ASSUMPTIONS.scheduleFixRate);
       state.assumptions.ecBookRate = pctToRate('dapAEc', DEFAULT_ASSUMPTIONS.ecBookRate);
       state.assumptions.m2CloseRate = pctToRate('dapAM2', DEFAULT_ASSUMPTIONS.m2CloseRate);
+      // Mark override if BM today differs from curve default for this day.
+      var L = live();
+      var di = dayInfo(L || {});
+      state.bmRateUserOverride = !(isFinite(bmPctTyped) && Math.round(bmPctTyped) === Math.round(Number(di.bmPct)));
       paint();
     };
     var dlCalls = $('dapDlCallsCsv');
@@ -733,8 +820,15 @@
     };
     var dlOv = $('dapDlOverviewCsv');
     if (dlOv) dlOv.onclick = function () {
-      downloadCsv('DAP_Overview_' + ymdStamp() + '.csv', exportCache.overviewRows || []);
+      downloadCsv('DAP_Overview_AllTeams_' + ymdStamp() + '.csv', exportCache.overviewRows || []);
     };
+    document.querySelectorAll('#tab-dailyplan .dap-dl-team').forEach(function (btn) {
+      btn.onclick = function () {
+        var tk = btn.getAttribute('data-team') || 'team';
+        var rows = (exportCache.teamRows && exportCache.teamRows[tk]) || [];
+        downloadCsv('DAP_Overview_' + tk + '_' + ymdStamp() + '.csv', rows);
+      };
+    });
   }
 
   // Test helpers
