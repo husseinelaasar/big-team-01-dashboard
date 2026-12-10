@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var STYLE_ID = 'daily-action-plan-styles-v3';
+  var STYLE_ID = 'daily-action-plan-styles-v4';
 
   // Keep in sync with dashboard.src.js OFFICIAL_PACING_CURVE (Dec 2026 BM).
   var OFFICIAL_PACING_CURVE = {
@@ -74,6 +74,16 @@
   function friendlyContact(v) {
     return isBadDate(v) ? 'Not contacted' : String(v);
   }
+  /** CRM student/customer ID from Lens Student_Detail / SOP stu_id / uncovered StudentId — never phone. */
+  function crmStudentId(raw) {
+    if (raw == null || raw === '') return null;
+    var s = String(raw).trim().replace(/\.0$/, '');
+    if (!s || s === 'null' || s === 'undefined' || s === '—') return null;
+    // Reject obvious phone-like values (keep numeric CRM student ids).
+    if (/^01\d{8,}$/.test(s) || /^\+\d{10,}$/.test(s)) return null;
+    if (!/^\d{5,12}$/.test(s)) return null;
+    return s;
+  }
   function pctLabel(frac) {
     return Math.round(Number(frac) * 100);
   }
@@ -115,13 +125,12 @@
       '#tab-dailyplan .dap-table th,#tab-dailyplan .dap-table td,#tab-dailyplan .dap-calls th,#tab-dailyplan .dap-calls td{padding:9px 8px;border-bottom:1px solid #1e293b;text-align:left;vertical-align:middle;color:#e2e8f0 !important}',
       '#tab-dailyplan .dap-table th,#tab-dailyplan .dap-calls th{color:#cbd5e1 !important;font-size:.68rem;text-transform:uppercase;letter-spacing:.03em;background:#0f172a}',
       '#tab-dailyplan .dap-calls td,#tab-dailyplan .dap-calls th{height:42px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-      '#tab-dailyplan .dap-calls th:nth-child(1),#tab-dailyplan .dap-calls td:nth-child(1){width:40px}',
-      '#tab-dailyplan .dap-calls th:nth-child(2),#tab-dailyplan .dap-calls td:nth-child(2){width:100px;font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#7dd3fc !important}',
-      '#tab-dailyplan .dap-calls th:nth-child(3),#tab-dailyplan .dap-calls td:nth-child(3){width:110px}',
-      '#tab-dailyplan .dap-calls th:nth-child(4),#tab-dailyplan .dap-calls td:nth-child(4){width:160px;white-space:normal}',
+      '#tab-dailyplan .dap-calls th:nth-child(1),#tab-dailyplan .dap-calls td:nth-child(1){width:36px}',
+      '#tab-dailyplan .dap-calls th:nth-child(2),#tab-dailyplan .dap-calls td:nth-child(2){width:130px;min-width:120px;font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:.85rem;color:#f8fafc !important;background:rgba(56,189,248,.08)}',
+      '#tab-dailyplan .dap-calls th:nth-child(3),#tab-dailyplan .dap-calls td:nth-child(3){width:220px;white-space:normal}',
+      '#tab-dailyplan .dap-calls th:nth-child(4),#tab-dailyplan .dap-calls td:nth-child(4){width:140px}',
       '#tab-dailyplan .dap-calls th:nth-child(5),#tab-dailyplan .dap-calls td:nth-child(5){width:130px}',
-      '#tab-dailyplan .dap-calls th:nth-child(6),#tab-dailyplan .dap-calls td:nth-child(6){width:140px}',
-      '#tab-dailyplan .dap-calls th:nth-child(7),#tab-dailyplan .dap-calls td:nth-child(7){width:90px}',
+      '#tab-dailyplan .dap-calls th:nth-child(6),#tab-dailyplan .dap-calls td:nth-child(6){width:90px}',
       '#tab-dailyplan .dap-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}',
       '#tab-dailyplan .dap-dot.ok{background:#34d399}.dap-dot.warn{background:#fbbf24}.dap-dot.bad{background:#fb7185}.dap-dot.muted{background:#64748b}',
       '#tab-dailyplan .dap-adv{margin:8px 0 12px;border:1px dashed #475569;border-radius:10px;padding:8px 10px;color:#e2e8f0}',
@@ -297,10 +306,9 @@
         var thisM = Number(lead.ThisMonthClasses) || 0;
         var pts = Number(lead.CurrentPoints);
         var uncoveredPri = (!lead.LastConnectionTime || lead.IsCovered === false || lead.IsCovered === 0) ? 1 : 0;
-        var nm = lead.StudentName || lead.studentName || lead.Name || lead.name || null;
+        // StudentId from generate_uncovered_leads ← Lens Student_Detail col "student id"
         return {
-          studentId: lead.StudentId,
-          studentName: nm,
+          studentId: crmStudentId(lead.StudentId || lead.StudentID || lead.student_id),
           lastMonth: isFinite(lastM) ? lastM : null,
           thisMonth: isFinite(thisM) ? thisM : null,
           balance: isFinite(pts) ? pts : null,
@@ -309,13 +317,14 @@
           why: uncoveredPri ? 'Uncovered / high attendance' : 'High attendance history',
           score: (lastM + thisM) * 10 + uncoveredPri * 1000 - (isFinite(pts) ? Math.min(pts, 500) : 0)
         };
-      }).sort(function (x, y) { return y.score - x.score; });
+      }).filter(function (x) { return !!x.studentId; })
+        .sort(function (x, y) { return y.score - x.score; });
 
       function mapSop(rows, tag) {
+        // studentId from live_crm sopPendingDetails ← SOP 明细表 "stu_id 学员id"
         return rows.map(function (s) {
           return {
-            studentId: s.studentId,
-            studentName: s.studentName || s.name || null,
+            studentId: crmStudentId(s.studentId || s.stu_id || s.StudentId),
             lastMonth: null,
             thisMonth: null,
             balance: null,
@@ -324,7 +333,7 @@
             why: String(s.sopName || tag),
             score: 1
           };
-        });
+        }).filter(function (x) { return !!x.studentId; });
       }
 
       function take(arr, n) {
@@ -339,8 +348,7 @@
         .concat(take(mapSop(ecSop, 'English Club'), ecContacts || 0))
         .concat(take(m2Pool.map(function (u) {
           return {
-            studentId: u.StudentID,
-            studentName: u.StudentName || null,
+            studentId: crmStudentId(u.StudentID || u.StudentId || u.studentId),
             lastMonth: null,
             thisMonth: null,
             balance: null,
@@ -349,7 +357,7 @@
             why: 'Upgrade base — first package in month−2',
             score: 1
           };
-        }), m2Contacts || 0));
+        }).filter(function (x) { return !!x.studentId; }), m2Contacts || 0));
 
       return {
         name: name,
@@ -517,27 +525,27 @@
       return '<div class="dap-card"><h3 style="margin:0 0 8px;font-size:.95rem;color:#f8fafc">Today\'s calls</h3>' +
         '<p class="dap-sub">No customers queued for today (gap closed or no matching pool).</p></div>';
     }
-    var body = rows.map(function (c, idx) {
+    var withId = rows.filter(function (c) { return !!crmStudentId(c.studentId); });
+    var body = withId.map(function (c, idx) {
+      var sid = crmStudentId(c.studentId);
       var att = '—';
       if (c.lastMonth != null || c.thisMonth != null) {
         att = (c.lastMonth != null ? c.lastMonth : '—') + ' / ' + (c.thisMonth != null ? c.thisMonth : '—');
       }
       var bal = (c.balance == null) ? '—' : String(c.balance);
-      var nm = c.studentName ? String(c.studentName) : '—';
       return '<tr>' +
         '<td>' + (idx + 1) + '</td>' +
-        '<td>' + escapeHtml(c.studentId == null ? '—' : String(c.studentId)) + '</td>' +
-        '<td>' + escapeHtml(nm) + '</td>' +
+        '<td title="CRM student id">' + escapeHtml(sid) + '</td>' +
         '<td>' + escapeHtml(c.tag) + ': ' + escapeHtml(c.why || '') + '</td>' +
         '<td>' + escapeHtml(friendlyContact(c.lastContact)) + '</td>' +
         '<td>' + escapeHtml(att) + '</td>' +
         '<td>' + escapeHtml(bal) + '</td>' +
         '</tr>';
     }).join('');
-    return '<div class="dap-card"><h3 style="margin:0 0 8px;font-size:.95rem;color:#f8fafc">Today\'s calls (' + rows.length + ')</h3>' +
-      '<p class="dap-sub" style="margin-bottom:8px">Priority checklist — Customer ID is required in its own column.</p>' +
+    return '<div class="dap-card"><h3 style="margin:0 0 8px;font-size:.95rem;color:#f8fafc">Today\'s calls (' + withId.length + ')</h3>' +
+      '<p class="dap-sub" style="margin-bottom:8px">CRM Customer ID from Lens Student_Detail / SOP 明细表 stu_id (not phone).</p>' +
       '<div class="dap-scroll"><table class="dap-calls"><thead><tr>' +
-      '<th>#</th><th>Customer ID</th><th>Name</th><th>Goal / reason</th><th>Last contact</th><th>Attended (last / this)</th><th>Balance</th>' +
+      '<th>#</th><th>Customer ID</th><th>Goal / reason</th><th>Last contact</th><th>Attended (last / this)</th><th>Balance</th>' +
       '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
   }
 
