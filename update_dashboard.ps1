@@ -1707,13 +1707,16 @@ if (Test-Path $indexHtmlPath) {
     if ($htmlContent -notmatch '(?s)<script[^>]+src="dashboard_daily_action_plan\.js') {
       throw "[INDEX GUARD] dashboard_daily_action_plan.js script tag missing from index.html — refuse publish"
     }
-    $dapIdx = $htmlContent.IndexOf('dashboard_daily_action_plan.js')
-    if ($dapIdx -gt 0) {
-      $before = $htmlContent.Substring([Math]::Max(0, $dapIdx - 400), [Math]::Min(400, $dapIdx))
-      $openComments = ([regex]::Matches($before, '<!--')).Count
-      $closeComments = ([regex]::Matches($before, '-->')).Count
-      if ($openComments -gt $closeComments) {
-        throw "[INDEX GUARD] dashboard_daily_action_plan.js appears inside an unclosed HTML comment — refuse publish"
+    # Scan for an unclosed HTML comment that would swallow the DAP script tag
+    $dapTag = [regex]::Match($htmlContent, '<script[^>]+src="dashboard_daily_action_plan\.js[^"]*"')
+    if ($dapTag.Success) {
+      $prefix = $htmlContent.Substring(0, $dapTag.Index)
+      $depth = 0
+      foreach ($m in [regex]::Matches($prefix, '<!--|-->')) {
+        if ($m.Value -eq '<!--') { $depth++ } else { $depth = [Math]::Max(0, $depth - 1) }
+      }
+      if ($depth -gt 0) {
+        throw "[INDEX GUARD] dashboard_daily_action_plan.js is inside an unclosed HTML comment — refuse publish"
       }
     }
 
