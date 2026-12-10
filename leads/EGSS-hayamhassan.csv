@@ -1,21 +1,14 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-hayamhassan | Generated: 2026-12-10 11:13
+# Representative: EGSS-hayamhassan | Generated: 2026-12-10 16:27
 
-=== 1. SOP PENDING TASKS (48) ===
+=== 1. SOP PENDING TASKS (36) ===
 Student_ID,Task_Name,Expiration_Time
-59743557,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261210 18:55:00
-60299565,"SS:Service warning - absence",20261210 18:55:00
-61414952,"Round 6 Premium Service(Duration Renewal Insidepool)",20261210 18:55:00
-62452407,"Round 2  Trust Enhancement (First Class Follow-up)",20261210 18:55:00
-63416804,"SS:Service warning - absence",20261210 18:55:00
-64993989,"Round 2  Trust Enhancement (First Class Follow-up)",20261210 18:55:00
 61617671,"Round 6 Premium Service(Duration Renewal Insidepool)",20261212 18:55:00
 62388474,"Round 6 Premium Service(Duration Renewal Insidepool)",20261212 18:55:00
 63462759,"SS:Service warning - absence",20261212 18:55:00
 63613989,"SS:Service warning - absence",20261212 18:55:00
 63847885,"SS:Service warning - absence",20261212 18:55:00
 64482494,"SS:Service warning - absence",20261212 18:55:00
-64871495,"Round 3 Habit Cultivation (1st Unit Assessment)",20261212 18:55:00
 62826545,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 63441841,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 64350959,"Round 4 Learning Progress Feedback (2nd Unit Follow-up)",20261213 18:55:00
@@ -33,10 +26,7 @@ Student_ID,Task_Name,Expiration_Time
 60431356,"SS：Service warning - class interruption",20261231 23:59:59
 60500285,"SS：Service warning - class interruption",20261231 23:59:59
 61524054,"SS：Service warning - class interruption",20261231 23:59:59
-61586385,"SS：Service warning - class interruption",20261231 23:59:59
 61617671,"SS：Service warning - class interruption",20261231 23:59:59
-63087526,"SS：Service warning - class interruption",20261231 23:59:59
-63389237,"SS：Service warning - class interruption",20261231 23:59:59
 63443217,"SS：Service warning - class interruption",20261231 23:59:59
 63605143,"SS：Service warning - class interruption",20261231 23:59:59
 63606192,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
@@ -46,8 +36,6 @@ Student_ID,Task_Name,Expiration_Time
 63888032,"SS：Service warning - class interruption",20261231 23:59:59
 63994914,"SS：Service warning - class interruption",20261231 23:59:59
 64113784,"SS：Service warning - class interruption",20261231 23:59:59
-64171255,"SS：Service warning - class interruption",20261231 23:59:59
-64181087,"SS：Service warning - class interruption",20261231 23:59:59
 64341723,"SS：Service warning - class interruption",20261231 23:59:59
 64526875,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64534062,"SS：Service warning - class interruption",20261231 23:59:59
@@ -327,8 +315,8 @@ Student_ID,Level,Completed,Status
 63603120,"1",0,"Booking Required"
 63613989,"1",0,"Booking Required"
 60720247,"1",0,"Booking Required"
-62960003,"1",0,"Booking Required"
 63441841,"1",0,"Booking Required"
+62960003,"1",0,"Booking Required"
 63619122,"1",0,"Booking Required"
 63618863,"3",0,"Booking Required"
 63629087,"3",0,"Booking Required"
@@ -384,8 +372,8 @@ Student_ID,Level,Completed,Status
 63902700,"0",0,"Booking Required"
 63920539,"3",0,"Booking Required"
 63924737,"0",0,"Booking Required"
-58660535,"1",0,"Booking Required"
 63954159,"1",0,"Booking Required"
+58660535,"1",0,"Booking Required"
 63986210,"2",0,"Booking Required"
 64105746,"1",0,"Booking Required"
 64070144,"3",0,"Booking Required"
@@ -401,8 +389,8 @@ Student_ID,Level,Completed,Status
 64202091,"1",0,"Booking Required"
 59109986,"2",0,"Booking Required"
 59792243,"0",0,"Booking Required"
-59438569,"3",0,"Booking Required"
 63101471,"3",0,"Booking Required"
+59438569,"3",0,"Booking Required"
 64202682,"3",0,"Booking Required"
 61480632,"0",0,"Booking Required"
 64258334,"3",0,"Booking Required"

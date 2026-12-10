@@ -1,7 +1,7 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-mahmoudkhamis | Generated: 2026-12-10 11:13
+# Representative: EGSS-mahmoudkhamis | Generated: 2026-12-10 16:27
 
-=== 1. SOP PENDING TASKS (48) ===
+=== 1. SOP PENDING TASKS (58) ===
 Student_ID,Task_Name,Expiration_Time
 59982593,"Round 6 Premium Service(Outside Renewal Pool)",20261210 18:55:00
 60184122,"Round 6 Premium Service(Duration Renewal Insidepool)",20261210 18:55:00
@@ -16,6 +16,7 @@ Student_ID,Task_Name,Expiration_Time
 59358241,"English Club Booking",20261213 18:55:00
 60559355,"Round 6 Premium Service(Outside Renewal Pool)",20261213 18:55:00
 60672020,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261213 18:55:00
+61422904,"SS:Service warning - absence",20261213 18:55:00
 62637869,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 63499082,"English Club Booking",20261213 18:55:00
 63708811,"English Club Booking",20261213 18:55:00
@@ -23,7 +24,15 @@ Student_ID,Task_Name,Expiration_Time
 63884854,"English Club Booking",20261213 18:55:00
 64763240,"English Club Booking",20261213 18:55:00
 65113252,"Round 2  Trust Enhancement (First Class Follow-up)",20261213 18:55:00
+59982593,"English Club Booking",20261214 18:55:00
+60469771,"English Club Booking",20261214 18:55:00
 60909052,"Round 6 Premium Service(Outside Renewal Pool)",20261214 18:55:00
+63119837,"English Club Booking",20261214 18:55:00
+63530154,"English Club Booking",20261214 18:55:00
+63670750,"English Club Booking",20261214 18:55:00
+63838778,"English Club Booking",20261214 18:55:00
+63927894,"English Club Booking",20261214 18:55:00
+64198847,"English Club Booking",20261214 18:55:00
 62933340,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 63375633,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 63763600,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
@@ -51,6 +60,7 @@ Student_ID,Task_Name,Expiration_Time
 64569077,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64570995,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64597069,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
+64759964,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 
 === 2. UNFIXED TEACHER BINDING (42) ===
 Student_ID,Pool_Cohort,Classes,Priority
@@ -438,8 +448,8 @@ Student_ID,Level,Completed,Status
 63309626,"1",0,"Booking Required"
 59765021,"0",0,"Booking Required"
 63325854,"2",0,"Booking Required"
-58752604,"1",0,"Booked"
 63425289,"1",0,"Booking Required"
+58752604,"1",0,"Booked"
 63412378,"0",0,"Booking Required"
 63432882,"1",0,"Booking Required"
 62116241,"1",0,"Booking Required"
@@ -492,9 +502,9 @@ Student_ID,Level,Completed,Status
 63792121,"1",0,"Booking Required"
 60361456,"1",0,"Booking Required"
 58653432,"0",0,"Booking Required"
-60901719,"3",0,"Booked"
 63735735,"2",0,"Booking Required"
 63838778,"0",0,"Booking Required"
+60901719,"3",0,"Booked"
 63712577,"1",0,"Booked"
 63499082,"0",0,"Booking Required"
 60652657,"0",0,"Booking Required"

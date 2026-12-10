@@ -1,13 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-alihesham01 | Generated: 2026-12-10 11:13
+# Representative: EGSS-alihesham01 | Generated: 2026-12-10 16:27
 
-=== 1. SOP PENDING TASKS (74) ===
+=== 1. SOP PENDING TASKS (75) ===
 Student_ID,Task_Name,Expiration_Time
-59961518,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261210 18:55:00
-60468984,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261210 18:55:00
-63015510,"SS:Service warning - absence",20261210 18:55:00
-64663057,"SS:Service warning - absence",20261210 18:55:00
-64770782,"English Club Booking",20261210 18:55:00
 59423405,"English Club Booking",20261212 18:55:00
 59427157,"English Club Booking",20261212 18:55:00
 61210758,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261212 18:55:00
@@ -17,6 +12,8 @@ Student_ID,Task_Name,Expiration_Time
 64244625,"English Club Booking",20261212 18:55:00
 64736215,"English Club Booking",20261212 18:55:00
 64736515,"English Club Booking",20261212 18:55:00
+59414533,"SS:Service warning - absence",20261213 18:55:00
+62366940,"SS:Service warning - absence",20261213 18:55:00
 63605265,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 63724759,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 63724759,"English Club Booking",20261213 18:55:00
@@ -27,6 +24,9 @@ Student_ID,Task_Name,Expiration_Time
 64524909,"English Club Booking",20261213 18:55:00
 64720719,"English Club Booking",20261213 18:55:00
 64769308,"English Club Booking",20261213 18:55:00
+63793581,"English Club Booking",20261214 18:55:00
+64534489,"English Club Booking",20261214 18:55:00
+64683186,"English Club Booking",20261214 18:55:00
 59272095,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 59423405,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 59427157,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
@@ -74,6 +74,7 @@ Student_ID,Task_Name,Expiration_Time
 63986318,"SS：Service warning - class interruption",20261231 23:59:59
 64473809,"SS：Service warning - class interruption",20261231 23:59:59
 64506144,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
+64621231,"SS：Service warning - class interruption",20261231 23:59:59
 64683186,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64723886,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64805180,"SS：Service warning - class interruption",20261231 23:59:59

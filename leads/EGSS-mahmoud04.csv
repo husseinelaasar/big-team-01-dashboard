@@ -1,7 +1,7 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-mahmoud04 | Generated: 2026-12-10 11:13
+# Representative: EGSS-mahmoud04 | Generated: 2026-12-10 16:27
 
-=== 1. SOP PENDING TASKS (130) ===
+=== 1. SOP PENDING TASKS (147) ===
 Student_ID,Task_Name,Expiration_Time
 58345767,"English Club Booking",20261210 18:55:00
 58590703,"English Club Booking",20261210 18:55:00
@@ -35,18 +35,34 @@ Student_ID,Task_Name,Expiration_Time
 64849358,"English Club Booking",20261212 18:55:00
 65016325,"SS:Service warning - absence",20261212 18:55:00
 65119020,"Round 1  Awareness building (First call)",20261212 18:55:00
+58614551,"SS:Service warning - absence",20261213 18:55:00
 58614551,"English Club Booking",20261213 18:55:00
+59186996,"SS:Service warning - absence",20261213 18:55:00
 59432593,"English Club Booking",20261213 18:55:00
 59561564,"Round 4 Learning Progress Feedback (2nd Unit Follow-up)",20261213 18:55:00
+60149948,"SS:Service warning - absence",20261213 18:55:00
 60176247,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
+60398235,"SS:Service warning - absence",20261213 18:55:00
 60480924,"English Club Booking",20261213 18:55:00
 60827058,"Round 6 Premium Service(Outside Renewal Pool)",20261213 18:55:00
 61383560,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261213 18:55:00
 61427478,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261213 18:55:00
+62468442,"SS:Service warning - absence",20261213 18:55:00
+62534411,"SS:Service warning - absence",20261213 18:55:00
+62955931,"SS:Service warning - absence",20261213 18:55:00
+63095316,"SS:Service warning - absence",20261213 18:55:00
+63498516,"SS:Service warning - absence",20261213 18:55:00
 63503004,"English Club Booking",20261213 18:55:00
+64197764,"SS:Service warning - absence",20261213 18:55:00
 64761095,"English Club Booking",20261213 18:55:00
 65046633,"Round 3 Habit Cultivation (1st Unit Assessment)",20261213 18:55:00
+65118924,"Round 1  Awareness building (First call)",20261213 18:55:00
 60189696,"Round 6 Premium Service(Duration Renewal Insidepool)",20261214 18:55:00
+63887238,"English Club Booking",20261214 18:55:00
+63994130,"English Club Booking",20261214 18:55:00
+64260120,"English Club Booking",20261214 18:55:00
+64398185,"English Club Booking",20261214 18:55:00
+64890297,"English Club Booking",20261214 18:55:00
 58513394,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 59168046,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 61318704,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
@@ -132,6 +148,7 @@ Student_ID,Task_Name,Expiration_Time
 64502465,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64525505,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64592041,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
+64601317,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64683043,"SS：Service warning - class interruption",20261231 23:59:59
 
 === 2. UNFIXED TEACHER BINDING (47) ===
@@ -586,8 +603,8 @@ Student_ID,Level,Completed,Status
 62630222,"3",0,"Booking Required"
 64158995,"2",0,"Booking Required"
 64067318,"3",0,"Booking Required"
-62076679,"3",0,"Booking Required"
 64181440,"1",0,"Booking Required"
+62076679,"3",0,"Booking Required"
 58677569,"1",0,"Booking Required"
 59011206,"3",0,"Booking Required"
 64197764,"3",0,"Booking Required"

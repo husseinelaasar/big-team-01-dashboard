@@ -1,0 +1,26 @@
+﻿تم التحقق من استلام ملكية تحديث Uncovered وتطابق المحلي مع GitHub Pages وفق [agy_uncovered_refresh_playbook.md](file:///D:/Lens/Dashboard/internal/agy_uncovered_refresh_playbook.md)، وتم حفظ التقرير في [agy_uncov_verify_result.md](file:///D:/Lens/Dashboard/internal/agy_uncov_verify_result.md).
+
+### 1) ربط Step 1b ومهام الجدولة وفحص Pages
+- **Step 1b مفعّل (Yes):** [antigravity_dashboard_orchestrator.ps1](file:///D:/Lens/Dashboard/antigravity_dashboard_orchestrator.ps1#L255-L262) يستدعي [Run-UncoveredLeadsRefresh.ps1](file:///D:/Lens/Dashboard/crm_background_sync/windows/Run-UncoveredLeadsRefresh.ps1) بعد Expand-all دائماً (تم التحقق عملياً في [antigravity_orchestrator.log](file:///D:/Lens/Dashboard/antigravity_orchestrator.log): عند مهلة Expand `14:31:16` بخروج `124`، استمر Step 1b ونفّذ التحديث والرفع عند `14:37:04` بخروج `0`).
+- **مهام الجدولة:** `51Talk_Antigravity_Hourly_Dashboard` (`Ready`, `-Mode HourlyFull`)، و`51Talk_LensCash_Header_Sync` (`FastCashSync`)، بينما `51Talk_Dashboard_Hourly_Update` و`51Talk_ExpandAll_Master_Publish` بحالة `Disabled`.
+- **ربط `Confirm-PagesMatchesLocal.ps1` بعد الدفع:** مفعّل بعد `git push origin HEAD:master` في [Run-UncoveredLeadsRefresh.ps1](file:///D:/Lens/Dashboard/crm_background_sync/windows/Run-UncoveredLeadsRefresh.ps1#L87-L91) و[Publish-LiveCrmHeadline.ps1](file:///D:/Lens/Dashboard/crm_background_sync/windows/Publish-LiveCrmHeadline.ps1#L52-L56) و[update_dashboard.ps1](file:///D:/Lens/Dashboard/update_dashboard.ps1#L2590-L2595).
+
+### 2) المقارنة الآن (بتوقيت القاهرة): القرص المحلي vs `127.0.0.1:8765` vs GitHub Pages
+- **النتيجة:** **MATCH (تطابق كامل)** بين القرص، السيرفر المحلي (`http://127.0.0.1:8765/` يعمل على PID `7344`)، وGitHub Pages (`https://husseinelaasar.github.io/big-team-01-dashboard/`):
+  - `leads/uncovered_leads_data.json` → `meta.generatedAt`: `2026-12-10 14:36:50` | `totalUncovered`: `3785` | `freshness`: `fresh`
+  - `live_crm_data.js` → `meta.generatedAt`: `2026-12-10 14:54:56` (`totalCash`: `57562`)، مطابق لـ `origin/master` عند `afb93f68` وسجل [pages_consistency.log](file:///D:/Lens/Dashboard/crm_background_sync/state/pages_consistency.log).
+  - cache busts في [index.html](file:///D:/Lens/Dashboard/index.html#L2825-L2832) متطابقة في الثلاثة:
+    - `live_crm_data.js?v=20261209_103500_selfheal`
+    - `dashboard.js?v=20261210_134544`
+    - `leads/uncovered_leads_data.js?v=20261210_143650`
+
+### 3) رقم `1834` مقابل منطق المحرك
+- `1,834` هو نص HTML ثابت فقط في `#uncovCardUncontacted` داخل [index.html](file:///D:/Lens/Dashboard/index.html#L1293)، ويستبدله [dashboard.src.js](file:///D:/Lens/Dashboard/dashboard.src.js#L13961) بقيمة `meta.uncontactedCount` (`3,785`).
+- حقيقة المحرك في [generate_uncovered_leads.py](file:///D:/Lens/Dashboard/generate_uncovered_leads.py#L239-L288): `Student_Detail` Col H == `0` (`4715`) مطروحاً منها اتصالات CRM/SOP الموثّقة للشهر الحالي (`930` مستبعد) = `3785` دون فرض أي أرقام.
+
+### 4) ملاحظات بسيطة (غير معطّلة)
+- `live_crm_data.js?v=20261209_103500_selfheal` في [index.html](file:///D:/Lens/Dashboard/index.html#L2825) ثابت لا يتغيّر أثناء دفع FastCashSync عبر `Publish-LiveCrmHeadline.ps1`.
+- [antigravity_dashboard_orchestrator.ps1](file:///D:/Lens/Dashboard/antigravity_dashboard_orchestrator.ps1) موجود على القرص المحلي فقط (غير متتبَّع في git كما هو موثّق بالبلاي بوك).
+- `meta.pagesConsistency` يظل `"pending_publish"` بعد نجاح الفحص لأن [Confirm-PagesMatchesLocal.ps1](file:///D:/Lens/Dashboard/crm_background_sync/windows/Confirm-PagesMatchesLocal.ps1#L81-L136) يعدّله فقط إلى `"mismatch"` عند الفشل.
+- السطر [2827 في index.html](file:///D:/Lens/Dashboard/index.html#L2827) يحتوي `dashboard_mega_snap_fix.js` داخل تعليق HTML (خارج نطاق Uncovered، تُرك كما هو).
+{"error":"Antigravity did not return a JSON result. ","exit_code":0,"ok":false,"conversation_id":"","cwd":"D:\\Lens\\Dashboard","response":"","status":"ERROR"}

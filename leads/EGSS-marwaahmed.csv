@@ -1,15 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-marwaahmed | Generated: 2026-12-10 11:13
+# Representative: EGSS-marwaahmed | Generated: 2026-12-10 16:27
 
-=== 1. SOP PENDING TASKS (67) ===
+=== 1. SOP PENDING TASKS (62) ===
 Student_ID,Task_Name,Expiration_Time
-58656172,"SS:Service warning - absence",20261210 18:55:00
-60433142,"SS:Service warning - absence",20261210 18:55:00
-60473340,"SS:Service warning - absence",20261210 18:55:00
-60688850,"Round 6 Premium Service(Duration Renewal Insidepool)",20261210 18:55:00
-60779929,"English Club Booking",20261210 18:55:00
-63103706,"English Club Booking",20261210 18:55:00
-63847441,"English Club Booking",20261210 18:55:00
 58253560,"English Club Booking",20261212 18:55:00
 59435280,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261212 18:55:00
 61396633,"Round 6 Premium Service(Outside Renewal Pool)",20261212 18:55:00
@@ -23,6 +16,8 @@ Student_ID,Task_Name,Expiration_Time
 61101136,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261214 18:55:00
 62864324,"Round 6 Premium Service(Outside Renewal Pool)",20261214 18:55:00
 62897769,"Round 6 Premium Service(Outside Renewal Pool)",20261214 18:55:00
+63162634,"English Club Booking",20261214 18:55:00
+63507436,"English Club Booking",20261214 18:55:00
 63509500,"Round 6 Premium Service(Duration Renewal Insidepool)",20261214 18:55:00
 60788989,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 61154173,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
@@ -322,8 +317,8 @@ Student_ID,Pool_Cohort,Classes,Action
 Student_ID,Level,Completed,Status
 58441892,"1",0,"Booking Required"
 63057243,"0",0,"Booking Required"
-63086572,"3",0,"Booking Required"
 63086574,"3",0,"Booking Required"
+63086572,"3",0,"Booking Required"
 63084920,"2",0,"Booking Required"
 63094888,"1",0,"Booking Required"
 63145355,"1",0,"Booking Required"
@@ -337,8 +332,8 @@ Student_ID,Level,Completed,Status
 63387101,"0",0,"Booking Required"
 63442095,"3",0,"Booking Required"
 63445750,"2",0,"Booking Required"
-60779929,"1",0,"Booking Required"
 63507436,"1",0,"Booking Required"
+60779929,"1",0,"Booking Required"
 58570119,"1",0,"Booking Required"
 63509698,"2",0,"Booking Required"
 63454440,"0",0,"Booking Required"
@@ -346,8 +341,8 @@ Student_ID,Level,Completed,Status
 63512718,"0",0,"Booking Required"
 59166212,"1",0,"Booking Required"
 63522890,"2",0,"Booking Required"
-60151678,"3",0,"Booking Required"
 63518038,"2",0,"Booking Required"
+60151678,"3",0,"Booking Required"
 63528703,"3",0,"Booking Required"
 63442704,"1",0,"Booking Required"
 63526954,"3",0,"Booking Required"
@@ -396,8 +391,8 @@ Student_ID,Level,Completed,Status
 59388472,"2",0,"Booking Required"
 63133539,"1",0,"Booking Required"
 64146072,"1",0,"Booking Required"
-63103706,"3",0,"Booking Required"
 64170513,"0",0,"Booking Required"
+63103706,"3",0,"Booking Required"
 64183419,"0",0,"Booking Required"
 64244920,"0",0,"Booking Required"
 58826348,"2",0,"Booking Required"
