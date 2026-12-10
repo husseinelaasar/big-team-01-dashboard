@@ -693,15 +693,15 @@
                 {
                     "name":  "EGSS-ibrahimismaiel",
                     "team":  "ME-EGSS05",
-                    "ec":  20,
+                    "ec":  16,
                     "r1":  0,
-                    "r2":  2,
+                    "r2":  1,
                     "r3":  0,
                     "r4":  1,
-                    "r6d":  19,
+                    "r6d":  18,
                     "r6e":  8,
-                    "absence":  11,
-                    "total":  61
+                    "absence":  7,
+                    "total":  51
                 },
                 {
                     "name":  "EGSS-samira01",
@@ -710,37 +710,37 @@
                     "r1":  0,
                     "r2":  0,
                     "r3":  0,
-                    "r4":  2,
-                    "r6d":  23,
-                    "r6e":  1,
+                    "r4":  1,
+                    "r6d":  22,
+                    "r6e":  0,
                     "absence":  12,
-                    "total":  39
+                    "total":  36
                 },
                 {
                     "name":  "EGSS-omarmoneb",
                     "team":  "ME-EGSS05",
-                    "ec":  10,
-                    "r1":  0,
+                    "ec":  9,
+                    "r1":  1,
                     "r2":  0,
                     "r3":  0,
                     "r4":  0,
-                    "r6d":  9,
+                    "r6d":  8,
                     "r6e":  1,
                     "absence":  8,
-                    "total":  28
+                    "total":  27
                 },
                 {
                     "name":  "EGSS-juliamonir01",
                     "team":  "ME-EGSS05",
-                    "ec":  11,
+                    "ec":  8,
                     "r1":  0,
                     "r2":  0,
                     "r3":  0,
                     "r4":  0,
                     "r6d":  27,
-                    "r6e":  7,
-                    "absence":  6,
-                    "total":  51
+                    "r6e":  6,
+                    "absence":  5,
+                    "total":  46
                 },
                 {
                     "name":  "EGSS-mahmoudkhamis",
@@ -750,23 +750,23 @@
                     "r2":  2,
                     "r3":  0,
                     "r4":  0,
-                    "r6d":  15,
-                    "r6e":  6,
+                    "r6d":  13,
+                    "r6e":  4,
                     "absence":  4,
-                    "total":  42
+                    "total":  38
                 },
                 {
                     "name":  "EGSS-ashraqatal",
                     "team":  "ME-EGSS01",
-                    "ec":  17,
-                    "r1":  3,
-                    "r2":  2,
+                    "ec":  16,
+                    "r1":  2,
+                    "r2":  1,
                     "r3":  0,
                     "r4":  1,
-                    "r6d":  9,
-                    "r6e":  7,
-                    "absence":  13,
-                    "total":  52
+                    "r6d":  8,
+                    "r6e":  6,
+                    "absence":  8,
+                    "total":  42
                 },
                 {
                     "name":  "EGSS-abdelrahmannasef",
@@ -777,35 +777,35 @@
                     "r3":  0,
                     "r4":  0,
                     "r6d":  17,
-                    "r6e":  4,
+                    "r6e":  3,
                     "absence":  12,
-                    "total":  46
+                    "total":  45
                 },
                 {
                     "name":  "EGSS-titooooo",
                     "team":  "ME-EGSS01",
-                    "ec":  16,
+                    "ec":  14,
                     "r1":  0,
-                    "r2":  2,
+                    "r2":  1,
                     "r3":  0,
                     "r4":  0,
-                    "r6d":  22,
-                    "r6e":  2,
-                    "absence":  15,
-                    "total":  57
+                    "r6d":  21,
+                    "r6e":  1,
+                    "absence":  12,
+                    "total":  49
                 },
                 {
                     "name":  "EGSS-mohamedha",
                     "team":  "ME-EGSS13",
                     "ec":  13,
-                    "r1":  0,
+                    "r1":  1,
                     "r2":  1,
                     "r3":  0,
                     "r4":  0,
                     "r6d":  15,
                     "r6e":  4,
                     "absence":  10,
-                    "total":  43
+                    "total":  44
                 },
                 {
                     "name":  "EGSS-marwaahmed",
@@ -828,10 +828,10 @@
                     "r2":  1,
                     "r3":  0,
                     "r4":  0,
-                    "r6d":  20,
+                    "r6d":  18,
                     "r6e":  2,
                     "absence":  6,
-                    "total":  55
+                    "total":  53
                 },
                 {
                     "name":  "EGSS-hayamhassan",
@@ -840,24 +840,24 @@
                     "r1":  0,
                     "r2":  0,
                     "r3":  0,
-                    "r4":  1,
+                    "r4":  0,
                     "r6d":  12,
                     "r6e":  0,
-                    "absence":  4,
-                    "total":  17
+                    "absence":  3,
+                    "total":  15
                 },
                 {
                     "name":  "EGSS-alihesham01",
                     "team":  "ME-EGSS13",
-                    "ec":  16,
+                    "ec":  13,
                     "r1":  0,
                     "r2":  0,
                     "r3":  0,
                     "r4":  0,
-                    "r6d":  28,
-                    "r6e":  1,
-                    "absence":  2,
-                    "total":  47
+                    "r6d":  27,
+                    "r6e":  0,
+                    "absence":  0,
+                    "total":  40
                 },
                 {
                     "name":  "EGSS-ahmedshoukry",
@@ -869,47 +869,47 @@
                     "r4":  0,
                     "r6d":  18,
                     "r6e":  2,
-                    "absence":  8,
-                    "total":  30
+                    "absence":  4,
+                    "total":  26
                 },
                 {
                     "name":  "EGSS-mahmoud04",
                     "team":  "ME-EGSS30",
-                    "ec":  24,
+                    "ec":  16,
                     "r1":  3,
                     "r2":  0,
-                    "r3":  1,
+                    "r3":  2,
                     "r4":  1,
                     "r6d":  20,
-                    "r6e":  5,
-                    "absence":  23,
-                    "total":  77
+                    "r6e":  3,
+                    "absence":  17,
+                    "total":  62
                 },
                 {
                     "name":  "EGSS-abdelrhmanshehata",
                     "team":  "ME-EGSS10",
                     "ec":  0,
                     "r1":  0,
-                    "r2":  0,
+                    "r2":  2,
                     "r3":  0,
                     "r4":  0,
                     "r6d":  5,
                     "r6e":  2,
-                    "absence":  1,
-                    "total":  8
+                    "absence":  0,
+                    "total":  9
                 },
                 {
                     "name":  "EGSS-ehabzaky01",
                     "team":  "ME-EGSS10",
                     "ec":  19,
                     "r1":  0,
-                    "r2":  1,
+                    "r2":  0,
                     "r3":  1,
                     "r4":  0,
-                    "r6d":  29,
+                    "r6d":  28,
                     "r6e":  0,
-                    "absence":  9,
-                    "total":  59
+                    "absence":  7,
+                    "total":  55
                 },
                 {
                     "name":  "EGSS-amrsafwat",

@@ -1,20 +1,17 @@
 ﻿# 51TALK BIG TEAM 01 - SMALL TEAM ACTIONABLE STUDENT LEADS
-# Team: ME-EGSS10 | Reps: 3 | Generated: 2026-12-10 18:27
+# Team: ME-EGSS10 | Reps: 3 | Generated: 2026-12-10 19:47
 
-=== 1. SOP PENDING TASKS (119) ===
+=== 1. SOP PENDING TASKS (114) ===
 Representative,Student_ID,Task_Name,Expiration_Time
-"EGSS-abdelrhmanshehata",63426901,"SS:Service warning - absence",20261210 18:55:00
 "EGSS-abdelrhmanshehata",60444555,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261212 18:55:00
 "EGSS-abdelrhmanshehata",63813407,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
+"EGSS-abdelrhmanshehata",65102390,"Round 2  Trust Enhancement (First Class Follow-up)",20261213 18:55:00
+"EGSS-abdelrhmanshehata",65102840,"Round 2  Trust Enhancement (First Class Follow-up)",20261213 18:55:00
 "EGSS-abdelrhmanshehata",61842956,"Round 6 Premium Service(Outside Renewal Pool)",20261214 18:55:00
 "EGSS-abdelrhmanshehata",59278806,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-abdelrhmanshehata",62047888,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-abdelrhmanshehata",63551562,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
-"EGSS-abdelrhmanshehata",62864160,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-abdelrhmanshehata",63196156,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-abdelrhmanshehata",63343742,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-"EGSS-ehabzaky01",63447286,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-ehabzaky01",63988100,"SS:Service warning - absence",20261210 18:55:00
 "EGSS-ehabzaky01",59013984,"English Club Booking",20261212 18:55:00
 "EGSS-ehabzaky01",60010110,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-ehabzaky01",61830028,"SS:Service warning - absence",20261212 18:55:00
@@ -25,7 +22,6 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-ehabzaky01",64232138,"English Club Booking",20261212 18:55:00
 "EGSS-ehabzaky01",64645902,"English Club Booking",20261212 18:55:00
 "EGSS-ehabzaky01",65010509,"Round 3 Habit Cultivation (1st Unit Assessment)",20261212 18:55:00
-"EGSS-ehabzaky01",65063995,"Round 2  Trust Enhancement (First Class Follow-up)",20261212 18:55:00
 "EGSS-ehabzaky01",58645253,"English Club Booking",20261213 18:55:00
 "EGSS-ehabzaky01",59308517,"English Club Booking",20261213 18:55:00
 "EGSS-ehabzaky01",60920256,"SS:Service warning - absence",20261213 18:55:00
@@ -47,7 +43,6 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-ehabzaky01",64550272,"English Club Booking",20261214 18:55:00
 "EGSS-ehabzaky01",58645253,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-ehabzaky01",59047874,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
-"EGSS-ehabzaky01",59726126,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-ehabzaky01",61361768,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-ehabzaky01",62987890,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-ehabzaky01",63206519,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
@@ -1121,9 +1116,9 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-amrsafwat",63109854,"0",0,"Booking Required"
 "EGSS-amrsafwat",63112301,"0",0,"Booking Required"
 "EGSS-amrsafwat",58393067,"1",0,"Booked"
-"EGSS-amrsafwat",63079269,"3",0,"Booking Required"
 "EGSS-amrsafwat",61942453,"1",0,"Booked"
 "EGSS-amrsafwat",61976030,"0",0,"Booked"
+"EGSS-amrsafwat",63079269,"3",0,"Booking Required"
 "EGSS-amrsafwat",63164705,"1",0,"Booked"
 "EGSS-amrsafwat",59280176,"2",1,"Attended"
 "EGSS-amrsafwat",63144964,"1",0,"Booking Required"
@@ -1150,8 +1145,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-amrsafwat",63559899,"1",0,"Booking Required"
 "EGSS-amrsafwat",58708520,"0",0,"Booking Required"
 "EGSS-amrsafwat",63570646,"0",0,"Booking Required"
-"EGSS-amrsafwat",63584078,"1",0,"Booking Required"
 "EGSS-amrsafwat",58370337,"0",0,"Booking Required"
+"EGSS-amrsafwat",63584078,"1",0,"Booking Required"
 "EGSS-amrsafwat",58963189,"2",0,"Booking Required"
 "EGSS-amrsafwat",62204897,"3",0,"Booking Required"
 "EGSS-amrsafwat",58738059,"2",0,"Booking Required"

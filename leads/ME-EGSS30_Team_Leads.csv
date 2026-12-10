@@ -1,12 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - SMALL TEAM ACTIONABLE STUDENT LEADS
-# Team: ME-EGSS30 | Reps: 2 | Generated: 2026-12-10 18:27
+# Team: ME-EGSS30 | Reps: 2 | Generated: 2026-12-10 19:47
 
-=== 1. SOP PENDING TASKS (223) ===
+=== 1. SOP PENDING TASKS (204) ===
 Representative,Student_ID,Task_Name,Expiration_Time
-"EGSS-ahmedshoukry",61875874,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-ahmedshoukry",62470304,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-ahmedshoukry",63137174,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-ahmedshoukry",63138002,"SS:Service warning - absence",20261210 18:55:00
 "EGSS-ahmedshoukry",61905804,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-ahmedshoukry",62151018,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-ahmedshoukry",62335591,"SS:Service warning - absence",20261212 18:55:00
@@ -79,22 +75,6 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-ahmedshoukry",64429829,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-ahmedshoukry",64883544,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-ahmedshoukry",64916753,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-mahmoud04",58345767,"English Club Booking",20261210 18:55:00
-"EGSS-mahmoud04",58590703,"English Club Booking",20261210 18:55:00
-"EGSS-mahmoud04",59809643,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261210 18:55:00
-"EGSS-mahmoud04",60144641,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-mahmoud04",60345933,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-mahmoud04",60398235,"English Club Booking",20261210 18:55:00
-"EGSS-mahmoud04",60457923,"Round 6 Premium Service(Outside Renewal Pool)",20261210 18:55:00
-"EGSS-mahmoud04",61803848,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-mahmoud04",61838048,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-mahmoud04",62840122,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-mahmoud04",62976583,"SS:Service warning - absence",20261210 18:55:00
-"EGSS-mahmoud04",63639049,"English Club Booking",20261210 18:55:00
-"EGSS-mahmoud04",63744048,"English Club Booking",20261210 18:55:00
-"EGSS-mahmoud04",63978564,"English Club Booking",20261210 18:55:00
-"EGSS-mahmoud04",64126174,"English Club Booking",20261210 18:55:00
-"EGSS-mahmoud04",64692388,"English Club Booking",20261210 18:55:00
 "EGSS-mahmoud04",58343551,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-mahmoud04",58677569,"English Club Booking",20261212 18:55:00
 "EGSS-mahmoud04",58857798,"English Club Booking",20261212 18:55:00
@@ -110,7 +90,6 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-mahmoud04",64684344,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-mahmoud04",64849358,"English Club Booking",20261212 18:55:00
 "EGSS-mahmoud04",65016325,"SS:Service warning - absence",20261212 18:55:00
-"EGSS-mahmoud04",65119020,"Round 1  Awareness building (First call)",20261212 18:55:00
 "EGSS-mahmoud04",58614551,"SS:Service warning - absence",20261213 18:55:00
 "EGSS-mahmoud04",58614551,"English Club Booking",20261213 18:55:00
 "EGSS-mahmoud04",59186996,"SS:Service warning - absence",20261213 18:55:00
@@ -123,6 +102,7 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-mahmoud04",60827058,"Round 6 Premium Service(Outside Renewal Pool)",20261213 18:55:00
 "EGSS-mahmoud04",61383560,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261213 18:55:00
 "EGSS-mahmoud04",61427478,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261213 18:55:00
+"EGSS-mahmoud04",61973058,"Round 3 Habit Cultivation (1st Unit Assessment)",20261213 18:55:00
 "EGSS-mahmoud04",62468442,"SS:Service warning - absence",20261213 18:55:00
 "EGSS-mahmoud04",62534411,"SS:Service warning - absence",20261213 18:55:00
 "EGSS-mahmoud04",62955931,"SS:Service warning - absence",20261213 18:55:00
@@ -133,6 +113,7 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-mahmoud04",64761095,"English Club Booking",20261213 18:55:00
 "EGSS-mahmoud04",65046633,"Round 3 Habit Cultivation (1st Unit Assessment)",20261213 18:55:00
 "EGSS-mahmoud04",65118924,"Round 1  Awareness building (First call)",20261213 18:55:00
+"EGSS-mahmoud04",65123002,"Round 1  Awareness building (First call)",20261213 18:55:00
 "EGSS-mahmoud04",60189696,"Round 6 Premium Service(Duration Renewal Insidepool)",20261214 18:55:00
 "EGSS-mahmoud04",63887238,"English Club Booking",20261214 18:55:00
 "EGSS-mahmoud04",63994130,"English Club Booking",20261214 18:55:00
@@ -872,8 +853,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-ahmedshoukry",58968975,"1",0,"Booking Required"
 "EGSS-ahmedshoukry",63453483,"2",0,"Booked"
 "EGSS-ahmedshoukry",63490270,"1",0,"Booking Required"
-"EGSS-ahmedshoukry",63509483,"1",0,"Booking Required"
 "EGSS-ahmedshoukry",59192323,"2",0,"Booking Required"
+"EGSS-ahmedshoukry",63509483,"1",0,"Booking Required"
 "EGSS-ahmedshoukry",63497650,"1",0,"Booking Required"
 "EGSS-ahmedshoukry",61837241,"1",0,"Booking Required"
 "EGSS-ahmedshoukry",63529637,"3",0,"Booking Required"
@@ -1077,8 +1058,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-mahmoud04",62630222,"3",0,"Booking Required"
 "EGSS-mahmoud04",64158995,"2",0,"Booking Required"
 "EGSS-mahmoud04",64067318,"3",0,"Booking Required"
-"EGSS-mahmoud04",64181440,"1",0,"Booking Required"
 "EGSS-mahmoud04",62076679,"3",0,"Booking Required"
+"EGSS-mahmoud04",64181440,"1",0,"Booking Required"
 "EGSS-mahmoud04",58677569,"1",0,"Booking Required"
 "EGSS-mahmoud04",59011206,"3",0,"Booking Required"
 "EGSS-mahmoud04",64197764,"3",0,"Booking Required"

@@ -1,7 +1,7 @@
 ﻿# 51TALK BIG TEAM 01 - SMALL TEAM ACTIONABLE STUDENT LEADS
-# Team: ME-EGSS13 | Reps: 5 | Generated: 2026-12-10 18:27
+# Team: ME-EGSS13 | Reps: 5 | Generated: 2026-12-10 19:47
 
-=== 1. SOP PENDING TASKS (343) ===
+=== 1. SOP PENDING TASKS (318) ===
 Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-mohamedha",57606647,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-mohamedha",60270913,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261212 18:55:00
@@ -18,6 +18,7 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-mohamedha",64804904,"English Club Booking",20261212 18:55:00
 "EGSS-mohamedha",65036026,"Round 2  Trust Enhancement (First Class Follow-up)",20261212 18:55:00
 "EGSS-mohamedha",58762450,"English Club Booking",20261213 18:55:00
+"EGSS-mohamedha",59272004,"Round 1  Awareness building (First call)",20261213 18:55:00
 "EGSS-mohamedha",60679404,"Round 6 Premium Service(Outside Renewal Pool)",20261213 18:55:00
 "EGSS-mohamedha",60692406,"SS:Service warning - absence",20261213 18:55:00
 "EGSS-mohamedha",60954780,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261213 18:55:00
@@ -191,7 +192,6 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-nohayoussry",64558050,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-nohayoussry",64561518,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-nohayoussry",64571326,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
-"EGSS-nohayoussry",64597907,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-nohayoussry",64709224,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-nohayoussry",64779039,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-nohayoussry",59089760,"SS：Service warning - class interruption",20261231 23:59:59
@@ -224,26 +224,18 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-nohayoussry",63572765,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-nohayoussry",63606324,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-nohayoussry",63615754,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-nohayoussry",63746985,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-nohayoussry",64551928,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-"EGSS-nohayoussry",64593586,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-nohayoussry",64593586,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-"EGSS-nohayoussry",64597907,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-nohayoussry",64685283,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-"EGSS-nohayoussry",64709224,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-nohayoussry",64725203,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 "EGSS-nohayoussry",64751014,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 "EGSS-nohayoussry",64772392,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-"EGSS-nohayoussry",64779915,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",61617671,"Round 6 Premium Service(Duration Renewal Insidepool)",20261212 18:55:00
 "EGSS-hayamhassan",62388474,"Round 6 Premium Service(Duration Renewal Insidepool)",20261212 18:55:00
 "EGSS-hayamhassan",63462759,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-hayamhassan",63613989,"SS:Service warning - absence",20261212 18:55:00
-"EGSS-hayamhassan",63847885,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-hayamhassan",64482494,"SS:Service warning - absence",20261212 18:55:00
 "EGSS-hayamhassan",62826545,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 "EGSS-hayamhassan",63441841,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
-"EGSS-hayamhassan",64350959,"Round 4 Learning Progress Feedback (2nd Unit Follow-up)",20261213 18:55:00
 "EGSS-hayamhassan",63441858,"Round 6 Premium Service(Duration Renewal Insidepool)",20261214 18:55:00
 "EGSS-hayamhassan",63595698,"Round 6 Premium Service(Duration Renewal Insidepool)",20261214 18:55:00
 "EGSS-hayamhassan",58652837,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
@@ -256,32 +248,22 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-hayamhassan",60347437,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",60427829,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",60431356,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-hayamhassan",60500285,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",61524054,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",61617671,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",63443217,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",63605143,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",63606192,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-"EGSS-hayamhassan",63780391,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-hayamhassan",63789772,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-hayamhassan",63847885,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",63888032,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",63994914,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",64113784,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",64341723,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-hayamhassan",64526875,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 "EGSS-hayamhassan",64534062,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-alihesham01",59423405,"English Club Booking",20261212 18:55:00
-"EGSS-alihesham01",59427157,"English Club Booking",20261212 18:55:00
-"EGSS-alihesham01",61210758,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261212 18:55:00
 "EGSS-alihesham01",62862393,"Round 6 Premium Service(Duration Renewal Insidepool)",20261212 18:55:00
-"EGSS-alihesham01",63887061,"English Club Booking",20261212 18:55:00
 "EGSS-alihesham01",63887842,"English Club Booking",20261212 18:55:00
 "EGSS-alihesham01",64244625,"English Club Booking",20261212 18:55:00
 "EGSS-alihesham01",64736215,"English Club Booking",20261212 18:55:00
 "EGSS-alihesham01",64736515,"English Club Booking",20261212 18:55:00
-"EGSS-alihesham01",59414533,"SS:Service warning - absence",20261213 18:55:00
-"EGSS-alihesham01",62366940,"SS:Service warning - absence",20261213 18:55:00
 "EGSS-alihesham01",63605265,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 "EGSS-alihesham01",63724759,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
 "EGSS-alihesham01",63724759,"English Club Booking",20261213 18:55:00
@@ -295,7 +277,6 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-alihesham01",63793581,"English Club Booking",20261214 18:55:00
 "EGSS-alihesham01",64534489,"English Club Booking",20261214 18:55:00
 "EGSS-alihesham01",64683186,"English Club Booking",20261214 18:55:00
-"EGSS-alihesham01",59272095,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-alihesham01",59423405,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-alihesham01",59427157,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-alihesham01",60230347,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
@@ -314,21 +295,15 @@ Representative,Student_ID,Task_Name,Expiration_Time
 "EGSS-alihesham01",64736215,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-alihesham01",64736515,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 "EGSS-alihesham01",64769308,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
-"EGSS-alihesham01",57906544,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-alihesham01",58566979,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",59046041,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-alihesham01",59272095,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",59309024,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-alihesham01",59414533,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",59440803,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",60152701,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",60426522,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",60468984,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",61168439,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-alihesham01",61210583,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",61266630,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",61844352,"SS：Service warning - class interruption",20261231 23:59:59
-"EGSS-alihesham01",62366940,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",62850640,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",62959446,"SS：Service warning - class interruption",20261231 23:59:59
 "EGSS-alihesham01",63015510,"SS：Service warning - class interruption",20261231 23:59:59
@@ -1652,8 +1627,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-mohamedha",62425364,"1",0,"Booking Required"
 "EGSS-mohamedha",63313846,"3",0,"Booking Required"
 "EGSS-mohamedha",63313849,"1",0,"Booking Required"
-"EGSS-mohamedha",63325508,"2",0,"Booking Required"
 "EGSS-mohamedha",61394847,"3",0,"Booking Required"
+"EGSS-mohamedha",63325508,"2",0,"Booking Required"
 "EGSS-mohamedha",63321567,"0",1,"Attended"
 "EGSS-mohamedha",63331462,"1",1,"Attended"
 "EGSS-mohamedha",63385529,"1",1,"Attended"
@@ -1680,8 +1655,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-mohamedha",63491247,"2",0,"Booking Required"
 "EGSS-mohamedha",63605673,"2",0,"Booking Required"
 "EGSS-mohamedha",63559957,"3",0,"Booking Required"
-"EGSS-mohamedha",63648653,"2",0,"Booking Required"
 "EGSS-mohamedha",62630024,"0",0,"Booking Required"
+"EGSS-mohamedha",63648653,"2",0,"Booking Required"
 "EGSS-mohamedha",62629798,"2",0,"Booking Required"
 "EGSS-mohamedha",63556897,"1",0,"Booking Required"
 "EGSS-mohamedha",63670024,"3",0,"Booking Required"
@@ -1760,8 +1735,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-mohamedha",64764348,"1",0,"Booking Required"
 "EGSS-marwaahmed",58441892,"1",0,"Booking Required"
 "EGSS-marwaahmed",63057243,"0",0,"Booking Required"
-"EGSS-marwaahmed",63086574,"3",0,"Booking Required"
 "EGSS-marwaahmed",63086572,"3",0,"Booking Required"
+"EGSS-marwaahmed",63086574,"3",0,"Booking Required"
 "EGSS-marwaahmed",63084920,"2",0,"Booking Required"
 "EGSS-marwaahmed",63094888,"1",0,"Booking Required"
 "EGSS-marwaahmed",63145355,"1",0,"Booking Required"
@@ -1775,8 +1750,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-marwaahmed",63387101,"0",0,"Booking Required"
 "EGSS-marwaahmed",63442095,"3",0,"Booking Required"
 "EGSS-marwaahmed",63445750,"2",0,"Booking Required"
-"EGSS-marwaahmed",63507436,"1",0,"Booking Required"
 "EGSS-marwaahmed",60779929,"1",0,"Booking Required"
+"EGSS-marwaahmed",63507436,"1",0,"Booking Required"
 "EGSS-marwaahmed",58570119,"1",0,"Booking Required"
 "EGSS-marwaahmed",63509698,"2",0,"Booking Required"
 "EGSS-marwaahmed",63454440,"0",0,"Booking Required"
@@ -1784,8 +1759,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-marwaahmed",63512718,"0",0,"Booking Required"
 "EGSS-marwaahmed",59166212,"1",0,"Booking Required"
 "EGSS-marwaahmed",63522890,"2",0,"Booking Required"
-"EGSS-marwaahmed",63518038,"2",0,"Booking Required"
 "EGSS-marwaahmed",60151678,"3",0,"Booking Required"
+"EGSS-marwaahmed",63518038,"2",0,"Booking Required"
 "EGSS-marwaahmed",63528703,"3",0,"Booking Required"
 "EGSS-marwaahmed",63442704,"1",0,"Booking Required"
 "EGSS-marwaahmed",63526954,"3",0,"Booking Required"
@@ -1834,8 +1809,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-marwaahmed",59388472,"2",0,"Booking Required"
 "EGSS-marwaahmed",63133539,"1",0,"Booking Required"
 "EGSS-marwaahmed",64146072,"1",0,"Booking Required"
-"EGSS-marwaahmed",64170513,"0",0,"Booking Required"
 "EGSS-marwaahmed",63103706,"3",0,"Booking Required"
+"EGSS-marwaahmed",64170513,"0",0,"Booking Required"
 "EGSS-marwaahmed",64183419,"0",0,"Booking Required"
 "EGSS-marwaahmed",64244920,"0",0,"Booking Required"
 "EGSS-marwaahmed",58826348,"2",0,"Booking Required"
@@ -1869,8 +1844,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-marwaahmed",63370963,"1",0,"Booking Required"
 "EGSS-marwaahmed",59323048,"2",0,"Booking Required"
 "EGSS-nohayoussry",63102470,"1",0,"Booking Required"
-"EGSS-nohayoussry",63147812,"0",0,"Booking Required"
 "EGSS-nohayoussry",63147500,"0",0,"Booking Required"
+"EGSS-nohayoussry",63147812,"0",0,"Booking Required"
 "EGSS-nohayoussry",63160735,"2",0,"Booking Required"
 "EGSS-nohayoussry",63181496,"1",1,"Attended"
 "EGSS-nohayoussry",63015340,"3",1,"Attended"
@@ -1951,24 +1926,24 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-nohayoussry",63734720,"3",0,"Booking Required"
 "EGSS-nohayoussry",63681579,"2",0,"Booking Required"
 "EGSS-nohayoussry",63782728,"0",0,"Booking Required"
-"EGSS-nohayoussry",63775081,"1",1,"Attended"
 "EGSS-nohayoussry",59143569,"1",0,"Booking Required"
+"EGSS-nohayoussry",63775081,"1",1,"Attended"
 "EGSS-nohayoussry",58066900,"2",0,"Booking Required"
 "EGSS-nohayoussry",58846048,"2",1,"Attended"
 "EGSS-nohayoussry",58344108,"0",1,"Attended"
-"EGSS-nohayoussry",63799740,"2",0,"Booking Required"
 "EGSS-nohayoussry",60692153,"1",0,"Booking Required"
+"EGSS-nohayoussry",63799740,"2",0,"Booking Required"
 "EGSS-nohayoussry",63390312,"2",0,"Booking Required"
 "EGSS-nohayoussry",63824479,"0",0,"Booking Required"
 "EGSS-nohayoussry",63856380,"0",1,"Attended"
-"EGSS-nohayoussry",63837785,"2",0,"Booking Required"
 "EGSS-nohayoussry",60043292,"0",0,"Booking Required"
+"EGSS-nohayoussry",63837785,"2",0,"Booking Required"
 "EGSS-nohayoussry",60567264,"3",0,"Booking Required"
 "EGSS-nohayoussry",63747711,"1",0,"Booking Required"
 "EGSS-nohayoussry",59057440,"3",0,"Booking Required"
-"EGSS-nohayoussry",63596137,"0",0,"Booking Required"
 "EGSS-nohayoussry",58823778,"2",0,"Booking Required"
 "EGSS-nohayoussry",58929241,"1",0,"Booking Required"
+"EGSS-nohayoussry",63596137,"0",0,"Booking Required"
 "EGSS-nohayoussry",58816399,"3",0,"Booking Required"
 "EGSS-nohayoussry",63895787,"0",0,"Booking Required"
 "EGSS-nohayoussry",63895203,"2",0,"Booking Required"
@@ -2051,8 +2026,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-hayamhassan",63603120,"1",0,"Booking Required"
 "EGSS-hayamhassan",63613989,"1",0,"Booking Required"
 "EGSS-hayamhassan",60720247,"1",0,"Booking Required"
-"EGSS-hayamhassan",63441841,"1",0,"Booking Required"
 "EGSS-hayamhassan",62960003,"1",0,"Booking Required"
+"EGSS-hayamhassan",63441841,"1",0,"Booking Required"
 "EGSS-hayamhassan",63619122,"1",0,"Booking Required"
 "EGSS-hayamhassan",63618863,"3",0,"Booking Required"
 "EGSS-hayamhassan",63629087,"3",0,"Booking Required"
@@ -2108,8 +2083,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-hayamhassan",63902700,"0",0,"Booking Required"
 "EGSS-hayamhassan",63920539,"3",0,"Booking Required"
 "EGSS-hayamhassan",63924737,"0",0,"Booking Required"
-"EGSS-hayamhassan",63954159,"1",0,"Booking Required"
 "EGSS-hayamhassan",58660535,"1",0,"Booking Required"
+"EGSS-hayamhassan",63954159,"1",0,"Booking Required"
 "EGSS-hayamhassan",63986210,"2",0,"Booking Required"
 "EGSS-hayamhassan",64105746,"1",0,"Booking Required"
 "EGSS-hayamhassan",64070144,"3",0,"Booking Required"
@@ -2125,8 +2100,8 @@ Representative,Student_ID,Level,Completed_Classes,Booking_Status
 "EGSS-hayamhassan",64202091,"1",0,"Booking Required"
 "EGSS-hayamhassan",59109986,"2",0,"Booking Required"
 "EGSS-hayamhassan",59792243,"0",0,"Booking Required"
-"EGSS-hayamhassan",63101471,"3",0,"Booking Required"
 "EGSS-hayamhassan",59438569,"3",0,"Booking Required"
+"EGSS-hayamhassan",63101471,"3",0,"Booking Required"
 "EGSS-hayamhassan",64202682,"3",0,"Booking Required"
 "EGSS-hayamhassan",61480632,"0",0,"Booking Required"
 "EGSS-hayamhassan",64258334,"3",0,"Booking Required"

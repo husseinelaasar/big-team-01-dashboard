@@ -1,12 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-mahmoudkhamis | Generated: 2026-12-10 18:27
+# Representative: EGSS-mahmoudkhamis | Generated: 2026-12-10 19:47
 
-=== 1. SOP PENDING TASKS (58) ===
+=== 1. SOP PENDING TASKS (54) ===
 Student_ID,Task_Name,Expiration_Time
-59982593,"Round 6 Premium Service(Outside Renewal Pool)",20261210 18:55:00
-60184122,"Round 6 Premium Service(Duration Renewal Insidepool)",20261210 18:55:00
-60390184,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261210 18:55:00
-60652657,"Round 6 Premium Service(Duration Renewal Insidepool)",20261210 18:55:00
 60622198,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261212 18:55:00
 60652657,"SS:Service warning - absence",20261212 18:55:00
 60789080,"SS:Service warning - absence",20261212 18:55:00
@@ -448,8 +444,8 @@ Student_ID,Level,Completed,Status
 63309626,"1",0,"Booking Required"
 59765021,"0",0,"Booking Required"
 63325854,"2",0,"Booking Required"
-63425289,"1",0,"Booking Required"
 58752604,"1",0,"Booked"
+63425289,"1",0,"Booking Required"
 63412378,"0",0,"Booking Required"
 63432882,"1",0,"Booking Required"
 62116241,"1",0,"Booking Required"
@@ -502,9 +498,9 @@ Student_ID,Level,Completed,Status
 63792121,"1",0,"Booking Required"
 60361456,"1",0,"Booking Required"
 58653432,"0",0,"Booking Required"
+60901719,"3",0,"Booked"
 63735735,"2",0,"Booking Required"
 63838778,"0",0,"Booking Required"
-60901719,"3",0,"Booked"
 63712577,"1",0,"Booked"
 63499082,"0",0,"Booking Required"
 60652657,"0",0,"Booking Required"

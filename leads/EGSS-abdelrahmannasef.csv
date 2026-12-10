@@ -1,9 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-abdelrahmannasef | Generated: 2026-12-10 18:27
+# Representative: EGSS-abdelrahmannasef | Generated: 2026-12-10 19:47
 
-=== 1. SOP PENDING TASKS (89) ===
+=== 1. SOP PENDING TASKS (87) ===
 Student_ID,Task_Name,Expiration_Time
-60328137,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261210 18:55:00
 58367617,"English Club Booking",20261212 18:55:00
 59566870,"SS:Service warning - absence",20261212 18:55:00
 60669029,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261212 18:55:00
@@ -90,7 +89,6 @@ Student_ID,Task_Name,Expiration_Time
 64541334,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64719633,"SS：Service warning - class interruption",20261231 23:59:59
 64743717,"SS：Service warning - class interruption",20261231 23:59:59
-64822272,"SS：Service warning - class interruption",20261231 23:59:59
 64890193,"SS：Service warning - class interruption",20261231 23:59:59
 
 === 2. UNFIXED TEACHER BINDING (27) ===
@@ -340,8 +338,8 @@ Student_ID,Level,Completed,Status
 63119378,"1",0,"Booking Required"
 59216856,"2",0,"Booking Required"
 62970389,"1",0,"Booking Required"
-63161445,"2",0,"Booking Required"
 63164484,"1",0,"Booking Required"
+63161445,"2",0,"Booking Required"
 59345785,"0",0,"Booking Required"
 63203406,"2",0,"Booking Required"
 63202438,"1",0,"Booking Required"

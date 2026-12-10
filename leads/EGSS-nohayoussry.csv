@@ -1,7 +1,7 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-nohayoussry | Generated: 2026-12-10 18:27
+# Representative: EGSS-nohayoussry | Generated: 2026-12-10 19:47
 
-=== 1. SOP PENDING TASKS (89) ===
+=== 1. SOP PENDING TASKS (82) ===
 Student_ID,Task_Name,Expiration_Time
 58525132,"English Club Booking",20261212 18:55:00
 59766813,"Round 6 Premium Service(Duration Renewal Insidepool)",20261212 18:55:00
@@ -48,7 +48,6 @@ Student_ID,Task_Name,Expiration_Time
 64558050,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 64561518,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 64571326,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
-64597907,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 64709224,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 64779039,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 59089760,"SS：Service warning - class interruption",20261231 23:59:59
@@ -81,17 +80,11 @@ Student_ID,Task_Name,Expiration_Time
 63572765,"SS：Service warning - class interruption",20261231 23:59:59
 63606324,"SS：Service warning - class interruption",20261231 23:59:59
 63615754,"SS：Service warning - class interruption",20261231 23:59:59
-63746985,"SS：Service warning - class interruption",20261231 23:59:59
 64551928,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-64593586,"SS：Service warning - class interruption",20261231 23:59:59
-64593586,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-64597907,"SS：Service warning - class interruption",20261231 23:59:59
 64685283,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-64709224,"SS：Service warning - class interruption",20261231 23:59:59
 64725203,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64751014,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64772392,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
-64779915,"SS：Service warning - class interruption",20261231 23:59:59
 
 === 2. UNFIXED TEACHER BINDING (35) ===
 Student_ID,Pool_Cohort,Classes,Priority
@@ -414,8 +407,8 @@ Student_ID,Pool_Cohort,Classes,Action
 === 4. ENGLISH CLUB LEADS (161) ===
 Student_ID,Level,Completed,Status
 63102470,"1",0,"Booking Required"
-63147812,"0",0,"Booking Required"
 63147500,"0",0,"Booking Required"
+63147812,"0",0,"Booking Required"
 63160735,"2",0,"Booking Required"
 63181496,"1",1,"Attended"
 63015340,"3",1,"Attended"
@@ -496,24 +489,24 @@ Student_ID,Level,Completed,Status
 63734720,"3",0,"Booking Required"
 63681579,"2",0,"Booking Required"
 63782728,"0",0,"Booking Required"
-63775081,"1",1,"Attended"
 59143569,"1",0,"Booking Required"
+63775081,"1",1,"Attended"
 58066900,"2",0,"Booking Required"
 58846048,"2",1,"Attended"
 58344108,"0",1,"Attended"
-63799740,"2",0,"Booking Required"
 60692153,"1",0,"Booking Required"
+63799740,"2",0,"Booking Required"
 63390312,"2",0,"Booking Required"
 63824479,"0",0,"Booking Required"
 63856380,"0",1,"Attended"
-63837785,"2",0,"Booking Required"
 60043292,"0",0,"Booking Required"
+63837785,"2",0,"Booking Required"
 60567264,"3",0,"Booking Required"
 63747711,"1",0,"Booking Required"
 59057440,"3",0,"Booking Required"
-63596137,"0",0,"Booking Required"
 58823778,"2",0,"Booking Required"
 58929241,"1",0,"Booking Required"
+63596137,"0",0,"Booking Required"
 58816399,"3",0,"Booking Required"
 63895787,"0",0,"Booking Required"
 63895203,"2",0,"Booking Required"
