@@ -1,11 +1,13 @@
 {
   "meta": {
-    "generatedAt": "2026-12-10 14:00:10",
-    "generatedAtUtc": "2026-12-10T14:00:10+02:00",
+    "generatedAt": "2026-12-10 14:36:50",
+    "generatedAtUtc": "2026-12-10T14:36:50+02:00",
     "auditDate": "2026-12-10",
     "freshness": "fresh",
     "freshnessMaxAgeHours": 2,
     "staleWarning": null,
+    "pagesConsistency": "pending_publish",
+    "pagesMismatchWarning": null,
     "source": {
       "engine": "generate_uncovered_leads.py",
       "definition": "Lens Student_Detail Col H == 0 (uncovered), purged if verified current-month CRM/SOP call connection",
