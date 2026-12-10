@@ -1697,9 +1697,25 @@ if (Test-Path $indexHtmlPath) {
 
     }
 
-    $htmlContent = $htmlContent -replace 'dashboard\.js(\?v=[^"]*)?', "dashboard.js?v=$cacheBuster"
+    # Only bump real <script src="dashboard.js?v=..."> tags — never rewrite inside HTML comments
+    # (a prior global replace mangled a DL-19 comment and swallowed DAP/i18n/uncovered scripts).
+    $htmlContent = [regex]::Replace($htmlContent, '(<script\b[^>]*\bsrc=")dashboard\.js(\?v=[^"]*)?', "`${1}dashboard.js?v=$cacheBuster")
 
-    $htmlContent = $htmlContent -replace 'styles\.css(\?v=[^"]*)?', "styles.css?v=$cacheBuster"
+    $htmlContent = [regex]::Replace($htmlContent, '(<(?:link|script)\b[^>]*(?:href|src)=")styles\.css(\?v=[^"]*)?', "`${1}styles.css?v=$cacheBuster")
+
+    # Hard stop: Daily Action Plan script must remain an active (non-commented) include
+    if ($htmlContent -notmatch '(?s)<script[^>]+src="dashboard_daily_action_plan\.js') {
+      throw "[INDEX GUARD] dashboard_daily_action_plan.js script tag missing from index.html — refuse publish"
+    }
+    $dapIdx = $htmlContent.IndexOf('dashboard_daily_action_plan.js')
+    if ($dapIdx -gt 0) {
+      $before = $htmlContent.Substring([Math]::Max(0, $dapIdx - 400), [Math]::Min(400, $dapIdx))
+      $openComments = ([regex]::Matches($before, '<!--')).Count
+      $closeComments = ([regex]::Matches($before, '-->')).Count
+      if ($openComments -gt $closeComments) {
+        throw "[INDEX GUARD] dashboard_daily_action_plan.js appears inside an unclosed HTML comment — refuse publish"
+      }
+    }
 
     Set-Content -Path $indexHtmlPath -Value $htmlContent -Encoding UTF8
 
