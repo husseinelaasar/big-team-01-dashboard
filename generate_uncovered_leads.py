@@ -463,11 +463,29 @@ json_path = os.path.join(leads_dir, "uncovered_leads_data.json")
 with open(json_path, 'w', encoding='utf-8') as f:
     json.dump(web_payload, f, ensure_ascii=False, indent=2)
 
-# Export JS
+# Export JS — double-underscore global matches __LIVE_CRM_DATA__ pattern so
+# obfuscated dashboard.js can read the same property the generator writes.
 js_path = os.path.join(leads_dir, "uncovered_leads_data.js")
 with open(js_path, 'w', encoding='utf-8') as f:
-    f.write("window.UNCOVERED_LEADS_DATA = ")
+    f.write("window.__UNCOVERED_LEADS_DATA__ = ")
     json.dump(web_payload, f, ensure_ascii=False)
-    f.write(";\n")
+    f.write(";\nwindow.UNCOVERED_LEADS_DATA = window.__UNCOVERED_LEADS_DATA__;\n")
+
+# Keep index.html cache-buster in sync so Pages/browsers do not serve stale JS.
+bust = datetime.now().strftime("%Y%m%d_%H%M%S")
+index_path = os.path.join(dash_dir, "index.html")
+if os.path.isfile(index_path):
+    with open(index_path, "r", encoding="utf-8") as f:
+        html = f.read()
+    html2, n = re.subn(
+        r'uncovered_leads_data\.js\?v=[^"\']+',
+        f'uncovered_leads_data.js?v={bust}',
+        html,
+        count=2,
+    )
+    if n:
+        with open(index_path, "w", encoding="utf-8") as f:
+            f.write(html2)
+        print(f"[CACHE] index.html uncovered_leads_data.js?v={bust} ({n} replacement(s))")
 
 print(f"[STEP 5 DONE] Finished! Total Uncovered Leads: {len(uncovered_leads)}")

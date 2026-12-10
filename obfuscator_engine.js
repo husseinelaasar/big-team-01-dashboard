@@ -31,6 +31,22 @@ const SAFE_OBFUSCATOR_OPTIONS = Object.freeze({
     stringArrayEncoding: ['base64'],
     stringArrayThreshold: 0.75,
     renameGlobals: false,
+    // Keep cross-file globals readable by leads/*.js and live_crm_data.js
+    reservedNames: [
+        '__UNCOVERED_LEADS_DATA__',
+        'UNCOVERED_LEADS_DATA',
+        '__LIVE_CRM_DATA__',
+        'initUncoveredLeads',
+        'renderUncoveredTab',
+        'renderUncoveredTeamCards',
+        'renderUncoveredPoolMatrix'
+    ],
+    reservedStrings: [
+        '__UNCOVERED_LEADS_DATA__',
+        'UNCOVERED_LEADS_DATA',
+        '__LIVE_CRM_DATA__',
+        'leads/uncovered_leads_data.json'
+    ],
     target: 'browser'
 });
 
