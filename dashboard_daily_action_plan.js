@@ -1,18 +1,31 @@
 /**
- * Daily Action Plan — Big Team 01 (simple checklist UX)
- * Sources: live_crm_data.js (cash / ops), MASTER_OPERATIONS_DATA.englishClub (same as EC Hub),
- * uncovered leads + SOP queues + upgradeBaseStudents. Never invents numbers.
+ * Daily Action Plan — Big Team 01
+ * Cash BM uses OFFICIAL_PACING_CURVE (same as dashboard.src.js).
+ * EC from MASTER_OPERATIONS_DATA.englishClub. Lens cash from live_crm reps.
  */
 (function () {
   'use strict';
 
-  var STYLE_ID = 'daily-action-plan-styles-v2';
+  var STYLE_ID = 'daily-action-plan-styles-v3';
+
+  // Keep in sync with dashboard.src.js OFFICIAL_PACING_CURVE (Dec 2026 BM).
+  var OFFICIAL_PACING_CURVE = {
+    1: 6, 2: 10, 3: 13, 4: 14.5, 5: 16,
+    6: 19, 7: 22, 8: 25, 9: 28, 10: 31,
+    11: 32, 12: 33, 13: 36, 14: 39, 15: 42,
+    16: 45, 17: 48, 18: 49, 19: 50, 20: 51,
+    21: 54, 22: 56, 23: 59, 24: 62, 25: 63.5,
+    26: 65, 27: 77, 28: 85, 29: 92, 30: 99,
+    31: 107
+  };
+
   var DEFAULT_ASSUMPTIONS = {
     cashCloseRate: 0.15,
     scheduleFixRate: 0.40,
     ecBookRate: 0.45,
     m2CloseRate: 0.20
   };
+
   var state = {
     selectedRep: '',
     view: 'overview',
@@ -61,45 +74,63 @@
   function friendlyContact(v) {
     return isBadDate(v) ? 'Not contacted' : String(v);
   }
+  function pctLabel(frac) {
+    return Math.round(Number(frac) * 100);
+  }
+  function officialBmPct(day) {
+    var curve = (typeof window !== 'undefined' && window.OFFICIAL_PACING_CURVE) || OFFICIAL_PACING_CURVE;
+    var d = Number(day);
+    if (curve && isFinite(curve[d])) return Number(curve[d]);
+    return null;
+  }
 
   function ensureStyles() {
     if (document.getElementById(STYLE_ID)) return;
     var s = document.createElement('style');
     s.id = STYLE_ID;
     s.textContent = [
-      '#tab-dailyplan{padding:14px 10px 48px;color:var(--text-primary,#e2e8f0)}',
-      '.dap-wrap{max-width:1100px;margin:0 auto}',
-      '.dap-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:14px}',
-      '.dap-head h2{margin:0 0 4px;font-size:1.25rem}',
-      '.dap-sub{margin:0;color:#94a3b8;font-size:.82rem}',
-      '.dap-badge{display:inline-block;font-size:.65rem;font-weight:800;letter-spacing:.05em;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);padding:2px 8px;border-radius:999px;margin-bottom:6px}',
-      '.dap-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}',
-      '.dap-controls select{background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:7px 10px}',
-      '.dap-btn{cursor:pointer;border-radius:8px;padding:7px 12px;font-size:.8rem;font-weight:700;border:1px solid #475569;background:#1e293b;color:#e2e8f0}',
-      '.dap-btn.link{background:transparent;border:none;color:#38bdf8;text-decoration:underline;padding:4px}',
-      '.dap-card{background:#0b1220;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:12px}',
-      '.dap-goals{display:grid;grid-template-columns:1fr;gap:10px}',
-      '@media(min-width:720px){.dap-goals{grid-template-columns:1fr 1fr}}',
-      '.dap-goal{border:1px solid #243044;border-radius:12px;padding:12px 14px;background:#0f172a}',
-      '.dap-goal h4{margin:0 0 8px;font-size:.9rem;display:flex;justify-content:space-between;gap:8px;align-items:center}',
-      '.dap-goal .line{font-size:.92rem;line-height:1.45;margin:0 0 4px}',
-      '.dap-goal .today{margin-top:8px;font-weight:800;color:#fde68a}',
-      '.dap-chip{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(148,163,184,.15);color:#cbd5e1}',
-      '.dap-chip.ok{background:rgba(16,185,129,.15);color:#34d399}',
-      '.dap-chip.warn{background:rgba(251,191,36,.15);color:#fbbf24}',
-      '.dap-chip.bad{background:rgba(244,63,94,.15);color:#fb7185}',
-      '.dap-table{width:100%;border-collapse:collapse;font-size:.78rem}',
-      '.dap-table th,.dap-table td{padding:8px 6px;border-bottom:1px solid #1e293b;text-align:left;vertical-align:top}',
-      '.dap-table th{color:#94a3b8;font-size:.68rem;text-transform:uppercase}',
-      '.dap-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}',
-      '.dap-dot.ok{background:#34d399}.dap-dot.warn{background:#fbbf24}.dap-dot.bad{background:#fb7185}.dap-dot.muted{background:#64748b}',
-      '.dap-adv{margin:8px 0 12px;border:1px dashed #334155;border-radius:10px;padding:8px 10px}',
-      '.dap-adv summary{cursor:pointer;color:#94a3b8;font-size:.78rem;font-weight:700}',
-      '.dap-adv .body{margin-top:8px;font-size:.75rem;color:#cbd5e1}',
-      '.dap-adv input{width:52px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:6px;padding:3px 5px;margin:0 6px 0 2px}',
-      '.dap-checklist{margin:0;padding-left:18px}',
-      '.dap-checklist li{margin:6px 0;line-height:1.35}',
-      '.dap-link{background:none;border:none;color:#38bdf8;cursor:pointer;text-decoration:underline;font:inherit;padding:0}'
+      '#tab-dailyplan{padding:14px 10px 48px;color:#e2e8f0 !important}',
+      '#tab-dailyplan .dap-wrap{max-width:1120px;margin:0 auto;color:#e2e8f0 !important}',
+      '#tab-dailyplan .dap-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:14px}',
+      '#tab-dailyplan .dap-head h2{margin:0 0 4px;font-size:1.25rem;color:#f8fafc !important}',
+      '#tab-dailyplan .dap-sub{margin:0;color:#94a3b8 !important;font-size:.82rem}',
+      '#tab-dailyplan .dap-badge{display:inline-block;font-size:.65rem;font-weight:800;letter-spacing:.05em;color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);padding:2px 8px;border-radius:999px;margin-bottom:6px}',
+      '#tab-dailyplan .dap-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}',
+      '#tab-dailyplan .dap-controls select{background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:7px 10px}',
+      '#tab-dailyplan .dap-btn{cursor:pointer;border-radius:8px;padding:7px 12px;font-size:.8rem;font-weight:700;border:1px solid #475569;background:#1e293b;color:#e2e8f0}',
+      '#tab-dailyplan .dap-card{background:#0b1220;border:1px solid #334155;border-radius:14px;padding:14px;margin-bottom:12px;color:#e2e8f0 !important}',
+      '#tab-dailyplan .dap-card strong{color:#f8fafc !important}',
+      '#tab-dailyplan .dap-goals{display:grid;grid-template-columns:1fr;gap:10px}',
+      '@media(min-width:720px){#tab-dailyplan .dap-goals{grid-template-columns:1fr 1fr}}',
+      '#tab-dailyplan .dap-goal{border:1px solid #475569;border-radius:12px;padding:14px 16px;background:#111827;color:#f1f5f9 !important}',
+      '#tab-dailyplan .dap-goal h4{margin:0 0 10px;font-size:.95rem;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#f8fafc !important}',
+      '#tab-dailyplan .dap-goal .line{font-size:.92rem;line-height:1.5;margin:0 0 6px;color:#e2e8f0 !important}',
+      '#tab-dailyplan .dap-goal .today{margin-top:10px;font-weight:800;color:#fde68a !important}',
+      '#tab-dailyplan .dap-goal .secondary{margin-top:6px;font-size:.78rem;color:#94a3b8 !important}',
+      '#tab-dailyplan .dap-chip{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(148,163,184,.2);color:#e2e8f0}',
+      '#tab-dailyplan .dap-chip.ok{background:rgba(16,185,129,.2);color:#6ee7b7}',
+      '#tab-dailyplan .dap-chip.warn{background:rgba(251,191,36,.2);color:#fcd34d}',
+      '#tab-dailyplan .dap-chip.bad{background:rgba(244,63,94,.2);color:#fda4af}',
+      '#tab-dailyplan .dap-table,#tab-dailyplan .dap-calls{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.78rem;color:#e2e8f0}',
+      '#tab-dailyplan .dap-table th,#tab-dailyplan .dap-table td,#tab-dailyplan .dap-calls th,#tab-dailyplan .dap-calls td{padding:9px 8px;border-bottom:1px solid #1e293b;text-align:left;vertical-align:middle;color:#e2e8f0 !important}',
+      '#tab-dailyplan .dap-table th,#tab-dailyplan .dap-calls th{color:#cbd5e1 !important;font-size:.68rem;text-transform:uppercase;letter-spacing:.03em;background:#0f172a}',
+      '#tab-dailyplan .dap-calls td,#tab-dailyplan .dap-calls th{height:42px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '#tab-dailyplan .dap-calls th:nth-child(1),#tab-dailyplan .dap-calls td:nth-child(1){width:40px}',
+      '#tab-dailyplan .dap-calls th:nth-child(2),#tab-dailyplan .dap-calls td:nth-child(2){width:100px;font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#7dd3fc !important}',
+      '#tab-dailyplan .dap-calls th:nth-child(3),#tab-dailyplan .dap-calls td:nth-child(3){width:110px}',
+      '#tab-dailyplan .dap-calls th:nth-child(4),#tab-dailyplan .dap-calls td:nth-child(4){width:160px;white-space:normal}',
+      '#tab-dailyplan .dap-calls th:nth-child(5),#tab-dailyplan .dap-calls td:nth-child(5){width:130px}',
+      '#tab-dailyplan .dap-calls th:nth-child(6),#tab-dailyplan .dap-calls td:nth-child(6){width:140px}',
+      '#tab-dailyplan .dap-calls th:nth-child(7),#tab-dailyplan .dap-calls td:nth-child(7){width:90px}',
+      '#tab-dailyplan .dap-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}',
+      '#tab-dailyplan .dap-dot.ok{background:#34d399}.dap-dot.warn{background:#fbbf24}.dap-dot.bad{background:#fb7185}.dap-dot.muted{background:#64748b}',
+      '#tab-dailyplan .dap-adv{margin:8px 0 12px;border:1px dashed #475569;border-radius:10px;padding:8px 10px;color:#e2e8f0}',
+      '#tab-dailyplan .dap-adv summary{cursor:pointer;color:#cbd5e1 !important;font-size:.78rem;font-weight:700}',
+      '#tab-dailyplan .dap-adv .body{margin-top:8px;font-size:.78rem;color:#e2e8f0 !important;display:flex;flex-wrap:wrap;gap:10px;align-items:center}',
+      '#tab-dailyplan .dap-adv label{display:inline-flex;align-items:center;gap:4px;color:#e2e8f0}',
+      '#tab-dailyplan .dap-adv input{width:56px;background:#0f172a;border:1px solid #475569;color:#f8fafc;border-radius:6px;padding:4px 6px}',
+      '#tab-dailyplan .dap-link{background:none;border:none;color:#38bdf8 !important;cursor:pointer;text-decoration:underline;font:inherit;padding:0}',
+      '#tab-dailyplan .dap-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -111,13 +142,17 @@
     var dim = Number(k.daysInMonth || m.daysInMonth) || 31;
     var rem = Number(k.daysRemaining);
     if (!isFinite(rem)) rem = Math.max(0, dim - day);
-    var expectedPct = Number(k.expectedPctByToday);
-    if (!isFinite(expectedPct)) expectedPct = (day / dim) * 100;
+    var bmPct = officialBmPct(day);
+    if (bmPct == null) {
+      var fallback = Number(k.expectedPctByToday);
+      bmPct = isFinite(fallback) ? fallback : (day / dim) * 100;
+    }
     return {
       day: day,
       dim: dim,
       remDays: rem,
-      expectedPct: expectedPct,
+      bmPct: bmPct,
+      expectedPct: bmPct,
       monthLabel: m.monthLabel || 'MTD',
       avgTicket: Number(k.avgTicket) || null
     };
@@ -133,13 +168,12 @@
   }
 
   function ecSourceRow(name) {
-    // Same source the English Club Hub table uses when available
     var hub = window.MASTER_OPERATIONS_DATA && window.MASTER_OPERATIONS_DATA.englishClub;
     var fromHub = findRow(hub, name);
-    if (fromHub) return { row: fromHub, source: 'English Club Hub (MASTER_OPERATIONS_DATA)' };
+    if (fromHub) return { row: fromHub, source: 'hub' };
     var L = live();
     var fromLive = findRow(L && L.operations && L.operations.englishClub, name);
-    if (fromLive) return { row: fromLive, source: 'live_crm operations.englishClub' };
+    if (fromLive) return { row: fromLive, source: 'live' };
     return { row: null, source: null };
   }
 
@@ -195,26 +229,28 @@
       var name = r.name;
       var rk = normRep(name);
 
-      // --- Cash: Individual Reps Lens cash vs monthly target ---
       var cash = Number(r.cash);
       var target = Number(r.target);
       var hasCashTarget = isFinite(target) && target > 0;
       var hasCash = isFinite(cash);
-      var cashGap = (hasCashTarget && hasCash) ? Math.max(0, target - cash) : null;
       var cashAch = (hasCashTarget && hasCash) ? (cash / target) * 100 : null;
-      var cashDaily = (cashGap != null && di.remDays > 0) ? (cashGap / di.remDays) : null;
-      var cashDeals = (cashDaily != null && di.avgTicket && di.avgTicket > 0)
-        ? Math.ceil(cashDaily / di.avgTicket) : null;
+      var bmCash = (hasCashTarget && isFinite(di.bmPct)) ? Math.round(target * (di.bmPct / 100)) : null;
+      var gapToBm = (bmCash != null && hasCash) ? Math.max(0, bmCash - cash) : null;
+      var monthlyGap = (hasCashTarget && hasCash) ? Math.max(0, target - cash) : null;
+      var dailyToMonth = (monthlyGap != null && di.remDays > 0) ? (monthlyGap / di.remDays) : null;
+      // Same as Executive Overview: amount still needed to hit today's BM is the catch-up gap.
+      var neededTodayBm = gapToBm;
+      var cashDeals = (neededTodayBm != null && neededTodayBm > 0 && di.avgTicket && di.avgTicket > 0)
+        ? Math.ceil(neededTodayBm / di.avgTicket)
+        : ((dailyToMonth != null && di.avgTicket && di.avgTicket > 0) ? Math.ceil(dailyToMonth / di.avgTicket) : null);
       var cashContacts = contactsFor(cashDeals, a.cashCloseRate);
 
-      // --- Class attendance (SOP queues; aggregate consumption for status only) ---
       var cons = findRow(ops.consumption, name);
       var classSop = (sopByRep[rk] || []).filter(function (s) {
         var n = String(s.sopName || '').toLowerCase();
         return n.indexOf('class interruption') >= 0 || n.indexOf('absence') >= 0 || n.indexOf('round 4') >= 0;
       });
 
-      // --- Schedule fixing ---
       var unf = findRow(ops.unfixed, name);
       var fixedPct = unf ? parsePct(unf.pct) : null;
       var fixedNeed = null;
@@ -229,11 +265,9 @@
         return n.indexOf('round 2') >= 0 || n.indexOf('first class') >= 0 || n.indexOf('trust') >= 0;
       });
 
-      // --- English Club (same fields as EC Hub table) ---
       var ecPack = ecSourceRow(name);
       var ec = ecPack.row;
       var ecAtt = ec ? Number(ec.att) : null;
-      // Exact same fields the English Club Hub table renders: r.goal / r.need / r.att / r.pct
       var ecGoal = ec && isFinite(Number(ec.goal)) ? Number(ec.goal) : null;
       var ecNeed = ec && isFinite(Number(ec.need)) ? Number(ec.need) : null;
       var ecBase = ec ? Number(ec.base) : null;
@@ -244,7 +278,6 @@
         return String(s.sopName || '').toLowerCase().indexOf('english club') >= 0;
       });
 
-      // --- M2 ---
       var upg = findRow(ops.upgrade, name);
       var upgradeBase = Number(r.upgradeBase) || (upg && Number(upg.upgradeBase)) || 0;
       var upgradeM2 = Number(r.upgradeM2) || (upg && Number(upg.upgradeM2)) || 0;
@@ -259,20 +292,21 @@
         return !u.UpgradeM2 || Number(u.UpgradeM2) === 0;
       });
 
-      // Customers — AIO-style daily checklist priorities
       var cashPool = (leadsByRep[rk] || []).map(function (lead) {
         var lastM = Number(lead.LastMonthClasses) || 0;
         var thisM = Number(lead.ThisMonthClasses) || 0;
         var pts = Number(lead.CurrentPoints);
         var uncoveredPri = (!lead.LastConnectionTime || lead.IsCovered === false || lead.IsCovered === 0) ? 1 : 0;
+        var nm = lead.StudentName || lead.studentName || lead.Name || lead.name || null;
         return {
           studentId: lead.StudentId,
-          lastMonth: lastM,
-          thisMonth: thisM,
+          studentName: nm,
+          lastMonth: isFinite(lastM) ? lastM : null,
+          thisMonth: isFinite(thisM) ? thisM : null,
           balance: isFinite(pts) ? pts : null,
           lastContact: lead.LastConnectionTime,
           tag: 'Cash',
-          why: uncoveredPri ? 'Uncovered / not reached — high attendance history' : 'High attendance history',
+          why: uncoveredPri ? 'Uncovered / high attendance' : 'High attendance history',
           score: (lastM + thisM) * 10 + uncoveredPri * 1000 - (isFinite(pts) ? Math.min(pts, 500) : 0)
         };
       }).sort(function (x, y) { return y.score - x.score; });
@@ -281,6 +315,7 @@
         return rows.map(function (s) {
           return {
             studentId: s.studentId,
+            studentName: s.studentName || s.name || null,
             lastMonth: null,
             thisMonth: null,
             balance: null,
@@ -305,6 +340,7 @@
         .concat(take(m2Pool.map(function (u) {
           return {
             studentId: u.StudentID,
+            studentName: u.StudentName || null,
             lastMonth: null,
             thisMonth: null,
             balance: null,
@@ -323,14 +359,18 @@
           cash: {
             key: 'cash',
             title: 'Cash',
+            unit: 'cash_bm',
             target: hasCashTarget ? target : null,
             done: hasCash ? cash : null,
             achPct: cashAch,
-            needMore: cashGap,
-            perDay: cashDaily,
+            bmPct: di.bmPct,
+            bmCash: bmCash,
+            gapToBm: gapToBm,
+            neededTodayBm: neededTodayBm,
+            monthlyGap: monthlyGap,
+            perDay: dailyToMonth,
             todayCalls: cashContacts,
-            unit: 'money',
-            status: statusKind(cashAch, di.expectedPct, cashGap),
+            status: statusKind(cashAch, di.bmPct, gapToBm),
             missing: !hasCashTarget ? 'no target' : (!hasCash ? 'no data' : null)
           },
           classAttend: {
@@ -344,10 +384,7 @@
             todayCalls: Math.min(6, classSop.length) || 0,
             unit: 'sop',
             status: classSop.length ? 'warn' : (cons ? 'ok' : 'muted'),
-            missing: classSop.length ? null : (cons ? null : 'no data'),
-            note: classSop.length
-              ? (classSop.length + ' pending class / absence SOP tasks')
-              : (cons ? ('Avg classes ' + fmtNum(cons.avg_classes, 1) + ' — no pending class SOP queue') : null)
+            missing: classSop.length ? null : (cons ? null : 'no data')
           },
           schedule: {
             key: 'sched',
@@ -406,28 +443,33 @@
       return '<div class="dap-goal"><h4><span>' + escapeHtml(g.title) + '</span>' + statusChip + '</h4>' +
         '<p class="line">' + chip('no target') + '</p></div>';
     }
-    if (g.missing === 'no data' && g.done == null && g.target == null) {
+    if (g.missing === 'no data' && g.done == null && g.target == null && g.bmCash == null) {
       return '<div class="dap-goal"><h4><span>' + escapeHtml(g.title) + '</span>' + statusChip + '</h4>' +
         '<p class="line">' + chip('no data') + '</p></div>';
     }
 
-    var targetTxt, doneTxt, needTxt, dayTxt;
-    if (g.unit === 'money') {
-      targetTxt = fmtMoney(g.target) || '—';
-      doneTxt = fmtMoney(g.done) || '—';
-      needTxt = fmtMoney(g.needMore) || '—';
-      dayTxt = fmtMoney(g.perDay) || '—';
-    } else if (g.unit === 'fix') {
-      targetTxt = g.target == null ? '—' : (fmtNum(g.target, 0) + '% fixed');
-      doneTxt = g.done == null ? '—' : (fmtNum(g.done, 1) + '%');
-      needTxt = g.needMore == null ? '—' : (fmtNum(g.needMore, 0) + ' students');
-      dayTxt = g.perDay == null ? '—' : (fmtNum(g.perDay, 0) + ' / day');
-    } else if (g.unit === 'ec' || g.unit === 'm2') {
-      targetTxt = g.target == null ? '—' : fmtNum(g.target, 0);
-      doneTxt = g.done == null ? '—' : fmtNum(g.done, 0);
-      needTxt = g.needMore == null ? '—' : fmtNum(g.needMore, 0);
-      dayTxt = g.perDay == null ? '—' : fmtNum(g.perDay, 0);
-    } else if (g.unit === 'sop') {
+    if (g.unit === 'cash_bm') {
+      var bmLine = 'BM today (Day ' + di.day + '): ' + (fmtMoney(g.bmCash) || '—') +
+        ' (' + fmtNum(g.bmPct, g.bmPct % 1 ? 1 : 0) + '% of monthly target).';
+      var doneLine = 'Cash achieved: ' + (fmtMoney(g.done) || '—') +
+        (g.achPct != null ? (' (' + fmtNum(g.achPct, 1) + '%)') : '') + '.';
+      var gapLine = (g.gapToBm === 0)
+        ? 'Gap to BM: on / above BM.'
+        : ('Gap to BM: ' + (fmtMoney(g.gapToBm) || '—') + '. Needed today to hit BM: ' + (fmtMoney(g.neededTodayBm) || '—') + '.');
+      var sec = 'Monthly target ' + (fmtMoney(g.target) || '—') +
+        ' · remaining ' + (fmtMoney(g.monthlyGap) || '—') +
+        (g.perDay != null ? (' · about ' + fmtMoney(g.perDay) + '/day over ' + di.remDays + ' days') : '');
+      var today = (g.todayCalls != null) ? ('Today\'s calls for this goal: ' + g.todayCalls) : '';
+      return '<div class="dap-goal"><h4><span>' + escapeHtml(g.title) + '</span>' + statusChip + '</h4>' +
+        '<p class="line">' + escapeHtml(bmLine) + '</p>' +
+        '<p class="line">' + escapeHtml(doneLine) + '</p>' +
+        '<p class="line">' + escapeHtml(gapLine) + '</p>' +
+        '<div class="secondary">' + escapeHtml(sec) + '</div>' +
+        (today ? ('<div class="today">' + escapeHtml(today) + '</div>') : '') +
+        '</div>';
+    }
+
+    if (g.unit === 'sop') {
       var sop1 = g.done != null
         ? ('Avg classes so far: ' + fmtNum(g.done, 1) + '.')
         : 'No class average in live data.';
@@ -436,14 +478,22 @@
         : 'No pending class SOP queue.';
       var sopToday = (g.todayCalls != null) ? ('Today\'s calls for this goal: ' + g.todayCalls) : '';
       return '<div class="dap-goal"><h4><span>' + escapeHtml(g.title) + '</span>' + statusChip + '</h4>' +
-        '<p class="line">' + sop1 + '</p><p class="line">' + sop2 + '</p>' +
+        '<p class="line">' + escapeHtml(sop1) + '</p><p class="line">' + escapeHtml(sop2) + '</p>' +
         (sopToday ? ('<div class="today">' + escapeHtml(sopToday) + '</div>') : '') +
         '</div>';
+    }
+
+    var targetTxt, doneTxt, needTxt, dayTxt;
+    if (g.unit === 'fix') {
+      targetTxt = g.target == null ? '—' : (fmtNum(g.target, 0) + '% fixed');
+      doneTxt = g.done == null ? '—' : (fmtNum(g.done, 1) + '%');
+      needTxt = g.needMore == null ? '—' : (fmtNum(g.needMore, 0) + ' students');
+      dayTxt = g.perDay == null ? '—' : (fmtNum(g.perDay, 0) + ' / day');
     } else {
-      targetTxt = g.target == null ? '—' : escapeHtml(String(g.target));
-      doneTxt = g.done == null ? '—' : fmtNum(g.done, 1);
+      targetTxt = g.target == null ? '—' : fmtNum(g.target, 0);
+      doneTxt = g.done == null ? '—' : fmtNum(g.done, 0);
       needTxt = g.needMore == null ? '—' : fmtNum(g.needMore, 0);
-      dayTxt = '—';
+      dayTxt = g.perDay == null ? '—' : fmtNum(g.perDay, 0);
     }
 
     var ach = g.achPct == null ? '' : (' (' + fmtNum(g.achPct, 1) + '%)');
@@ -451,42 +501,44 @@
     var line2 = (g.needMore === 0)
       ? 'You are done for this goal.'
       : ('You need ' + needTxt + ' more' + (g.perDay != null && g.needMore ? (', about ' + dayTxt + ' over ' + di.remDays + ' days left') : '') + '.');
-    var today = (g.todayCalls != null)
-      ? ('Today\'s calls for this goal: ' + g.todayCalls)
-      : '';
-    var meta = g.meta ? ('<div class="dap-sub">' + escapeHtml(g.meta) + '</div>') : '';
-    var note = g.note ? ('<div class="dap-sub">' + escapeHtml(g.note) + '</div>') : '';
+    var today = (g.todayCalls != null) ? ('Today\'s calls for this goal: ' + g.todayCalls) : '';
+    var meta = g.meta ? ('<div class="secondary">' + escapeHtml(g.meta) + '</div>') : '';
 
     return '<div class="dap-goal"><h4><span>' + escapeHtml(g.title) + '</span>' + statusChip + '</h4>' +
-      '<p class="line">' + line1 + '</p>' +
-      '<p class="line">' + line2 + '</p>' +
+      '<p class="line">' + escapeHtml(line1) + '</p>' +
+      '<p class="line">' + escapeHtml(line2) + '</p>' +
       (today ? ('<div class="today">' + escapeHtml(today) + '</div>') : '') +
-      meta + note +
+      meta +
       '</div>';
   }
 
   function customersBlock(rows) {
     if (!rows.length) {
-      return '<div class="dap-card"><h3 style="margin:0 0 8px;font-size:.95rem">Today\'s calls</h3>' +
+      return '<div class="dap-card"><h3 style="margin:0 0 8px;font-size:.95rem;color:#f8fafc">Today\'s calls</h3>' +
         '<p class="dap-sub">No customers queued for today (gap closed or no matching pool).</p></div>';
     }
-    var items = rows.map(function (c) {
-      var bits = [];
-      if (c.why) bits.push(c.why);
+    var body = rows.map(function (c, idx) {
+      var att = '—';
       if (c.lastMonth != null || c.thisMonth != null) {
-        var att = [];
-        if (c.lastMonth != null) att.push('Attended ' + c.lastMonth + ' last month');
-        if (c.thisMonth != null) att.push(c.thisMonth + ' this month');
-        bits.push(att.join(' / '));
+        att = (c.lastMonth != null ? c.lastMonth : '—') + ' / ' + (c.thisMonth != null ? c.thisMonth : '—');
       }
-      if (c.balance != null) bits.push('Balance: ' + c.balance + ' points');
-      bits.push(friendlyContact(c.lastContact));
-      return '<li><strong>' + escapeHtml(c.studentId) + '</strong> · ' + escapeHtml(c.tag) +
-        '<br><span class="dap-sub">' + escapeHtml(bits.join(' · ')) + '</span></li>';
+      var bal = (c.balance == null) ? '—' : String(c.balance);
+      var nm = c.studentName ? String(c.studentName) : '—';
+      return '<tr>' +
+        '<td>' + (idx + 1) + '</td>' +
+        '<td>' + escapeHtml(c.studentId == null ? '—' : String(c.studentId)) + '</td>' +
+        '<td>' + escapeHtml(nm) + '</td>' +
+        '<td>' + escapeHtml(c.tag) + ': ' + escapeHtml(c.why || '') + '</td>' +
+        '<td>' + escapeHtml(friendlyContact(c.lastContact)) + '</td>' +
+        '<td>' + escapeHtml(att) + '</td>' +
+        '<td>' + escapeHtml(bal) + '</td>' +
+        '</tr>';
     }).join('');
-    return '<div class="dap-card"><h3 style="margin:0 0 8px;font-size:.95rem">Today\'s calls (' + rows.length + ')</h3>' +
-      '<p class="dap-sub">Daily checklist — highest priority first (same idea as All-in-one Master queues).</p>' +
-      '<ol class="dap-checklist">' + items + '</ol></div>';
+    return '<div class="dap-card"><h3 style="margin:0 0 8px;font-size:.95rem;color:#f8fafc">Today\'s calls (' + rows.length + ')</h3>' +
+      '<p class="dap-sub" style="margin-bottom:8px">Priority checklist — Customer ID is required in its own column.</p>' +
+      '<div class="dap-scroll"><table class="dap-calls"><thead><tr>' +
+      '<th>#</th><th>Customer ID</th><th>Name</th><th>Goal / reason</th><th>Last contact</th><th>Attended (last / this)</th><th>Balance</th>' +
+      '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
   }
 
   function overview(plans) {
@@ -497,31 +549,34 @@
         var today = goal.todayCalls != null ? goal.todayCalls : '—';
         return dot + today;
       }
+      var cashSub = g.cash.gapToBm != null
+        ? ((g.cash.gapToBm === 0 ? 'on BM' : ((fmtMoney(g.cash.gapToBm) || '') + ' to BM')))
+        : '—';
       return '<tr>' +
         '<td><button type="button" class="dap-link" data-rep="' + escapeHtml(p.name) + '">' + escapeHtml(p.name) + '</button>' +
         '<div class="dap-sub">' + escapeHtml(p.team) + '</div></td>' +
-        '<td>' + cell(g.cash) + '<div class="dap-sub">' + (fmtMoney(g.cash.perDay) || '—') + '/day</div></td>' +
+        '<td>' + cell(g.cash) + '<div class="dap-sub">' + escapeHtml(cashSub) + '</div></td>' +
         '<td>' + cell(g.classAttend) + '</td>' +
         '<td>' + cell(g.schedule) + '</td>' +
         '<td>' + cell(g.englishClub) + '</td>' +
         '<td>' + cell(g.m2) + '</td>' +
         '</tr>';
     }).join('');
-    return '<div class="dap-card"><table class="dap-table"><thead><tr>' +
-      '<th>Rep</th><th>Cash today</th><th>Class</th><th>Schedule</th><th>English Club</th><th>M2</th>' +
-      '</tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p class="dap-sub" style="margin-top:8px">Dot = on track / close / behind. Number = suggested calls today.</p></div>';
+    return '<div class="dap-card"><div class="dap-scroll"><table class="dap-table"><thead><tr>' +
+      '<th>Rep</th><th>Cash (vs BM)</th><th>Class</th><th>Schedule</th><th>English Club</th><th>M2</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="dap-sub" style="margin-top:8px">Dot = on track / close / behind vs BM or goal. Number = suggested calls today.</p></div>';
   }
 
   function advancedBox() {
     var a = state.assumptions;
     return '<details class="dap-adv"' + (state.showAdvanced ? ' open' : '') + '>' +
-      '<summary>Advanced — conversion assumptions (not historical rates)</summary>' +
+      '<summary>Advanced — conversion assumptions (percent, not historical rates)</summary>' +
       '<div class="body">' +
-      'Cash close <input id="dapACash" type="number" min="0.01" max="1" step="0.01" value="' + a.cashCloseRate + '">' +
-      'Schedule <input id="dapASched" type="number" min="0.01" max="1" step="0.01" value="' + a.scheduleFixRate + '">' +
-      'English Club <input id="dapAEc" type="number" min="0.01" max="1" step="0.01" value="' + a.ecBookRate + '">' +
-      'M2 <input id="dapAM2" type="number" min="0.01" max="1" step="0.01" value="' + a.m2CloseRate + '">' +
+      '<label>Cash close <input id="dapACash" type="number" min="1" max="100" step="1" value="' + pctLabel(a.cashCloseRate) + '"> %</label>' +
+      '<label>Schedule <input id="dapASched" type="number" min="1" max="100" step="1" value="' + pctLabel(a.scheduleFixRate) + '"> %</label>' +
+      '<label>English Club <input id="dapAEc" type="number" min="1" max="100" step="1" value="' + pctLabel(a.ecBookRate) + '"> %</label>' +
+      '<label>M2 <input id="dapAM2" type="number" min="1" max="100" step="1" value="' + pctLabel(a.m2CloseRate) + '"> %</label>' +
       '<button type="button" class="dap-btn" id="dapApplyAssumptions">Apply</button>' +
       '</div></details>';
   }
@@ -549,8 +604,8 @@
       else {
         var g = plan.goals;
         body = '<div class="dap-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-          '<div><strong>' + escapeHtml(plan.name) + '</strong> <span class="dap-sub">' + escapeHtml(plan.team) +
-          ' · Day ' + di.day + '/' + di.dim + ' · ' + di.remDays + ' days left</span></div>' +
+          '<div><strong style="color:#f8fafc">' + escapeHtml(plan.name) + '</strong> <span class="dap-sub">' + escapeHtml(plan.team) +
+          ' · Day ' + di.day + '/' + di.dim + ' · BM ' + fmtNum(di.bmPct, di.bmPct % 1 ? 1 : 0) + '% · ' + di.remDays + ' days left</span></div>' +
           '<button type="button" class="dap-btn" id="dapBack">← All reps</button></div>' +
           '<div class="dap-goals">' +
           plainGoalCard(g.cash, di) +
@@ -569,7 +624,7 @@
       '<div class="dap-head"><div>' +
       '<div class="dap-badge">DAILY ACTION PLAN</div>' +
       '<h2>Today\'s checklist — Big Team 01</h2>' +
-      '<p class="dap-sub">' + escapeHtml(di.monthLabel) + ' · expected pace ' + fmtNum(di.expectedPct, 0) + '% by today</p>' +
+      '<p class="dap-sub">' + escapeHtml(di.monthLabel) + ' · Official BM today ' + fmtNum(di.bmPct, di.bmPct % 1 ? 1 : 0) + '% (Day ' + di.day + ')</p>' +
       '</div><div class="dap-controls">' +
       '<select id="dapRepSelect">' + opts.join('') + '</select>' +
       '<button type="button" class="dap-btn" id="dapRefresh">Refresh</button>' +
@@ -609,14 +664,18 @@
     }
     var apply = $('dapApplyAssumptions');
     if (apply) apply.onclick = function () {
-      function v(id, def) {
-        var el = $(id); var n = el ? Number(el.value) : def;
-        return (isFinite(n) && n > 0) ? n : def;
+      function pctToRate(id, defFrac) {
+        var el = $(id);
+        var n = el ? Number(el.value) : pctLabel(defFrac);
+        if (!isFinite(n) || n <= 0) return defFrac;
+        // Accept either percent (15) or legacy fraction (0.15)
+        if (n > 0 && n <= 1) return n;
+        return Math.min(100, n) / 100;
       }
-      state.assumptions.cashCloseRate = v('dapACash', DEFAULT_ASSUMPTIONS.cashCloseRate);
-      state.assumptions.scheduleFixRate = v('dapASched', DEFAULT_ASSUMPTIONS.scheduleFixRate);
-      state.assumptions.ecBookRate = v('dapAEc', DEFAULT_ASSUMPTIONS.ecBookRate);
-      state.assumptions.m2CloseRate = v('dapAM2', DEFAULT_ASSUMPTIONS.m2CloseRate);
+      state.assumptions.cashCloseRate = pctToRate('dapACash', DEFAULT_ASSUMPTIONS.cashCloseRate);
+      state.assumptions.scheduleFixRate = pctToRate('dapASched', DEFAULT_ASSUMPTIONS.scheduleFixRate);
+      state.assumptions.ecBookRate = pctToRate('dapAEc', DEFAULT_ASSUMPTIONS.ecBookRate);
+      state.assumptions.m2CloseRate = pctToRate('dapAM2', DEFAULT_ASSUMPTIONS.m2CloseRate);
       paint();
     };
   }
@@ -631,9 +690,9 @@
   }
 
   window.renderDailyActionPlan = renderDailyActionPlan;
-  // Expose cash check helper for verification scripts
   window.__dapBuildPlans = function () {
     var L = live();
     return L ? buildPlans(L) : [];
   };
+  window.__DAP_OFFICIAL_PACING_CURVE = OFFICIAL_PACING_CURVE;
 })();
