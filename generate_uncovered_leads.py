@@ -440,9 +440,22 @@ for team_code, tinfo in team_leaders.items():
             "pools": rep_pools
         })
 
+_now = datetime.now()
+_freshness_max_hours = 2
 summary_stats = {
-    "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-    "auditDate": datetime.now().strftime("%Y-%m-%d"),
+    "generatedAt": _now.strftime("%Y-%m-%d %H:%M:%S"),
+    "generatedAtUtc": _now.astimezone().isoformat(timespec="seconds"),
+    "auditDate": _now.strftime("%Y-%m-%d"),
+    "freshness": "fresh",
+    "freshnessMaxAgeHours": _freshness_max_hours,
+    "staleWarning": None,
+    "source": {
+        "engine": "generate_uncovered_leads.py",
+        "definition": "Lens Student_Detail Col H == 0 (uncovered), purged if verified current-month CRM/SOP call connection",
+        "lensUncoveredBeforePurge": total_lens_uncovered,
+        "purgedVerifiedConnections": purged_count,
+        "note1834Placeholder": "index.html uncovCardUncontacted default 1834 is a static HTML placeholder, not a CRM count"
+    },
     "totalUncovered": len(uncovered_leads),
     "highTierCount": high_tier,
     "mediumTierCount": med_tier,
