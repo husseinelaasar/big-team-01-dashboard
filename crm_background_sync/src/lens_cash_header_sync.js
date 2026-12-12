@@ -711,17 +711,80 @@ async function pollCashAcrossFrames(page, waitSec) {
         )}`
       );
     }
+    // Modal can reappear after navigation; only confirm prefilled values.
+    if (attempt === 1 || attempt % 6 === 0) {
+      try {
+        await dismissWhatsappConfirmModal(page);
+      } catch (_) {}
+    }
     await sleep(2000);
   }
   return { ...last, attempts: attempt };
 }
 
+/**
+ * Dismiss LP "确认手机号" (WhatsApp confirm) modal if present.
+ * Only clicks 确定 when an input already has a 10–15 digit value — never invents a number.
+ * Clearing site localStorage causes this modal to reappear; do not clear storage in sync paths.
+ */
+async function dismissWhatsappConfirmModal(page) {
+  try {
+    const result = await page.evaluate(() => {
+      const body = (document.body && document.body.innerText) || '';
+      if (!/确认手机号/.test(body)) return { present: false };
+      const inputs = Array.from(document.querySelectorAll('input'));
+      const phoneInput = inputs.find((i) => /^\d{10,15}$/.test(String(i.value || '').trim()));
+      if (!phoneInput) {
+        return { present: true, confirmed: false, reason: 'no-prefilled-phone' };
+      }
+      const ok = Array.from(document.querySelectorAll('button')).find((b) =>
+        /^确定$/.test(String(b.innerText || '').trim())
+      );
+      if (!ok) return { present: true, confirmed: false, reason: 'no-ok-button' };
+      ok.click();
+      return { present: true, confirmed: true, valLen: String(phoneInput.value).trim().length };
+    });
+    if (result && result.present) {
+      console.log('[lens-header] whatsapp-modal ' + JSON.stringify(result));
+      if (result.confirmed) await sleep(4000);
+    }
+    return result || { present: false };
+  } catch (e) {
+    console.log(
+      '[lens-header] whatsapp-modal soft-fail ' + (e && e.message ? e.message : String(e))
+    );
+    return { present: false, error: true };
+  }
+}
+
 async function prepareLensView(page) {
   // Give LP shell + QuickBI embed time to mount.
-  await sleep(10000);
+  await sleep(6000);
+  let modal = await dismissWhatsappConfirmModal(page);
+  // After confirming WhatsApp, BI iframe often needs a fresh navigation to mount.
+  if (modal && modal.confirmed) {
+    console.log('[lens-header] reloading Lens after WhatsApp confirm so QuickBI iframe can mount');
+    try {
+      await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
+    } catch (_) {}
+    await sleep(8000);
+    modal = await dismissWhatsappConfirmModal(page);
+  }
+  await sleep(4000);
+  await dismissWhatsappConfirmModal(page);
   let frames = await findBiFrames(page);
   if (!frames.length) {
     await sleep(10000);
+    await dismissWhatsappConfirmModal(page);
+    frames = await findBiFrames(page);
+  }
+  if (!frames.length || !frames.some((f) => /aliyun|token3rd|9255940d/i.test(f.url || ''))) {
+    console.log('[lens-header] no QuickBI frame yet — second Lens goto');
+    try {
+      await page.goto(LENS_URL, { waitUntil: 'networkidle2', timeout: 180000 });
+    } catch (_) {}
+    await sleep(10000);
+    await dismissWhatsappConfirmModal(page);
     frames = await findBiFrames(page);
   }
   console.log(
