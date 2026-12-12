@@ -706,9 +706,28 @@
     });
   }
 
+  /** Morning call list only: priority, customer id, reason — download, never send. */
+  function morningListRows(rows, repName) {
+    return normalizeCallRows(rows, repName).map(function (r) {
+      return {
+        'أولوية': r.Priority,
+        'رقم العميل': r['Customer ID'],
+        'السبب': r.Reason
+      };
+    });
+  }
+
+  function downloadMorningCsvForRep(repName, customers) {
+    var stamp = ymdStamp();
+    var rep = String(repName || 'rep').replace(/[^\w\-]+/g, '_');
+    var rows = morningListRows(customers || [], repName);
+    downloadCsv('DAP_Morning_' + rep + '_' + stamp + '.csv', rows);
+  }
+
   function customersBlock(rows, repName) {
     var normalized = normalizeCallRows(rows, repName);
     exportCache.callsRows = normalized;
+    exportCache.morningRows = morningListRows(rows, repName);
     exportCache.rep = repName || '';
     if (!normalized.length) {
       return '<div class="dap-card"><h3 style="margin:0 0 8px;font-size:.95rem;color:#f8fafc">Today\'s calls</h3>' +
@@ -729,8 +748,9 @@
     }).join('');
     return '<div class="dap-card"><div class="dap-toolbar">' +
       '<h3 style="margin:0;font-size:.95rem;color:#f8fafc;flex:1">Today\'s calls (' + normalized.length + ')</h3>' +
-      '<button type="button" class="dap-btn" id="dapDlCallsCsv">Download CSV</button>' +
-      '</div><p class="dap-sub" style="margin-bottom:8px">One value per cell. Customer ID = Lens Student_Detail student id.</p>' +
+      '<button type="button" class="dap-btn" id="dapDlMorningCsv" title="أولوية + رقم العميل + السبب فقط">تحميل قائمة الصباح CSV</button>' +
+      '<button type="button" class="dap-btn" id="dapDlCallsCsv">Download full CSV</button>' +
+      '</div><p class="dap-sub" style="margin-bottom:8px">قائمة الصباح = أولوية، رقم العميل، السبب (تحميل فقط — بدون إرسال). Customer ID = Lens student id.</p>' +
       '<div class="dap-scroll"><table class="dap-calls" id="dapCallsTable"><thead><tr>' +
       '<th>Priority</th><th>Customer ID</th><th>Goal</th><th>Reason</th><th>Last contact</th><th>Attended last month</th><th>Attended this month</th><th>Balance</th><th>Rep</th>' +
       '</tr></thead><tbody>' + body + '</tbody></table></div></div>';
@@ -793,7 +813,8 @@
     function stCash(goal) { return escapeHtml(statusLabel(goal.status, goal.unit)); }
     function n(goal) { return escapeHtml(cellVal(goal.todayCalls)); }
     return '<tr>' +
-      '<td><button type="button" class="dap-link" data-rep="' + escapeHtml(p.name) + '">' + escapeHtml(p.name) + '</button></td>' +
+      '<td><button type="button" class="dap-link" data-rep="' + escapeHtml(p.name) + '">' + escapeHtml(p.name) + '</button>' +
+      ' <button type="button" class="dap-btn dap-dl-morning" data-morning-rep="' + escapeHtml(p.name) + '" style="padding:3px 8px;font-size:.65rem;margin-inline-start:4px" title="تحميل قائمة الصباح">CSV صباح</button></td>' +
       '<td>' + escapeHtml(teamKeyOf(p)) + '</td>' +
       '<td>' + stCash(g.cash) + '</td>' +
       '<td class="dap-num">' + n(g.cash) + '</td>' +
@@ -900,6 +921,8 @@
   function overview(plans) {
     exportCache.overviewRows = overviewExportRows(plans);
     exportCache.teamRows = {};
+    exportCache.plansByRep = {};
+    plans.forEach(function (p) { exportCache.plansByRep[p.name] = p; });
     var byTeam = {};
     plans.forEach(function (p) {
       var tk = teamKeyOf(p);
@@ -1090,6 +1113,17 @@
       state.bmRateUserOverride = !(isFinite(bmPctTyped) && Math.round(bmPctTyped) === Math.round(Number(di.bmPct)));
       paint();
     };
+    var dlMorning = $('dapDlMorningCsv');
+    if (dlMorning) dlMorning.onclick = function () {
+      if (exportCache.morningRows && exportCache.morningRows.length) {
+        var stamp = ymdStamp();
+        var rep = String(exportCache.rep || 'rep').replace(/[^\w\-]+/g, '_');
+        downloadCsv('DAP_Morning_' + rep + '_' + stamp + '.csv', exportCache.morningRows);
+        return;
+      }
+      var plan = exportCache.plansByRep && exportCache.plansByRep[exportCache.rep];
+      downloadMorningCsvForRep(exportCache.rep, plan && plan.customers);
+    };
     var dlCalls = $('dapDlCallsCsv');
     if (dlCalls) dlCalls.onclick = function () {
       var stamp = ymdStamp();
@@ -1107,11 +1141,20 @@
         downloadCsv('DAP_Overview_' + tk + '_' + ymdStamp() + '.csv', rows);
       };
     });
+    document.querySelectorAll('#tab-dailyplan .dap-dl-morning').forEach(function (btn) {
+      btn.onclick = function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        var name = btn.getAttribute('data-morning-rep') || '';
+        var plan = exportCache.plansByRep && exportCache.plansByRep[name];
+        downloadMorningCsvForRep(name, plan && plan.customers);
+      };
+    });
   }
 
   // Test helpers
   window.__dapExportCache = function () { return exportCache; };
   window.__dapRowsToCsv = rowsToCsv;
+  window.__dapMorningListRows = morningListRows;
 
   function renderDailyActionPlan() {
     try { paint(); }
