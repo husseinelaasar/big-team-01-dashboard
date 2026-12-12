@@ -6,6 +6,10 @@ param(
   [string]$WorkDir = "",
   [string]$RepoRoot = "",
   [string]$DashboardPs1 = "D:\Lens\Dashboard\update_dashboard.ps1",
+  # Hard wall-clock cap for Expand-all node work (default 20 min). On expiry: kill tree + release lock.
+  [int]$TimeoutSec = 1200,
+  # If an existing chrome_automation.lock is older than this and still "alive", treat as hung: kill + clear.
+  [int]$LockExpireSec = 1500,
   [switch]$SkipDashboard,
   [switch]$PlanOnly,
   [switch]$SkipExporter
@@ -72,6 +76,56 @@ function Release-ChromeAutoLock {
   }
 }
 
+function Stop-ProcessTree([int]$RootPid) {
+  if ($RootPid -le 0) { return }
+  try {
+    $children = Get-CimInstance Win32_Process -Filter "ParentProcessId=$RootPid" -ErrorAction SilentlyContinue
+    foreach ($child in $children) {
+      Stop-ProcessTree -RootPid ([int]$child.ProcessId)
+    }
+  } catch {}
+  try { Stop-Process -Id $RootPid -Force -ErrorAction SilentlyContinue } catch {}
+  try { & cmd.exe /c "taskkill /F /T /PID $RootPid" 2>$null | Out-Null } catch {}
+}
+
+function Invoke-NodeWithTimeout {
+  param(
+    [string]$Exe,
+    [string[]]$ArgumentList,
+    [string]$WorkingDirectory,
+    [int]$TimeoutSeconds
+  )
+  if ($TimeoutSeconds -le 0) {
+    Push-Location $WorkingDirectory
+    try {
+      & $Exe @ArgumentList
+      return [int]$LASTEXITCODE
+    } finally {
+      Pop-Location
+    }
+  }
+  $stdout = Join-Path $env:TEMP ("expand_all_stdout_{0}.log" -f $PID)
+  $stderr = Join-Path $env:TEMP ("expand_all_stderr_{0}.log" -f $PID)
+  Remove-Item -Force -ErrorAction SilentlyContinue $stdout, $stderr
+  $argLine = ($ArgumentList | ForEach-Object {
+    if ($_ -match '\s') { '"' + ($_ -replace '"', '\"') + '"' } else { $_ }
+  }) -join ' '
+  $proc = Start-Process -FilePath $Exe -ArgumentList $argLine -WorkingDirectory $WorkingDirectory `
+    -NoNewWindow -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+  if (-not $proc) { throw "Failed to start $Exe" }
+  $finished = $proc.WaitForExit($TimeoutSeconds * 1000)
+  if (-not $finished) {
+    Write-Log ("TIMEOUT: expand node pid={0} exceeded {1}s - killing process tree and releasing chrome_automation.lock" -f $proc.Id, $TimeoutSeconds)
+    Stop-ProcessTree -RootPid ([int]$proc.Id)
+    try { if (-not $proc.HasExited) { $proc.Kill() } } catch {}
+    Start-Sleep -Seconds 2
+    Release-ChromeAutoLock
+    Remove-Item -Force -ErrorAction SilentlyContinue $chromeAutoLock
+    return 124
+  }
+  return [int]$proc.ExitCode
+}
+
 # Wait briefly if a short LensCashHeaderSync run is finishing before claiming automation_chrome_profile
 $waitStart = Get-Date
 while ((Test-Path $lensHeaderLock) -and (((Get-Date) - $waitStart).TotalSeconds -lt 120)) {
@@ -91,7 +145,11 @@ if (Test-Path $chromeAutoLock) {
     $cPid = [int]$cObj.pid
     $cAlive = ($cPid -gt 0 -and $cPid -ne $PID -and $null -ne (Get-Process -Id $cPid -ErrorAction SilentlyContinue))
     $cAge = if ($cObj.startedAtUtc) { [int](([DateTimeOffset]::UtcNow - [DateTimeOffset]::Parse($cObj.startedAtUtc)).TotalSeconds) } else { 0 }
-    if ($cAlive -and $cAge -lt 1800) {
+    if ($cAlive -and $cAge -ge $LockExpireSec) {
+      Write-Log "STALE LOCK: chrome_automation.lock pid=$cPid ageSec=$cAge >= LockExpireSec=$LockExpireSec - killing hung holder and clearing"
+      Stop-ProcessTree -RootPid $cPid
+      Remove-Item -Force -ErrorAction SilentlyContinue $chromeAutoLock
+    } elseif ($cAlive -and $cAge -lt $LockExpireSec) {
       Write-Log "REFUSE overlap: chrome_automation.lock held by pid=$cPid ageSec=$cAge"
       Write-Log "===== Expand-all Master Publish END exit=98 ====="
       exit 98
@@ -116,9 +174,9 @@ if ($PlanOnly) {
 if ($SkipExporter) {
   $skipCode = 1
   try {
-    Write-Log "SkipExporter: multi-tab Expand-all only, then optional dashboard + gate"
-    & $NodeExe (Join-Path $WorkDir "src\expand_all_multi_tab_driver.js")
-    if ($LASTEXITCODE -ne 0) { $skipCode = $LASTEXITCODE; exit $skipCode }
+    Write-Log "SkipExporter: multi-tab Expand-all only, then optional dashboard + gate (TimeoutSec=$TimeoutSec)"
+    $skipCode = Invoke-NodeWithTimeout -Exe $NodeExe -ArgumentList @((Join-Path $WorkDir "src\expand_all_multi_tab_driver.js")) -WorkingDirectory $WorkDir -TimeoutSeconds $TimeoutSec
+    if ($skipCode -ne 0) { exit $skipCode }
     if (-not $SkipDashboard) {
       if (-not (Test-Path $DashboardPs1)) {
         Write-Log "ERROR: dashboard script missing: $DashboardPs1"
@@ -128,8 +186,7 @@ if ($SkipExporter) {
       & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $DashboardPs1
       if ($LASTEXITCODE -ne 0) { $skipCode = $LASTEXITCODE; exit $skipCode }
     }
-    & $NodeExe (Join-Path $WorkDir "src\expand_all_simulate.js") --strict
-    $skipCode = $LASTEXITCODE
+    $skipCode = Invoke-NodeWithTimeout -Exe $NodeExe -ArgumentList @((Join-Path $WorkDir "src\expand_all_simulate.js"), "--strict") -WorkingDirectory $WorkDir -TimeoutSeconds ([Math]::Min(300, $TimeoutSec))
     Write-Log "===== Expand-all Master Publish END (skip exporter) exit=$skipCode ====="
     exit $skipCode
   } finally {
@@ -137,7 +194,7 @@ if ($SkipExporter) {
   }
 }
 
-$argList = @("--live")
+$argList = @((Join-Path $WorkDir "src\expand_all_master_publish.js"), "--live")
 if (-not $SkipDashboard) {
   if (-not (Test-Path $DashboardPs1)) {
     Write-Log "ERROR: dashboard script missing: $DashboardPs1"
@@ -147,11 +204,10 @@ if (-not $SkipDashboard) {
   $argList += "--dashboard=$DashboardPs1"
 }
 
-Write-Log "Running: expand_all_master_publish.js $($argList -join ' ')"
+Write-Log "Running: expand_all_master_publish.js $($argList[1..($argList.Length-1)] -join ' ') (TimeoutSec=$TimeoutSec LockExpireSec=$LockExpireSec)"
 $code = 1
 try {
-  & $NodeExe (Join-Path $WorkDir "src\expand_all_master_publish.js") @argList
-  $code = $LASTEXITCODE
+  $code = Invoke-NodeWithTimeout -Exe $NodeExe -ArgumentList $argList -WorkingDirectory $WorkDir -TimeoutSeconds $TimeoutSec
 } finally {
   Release-ChromeAutoLock
 }
