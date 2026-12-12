@@ -2,127 +2,127 @@
     "EGSS-juliamonir01":  {
                               "ccCount":  297,
                               "ftCount":  91,
-                              "sopCount":  114,
+                              "sopCount":  131,
                               "ecCount":  116,
-                              "totalLeads":  618
+                              "totalLeads":  635
                           },
     "EGSS-marwaahmed":  {
                             "ccCount":  212,
                             "ftCount":  29,
-                            "sopCount":  62,
+                            "sopCount":  74,
                             "ecCount":  110,
-                            "totalLeads":  413
+                            "totalLeads":  425
                         },
     "EGSS-titooooo":  {
-                          "ccCount":  247,
-                          "ftCount":  51,
-                          "sopCount":  100,
+                          "ccCount":  244,
+                          "ftCount":  49,
+                          "sopCount":  115,
                           "ecCount":  122,
-                          "totalLeads":  520
+                          "totalLeads":  530
                       },
     "EGSS-mohamedha":  {
                            "ccCount":  225,
-                           "ftCount":  63,
-                           "sopCount":  82,
-                           "ecCount":  117,
-                           "totalLeads":  487
+                           "ftCount":  65,
+                           "sopCount":  102,
+                           "ecCount":  116,
+                           "totalLeads":  508
                        },
     "EGSS-amrsafwat":  {
                            "ccCount":  260,
-                           "ftCount":  45,
-                           "sopCount":  0,
+                           "ftCount":  46,
+                           "sopCount":  18,
                            "ecCount":  113,
-                           "totalLeads":  418
+                           "totalLeads":  437
                        },
     "EGSS-abdelrahmannasef":  {
                                   "ccCount":  208,
-                                  "ftCount":  27,
-                                  "sopCount":  87,
+                                  "ftCount":  28,
+                                  "sopCount":  103,
                                   "ecCount":  104,
-                                  "totalLeads":  426
+                                  "totalLeads":  443
                               },
     "EGSS-nohayoussry":  {
                              "ccCount":  277,
                              "ftCount":  35,
-                             "sopCount":  82,
-                             "ecCount":  161,
-                             "totalLeads":  555
+                             "sopCount":  91,
+                             "ecCount":  162,
+                             "totalLeads":  565
                          },
     "EGSS-samira01":  {
                           "ccCount":  266,
                           "ftCount":  38,
-                          "sopCount":  85,
+                          "sopCount":  102,
                           "ecCount":  102,
-                          "totalLeads":  491
+                          "totalLeads":  508
                       },
     "EGSS-mahmoudkhamis":  {
                                "ccCount":  320,
-                               "ftCount":  42,
-                               "sopCount":  54,
-                               "ecCount":  154,
-                               "totalLeads":  570
+                               "ftCount":  44,
+                               "sopCount":  53,
+                               "ecCount":  155,
+                               "totalLeads":  572
                            },
     "EGSS-mahmoud04":  {
-                           "ccCount":  297,
-                           "ftCount":  47,
-                           "sopCount":  132,
+                           "ccCount":  295,
+                           "ftCount":  49,
+                           "sopCount":  144,
                            "ecCount":  137,
-                           "totalLeads":  613
+                           "totalLeads":  625
                        },
     "EGSS-hayamhassan":  {
                              "ccCount":  215,
-                             "ftCount":  30,
-                             "sopCount":  30,
-                             "ecCount":  139,
-                             "totalLeads":  414
+                             "ftCount":  31,
+                             "sopCount":  26,
+                             "ecCount":  138,
+                             "totalLeads":  410
                          },
     "EGSS-ashraqatal":  {
                             "ccCount":  269,
                             "ftCount":  66,
-                            "sopCount":  86,
+                            "sopCount":  98,
                             "ecCount":  142,
-                            "totalLeads":  563
+                            "totalLeads":  575
                         },
     "EGSS-abdelrhmanshehata":  {
                                    "ccCount":  177,
-                                   "ftCount":  30,
-                                   "sopCount":  9,
+                                   "ftCount":  31,
+                                   "sopCount":  21,
                                    "ecCount":  76,
-                                   "totalLeads":  292
+                                   "totalLeads":  305
                                },
     "EGSS-ibrahimismaiel":  {
-                                "ccCount":  262,
+                                "ccCount":  265,
                                 "ftCount":  76,
-                                "sopCount":  137,
+                                "sopCount":  151,
                                 "ecCount":  113,
-                                "totalLeads":  588
+                                "totalLeads":  605
                             },
     "EGSS-omarmoneb":  {
                            "ccCount":  236,
                            "ftCount":  60,
-                           "sopCount":  69,
+                           "sopCount":  83,
                            "ecCount":  103,
-                           "totalLeads":  468
+                           "totalLeads":  482
                        },
     "EGSS-ehabzaky01":  {
                             "ccCount":  234,
-                            "ftCount":  41,
-                            "sopCount":  105,
+                            "ftCount":  40,
+                            "sopCount":  119,
                             "ecCount":  120,
-                            "totalLeads":  500
+                            "totalLeads":  513
                         },
     "EGSS-ahmedshoukry":  {
                               "ccCount":  245,
-                              "ftCount":  28,
-                              "sopCount":  72,
+                              "ftCount":  27,
+                              "sopCount":  80,
                               "ecCount":  125,
-                              "totalLeads":  470
+                              "totalLeads":  477
                           },
     "EGSS-alihesham01":  {
-                             "ccCount":  170,
-                             "ftCount":  30,
-                             "sopCount":  62,
+                             "ccCount":  167,
+                             "ftCount":  31,
+                             "sopCount":  70,
                              "ecCount":  82,
-                             "totalLeads":  344
+                             "totalLeads":  350
                          }
 }

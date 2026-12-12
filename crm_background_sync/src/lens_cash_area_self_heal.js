@@ -35,7 +35,7 @@ function parseArgs(argv) {
     headerCash: get('--header-cash', ''),
     headerContracts: get('--header-contracts', ''),
     livePath: get('--live-file', path.join(REPO, 'live_crm_data.js')),
-    maxAgeMs: Number(get('--max-age-ms', String(6 * 60 * 60 * 1000))) || 6 * 60 * 60 * 1000,
+    maxAgeMs: Number(get('--max-age-ms', String(45 * 60 * 1000))) || 45 * 60 * 1000,
   };
 }
 
@@ -55,16 +55,36 @@ function resolveHeader(args) {
       source: 'cli',
     };
   }
+  const maxAge = args.maxAgeMs || 45 * 60 * 1000;
   const scrape = readJson(path.join(STATE, 'lens_cash_expand_scrape_debug.json')) || {};
   if (scrape.header && scrape.header.ok && scrape.header.cash) {
-    return {
-      cash: Number(scrape.header.cash),
-      contracts: scrape.header.contracts != null ? Number(scrape.header.contracts) : null,
-      source: 'scrape_debug',
-    };
+    const at = Date.parse(scrape.at || scrape.capturedAt || scrape.header.at || 0);
+    if (at && Date.now() - at > maxAge) {
+      console.error('[area-heal] scrape_debug header too old at=' + (scrape.at || scrape.capturedAt || ''));
+    } else {
+      return {
+        cash: Number(scrape.header.cash),
+        contracts: scrape.header.contracts != null ? Number(scrape.header.contracts) : null,
+        source: 'scrape_debug',
+      };
+    }
   }
   const last = readJson(path.join(STATE, 'lens_cash_header_last.json')) || {};
   if (last.cash) {
+    // Never treat a previous Area self-heal publish as a fresh Lens header target.
+    if (last.mode === 'area_self_heal' || last.rowSource === 'area_xlsx_header_match') {
+      console.error(
+        '[area-heal] refuse recycled area_self_heal header_last cash=' +
+          last.cash +
+          ' (would re-publish stale Area xlsx as success)'
+      );
+      return null;
+    }
+    const at = Date.parse(last.at || 0);
+    if (at && Date.now() - at > maxAge) {
+      console.error('[area-heal] header_last too old at=' + last.at);
+      return null;
+    }
     return {
       cash: Number(last.cash),
       contracts: last.contracts != null ? Number(last.contracts) : null,
@@ -105,6 +125,14 @@ function main() {
     process.exit(4);
   }
   console.log('[area-heal] matched ' + matched.filePath + ' ss=' + matched.rows.length);
+  try {
+    const st = fs.statSync(matched.filePath);
+    const ageMs = Date.now() - st.mtimeMs;
+    if (ageMs > args.maxAgeMs) {
+      console.error('[area-heal] REFUSE stale Area match older than maxAge fileAgeMs=' + ageMs);
+      process.exit(5);
+    }
+  } catch (_) {}
 
   const built = rowsToFixture(header.cash, header.contracts, matched.rows);
   if (header.contracts != null && Number(built.sumContracts) !== Number(header.contracts)) {

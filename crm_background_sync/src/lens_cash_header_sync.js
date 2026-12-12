@@ -348,6 +348,7 @@ async function findBiFrames(page) {
     }
     let score = 0;
     if (url.includes(WORKS_HINT)) score += 5;
+    if (/aliyun|token3rd|quickbi\.aliyuncs/i.test(url)) score += 8;
     if (/quickbi|bi\.|dashboard|report/i.test(url)) score += 3;
     if (url && url !== 'about:blank') score += 1;
     if (score > 0) scored.push({ frame: f, url, score });
@@ -711,18 +712,181 @@ async function pollCashAcrossFrames(page, waitSec) {
         )}`
       );
     }
+    // Modal can reappear after navigation; only confirm prefilled values.
+    if (attempt === 1 || attempt % 6 === 0) {
+      try {
+        await dismissWhatsappConfirmModal(page);
+      } catch (_) {}
+    }
     await sleep(2000);
   }
   return { ...last, attempts: attempt };
 }
 
-async function prepareLensView(page) {
-  // Give LP shell + QuickBI embed time to mount.
-  await sleep(10000);
-  let frames = await findBiFrames(page);
-  if (!frames.length) {
-    await sleep(10000);
+/**
+ * Dismiss LP "确认手机号" (WhatsApp confirm) modal if present.
+ * Only clicks 确定 when an input already has a 10–15 digit value — never invents a number.
+ * Clearing site localStorage causes this modal to reappear; do not clear storage in sync paths.
+ */
+async function dismissWhatsappConfirmModal(page) {
+  try {
+    const result = await page.evaluate(() => {
+      const body = (document.body && document.body.innerText) || '';
+      if (!/确认手机号/.test(body)) return { present: false };
+      const inputs = Array.from(document.querySelectorAll('input'));
+      const phoneInput = inputs.find((i) => /^\d{10,15}$/.test(String(i.value || '').trim()));
+      if (!phoneInput) {
+        return { present: true, confirmed: false, reason: 'no-prefilled-phone' };
+      }
+      const ok = Array.from(document.querySelectorAll('button')).find((b) =>
+        /^确定$/.test(String(b.innerText || '').trim())
+      );
+      if (!ok) return { present: true, confirmed: false, reason: 'no-ok-button' };
+      ok.click();
+      return { present: true, confirmed: true, valLen: String(phoneInput.value).trim().length };
+    });
+    if (result && result.present) {
+      console.log('[lens-header] whatsapp-modal ' + JSON.stringify(result));
+      if (result.confirmed) await sleep(4000);
+    }
+    return result || { present: false };
+  } catch (e) {
+    console.log(
+      '[lens-header] whatsapp-modal soft-fail ' + (e && e.message ? e.message : String(e))
+    );
+    return { present: false, error: true };
+  }
+}
+
+
+async function clickLensShellBiEntry(page) {
+  try {
+    const r = await page.evaluate(() => {
+      const want = ['SA-SSdata', 'SS data', 'Business', '数据中心', 'Data Center', 'Lens'];
+      const nodes = Array.from(document.querySelectorAll('a, button, span, div, li, p'));
+      for (const w of want) {
+        const n = nodes.find((el) => {
+          const t = String(el.innerText || '').replace(/\s+/g, ' ').trim();
+          return t && t.length < 48 && t.includes(w);
+        });
+        if (n) {
+          try {
+            n.click();
+          } catch (_) {}
+          return { clicked: true, label: String(n.innerText || '').trim().slice(0, 48) };
+        }
+      }
+      return { clicked: false };
+    });
+    console.log('[lens-header] shell-bi-entry ' + JSON.stringify(r));
+    return r;
+  } catch (e) {
+    return { clicked: false, error: e && e.message ? e.message : String(e) };
+  }
+}
+
+async function waitForQuickBiMount(page, opts = {}) {
+  const timeoutMs = opts.timeoutMs != null ? opts.timeoutMs : 150000;
+  const start = Date.now();
+  let attempt = 0;
+  let frames = [];
+  let networkHits = 0;
+  const onHit = (req) => {
+    try {
+      const u = req.url() || '';
+      if (/aliyun|token3rd|quickbi|olap\/query/i.test(u)) networkHits += 1;
+    } catch (_) {}
+  };
+  try {
+    page.on('request', onHit);
+  } catch (_) {}
+  try {
+    await page.setViewport({ width: 1920, height: 1080 });
+  } catch (_) {}
+  while (Date.now() - start < timeoutMs) {
+    attempt += 1;
+    try {
+      await dismissWhatsappConfirmModal(page);
+    } catch (_) {}
     frames = await findBiFrames(page);
+    const good = frames.some((f) => /aliyun|token3rd|9255940d|quickbi/i.test(f.url || ''));
+    if (good) {
+      console.log(
+        '[lens-header] QuickBI mount ok attempt=' +
+          attempt +
+          ' networkHits=' +
+          networkHits +
+          ' frames=' +
+          frames.length
+      );
+      try {
+        page.off('request', onHit);
+      } catch (_) {}
+      return { ok: true, frames, attempt, networkHits };
+    }
+    if (attempt === 2 || attempt % 6 === 0) {
+      try {
+        await clickLensShellBiEntry(page);
+      } catch (_) {}
+    }
+    if (attempt === 5 || attempt === 12) {
+      console.log('[lens-header] QuickBI hard reload after WhatsApp / missing iframe attempt=' + attempt);
+      try {
+        await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
+      } catch (_) {}
+      await sleep(6000);
+      try {
+        await dismissWhatsappConfirmModal(page);
+      } catch (_) {}
+    }
+    if (attempt === 1 || attempt % 4 === 0) {
+      console.log(
+        '[lens-header] QuickBI wait attempt=' +
+          attempt +
+          ' frames=' +
+          frames.length +
+          ' networkHits=' +
+          networkHits +
+          ' sample=' +
+          JSON.stringify(
+            frames.slice(0, 4).map((f) => ({ score: f.score, url: (f.url || '').slice(0, 100) }))
+          )
+      );
+    }
+    await sleep(3500);
+  }
+  try {
+    page.off('request', onHit);
+  } catch (_) {}
+  console.log(
+    '[lens-header] QuickBI mount TIMEOUT attempt=' + attempt + ' networkHits=' + networkHits
+  );
+  return { ok: false, frames, attempt, networkHits };
+}
+
+async function prepareLensView(page) {
+  // Give LP shell + QuickBI embed time to mount (WhatsApp modal often blocks iframe).
+  await sleep(4000);
+  let modal = await dismissWhatsappConfirmModal(page);
+  if (modal && modal.confirmed) {
+    console.log('[lens-header] reloading Lens after WhatsApp confirm so QuickBI iframe can mount');
+    try {
+      await page.goto(LENS_URL, { waitUntil: 'domcontentloaded', timeout: 180000 });
+    } catch (_) {}
+    await sleep(8000);
+    modal = await dismissWhatsappConfirmModal(page);
+  }
+  const mount = await waitForQuickBiMount(page, { timeoutMs: 150000 });
+  let frames = mount.frames || [];
+  if (!mount.ok) {
+    console.log('[lens-header] no QuickBI frame after long wait — final Lens goto + networkidle');
+    try {
+      await page.goto(LENS_URL, { waitUntil: 'networkidle2', timeout: 180000 });
+    } catch (_) {}
+    await sleep(12000);
+    await dismissWhatsappConfirmModal(page);
+    const mount2 = await waitForQuickBiMount(page, { timeoutMs: 90000 });
+    frames = mount2.frames || frames;
   }
   console.log(
     '[lens-header] frames',
@@ -1789,6 +1953,7 @@ async function run() {
     // Capture QuickBI XHR bodies (not URLs only) for SS cash matching.
     // Persist raw OLAP when many EGSS names appear (offline structure fixes).
     netCapture = attachNetworkCapture(page, {
+      olapTemplatePath: path.join(args.outDir, 'lens_cash_olap_request_template.json'),
       rawDir: path.join(args.outDir, 'lens_cash_olap_raw'),
     });
 

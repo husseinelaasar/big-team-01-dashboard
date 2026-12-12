@@ -17,7 +17,13 @@ param(
   # Soft prep: disable schedules, kill automation chrome + header-sync node, clear lock.
   [switch]$Prep,
   # Last-resort hierarchy Export/xlsx (OFF by default; network+DOM preferred).
-  [switch]$TryExport
+  [switch]$TryExport,
+  # Prefer HTTP/QuickBI ticket+OLAP template when bearer+template exist (Chrome is fallback).
+  [switch]$HttpFirst,
+  # Do not apply stale morning Area xlsx as a silent "success" when Chrome misses.
+  [switch]$SkipAreaSelfHeal,
+  # Opt-in only: Area xlsx header-match heal (OFF by default — was recycling 59602 as success).
+  [switch]$AllowAreaSelfHeal
 )
 
 $ErrorActionPreference = "Stop"
@@ -184,17 +190,44 @@ if ($ReapplyLastFixture) {
   if ($TryExport) { $argsList += "--try-export" }
 }
 
-Write-Log ("Running lens_cash_header_sync.js " + ($argsList -join " "))
-& $NodeExe $jsPath @argsList
-$code = $LASTEXITCODE
-Write-Log ("===== Lens Cash Header Sync END exit=" + $code + " =====")
+$code = 1
+# API-first probe (no invented cash). Succeeds only when bearer + OLAP template + live parse gate exist.
+$httpJs = Join-Path $WorkDir "src\lens_cash_http_sync.js"
+if ((Test-Path $httpJs) -and -not $ProbeOnly -and -not $ReapplyLastFixture) {
+  Write-Log "HTTP-FIRST: probing quickbi/ticket + OLAP template (no Chrome)"
+  & $NodeExe $httpJs "--probe-only"
+  $httpCode = $LASTEXITCODE
+  Write-Log ("HTTP-FIRST exit=" + $httpCode)
+  if ($httpCode -eq 0) {
+    Write-Log "HTTP-FIRST produced a gated live cash read — Chrome skipped"
+    $code = 0
+  } else {
+    Write-Log "HTTP-FIRST not ready — falling back to Chrome Lens sync"
+  }
+}
 
-# Self-heal without Disabled ExpandAll task: Area xlsx header-match + publish.
-if ($code -ne 0 -and -not $ProbeOnly -and -not $ReapplyLastFixture) {
+if ($code -ne 0) {
+  Write-Log ("Running lens_cash_header_sync.js " + ($argsList -join " "))
+  & $NodeExe $jsPath @argsList
+  $code = $LASTEXITCODE
+  Write-Log ("===== Lens Cash Header Sync END exit=" + $code + " =====")
+
+  # One automatic Chrome retry before Area heal / stale alert.
+  if ($code -ne 0 -and -not $ProbeOnly -and -not $ReapplyLastFixture) {
+    Write-Log "RETRY: Chrome Lens sync once more after short wait"
+    Start-Sleep -Seconds 8
+    & $NodeExe $jsPath @argsList
+    $code = $LASTEXITCODE
+    Write-Log ("===== Lens Cash Header Sync RETRY END exit=" + $code + " =====")
+  }
+}
+
+# Area xlsx self-heal is optional and must not mask a live miss with a morning export.
+if ($code -ne 0 -and -not $ProbeOnly -and -not $ReapplyLastFixture -and $AllowAreaSelfHeal -and -not $SkipAreaSelfHeal) {
   $healJs = Join-Path $WorkDir "src\lens_cash_area_self_heal.js"
   if (Test-Path $healJs) {
-    Write-Log "SELF-HEAL: Chrome/Expand-all missed — trying Area xlsx header-match publish"
-    $healArgs = @()
+    Write-Log "SELF-HEAL: AllowAreaSelfHeal set — trying Area xlsx header-match (freshness gated in JS)"
+    $healArgs = @("--max-age-ms=2700000")
     if (-not $SkipPublish) { $healArgs += "--publish" }
     & $NodeExe $healJs @healArgs
     $healCode = $LASTEXITCODE
@@ -203,11 +236,31 @@ if ($code -ne 0 -and -not $ProbeOnly -and -not $ReapplyLastFixture) {
   }
 }
 
+if ($code -ne 0 -and -not $ProbeOnly) {
+  Write-Log "STALE: writing scratch/stale_alert.json — live Lens cash was not read; refusing silent success"
+  $alert = Join-Path (Split-Path -Parent $WorkDir) "scratch\stale_alert.json"
+  $alertObj = [ordered]@{
+    stale = $true
+    checkedAtCairo = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+    reason = "lens_cash_sync_failed_after_http_and_chrome_retry"
+    autoSend = $false
+    suggestedChannels = @("Cursor chat / Project", "DingTalk to Hussein (manual only)")
+    note = "Do not publish invented cash. Fix LP bearer/OLAP template or Chrome BI iframe, then re-run."
+  }
+  try {
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $alert) | Out-Null
+    ($alertObj | ConvertTo-Json -Depth 5) | Set-Content -Encoding utf8 -Path $alert
+    Write-Log ("STALE alert written " + $alert)
+  } catch {
+    Write-Log ("STALE alert write soft-fail: " + $_.Exception.Message)
+  }
+}
+
 # Watchdog: if Pages/live still stale vs Lens (~20m), leave stale marker / re-trigger heal note
 $watchJs = Join-Path $WorkDir "src\lens_pages_stale_watchdog.js"
 if ((Test-Path $watchJs) -and -not $ProbeOnly) {
   Write-Log "WATCHDOG: checking Pages freshness vs Lens"
-  & $NodeExe $watchJs "--max-age-min=20"
+  & $NodeExe $watchJs "--max-age-min=20" "--alert-age-min=30"
   Write-Log ("WATCHDOG exit=" + $LASTEXITCODE)
 }
 

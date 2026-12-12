@@ -492,10 +492,50 @@ function uniqueEgssInText(text) {
   return [...new Set(m.map((s) => s.toLowerCase()))];
 }
 
+
+function maybeWriteOlapRequestTemplate(req, olapTemplatePath) {
+  if (!olapTemplatePath) return false;
+  try {
+    const url = req.url() || '';
+    if (!/\/api\/v2\/olap\/query/i.test(url)) return false;
+    if (String(req.method() || '').toUpperCase() !== 'POST') return false;
+    const postData = req.postData();
+    if (!postData || postData.length < 40) return false;
+    let body = null;
+    try {
+      body = JSON.parse(postData);
+    } catch (_) {
+      body = postData;
+    }
+    const headers = req.headers() || {};
+    const template = {
+      capturedAt: new Date().toISOString(),
+      url: url.slice(0, 800),
+      method: 'POST',
+      headers: {
+        'content-type': headers['content-type'] || headers['Content-Type'] || 'application/json',
+      },
+      body,
+      note: 'Auto-captured from Chrome BI POST /api/v2/olap/query. HTTP path refreshes accessTicket before replay.',
+    };
+    fs.mkdirSync(path.dirname(olapTemplatePath), { recursive: true });
+    fs.writeFileSync(olapTemplatePath, JSON.stringify(template, null, 2), 'utf8');
+    console.log('[net-capture] wrote OLAP request template ' + olapTemplatePath);
+    return true;
+  } catch (e) {
+    console.log(
+      '[net-capture] OLAP template soft-fail ' + (e && e.message ? e.message : String(e))
+    );
+    return false;
+  }
+}
+
 function attachNetworkCapture(page, opts = {}) {
   const maxBodies = opts.maxBodies != null ? opts.maxBodies : 80;
   const maxBodyBytes = opts.maxBodyBytes != null ? opts.maxBodyBytes : 6_000_000;
   const rawDir = opts.rawDir || null;
+  const olapTemplatePath = opts.olapTemplatePath || null;
+  let olapTemplateSaved = false;
   const hits = [];
   const bodies = [];
   const rawSnippets = [];
@@ -630,7 +670,14 @@ function attachNetworkCapture(page, opts = {}) {
     } catch (_) {}
   };
 
-  page.on('response', onResponse);
+  
+  const onRequest = (req) => {
+    if (olapTemplateSaved) return;
+    if (maybeWriteOlapRequestTemplate(req, olapTemplatePath)) olapTemplateSaved = true;
+  };
+  page.on('request', onRequest);
+
+page.on('response', onResponse);
 
   return {
     hits,
@@ -639,6 +686,9 @@ function attachNetworkCapture(page, opts = {}) {
     detach() {
       try {
         page.off('response', onResponse);
+      } catch (_) {}
+      try {
+        page.off('request', onRequest);
       } catch (_) {}
     },
     bestMatchingHeader(headerCash, headerContracts) {

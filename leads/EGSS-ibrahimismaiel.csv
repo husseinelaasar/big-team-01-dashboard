@@ -1,18 +1,8 @@
 ﻿# 51TALK BIG TEAM 01 - DAILY ACTIONABLE STUDENT LEADS
-# Representative: EGSS-ibrahimismaiel | Generated: 2026-12-12 06:25
+# Representative: EGSS-ibrahimismaiel | Generated: 2026-12-12 16:27
 
-=== 1. SOP PENDING TASKS (137) ===
+=== 1. SOP PENDING TASKS (151) ===
 Student_ID,Task_Name,Expiration_Time
-58206801,"English Club Booking",20261212 18:55:00
-58748317,"Round 6 Premium Service(Duration Renewal Insidepool)",20261212 18:55:00
-60022633,"SS:Service warning - absence",20261212 18:55:00
-61076306,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261212 18:55:00
-62272080,"SS:Service warning - absence",20261212 18:55:00
-62811958,"SS:Service warning - absence",20261212 18:55:00
-62834129,"SS:Service warning - absence",20261212 18:55:00
-63531695,"English Club Booking",20261212 18:55:00
-64669331,"English Club Booking",20261212 18:55:00
-65054026,"Round 2  Trust Enhancement (First Class Follow-up)",20261212 18:55:00
 58211227,"English Club Booking",20261213 18:55:00
 58519033,"English Club Booking",20261213 18:55:00
 59137683,"Round 6 Premium Service(Duration Renewal Insidepool)",20261213 18:55:00
@@ -38,7 +28,25 @@ Student_ID,Task_Name,Expiration_Time
 63212081,"English Club Booking",20261214 18:55:00
 63475670,"English Club Booking",20261214 18:55:00
 63532632,"English Club Booking",20261214 18:55:00
+63755890,"SS:Service warning - absence",20261214 18:55:00
+63756157,"SS:Service warning - absence",20261214 18:55:00
+64079488,"SS:Service warning - absence",20261214 18:55:00
+64111610,"SS:Service warning - absence",20261214 18:55:00
 64460754,"English Club Booking",20261214 18:55:00
+65109173,"Round 1  Awareness building (First call)",20261214 18:55:00
+58704783,"English Club Booking",20261215 18:55:00
+58952055,"English Club Booking",20261215 18:55:00
+59303525,"Round 6 Premium Service(Duration Renewal Insidepool)",20261215 18:55:00
+59369816,"English Club Booking",20261215 18:55:00
+59443246,"Round 6 Premium Service(Duration Renewal Insidepool)",20261215 18:55:00
+60678355,"English Club Booking",20261215 18:55:00
+61943086,"Round 6 Premium Service(Expiring Renewal Insidepool )",20261215 18:55:00
+62811958,"English Club Booking",20261215 18:55:00
+63109255,"English Club Booking",20261215 18:55:00
+63500829,"English Club Booking",20261215 18:55:00
+63531421,"English Club Booking",20261215 18:55:00
+64057350,"English Club Booking",20261215 18:55:00
+64907279,"English Club Booking",20261215 18:55:00
 59823718,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 62774064,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
 64524347,"Round 5 Learning Path Planning-Upgrade insidepool",20261227 18:55:00
@@ -109,6 +117,7 @@ Student_ID,Task_Name,Expiration_Time
 62909719,"SS：Service warning - class interruption",20261231 23:59:59
 62916400,"SS：Service warning - class interruption",20261231 23:59:59
 62963730,"SS：Service warning - class interruption",20261231 23:59:59
+63071514,"SS：Service warning - class interruption",20261231 23:59:59
 63217063,"SS：Service warning - class interruption",20261231 23:59:59
 63236524,"SS：Service warning - class interruption",20261231 23:59:59
 63390601,"SS：Service warning - class interruption",20261231 23:59:59
@@ -121,8 +130,10 @@ Student_ID,Task_Name,Expiration_Time
 63619317,"SS：Service warning - class interruption",20261231 23:59:59
 63638467,"SS：Service warning - class interruption",20261231 23:59:59
 63639867,"SS：Service warning - class interruption",20261231 23:59:59
+63652616,"SS：Service warning - class interruption",20261231 23:59:59
 63673002,"SS：Service warning - class interruption",20261231 23:59:59
 63682785,"SS：Service warning - class interruption",20261231 23:59:59
+63711578,"SS：Service warning - class interruption",20261231 23:59:59
 63712696,"SS：Service warning - class interruption",20261231 23:59:59
 63712877,"SS：Service warning - class interruption",20261231 23:59:59
 63726273,"SS：Service warning - class interruption",20261231 23:59:59
@@ -132,12 +143,15 @@ Student_ID,Task_Name,Expiration_Time
 63827128,"SS：Service warning - class interruption",20261231 23:59:59
 63850836,"SS：Service warning - class interruption",20261231 23:59:59
 63914557,"SS：Service warning - class interruption",20261231 23:59:59
+64034894,"SS：Service warning - class interruption",20261231 23:59:59
 64092603,"SS：Service warning - class interruption",20261231 23:59:59
 64166734,"SS：Service warning - class interruption",20261231 23:59:59
+64180385,"SS：Service warning - class interruption",20261231 23:59:59
 64211749,"SS：Service warning - class interruption",20261231 23:59:59
 64436131,"SS：Service warning - class interruption",20261231 23:59:59
 64511148,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64524643,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
+64653878,"SS：Service warning - class interruption",20261231 23:59:59
 64761192,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 64788146,"Round 5 Learning Path Planning-Upgrade outsidepool",20261231 23:59:59
 
@@ -157,7 +171,6 @@ Student_ID,Pool_Cohort,Classes,Priority
 59519466,"M3+ Pool",0,"UNFIXED BINDING"
 59627941,"M3+ Pool",0,"UNFIXED BINDING"
 60106614,"M3+ Pool",0,"UNFIXED BINDING"
-60604761,"M3+ Pool",0,"UNFIXED BINDING"
 60834357,"M3+ Pool",0,"UNFIXED BINDING"
 60914297,"M3+ Pool",0,"UNFIXED BINDING"
 61087026,"M3+ Pool",0,"UNFIXED BINDING"
@@ -219,8 +232,9 @@ Student_ID,Pool_Cohort,Classes,Priority
 64460754,"M3+ Pool",0,"UNFIXED BINDING"
 64497058,"M3+ Pool",0,"UNFIXED BINDING"
 65061208,"M0 Pool",0,"CRITICAL (0 Classes)"
+65109173,"M0 Pool",0,"CRITICAL (0 Classes)"
 
-=== 3. CLASS CONSUMPTION RESCUE (262) ===
+=== 3. CLASS CONSUMPTION RESCUE (265) ===
 Student_ID,Pool_Cohort,Classes,Action
 58525638,"M3+ Pool",0,"🚨 Zero Consumption — Urgent 1st Class Booking"
 58537407,"M3+ Pool",0,"🚨 Zero Consumption — Urgent 1st Class Booking"
@@ -297,13 +311,10 @@ Student_ID,Pool_Cohort,Classes,Action
 64058785,"M3+ Pool",0,"🚨 Zero Consumption — Urgent 1st Class Booking"
 64092603,"M3+ Pool",0,"🚨 Zero Consumption — Urgent 1st Class Booking"
 64211749,"M3+ Pool",0,"🚨 Zero Consumption — Urgent 1st Class Booking"
-58206801,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 58311958,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
-59137683,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 59369816,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 59679375,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 60022633,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
-61207161,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 61386398,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 61621009,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 61662982,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
@@ -319,23 +330,22 @@ Student_ID,Pool_Cohort,Classes,Action
 63756157,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 64034894,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
 64180385,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
-64436131,"M3+ Pool",1,"⚠️ Low CC — Book 3 classes to hit >=4% tier"
+58206801,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 58565770,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 58972757,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 60445910,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 61076306,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 61126692,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
+61207161,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
+61618720,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 61810048,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 61940772,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 62134700,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 62272080,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 62272345,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 62272810,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
-62770528,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 62916400,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
-63155646,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 63616146,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
-63652616,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 63673002,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 63682602,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 63711578,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
@@ -343,147 +353,154 @@ Student_ID,Pool_Cohort,Classes,Action
 64097184,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 64103704,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 64166734,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
-64171653,"M1 Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 64190241,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
+64436131,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 64460754,"M3+ Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 64653878,"M2 Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
 64761192,"M2 Pool",2,"⚠️ Low CC — Book 2 classes to hit >=4% tier"
-58707806,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-58748317,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 58835674,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-58954665,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-59003788,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 59005007,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 59011277,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
+59137683,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 59138590,"M2 Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 59730624,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 60017177,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-60587852,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 61122649,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 61212008,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 61447559,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-61638634,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 61756732,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 62137173,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 62609267,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
+62770528,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 62896689,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-62917349,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 62971892,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 62995820,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 63000685,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-63048881,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 63071514,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 63379640,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-63464090,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-63568743,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 63580262,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-63601904,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
+63652616,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 64079488,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 64111610,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-64313711,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 64497058,"M3+ Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
-64544855,"M2 Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 64590229,"M2 Pool",3,"⚠️ Low CC — Book 1 classes to hit >=4% tier"
 58519033,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-58557699,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 58643987,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+58707806,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+58748317,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 58852059,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 58962376,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+59003788,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 59110151,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 59147310,"M1 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-59303525,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-60181028,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 60353164,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 60361741,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+60587852,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+61196303,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 61211706,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-61431836,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-61431869,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+61638634,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 61657961,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 61944052,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 61944104,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 62171229,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-62345795,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 62582214,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 62613547,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-62728815,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-62780548,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 62896723,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-63039213,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-63109255,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+62917349,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+63048881,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+63155646,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 63201607,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 63202685,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 63204135,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 63212081,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+63464090,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 63500829,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 63522137,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+63568743,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+63601904,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 63691919,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 63830353,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
-64057219,"M1 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 64057350,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+64171653,"M1 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+64313711,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 64373988,"M3+ Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 64524347,"M2 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 64524643,"M2 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
+64544855,"M2 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 64803797,"M1 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 64872824,"M1 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 64907279,"M1 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 65015181,"M1 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 65015184,"M1 Pool",4,"📅 Mid CC — Book 4 classes to hit >=8% tier"
 58171805,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
-58211227,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 58704783,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 58736276,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
-58855285,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
-59073784,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
-59074088,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+58954665,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 59138108,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+59303525,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 59823718,"M2 Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+60181028,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+61431836,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+61431869,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 61541619,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 62015742,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 62265791,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+62345795,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 62369437,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
-62513316,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 62514168,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+62728815,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 62774064,"M2 Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+62780548,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 62808028,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 62811958,"M2 Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+63039213,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+63109255,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 63445740,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 63475670,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
-63661803,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 63830991,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 63889531,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 63987423,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+64057219,"M1 Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 64069000,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 64202439,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
-64258469,"M3+ Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 64511148,"M2 Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
 64669331,"M2 Pool",5,"📅 Mid CC — Book 3 classes to hit >=8% tier"
+58211227,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 58548089,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
+58557699,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 58952055,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
+61196292,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 62403414,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
+62513316,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 62637668,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 62687645,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 62690171,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 62801070,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 63244443,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 63531421,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
-63531695,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
-63532632,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
-64409920,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
+63661803,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
+64258469,"M3+ Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 64568038,"M2 Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 64779795,"M2 Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
 64864285,"M1 Pool",6,"📅 Mid CC — Book 2 classes to hit >=8% tier"
-58557964,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
-59797661,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
+58855285,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
+59073784,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
+59074088,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
 60678355,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
 61942736,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
 62514355,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
-63406771,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
-63615767,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
+63531695,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
+63532632,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
+64409920,"M3+ Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
 64636374,"M2 Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
-64734962,"M1 Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
 64788146,"M2 Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
-64805202,"M1 Pool",7,"📅 Mid CC — Book 1 classes to hit >=8% tier"
-62878276,"M3+ Pool",9,"🎯 Good CC — Book 3 classes to hit >=12% tier"
+59797661,"M3+ Pool",8,"🎯 Good CC — Book 4 classes to hit >=12% tier"
+63406771,"M3+ Pool",8,"🎯 Good CC — Book 4 classes to hit >=12% tier"
+63615767,"M3+ Pool",8,"🎯 Good CC — Book 4 classes to hit >=12% tier"
+64734962,"M1 Pool",8,"🎯 Good CC — Book 4 classes to hit >=12% tier"
+64805202,"M1 Pool",8,"🎯 Good CC — Book 4 classes to hit >=12% tier"
+58557964,"M3+ Pool",9,"🎯 Good CC — Book 3 classes to hit >=12% tier"
+62878276,"M3+ Pool",11,"🎯 Good CC — Book 1 classes to hit >=12% tier"
 
 === 4. ENGLISH CLUB LEADS (113) ===
 Student_ID,Level,Completed,Status
@@ -518,12 +535,12 @@ Student_ID,Level,Completed,Status
 63542523,"2",0,"Booking Required"
 63531695,"1",0,"Booking Required"
 63532632,"1",0,"Booking Required"
-63580262,"0",0,"Booking Required"
 63071514,"2",0,"Booking Required"
+63580262,"0",0,"Booking Required"
 59011277,"1",0,"Booking Required"
 58952055,"1",0,"Booking Required"
-63522137,"2",0,"Booking Required"
 60678355,"3",0,"Booking Required"
+63522137,"2",0,"Booking Required"
 63601904,"1",0,"Booking Required"
 63568743,"0",1,"Attended"
 63615767,"3",1,"Attended"
@@ -531,9 +548,9 @@ Student_ID,Level,Completed,Status
 63638467,"2",1,"Attended"
 59031891,"3",0,"Booking Required"
 62369437,"2",0,"Booking Required"
+59369816,"2",0,"Booking Required"
 63652616,"1",0,"Booking Required"
 63661803,"1",0,"Booking Required"
-59369816,"2",0,"Booking Required"
 63639867,"3",0,"Booking Required"
 63673002,"3",0,"Booking Required"
 63682785,"3",0,"Booking Required"
