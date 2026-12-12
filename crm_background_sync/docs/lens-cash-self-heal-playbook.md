@@ -17,8 +17,9 @@ Keep GitHub Pages `live_crm_data.js` cash === live ME Lens REVENUE CASH without 
    - Expand-all (hardened labels) → network JSON → DOM scrape.
    - **Self-heal** if SS miss: Area xlsx in `Data Center/` with `sumCash === header` (≤6h) **or** scale near network SS onto header when `header >= last_good` and delta ≤8% (wipe guard stays).
    - Apply fixture, set `meta.ssHeaderConsistency` / `ssScaledToHeader`, clear stale marker, `Publish-LiveCrmHeadline.ps1` → `git push origin HEAD:master`.
+   - If HEAD diverged from `origin/master` (feature-branch Master checkout), publish falls back to a temp worktree on `origin/master` tip and still pushes only headline files (no forced cash numbers).
 4. On Chrome failure: wrapper runs `lens_cash_area_self_heal.js --publish` (Chrome-free Area match).
-5. Watchdog `lens_pages_stale_watchdog.js --max-age-min=20` writes stale report; dashboard banner shows if `lensCashSyncedAt` age > 20m.
+5. Watchdog `lens_pages_stale_watchdog.js --max-age-min=20` fetches live GitHub Pages `generatedAt`, compares disk vs Pages vs Lens cash, writes `scratch/stale_alert.json` when Pages stamp age > 30m or publish lag; dashboard banner shows if stale.
 
 ## Manual / Antigravity one-shot
 
