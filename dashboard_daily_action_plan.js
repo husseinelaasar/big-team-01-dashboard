@@ -1026,7 +1026,7 @@
     box.innerHTML = '<div class="dap-wrap">' +
       '<div class="dap-head"><div>' +
       '<div class="dap-badge">DAILY ACTION PLAN</div>' +
-      '<h2>Today\'s checklist — Big Team 01</h2>' +
+      '<h2>Today\'s checklist — Big Team 01 <span id="dapFreshnessBadge" class="fresh-badge" style="display:none"></span></h2>' +
       '<p class="dap-sub">' + escapeHtml(di.monthLabel) + ' · Official BM today ' + fmtNum(di.bmPct, di.bmPct % 1 ? 1 : 0) + '% (Day ' + di.day + ')</p>' +
       '</div><div class="dap-controls">' +
       '<select id="dapRepSelect">' + opts.join('') + '</select>' +
@@ -1037,6 +1037,9 @@
       '</div>';
 
     bind();
+    try {
+      if (typeof window.renderFreshnessBadges === 'function') window.renderFreshnessBadges();
+    } catch (eFresh) { /* ignore */ }
   }
 
   function bind() {
