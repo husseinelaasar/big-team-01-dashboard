@@ -286,6 +286,7 @@
         <div class="data-freshness">
           <span class="pulse-dot"></span>
           <span id="dataDate">Dec 1-12, 2026 (Day 12)</span>
+          <span id="navFreshnessBadge" class="fresh-badge" style="display:none"></span>
         </div>
         <div class="nav-source-badge" id="navSourceBadge" title="Auto-synced live with lp.51talkjr.com, crm.51talkjr.com, and 8 QuickBI Data Center boards">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
@@ -317,6 +318,7 @@
         <div class="sheet-sync-title">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           Live CRM, SCRM &amp; QuickBI Auto-Sync Telemetry
+          <span id="opsFreshnessBadge" class="fresh-badge" style="display:none;margin-left:8px"></span>
           <span id="liveAutoPollBadge" style="margin-left:8px; font-size:0.7rem; padding:2px 8px; border-radius:999px; background:rgba(16,185,129,0.16); color:#10b981; border:1px solid rgba(16,185,129,0.4); font-weight:800;">AUTO-POLL 60s</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -570,7 +572,7 @@
           <div class="kpi-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </div>
-          <div class="kpi-label">Total Cash Revenue (MTD)</div>
+          <div class="kpi-label">Total Cash Revenue (MTD) <span id="cashFreshnessBadge" class="fresh-badge" style="display:none"></span></div>
           <div class="kpi-value" id="totalCash">$59,602</div>
           <div class="kpi-sub" id="cashTarget">Target: $182,171 | Projected: $153,972</div>
           <div class="kpi-progress"><div class="kpi-bar" id="cashBar" style="width: 7.3%;"></div></div>
@@ -2829,7 +2831,8 @@
   <!-- <script src="dashboard_mega_snap_fix.js?v=20261209_124800_export_quality" defer></script> -->
   <script src="dashboard_integrity_guard.js?v=20261202_dl3d" defer></script>
   <script src="dashboard_ai_command_suite.js?v=20261206_134500_audit" defer></script>
-  <script src="dashboard_daily_action_plan.js?v=20261212_ops95" defer></script>
+  <script src="dashboard_freshness_badge.js?v=20261212_fresh" defer></script>
+  <script src="dashboard_daily_action_plan.js?v=20261212_ops95_fresh" defer></script>
   <script src="dashboard_i18n.js?v=20261122_235500" defer></script>
   <script src="dashboard_voice_assistant.js?v=20261212_ops95" defer></script>
   <script src="leads/uncovered_leads_data.js?v=20261212_123940" defer></script>
