@@ -1249,7 +1249,7 @@
       const c = m.consumption || { c0: 242, c1_3: 415, c4_7: 590, c8_11: 341, c12Plus: 118 };
       if (promptLang === 'ar') {
         return {
-          text: `تقرير استهلاك الحصص وعيال الصفر (C0) يا فندم (البنشمارك الرسمي: 82%):\n` +
+          text: `تقرير استهلاك الحصص وعيال الصفر (C0) يا فندم (البنشمارك الرسمي: ${(typeof window !== 'undefined' && window.OPS_RATE_TARGET) || 95}%):\n` +
             `• عيال الصفر اللي ما حضروش ولا حصة (C0 High Risk): عندنا 242 طالب في خطر التسرب!\n` +
             `• الطلاب من 1 لـ 3 حصص: 415 طالب\n` +
             `• الطلاب من 4 لـ 7 حصص: 590 طالب\n` +
@@ -1261,7 +1261,7 @@
       }
       if (promptLang === 'zh') {
         return {
-          text: `大一组在读学员课时消耗战报 (官方基准线: 82%)：\n` +
+          text: `大一组在读学员课时消耗战报 (官方基准线: ${(typeof window !== 'undefined' && window.OPS_RATE_TARGET) || 95}%)：\n` +
             `• 0课时未上课学员 (C0 风险预警): ${c.c0} 名高危学员\n` +
             `• 1-3 课时学员: ${c.c1_3} 名\n` +
             `• 4-7 课时学员: ${c.c4_7} 名\n` +
@@ -1272,13 +1272,13 @@
         };
       }
       return {
-        text: `Big Team 01 Class Consumption Telemetry (Benchmark: 82%):\n` +
+        text: `Big Team 01 Class Consumption Telemetry (Benchmark: ${(typeof window !== 'undefined' && window.OPS_RATE_TARGET) || 95}%):\n` +
           `• 0-Classes Students (C0 High Risk): ${c.c0} students\n` +
           `• 1-3 Classes: ${c.c1_3} students\n` +
           `• 4-7 Classes: ${c.c4_7} students\n` +
           `• 8-11 Classes: ${c.c8_11} students\n` +
           `• 12+ Classes: ${c.c12Plus} students\n` +
-          `💡 Top Priority: Follow up C0 zero-class students to drive the sector toward our 82% benchmark!`,
+          `💡 Top Priority: Follow up C0 zero-class students to drive the sector toward our ${(typeof window !== 'undefined' && window.OPS_RATE_TARGET) || 95}% benchmark!`,
         lang: 'en'
       };
     }

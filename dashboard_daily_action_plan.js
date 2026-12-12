@@ -23,9 +23,12 @@
     31: 107
   };
 
-  // Period targets for DAP Met/Below (All-in-one Master / Hussein brief).
-  var CLASS_GTE8_TARGET = 82;
-  var SCHEDULE_FIX_TARGET = 83;
+  // Shared Met/Below target for Class (≥8%) + Schedule fixing — see ops_rate_target.js.
+  var OPS_RATE_TARGET = (typeof window !== 'undefined' && isFinite(Number(window.OPS_RATE_TARGET)))
+    ? Number(window.OPS_RATE_TARGET)
+    : 95;
+  var CLASS_GTE8_TARGET = OPS_RATE_TARGET;
+  var SCHEDULE_FIX_TARGET = OPS_RATE_TARGET;
 
   var DEFAULT_ASSUMPTIONS = {
     cashCloseRate: 0.31, // overwritten each day from BM unless user overrides
@@ -312,7 +315,8 @@
     var di = dayInfo(L);
     var ops = L.operations || {};
     var st = (L.kpis && L.kpis.serviceTargets) || {};
-    var fixTargetPct = Number(st.fixedRate);
+    // Schedule gap / Met use shared OPS_RATE_TARGET (95), not live fixedRate 80.
+    var fixTargetPct = SCHEDULE_FIX_TARGET;
     var upgTargetPct = Number(st.upgrade);
     var a = state.assumptions;
 
@@ -383,7 +387,7 @@
         var want = Math.ceil(unfValid * (fixTargetPct / 100));
         fixedNeed = Math.max(0, want - (unfFixed || 0));
       } else if (schedMx && schedMx.overall != null && isFinite(SCHEDULE_FIX_TARGET)) {
-        // Cohort-only MASTER rows: gap vs 83% period target on combined M0–M2 pool.
+        // Cohort-only MASTER rows: gap vs shared OPS_RATE_TARGET on combined M0–M2 pool.
         var m0t = Number(unf.m0Tot) || 0;
         var m1t = Number(unf.m1Tot) || 0;
         var m2t = Number(unf.m2Tot) || 0;
